@@ -76,6 +76,9 @@ describe('createExpoProjectMaterializer', () => {
     expect(await readFile(join(targetDirectory, 'src/app/_layout.tsx'), 'utf8')).toContain(
       'GeneratedRuntimeShell',
     );
+    expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toMatch(
+      /^export default \{\n  activeThemeId: 'default',/u,
+    );
   });
 
   test('refuses a nonempty target before an owner materializer can write into it', async () => {
@@ -97,6 +100,37 @@ describe('createExpoProjectMaterializer', () => {
       materializer.materializeAsync({ project: createProject(), revision: createRevision() }),
     ).rejects.toThrow('Materialization target must be empty');
     expect(await readFile(join(targetDirectory, 'keep.txt'), 'utf8')).toBe('keep');
+  });
+
+  test('escapes every manifest string safely in the generated TypeScript source', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+    const revision = createRevision();
+
+    await materializer.materializeAsync({
+      project: createProject(),
+      revision: {
+        ...revision,
+        manifest: {
+          ...revision.manifest,
+          metadata: { ...revision.manifest.metadata, name: "Reader\u0000's\u2028name" },
+        },
+      },
+    });
+
+    expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toContain(
+      "name: 'Reader\\u0000\\'s\\u2028name',",
+    );
   });
 
   test('materializes Runtime-owned manifest screens with their published bindings and dependencies', async () => {
