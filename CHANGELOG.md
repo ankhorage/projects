@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2
+
+### Patch Changes
+
+- 49890b0: Emit formatter-compliant TypeScript for generated application manifests.
+
 ## 0.7.1
 
 ### Patch Changes
