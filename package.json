@@ -37,7 +37,7 @@
       "import": "./dist/capabilities/index.js"
     }
   },
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo && bun x tsc -p tsconfig.build.json",
     "check-types": "bun x tsc --noEmit -p tsconfig.json",
@@ -54,7 +54,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.12.3",
+    "@ankhorage/devtools": "^2.12.8",
     "@ankhorage/paradox": "^0.3.7",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",

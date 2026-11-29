@@ -102,6 +102,37 @@ describe('createExpoProjectMaterializer', () => {
     expect(await readFile(join(targetDirectory, 'keep.txt'), 'utf8')).toBe('keep');
   });
 
+  test('escapes every manifest string safely in the generated TypeScript source', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+    const revision = createRevision();
+
+    await materializer.materializeAsync({
+      project: createProject(),
+      revision: {
+        ...revision,
+        manifest: {
+          ...revision.manifest,
+          metadata: { ...revision.manifest.metadata, name: "Reader\u0000's\u2028name" },
+        },
+      },
+    });
+
+    expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toContain(
+      "name: 'Reader\\u0000\\'s\\u2028name',",
+    );
+  });
+
   test('materializes Runtime-owned manifest screens with their published bindings and dependencies', async () => {
     const parentDirectory = await createDirectoryAsync();
     const targetDirectory = join(parentDirectory, 'generated');

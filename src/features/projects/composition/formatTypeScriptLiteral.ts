@@ -32,7 +32,8 @@ function formatTypeScriptPropertyKey(key: string): string {
 
 /*** Emit a single-quoted TypeScript string without a formatter runtime dependency. */
 function formatTypeScriptString(value: string): string {
-  return `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'").replaceAll('\n', '\\n').replaceAll('\r', '\\r').replaceAll('\t', '\\t')}'`;
+  const jsonContent = JSON.stringify(value).slice(1, -1);
+  return `'${jsonContent.replaceAll("'", "\\'").replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029')}'`;
 }
 
 /*** Narrow a JSON-compatible object for recursive rendering. */
