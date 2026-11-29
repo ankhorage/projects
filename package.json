@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/projects",
-  "version": "0.4.0",
+  "version": "0.7.2",
   "description": "Standalone project identity and repository actions.",
   "keywords": [
     "ankhorage",
@@ -37,7 +37,7 @@
       "import": "./dist/capabilities/index.js"
     }
   },
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo tsconfig.build.tsbuildinfo && bun x tsc -p tsconfig.build.json",
     "check-types": "bun x tsc --noEmit -p tsconfig.json",
@@ -54,20 +54,24 @@
     "version-packages": "ankhorage-changeset version"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.5.0",
-    "@ankhorage/paradox": "^0.3.6",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^26.6.6",
+    "@ankhorage/devtools": "^2.12.8",
+    "@ankhorage/paradox": "^0.3.7",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.11",
     "typescript": "~6.0.3"
   },
   "dependencies": {
-    "@ankhorage/api": "^0.5.1",
-    "@ankhorage/contracts": "^26.11.1",
-    "@ankhorage/expo-runtime": "^7.4.3",
-    "@ankhorage/navigator": "^3.5.22",
+    "@ankhorage/api": "^0.5.2",
+    "@ankhorage/api-fastify": "^0.4.0",
+    "@ankhorage/contracts": "^26.19.0",
+    "@ankhorage/data-sources": "^2.4.0",
+    "@ankhorage/expo-runtime": "^7.6.0",
+    "@ankhorage/navigator": "^3.7.0",
     "@ankhorage/permissions": "^0.2.64",
-    "@ankhorage/templates": "^12.6.30",
-    "@ankhorage/utility": "^1.10.0"
+    "@ankhorage/runtime": "^5.6.4",
+    "@ankhorage/secrets": "^0.3.2",
+    "@ankhorage/templates": "^12.7.7",
+    "@ankhorage/utility": "^1.11.0"
   },
   "ankh": {
     "category": "projects",
@@ -206,6 +210,36 @@
         },
         "label": "Delete project",
         "description": "Delete one persisted project by identity."
+      },
+      {
+        "id": "projects.zefix.search",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Search Zefix companies",
+        "description": "Search curated Zefix company data through a trusted project host."
+      },
+      {
+        "id": "projects.zefix.get-by-uid",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Read a Zefix company by UID",
+        "description": "Read curated Zefix company data through a trusted project host."
       }
     ]
   }

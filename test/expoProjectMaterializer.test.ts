@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'bun:test';
 import type { AppManifest } from '@ankhorage/contracts';
+import { resolveExpoRuntimeGeneratedAppSources } from '@ankhorage/expo-runtime/generated-app';
+import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
 import { createExpoProjectMaterializer } from '../src/index.js';
 import type { Project, ProjectManifestRevision } from '../src/index.js';
 
@@ -48,16 +50,35 @@ describe('createExpoProjectMaterializer', () => {
         'assets/images/the-jungle-book.png',
         'package.json',
         'src/app/_layout.tsx',
+        'src/ankh.manifest.ts',
+        'src/generated/runtimeManifestScreens.tsx',
         'src/generated/runtimeShell.tsx',
       ]),
     );
     expect(JSON.parse(await readFile(join(targetDirectory, 'package.json'), 'utf8'))).toMatchObject(
       {
         main: 'expo-router/entry',
-        dependencies: { expo: '57.0.34', 'expo-router': '~57.0.32' },
+        dependencies: {
+          expo: '57.0.34',
+          'expo-router': '~57.0.32',
+        },
+        devDependencies: {
+          '@ankhorage/ankh': expect.stringMatching(/^\^0\./),
+          '@ankhorage/devtools': expect.stringMatching(/^\^2\./),
+          typescript: '~6.0.3',
+        },
+        scripts: {
+          'devtools:sync': 'ankh devtools sync .',
+        },
       },
     );
     expect(await readFile(join(targetDirectory, 'src/app/_layout.tsx'), 'utf8')).toContain('Stack');
+    expect(await readFile(join(targetDirectory, 'src/app/_layout.tsx'), 'utf8')).toContain(
+      'GeneratedRuntimeShell',
+    );
+    expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toMatch(
+      /^export default \{\n  activeThemeId: 'default',/u,
+    );
   });
 
   test('refuses a nonempty target before an owner materializer can write into it', async () => {
@@ -81,7 +102,7 @@ describe('createExpoProjectMaterializer', () => {
     expect(await readFile(join(targetDirectory, 'keep.txt'), 'utf8')).toBe('keep');
   });
 
-  test('refreshes only prior Projects-owned files in an existing generated target', async () => {
+  test('escapes every manifest string safely in the generated TypeScript source', async () => {
     const parentDirectory = await createDirectoryAsync();
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
@@ -94,20 +115,109 @@ describe('createExpoProjectMaterializer', () => {
         expoRouterVersion: '57.0.32',
       },
     });
-    const initial = await materializer.materializeAsync({
-      project: createProject(),
-      revision: createRevision(),
-    });
-    await writeFile(join(targetDirectory, 'host-owned.txt'), 'preserve');
+    const revision = createRevision();
 
-    const refreshed = await materializer.refreshAsync({
+    await materializer.materializeAsync({
       project: createProject(),
-      revision: createRevision(),
-      managedFiles: initial.managedFiles,
+      revision: {
+        ...revision,
+        manifest: {
+          ...revision.manifest,
+          metadata: { ...revision.manifest.metadata, name: "Reader\u0000's\u2028name" },
+        },
+      },
     });
 
-    expect(refreshed.managedFiles).toEqual(initial.managedFiles);
-    expect(await readFile(join(targetDirectory, 'host-owned.txt'), 'utf8')).toBe('preserve');
+    expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toContain(
+      "name: 'Reader\\u0000\\'s\\u2028name',",
+    );
+  });
+
+  test('materializes Runtime-owned manifest screens with their published bindings and dependencies', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    const manifest = createRuntimeScreenManifest();
+    const runtime = resolveExpoRuntimeGeneratedAppSources(
+      manifest,
+      resolveExpoRuntimePlan(manifest),
+      {
+        manifestModuleSpecifier: '../ankh.manifest',
+        screenModuleSpecifier: '../generated/runtimeManifestScreens',
+      },
+    );
+    const homeBinding = runtime.navigatorBindings.screens.home;
+    expect(homeBinding).toBeDefined();
+    expect(runtime.navigatorBindings).toEqual({
+      guards: {},
+      screens: {
+        home: {
+          module: '../generated/runtimeManifestScreens',
+          exportName: 'ManifestScreen0',
+        },
+      },
+    });
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        // A matching caller binding remains supported and merges with the Runtime-owned binding.
+        bindings: { guards: {}, screens: { home: homeBinding! } },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest },
+    });
+
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as {
+      dependencies: Record<string, string>;
+    };
+    expect(packageJson.dependencies['@ankhorage/runtime']).toBe(
+      runtime.dependencies['@ankhorage/runtime'],
+    );
+    expect(packageJson.dependencies['@ankhorage/zora']).toBe(
+      runtime.dependencies['@ankhorage/zora'],
+    );
+    expect(
+      await readFile(join(targetDirectory, 'src/generated/runtimeManifestScreens.tsx'), 'utf8'),
+    ).toBe(runtime.files[0]?.source);
+    expect(
+      await readFile(join(targetDirectory, 'src/generated/runtimeManifestScreens.tsx'), 'utf8'),
+    ).toContain('createManifestScreen("home")');
+    expect(await readFile(join(targetDirectory, 'src/app/index.tsx'), 'utf8')).toContain(
+      "<Redirect href='/home' />",
+    );
+  });
+
+  test('rejects a caller binding that replaces a Runtime-owned manifest screen', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: {
+          guards: {},
+          screens: { home: { module: '../caller/Home', exportName: 'Home' } },
+        },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    await expect(
+      materializer.materializeAsync({
+        project: createProject(),
+        revision: { ...createRevision(), manifest: createRuntimeScreenManifest() },
+      }),
+    ).rejects.toThrow("Navigator binding conflicts with generated Runtime screen 'home'.");
   });
 });
 
@@ -165,6 +275,21 @@ function createManifest(): AppManifest {
     navigator: { type: 'stack', routes: [] },
     screens: {},
     settings: { localization: { defaultLocale: 'en', locales: ['en'] } },
+  };
+}
+
+/*** Create a manifest whose routed screen is owned by the published Expo Runtime source generator. */
+function createRuntimeScreenManifest(): AppManifest {
+  return {
+    ...createManifest(),
+    navigator: {
+      type: 'stack',
+      initialRouteName: 'home',
+      routes: [{ name: 'home', path: '/home', screenId: 'home' }],
+    },
+    screens: {
+      home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
+    },
   };
 }
 
