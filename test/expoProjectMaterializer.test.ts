@@ -76,6 +76,9 @@ describe('createExpoProjectMaterializer', () => {
     expect(await readFile(join(targetDirectory, 'src/app/_layout.tsx'), 'utf8')).toContain(
       'GeneratedRuntimeShell',
     );
+    expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toMatch(
+      /^export default \{\n  activeThemeId: 'default',/u,
+    );
   });
 
   test('refuses a nonempty target before an owner materializer can write into it', async () => {

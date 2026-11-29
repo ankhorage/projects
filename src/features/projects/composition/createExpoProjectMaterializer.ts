@@ -25,6 +25,7 @@ import { materializeTemplateRevision } from '@ankhorage/templates';
 
 import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
 import { composeGeneratedRuntimeMaterialization } from './composeGeneratedRuntimeMaterialization.js';
+import { formatTypeScriptLiteral } from './formatTypeScriptLiteral.js';
 
 /*** Inputs fixed by the host before materializing one immutable Projects revision. */
 export interface CreateExpoProjectMaterializerInput {
@@ -141,7 +142,7 @@ function createGeneratedFiles(
     })),
     {
       relativePath: 'src/ankh.manifest.ts',
-      source: `export default ${JSON.stringify(manifest, null, 2)} as const;\n`,
+      source: `export default ${formatTypeScriptLiteral(manifest)} as const;\n`,
     },
     ...navigator.files.map((file): MaterializedFile => ({
       relativePath: file.path,
