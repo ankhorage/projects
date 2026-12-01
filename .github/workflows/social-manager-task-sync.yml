@@ -1,0 +1,55 @@
+# Temporary task #27 generation helper. Remove before merge.
+name: Social Manager task synchronization
+on:
+  push:
+    branches:
+      - feat/27-trusted-social-manager-host
+    paths:
+      - '.github/workflows/social-manager-task-sync.yml'
+permissions:
+  contents: read
+jobs:
+  synchronize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Canonical dependency and capability synchronization
+        run: |
+          bun install --frozen-lockfile
+          bun add '@ankhorage/connection@^0.3.0' '@ankhorage/social@^0.7.0' '@ankhorage/flow@^0.12.0'
+          bun add --dev '@ankhorage/devtools@^2.12.17' '@ankhorage/paradox@^0.6.2'
+          bun ./node_modules/.bin/ankhorage-repository package sync .
+          bun ./node_modules/.bin/ankhorage-repository package status .
+          bun run format
+      - name: Return generated files
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          const changed = execFileSync('git', ['diff', '--name-only', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          for (const path of changed) {
+            if (!(path === 'package.json' || path === 'bun.lock' || path === '.changeset/config.json' || path.startsWith('src/') || path.startsWith('test/') || path.startsWith('.changeset/'))) continue;
+            const source = readFileSync(path, 'utf8');
+            const chunks = source.match(/[\s\S]{1,2500}/gu) ?? [];
+            for (const [index, chunk] of chunks.entries()) console.log('ANKH_TASK_FILE ' + JSON.stringify({ path, index, count: chunks.length, chunk }));
+          }
+          JS
+      - name: Validate implementation
+        run: |
+          bun run build
+          bun run check-types
+          bun run lint
+          bun run knip:check
+          bun run test
+          bun run format:check
