@@ -1,4 +1,4 @@
-# Temporary task #27 generation helper. Remove before merge.
+# Temporary task #27 generation helper. Remove before merge. Validation pass 2.
 name: Social Manager task synchronization
 on:
   push:
@@ -26,8 +26,6 @@ jobs:
       - name: Canonical dependency and capability synchronization
         run: |
           bun install --frozen-lockfile
-          bun add '@ankhorage/connection@^0.3.0' '@ankhorage/social@^0.7.0' '@ankhorage/flow@^0.12.0'
-          bun add --dev '@ankhorage/devtools@^2.12.17' '@ankhorage/paradox@^0.6.2'
           bun ./node_modules/.bin/ankhorage-repository package sync .
           bun ./node_modules/.bin/ankhorage-repository package status .
           bun run format

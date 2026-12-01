@@ -48,14 +48,7 @@ export function createTrustedSocialManagerHost(
   input: CreateTrustedSocialManagerHostInput,
 ): TrustedSocialManagerHost {
   const scope = Object.freeze({ ...input.scope });
-  if (
-    !input.appId.trim() ||
-    !scope.tenantId.trim() ||
-    !scope.projectId.trim() ||
-    !scope.environmentId.trim()
-  ) {
-    throw new Error('Social Manager host identity is incomplete.');
-  }
+  assertHostIdentity(input.appId, scope);
   const operations = createDraftOperations(input.drafts, scope);
   const composition: ComposeAuthorizedApiRuntimeOptions = {
     definition: input.definition,
@@ -97,6 +90,18 @@ export function createTrustedSocialManagerHost(
   };
 }
 
+/*** Reject incomplete server-owned identity before exposing operations. */
+function assertHostIdentity(appId: string, scope: SocialManagerScope): void {
+  if (
+    !appId.trim() ||
+    !scope.tenantId.trim() ||
+    !scope.projectId.trim() ||
+    !scope.environmentId.trim()
+  ) {
+    throw new Error('Social Manager host identity is incomplete.');
+  }
+}
+
 /*** Authorize the real caller before exposing any draft state or mutation. */
 async function authorizeAsync(
   input: CreateTrustedSocialManagerHostInput,
@@ -104,8 +109,9 @@ async function authorizeAsync(
   operationId: string,
   request: ApiRequest,
 ): Promise<boolean> {
-  const caller = await input.authenticateCallerAsync(request);
-  return (
+  try {
+    const caller = await input.authenticateCallerAsync(request);
+    return (
     caller !== undefined &&
     typeof caller.actorId === 'string' &&
     caller.actorId.trim().length > 0 &&
@@ -113,7 +119,10 @@ async function authorizeAsync(
     caller.projectId === scope.projectId &&
     caller.environmentId === scope.environmentId &&
     (await input.authorizeCallerAsync({ caller, appId: input.appId, operationId }))
-  );
+    );
+  } catch {
+    return false;
+  }
 }
 
 /*** Bind only the implemented draft operations to the trusted project scope. */
@@ -162,7 +171,7 @@ async function updateDraftAsync(
   request: ApiRequest,
 ) {
   const id = request.params.draftId;
-  const body = request.body;
+  const { body } = request;
   if (
     !id ||
     !isRecord(body) ||

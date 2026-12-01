@@ -10,6 +10,7 @@ import type {
   SocialManagerDraft,
   SocialManagerDraftContent,
   SocialManagerDraftStore,
+  SocialManagerDraftUpdate,
   SocialManagerScope,
 } from '../../../types/socialManager.js';
 import { readSocialManagerDraftContent } from '../domain/readSocialManagerDraftContent.js';
@@ -32,19 +33,7 @@ export async function createSocialManagerDraftStoreAsync(
   return {
     createAsync: async (scope, content) => {
       const key = scopeKey(scope);
-      return mutations.run(key, async () => {
-        const records = await readRevisionsAsync(root, key);
-        const now = new Date().toISOString();
-        const draft = {
-          id: randomUUID(),
-          revision: 1,
-          createdAt: now,
-          updatedAt: now,
-          content: requireContent(content),
-        };
-        await saveRevisionsAsync(root, key, [...records, draft]);
-        return draft;
-      });
+      return mutations.run(key, () => createDraftAsync(root, key, content));
     },
     listAsync: async (scope) => {
       const records = await readRevisionsAsync(root, scopeKey(scope));
@@ -60,22 +49,46 @@ export async function createSocialManagerDraftStoreAsync(
     },
     updateAsync: async (scope, id, expectedRevision, content) => {
       const key = scopeKey(scope);
-      return mutations.run(key, async () => {
-        const records = await readRevisionsAsync(root, key);
-        const current = records.filter((record) => record.id === id).at(-1);
-        if (!current) return { status: 'not-found' };
-        if (current.revision !== expectedRevision) return { status: 'conflict' };
-        const draft = {
-          ...current,
-          revision: current.revision + 1,
-          updatedAt: new Date().toISOString(),
-          content: requireContent(content),
-        };
-        await saveRevisionsAsync(root, key, [...records, draft]);
-        return { status: 'updated', draft };
-      });
+      return mutations.run(key, () => updateDraftAsync(root, key, id, expectedRevision, content));
     },
   };
+}
+
+/*** Append the first immutable revision within the serialized scope mutation. */
+async function createDraftAsync(root: string, key: string, content: SocialManagerDraftContent) {
+  const records = await readRevisionsAsync(root, key);
+  const now = new Date().toISOString();
+  const draft = {
+    id: randomUUID(),
+    revision: 1,
+    createdAt: now,
+    updatedAt: now,
+    content: requireContent(content),
+  };
+  await saveRevisionsAsync(root, key, [...records, draft]);
+  return draft;
+}
+
+/*** Append an edit only when the caller's expected revision is still current. */
+async function updateDraftAsync(
+  root: string,
+  key: string,
+  id: string,
+  expectedRevision: number,
+  content: SocialManagerDraftContent,
+): Promise<SocialManagerDraftUpdate> {
+  const records = await readRevisionsAsync(root, key);
+  const current = records.filter((record) => record.id === id).at(-1);
+  if (!current) return { status: 'not-found' };
+  if (current.revision !== expectedRevision) return { status: 'conflict' };
+  const draft = {
+    ...current,
+    revision: current.revision + 1,
+    updatedAt: new Date().toISOString(),
+    content: requireContent(content),
+  };
+  await saveRevisionsAsync(root, key, [...records, draft]);
+  return { status: 'updated', draft };
 }
 
 /*** Derive a filesystem-safe scope identity without using caller-controlled path segments. */
