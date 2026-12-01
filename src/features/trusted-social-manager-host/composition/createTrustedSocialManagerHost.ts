@@ -112,13 +112,13 @@ async function authorizeAsync(
   try {
     const caller = await input.authenticateCallerAsync(request);
     return (
-    caller !== undefined &&
-    typeof caller.actorId === 'string' &&
-    caller.actorId.trim().length > 0 &&
-    caller.tenantId === scope.tenantId &&
-    caller.projectId === scope.projectId &&
-    caller.environmentId === scope.environmentId &&
-    (await input.authorizeCallerAsync({ caller, appId: input.appId, operationId }))
+      caller !== undefined &&
+      typeof caller.actorId === 'string' &&
+      caller.actorId.trim().length > 0 &&
+      caller.tenantId === scope.tenantId &&
+      caller.projectId === scope.projectId &&
+      caller.environmentId === scope.environmentId &&
+      (await input.authorizeCallerAsync({ caller, appId: input.appId, operationId }))
     );
   } catch {
     return false;

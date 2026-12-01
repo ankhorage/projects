@@ -1,75 +1,40 @@
 import { createHash } from 'node:crypto';
 
-import type { ConnectionTargetDiscoveryPort, ManagedConnection } from '@ankhorage/connection';
 import type { FlowDefinition, FlowNode } from '@ankhorage/contracts/flow';
 import {
   createFlowNodeOperationResolver,
   createFlowRuntime,
   type FlowNodeOperation,
   type FlowRuntime,
-  type FlowRuntimeDependencies,
-  type FlowSecurityPort,
 } from '@ankhorage/flow';
 import {
   executeSocialActionAsync,
   type SocialActionCommand,
-  type SocialMediaPreflightPort,
-  type SocialMediaRef,
-  type SocialProviderPort,
   type SocialReceipt,
   type SocialTargetRef,
 } from '@ankhorage/social';
 import { createKeyedAsyncMutex } from '@ankhorage/utility/concurrency';
 
-import type {
-  SocialManagerCaller,
-  SocialManagerDestination,
-  SocialManagerDraftStore,
-  SocialManagerScope,
-} from '../../../types/socialManager.js';
-
-import { assertCallerScope, readPublicationConfig, sameTarget, type PublicationConfig } from '../domain/publicationConfig.js';
-
-import { readDestinationAsync, requireBindingAsync, resolveCommandAsync } from './resolveSocialManagerPublication.js';
+import type { SocialManagerPublicationDependencies, SocialManagerPublicationRequest } from '../../../types/socialManagerPublication.js';
+import {
+  assertCallerScope,
+  type PublicationConfig,
+  readPublicationConfig,
+  sameTarget,
+} from '../domain/publicationConfig.js';
+import {
+  readDestinationAsync,
+  requireBindingAsync,
+  resolveCommandAsync,
+} from './resolveSocialManagerPublication.js';
 
 const capabilityId = 'projects.social.publication.execute';
 const providerId = '@ankhorage/projects';
 
-export interface SocialManagerPublicationBinding {
-  readonly connection: ManagedConnection;
-  readonly target: SocialTargetRef;
-  readonly provider: SocialProviderPort;
-}
-
-export interface SocialManagerPublicationDependencies {
-  readonly scope: SocialManagerScope;
-  readonly drafts: SocialManagerDraftStore;
-  readonly flow: Omit<FlowRuntimeDependencies, 'nodeRegistry' | 'security'> & {
-    readonly security: FlowSecurityPort;
-  };
-  readonly discovery: ConnectionTargetDiscoveryPort;
-  readonly resolveBindingAsync: (
-    caller: SocialManagerCaller,
-    destination: SocialManagerDestination,
-  ) => Promise<SocialManagerPublicationBinding | undefined>;
-  readonly resolveMediaAsync: (
-    caller: SocialManagerCaller,
-    mediaIds: readonly string[],
-  ) => Promise<readonly SocialMediaRef[]>;
-  readonly mediaPreflight: SocialMediaPreflightPort;
-}
-
-export interface SocialManagerPublicationRequest {
-  readonly caller: SocialManagerCaller;
-  readonly draftId: string;
-  readonly revision: number;
-  readonly destinationIndex: number;
-  readonly runAt: string;
-}
-
-
 /*** Compose the released Flow engine with one protected Social operation and immutable draft references. */
-export function createSocialManagerPublicationRuntime(input: SocialManagerPublicationDependencies): {
+export function createSocialManagerPublicationRuntime(
+  input: SocialManagerPublicationDependencies,
+): {
   readonly runtime: FlowRuntime;
   readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{
     readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
@@ -84,7 +49,12 @@ export function createSocialManagerPublicationRuntime(input: SocialManagerPublic
       capabilityRegistry: {
         getCapability: (node) =>
           node.capability.providerId === providerId && node.capability.capabilityId === capabilityId
-            ? { id: capabilityId, owner: providerId, access: ['invoke'], binding: { kind: 'action', bindableAs: ['target'] } }
+            ? {
+                id: capabilityId,
+                owner: providerId,
+                access: ['invoke'],
+                binding: { kind: 'action', bindableAs: ['target'] },
+              }
             : undefined,
       },
       capabilityResolver: { getExecutor: () => operation },
@@ -105,15 +75,18 @@ async function scheduleAsync(
 ) {
   const { caller, draftId, revision, destinationIndex, runAt } = request;
   assertCallerScope(input.scope, caller);
-  if (!Number.isSafeInteger(revision) || revision < 1 ||
-      !Number.isSafeInteger(destinationIndex) || destinationIndex < 0 ||
-      !Number.isFinite(Date.parse(runAt)) || new Date(runAt).toISOString() !== runAt) {
-    throw new Error('Invalid Social Manager publication request.');
-  }
+  assertScheduleInput(request);
   const destination = await readDestinationAsync(input, request);
   const binding = await requireBindingAsync(input, caller, destination);
-  const config: PublicationConfig = { caller, draftId, revision, destinationIndex, runAt,
-    connectionRevision: binding.connection.revision, target: binding.target };
+  const config: PublicationConfig = {
+    caller,
+    draftId,
+    revision,
+    destinationIndex,
+    runAt,
+    connectionRevision: binding.connection.revision,
+    target: binding.target,
+  };
   const flow = createPublicationDefinition(config);
   const scope = { tenantId: caller.tenantId, projectId: caller.projectId };
   const existing = await runtime.getWorkflowAsync(scope, flow.id, flow.version);
@@ -121,23 +94,78 @@ async function scheduleAsync(
   else if (JSON.stringify(existing.definition) !== JSON.stringify(flow))
     throw new Error('Social publication configuration changed.');
   if (!existing?.publishedAt) await runtime.publishAsync(scope, flow.id, flow.version);
-  const run = await runtime.triggerAsync({ scope, flowId: flow.id, triggerId: 'publish',
-    idempotencyKey: flow.id, runAt });
-  const approvalId = `social-approval:${run.id}`;
-  if (!(await input.flow.store.getApprovalAsync(scope, approvalId))) await runtime.requestApprovalAsync({ scope, approval: {
-    id: approvalId, runId: run.id, status: 'pending', requestedBy: caller.actorId,
-    requestedAt: new Date().toISOString(),
-  } });
+  const run = await runtime.triggerAsync({
+    scope,
+    flowId: flow.id,
+    triggerId: 'publish',
+    idempotencyKey: flow.id,
+    runAt,
+  });
+  const approvalId = await ensureApprovalAsync(input, runtime, request, run.id);
   return { run, approvalId };
+}
+
+/*** Create a pending approval only once, without resetting a previously resolved decision. */
+async function ensureApprovalAsync(
+  input: SocialManagerPublicationDependencies,
+  runtime: FlowRuntime,
+  request: SocialManagerPublicationRequest,
+  runId: string,
+): Promise<string> {
+  const { caller } = request;
+  const scope = { tenantId: caller.tenantId, projectId: caller.projectId };
+  const approvalId = `social-approval:${runId}`;
+  if (!(await input.flow.store.getApprovalAsync(scope, approvalId)))
+    await runtime.requestApprovalAsync({
+      scope,
+      approval: {
+        id: approvalId,
+        runId,
+        status: 'pending',
+        requestedBy: caller.actorId,
+        requestedAt: (input.flow.clock?.now() ?? new Date()).toISOString(),
+      },
+    });
+
+  return approvalId;
+}
+
+/*** Validate one exact destination revision and canonical UTC instant. */
+function assertScheduleInput(request: SocialManagerPublicationRequest): void {
+  const { caller, revision, destinationIndex, runAt } = request;
+  if (!caller.actorId.trim()) throw new Error('Social publication requires a caller.');
+  if (
+    !Number.isSafeInteger(revision) ||
+    revision < 1 ||
+    !Number.isSafeInteger(destinationIndex) ||
+    destinationIndex < 0 ||
+    !Number.isFinite(Date.parse(runAt)) ||
+    new Date(runAt).toISOString() !== runAt
+  ) {
+    throw new Error('Invalid Social Manager publication request.');
+  }
 }
 
 /*** Derive a stable intent identity so a repeated schedule request cannot create another run. */
 function publicationId(request: SocialManagerPublicationRequest): string {
   const { caller, draftId, revision, destinationIndex, runAt } = request;
-  return 'social-' + createHash('sha256').update(JSON.stringify([
-    caller.tenantId, caller.projectId, caller.environmentId, caller.actorId,
-    draftId, revision, destinationIndex, runAt,
-  ])).digest('hex');
+  return (
+    'social-' +
+    createHash('sha256')
+      .update(
+        JSON.stringify([
+          caller.tenantId,
+          caller.projectId,
+          caller.environmentId,
+          caller.actorId,
+          draftId,
+          revision,
+          destinationIndex,
+          runAt,
+        ]),
+      )
+      .digest('hex')
+  );
 }
 
 /*** Construct a server-owned graph that pins the approved revision and provider destination. */
@@ -148,29 +176,46 @@ function createPublicationDefinition(config: PublicationConfig): FlowDefinition 
     title: 'Social publication',
     triggers: [{ id: 'publish', kind: 'manual' }],
     edges: [],
-    nodes: [{
-      id: 'publication',
-      capability: { providerId, capabilityId },
-      config: { publication: { kind: 'inline', value: {
-        caller: { ...config.caller },
-        draftId: config.draftId, revision: config.revision, destinationIndex: config.destinationIndex,
-        runAt: config.runAt, connectionRevision: config.connectionRevision, target: { ...config.target },
-      } } },
-      ports: [{ id: 'receipt', direction: 'output' }],
-    }],
+    nodes: [
+      {
+        id: 'publication',
+        capability: { providerId, capabilityId },
+        config: {
+          publication: {
+            kind: 'inline',
+            value: {
+              caller: { ...config.caller },
+              draftId: config.draftId,
+              revision: config.revision,
+              destinationIndex: config.destinationIndex,
+              runAt: config.runAt,
+              connectionRevision: config.connectionRevision,
+              target: { ...config.target },
+            },
+          },
+        },
+        ports: [{ id: 'receipt', direction: 'output' }],
+      },
+    ],
   };
 }
 
 /*** Register an externally effective node; no internal operation can bypass the Flow security permit. */
-function createPublicationOperation(input: SocialManagerPublicationDependencies): FlowNodeOperation {
+function createPublicationOperation(
+  input: SocialManagerPublicationDependencies,
+): FlowNodeOperation {
   return {
     effect: {
       kind: 'protected',
       createSecurityOperation: ({ node, effect }) => {
         const { caller } = readPublicationConfig(node, input.scope);
         return {
-          actor: { id: caller.actorId, tenantId: caller.tenantId, projectId: caller.projectId,
-            environment: caller.environmentId },
+          actor: {
+            id: caller.actorId,
+            tenantId: caller.tenantId,
+            projectId: caller.projectId,
+            environment: caller.environmentId,
+          },
           capability: capabilityId,
           operationId: effect.idempotencyKey,
           idempotencyKey: effect.idempotencyKey,
@@ -178,19 +223,27 @@ function createPublicationOperation(input: SocialManagerPublicationDependencies)
       },
     },
     executeAsync: async ({ node, effect, signal }) => {
-      if (signal.aborted) throw new Error('Social publication cancelled.');
+      signal.throwIfAborted();
       await requireApprovalAsync(input, node, effect.idempotencyKey);
       const resolved = await resolveCommandAsync(input, node, effect.idempotencyKey);
-      if (signal.aborted) throw new Error('Social publication cancelled.');
-      const decision = await executeSocialActionAsync(resolved.command, {
-        authorizeAsync: async () => resolved.grant,
-      }, input.mediaPreflight, resolved.provider);
+      signal.throwIfAborted();
+      const decision = await executeSocialActionAsync(
+        resolved.command,
+        {
+          authorizeAsync: () => Promise.resolve(resolved.grant),
+        },
+        input.mediaPreflight,
+        resolved.provider,
+      );
       if (!decision.dispatched) throw new Error(`Social publication: ${decision.reason}.`);
       return receiptOutput(decision.receipt);
     },
     reconcileAsync: async ({ node, effect }) => {
       const resolved = await resolveCommandAsync(input, node, effect.idempotencyKey);
-      const result = await resolved.provider.reconcileAsync(resolved.command, resolved.grant.authorizationRef);
+      const result = await resolved.provider.reconcileAsync(
+        resolved.command,
+        resolved.grant.authorizationRef,
+      );
       if (result.state !== 'found') return 'unknown';
       if (!matchesReceipt(result.receipt, resolved.command, resolved.grant.authorizationRef))
         throw new Error('Social publication receipt does not match the authorized operation.');
@@ -200,33 +253,60 @@ function createPublicationOperation(input: SocialManagerPublicationDependencies)
 }
 
 /*** Independently bind the approval to the actual durable run before dispatching. */
-async function requireApprovalAsync(input: SocialManagerPublicationDependencies, node: FlowNode, operationKey: string) {
+async function requireApprovalAsync(
+  input: SocialManagerPublicationDependencies,
+  node: FlowNode,
+  operationKey: string,
+) {
   const suffix = ':step:publication';
-  if (!operationKey.endsWith(suffix)) throw new Error('Invalid Social publication operation identity.');
+  if (!operationKey.endsWith(suffix))
+    throw new Error('Invalid Social publication operation identity.');
   const runId = operationKey.slice(0, -suffix.length);
   const config = readPublicationConfig(node, input.scope);
   const scope = { tenantId: config.caller.tenantId, projectId: config.caller.projectId };
   const run = await input.flow.store.getRunAsync(scope, runId);
   const approval = await input.flow.store.getApprovalAsync(scope, 'social-approval:' + runId);
-  if (!run || run.flow.id !== publicationId(config) || run.flow.version !== 1 ||
-      approval?.runId !== runId || approval.status !== 'approved' ||
-      (approval.expiresAt !== undefined && Date.parse(approval.expiresAt) <= Date.now()))
+  if (
+    run?.flow.id !== publicationId(config) ||
+    run.flow.version !== 1 ||
+    approval?.runId !== runId ||
+    approval.status !== 'approved' ||
+    (approval.expiresAt !== undefined && Date.parse(approval.expiresAt) <= (input.flow.clock?.now() ?? new Date()).getTime())
+  )
     throw new Error('Social publication has no current exact approval.');
 }
 
 /*** Reject a stale or cross-authorization reconciliation receipt. */
-function matchesReceipt(receipt: SocialReceipt, command: SocialActionCommand, authorizationRef: string): boolean {
-  return !!receipt.receiptId && receipt.operationKey === command.operationKey &&
-    receipt.actorId === command.actorId && receipt.tenantId === command.tenantId &&
-    receipt.authorizationRef === authorizationRef && sameTarget(receipt.target, command.target);
+function matchesReceipt(
+  receipt: SocialReceipt,
+  command: SocialActionCommand,
+  authorizationRef: string,
+): boolean {
+  return (
+    !!receipt.receiptId &&
+    receipt.operationKey === command.operationKey &&
+    receipt.actorId === command.actorId &&
+    receipt.tenantId === command.tenantId &&
+    receipt.authorizationRef === authorizationRef &&
+    sameTarget(receipt.target, command.target)
+  );
 }
 
 /*** Project an authoritative receipt without disclosing its opaque authorization reference. */
 function receiptOutput(receipt: SocialReceipt) {
-  return { output: { receipt: { kind: 'inline' as const, value: {
-    receiptId: receipt.receiptId, operationKey: receipt.operationKey,
-    provider: receipt.target.provider, destinationId: receipt.target.destinationId,
-    ...(receipt.resourceId === undefined ? {} : { resourceId: receipt.resourceId }),
-    ...(receipt.resourceUrl === undefined ? {} : { resourceUrl: receipt.resourceUrl }),
-  } } } };
+  return {
+    output: {
+      receipt: {
+        kind: 'inline' as const,
+        value: {
+          receiptId: receipt.receiptId,
+          operationKey: receipt.operationKey,
+          provider: receipt.target.provider,
+          destinationId: receipt.target.destinationId,
+          ...(receipt.resourceId === undefined ? {} : { resourceId: receipt.resourceId }),
+          ...(receipt.resourceUrl === undefined ? {} : { resourceUrl: receipt.resourceUrl }),
+        },
+      },
+    },
+  };
 }
