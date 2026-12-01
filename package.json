@@ -63,7 +63,7 @@
   "dependencies": {
     "@ankhorage/api": "^0.5.2",
     "@ankhorage/api-fastify": "^0.4.0",
-    "@ankhorage/contracts": "^26.19.0",
+    "@ankhorage/contracts": "^27.0.1",
     "@ankhorage/data-sources": "^2.4.0",
     "@ankhorage/expo-runtime": "^7.6.0",
     "@ankhorage/navigator": "^3.7.0",
