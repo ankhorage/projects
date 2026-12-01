@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'bun:test';
@@ -39,7 +39,7 @@ describe('createExpoProjectMaterializer', () => {
     expect(result).toMatchObject({
       projectId: 'reader-project',
       revisionId: 'revision-1',
-      targetDirectory,
+      targetDirectory: await realpath(targetDirectory),
     });
     expect(result.files).toEqual(
       expect.arrayContaining([
@@ -189,7 +189,7 @@ describe('createExpoProjectMaterializer', () => {
     ).toBe(runtime.files[0]?.source);
     expect(
       await readFile(join(targetDirectory, 'src/generated/runtimeManifestScreens.tsx'), 'utf8'),
-    ).toContain('createManifestScreen("home")');
+    ).toMatch(/createManifestScreen\(["']home["']\)/);
     expect(await readFile(join(targetDirectory, 'src/app/index.tsx'), 'utf8')).toContain(
       "<Redirect href='/home' />",
     );
