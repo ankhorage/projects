@@ -428,7 +428,9 @@ describe('Projects API handler resolver', () => {
         definition: createProjectsApiDefinition(
           CAPABILITIES.filter(
             (capability) =>
-              capability.id !== 'projects.delete' && !capability.id.startsWith('projects.zefix.') && !capability.id.startsWith('projects.social.'),
+              capability.id !== 'projects.delete' &&
+              !capability.id.startsWith('projects.zefix.') &&
+              !capability.id.startsWith('projects.social.'),
           ).map((capability) => capability.id),
         ),
         context: { appId: 'app', projectId: 'first-project' },

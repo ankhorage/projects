@@ -19,21 +19,42 @@ import {
   createSocialManagerPublicationRuntime,
 } from '../src/index.js';
 
-const caller = { actorId: 'actor', tenantId: 'tenant', projectId: 'project', environmentId: 'local' };
+const caller = {
+  actorId: 'actor',
+  tenantId: 'tenant',
+  projectId: 'project',
+  environmentId: 'local',
+};
 const scopes = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts'];
 const descriptor: AuthorizedTargetDescriptor = {
-  ...caller, provider: 'facebook-login', connectionId: 'connection', accountId: 'account',
-  targetId: 'page', connectionStatus: 'connected', scopes, roles: ['CREATE_CONTENT'],
+  ...caller,
+  provider: 'facebook-login',
+  connectionId: 'connection',
+  accountId: 'account',
+  targetId: 'page',
+  connectionStatus: 'connected',
+  scopes,
+  roles: ['CREATE_CONTENT'],
   capabilities: [{ operation: 'publish', status: 'confirmed' }],
 };
 const connection: ManagedConnection = {
-  ...caller, provider: 'facebook-login', connectionId: 'connection', accountId: 'account',
-  authorizationId: 'authorization', authorizationRef: 'opaque-ref', grantedScopes: scopes,
-  status: 'connected', revision: '1', targets: [descriptor],
+  ...caller,
+  provider: 'facebook-login',
+  connectionId: 'connection',
+  accountId: 'account',
+  authorizationId: 'authorization',
+  authorizationRef: 'opaque-ref',
+  grantedScopes: scopes,
+  status: 'connected',
+  revision: '1',
+  targets: [descriptor],
 };
 const target: SocialTargetRef = {
-  provider: 'facebook', accountId: 'account', accountType: 'page',
-  destinationId: 'page', destinationType: 'page',
+  provider: 'facebook',
+  accountId: 'account',
+  accountType: 'page',
+  destinationId: 'page',
+  destinationType: 'page',
 };
 
 /*** Explicit test-only permission boundary. Production security is supplied by the trusted host. */
@@ -65,7 +86,10 @@ function fixtureProvider() {
       transport: {
         requestAsync: (request) => {
           if (request.method === 'GET' && request.path === '/me/accounts')
-            return Promise.resolve({ status: 200, body: { data: [{ id: 'page', name: 'Page', tasks: ['CREATE_CONTENT'] }] } });
+            return Promise.resolve({
+              status: 200,
+              body: { data: [{ id: 'page', name: 'Page', tasks: ['CREATE_CONTENT'] }] },
+            });
           if (request.method === 'POST' && request.path === '/page/feed') {
             effects.push(request.form?.message ?? '');
             return Promise.resolve({ status: 200, body: { id: 'page_post' } });
@@ -90,7 +114,12 @@ test('schedules an exact draft revision through Flow, restores the run and publi
   const directory = await mkdtemp(join(tmpdir(), 'social-publication-'));
   try {
     const drafts = await createSocialManagerDraftStoreAsync(directory);
-    const destination = { connectionId: 'connection', targetId: 'page', text: 'Original', mediaIds: [] };
+    const destination = {
+      connectionId: 'connection',
+      targetId: 'page',
+      text: 'Original',
+      mediaIds: [],
+    };
     const content = { title: 'Post', text: 'Original', mediaIds: [], destinations: [destination] };
     const draft = await drafts.createAsync(caller, content);
     const fixture = fixtureProvider();
@@ -98,35 +127,58 @@ test('schedules an exact draft revision through Flow, restores the run and publi
     const createRuntime = () => {
       const store = FileFlowRuntimeStore(join(directory, 'runtime.json'));
       return createSocialManagerPublicationRuntime({
-        scope: caller, drafts,
-        flow: { store, persistence: FileFlowPersistenceAdapter(join(directory, 'worker.json')),
-          clock: { now: () => now }, security: fixtureSecurity(store) },
-        discovery: { discoverAuthorizedTargetsAsync: () => Promise.resolve([descriptor]),
-          resolveAuthorizedTargetAsync: () => Promise.resolve(descriptor) },
-        resolveBindingAsync: () => Promise.resolve({ connection, target, provider: fixture.provider }),
+        scope: caller,
+        drafts,
+        flow: {
+          store,
+          persistence: FileFlowPersistenceAdapter(join(directory, 'worker.json')),
+          clock: { now: () => now },
+          security: fixtureSecurity(store),
+        },
+        discovery: {
+          discoverAuthorizedTargetsAsync: () => Promise.resolve([descriptor]),
+          resolveAuthorizedTargetAsync: () => Promise.resolve(descriptor),
+        },
+        resolveBindingAsync: () =>
+          Promise.resolve({ connection, target, provider: fixture.provider }),
         resolveMediaAsync: () => Promise.resolve([]),
         mediaPreflight: { preflightAsync: () => Promise.resolve({ accepted: true }) },
       });
     };
     const first = createRuntime();
-    const request = { caller, draftId: draft.id, revision: 1, destinationIndex: 0,
-      runAt: '2027-01-01T11:00:00.000Z' };
+    const request = {
+      caller,
+      draftId: draft.id,
+      revision: 1,
+      destinationIndex: 0,
+      runAt: '2027-01-01T11:00:00.000Z',
+    };
     const scheduled = await first.scheduleAsync(request);
     expect((await first.scheduleAsync(request)).run.id).toBe(scheduled.run.id);
-    await drafts.updateAsync(caller, draft.id, 1, { ...content, destinations: [{ ...destination, text: 'Edited' }] });
+    await drafts.updateAsync(caller, draft.id, 1, {
+      ...content,
+      destinations: [{ ...destination, text: 'Edited' }],
+    });
     await first.runtime.runWorkerTickAsync();
     expect(fixture.effects).toEqual([]);
     const reopened = createRuntime();
     now = new Date('2027-01-01T11:00:00.000Z');
     await reopened.runtime.runWorkerTickAsync();
     expect(fixture.effects).toEqual([]);
-    await reopened.runtime.resolveApprovalAsync({ scope: caller, actorId: 'reviewer', approvalId: scheduled.approvalId, approved: true });
+    await reopened.runtime.resolveApprovalAsync({
+      scope: caller,
+      actorId: 'reviewer',
+      approvalId: scheduled.approvalId,
+      approved: true,
+    });
     now = new Date('2027-01-01T11:00:02.000Z');
     await reopened.runtime.runWorkerTickAsync();
     expect(fixture.effects).toEqual(['Original']);
     await reopened.runtime.runWorkerTickAsync();
     expect(fixture.effects).toEqual(['Original']);
-    expect((await reopened.runtime.getRunAsync(caller, scheduled.run.id))?.status).toBe('succeeded');
+    expect((await reopened.runtime.getRunAsync(caller, scheduled.run.id))?.status).toBe(
+      'succeeded',
+    );
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
