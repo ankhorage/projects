@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.3
+
+### Patch Changes
+
+- 66ee5bf: Adopt Contracts 27 for project lifecycle contracts.
+
 ## 0.7.2
 
 ### Patch Changes
