@@ -40,6 +40,10 @@ describe('projects', () => {
       'projects.delete',
       'projects.zefix.search',
       'projects.zefix.get-by-uid',
+      'projects.social.drafts.create',
+      'projects.social.drafts.list',
+      'projects.social.drafts.read',
+      'projects.social.drafts.update',
     ]);
     expect(
       CAPABILITIES.every((capability) => capability.owner === '@ankhorage/projects'),
@@ -424,7 +428,7 @@ describe('Projects API handler resolver', () => {
         definition: createProjectsApiDefinition(
           CAPABILITIES.filter(
             (capability) =>
-              capability.id !== 'projects.delete' && !capability.id.startsWith('projects.zefix.'),
+              capability.id !== 'projects.delete' && !capability.id.startsWith('projects.zefix.') && !capability.id.startsWith('projects.social.'),
           ).map((capability) => capability.id),
         ),
         context: { appId: 'app', projectId: 'first-project' },

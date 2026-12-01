@@ -6,16 +6,16 @@ import type {
   SocialManagerCaller,
   SocialManagerDestination,
 } from '../../../types/socialManager.js';
-import {
-  assertCallerScope,
-  readPublicationConfig,
-  sameTarget,
-} from '../domain/publicationConfig.js';
 import type {
   SocialManagerPublicationBinding,
   SocialManagerPublicationDependencies,
   SocialManagerPublicationRequest,
 } from '../../../types/socialManagerPublication.js';
+import {
+  assertCallerScope,
+  readPublicationConfig,
+  sameTarget,
+} from '../domain/publicationConfig.js';
 
 /*** Resolve the immutable destination and current authorization before execution or reconciliation. */
 export async function resolveCommandAsync(
@@ -33,9 +33,7 @@ export async function resolveCommandAsync(
     throw new Error('Social publication target or authorization changed after scheduling.');
   }
   const media = await input.resolveMediaAsync(config.caller, destination.mediaIds);
-  if (
-    JSON.stringify(media.map((item) => item.mediaId)) !== JSON.stringify(destination.mediaIds)
-  )
+  if (JSON.stringify(media.map((item) => item.mediaId)) !== JSON.stringify(destination.mediaIds))
     throw new Error('Social publication media references are unavailable.');
   const command: SocialActionCommand = {
     operationKey,
@@ -99,7 +97,11 @@ export async function requireBindingAsync(
 }
 
 /*** Verify the binding is exactly the current actor, connection, account and destination. */
-function assertBinding(caller: SocialManagerCaller, destination: SocialManagerDestination, binding: SocialManagerPublicationBinding): void {
+function assertBinding(
+  caller: SocialManagerCaller,
+  destination: SocialManagerDestination,
+  binding: SocialManagerPublicationBinding,
+): void {
   const { connection, target, provider } = binding;
   assertCallerScope(caller, connection);
   if (

@@ -63,20 +63,38 @@ export function readPublicationConfig(
 /*** Project the authenticated actor recorded in the server-created graph. */
 function readCaller(value: Record<string, unknown>): SocialManagerCaller {
   if (
-    typeof value.actorId !== 'string' || !value.actorId.trim() ||
-    typeof value.tenantId !== 'string' || typeof value.projectId !== 'string' ||
+    typeof value.actorId !== 'string' ||
+    !value.actorId.trim() ||
+    typeof value.tenantId !== 'string' ||
+    typeof value.projectId !== 'string' ||
     typeof value.environmentId !== 'string'
-  ) throw new Error('Invalid publication caller.');
-  return { actorId: value.actorId, tenantId: value.tenantId, projectId: value.projectId, environmentId: value.environmentId };
+  )
+    throw new Error('Invalid publication caller.');
+  return {
+    actorId: value.actorId,
+    tenantId: value.tenantId,
+    projectId: value.projectId,
+    environmentId: value.environmentId,
+  };
 }
 
 /*** Project the exact provider-neutral target pinned by the server. */
 function readTarget(value: Record<string, unknown>): SocialTargetRef {
-  if (typeof value.provider !== 'string' || typeof value.accountId !== 'string' ||
-      typeof value.accountType !== 'string' || typeof value.destinationId !== 'string' ||
-      typeof value.destinationType !== 'string') throw new Error('Invalid publication target.');
-  return { provider: value.provider, accountId: value.accountId, accountType: value.accountType,
-    destinationId: value.destinationId, destinationType: value.destinationType };
+  if (
+    typeof value.provider !== 'string' ||
+    typeof value.accountId !== 'string' ||
+    typeof value.accountType !== 'string' ||
+    typeof value.destinationId !== 'string' ||
+    typeof value.destinationType !== 'string'
+  )
+    throw new Error('Invalid publication target.');
+  return {
+    provider: value.provider,
+    accountId: value.accountId,
+    accountType: value.accountType,
+    destinationId: value.destinationId,
+    destinationType: value.destinationType,
+  };
 }
 
 /*** Compare every provider-neutral destination identity component. */

@@ -11,11 +11,13 @@ import {
   executeSocialActionAsync,
   type SocialActionCommand,
   type SocialReceipt,
-  type SocialTargetRef,
 } from '@ankhorage/social';
 import { createKeyedAsyncMutex } from '@ankhorage/utility/concurrency';
 
-import type { SocialManagerPublicationDependencies, SocialManagerPublicationRequest } from '../../../types/socialManagerPublication.js';
+import type {
+  SocialManagerPublicationDependencies,
+  SocialManagerPublicationRequest,
+} from '../../../types/socialManagerPublication.js';
 import {
   assertCallerScope,
   type PublicationConfig,
@@ -271,7 +273,8 @@ async function requireApprovalAsync(
     run.flow.version !== 1 ||
     approval?.runId !== runId ||
     approval.status !== 'approved' ||
-    (approval.expiresAt !== undefined && Date.parse(approval.expiresAt) <= (input.flow.clock?.now() ?? new Date()).getTime())
+    (approval.expiresAt !== undefined &&
+      Date.parse(approval.expiresAt) <= (input.flow.clock?.now() ?? new Date()).getTime())
   )
     throw new Error('Social publication has no current exact approval.');
 }

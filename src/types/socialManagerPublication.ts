@@ -1,7 +1,18 @@
 import type { ConnectionTargetDiscoveryPort, ManagedConnection } from '@ankhorage/connection';
 import type { FlowRuntimeDependencies, FlowSecurityPort } from '@ankhorage/flow';
-import type { SocialMediaPreflightPort, SocialMediaRef, SocialProviderPort, SocialTargetRef } from '@ankhorage/social';
-import type { SocialManagerCaller, SocialManagerDestination, SocialManagerDraftStore, SocialManagerScope } from './socialManager.js';
+import type {
+  SocialMediaPreflightPort,
+  SocialMediaRef,
+  SocialProviderPort,
+  SocialTargetRef,
+} from '@ankhorage/social';
+
+import type {
+  SocialManagerCaller,
+  SocialManagerDestination,
+  SocialManagerDraftStore,
+  SocialManagerScope,
+} from './socialManager.js';
 
 export interface SocialManagerPublicationBinding {
   readonly connection: ManagedConnection;
@@ -34,4 +45,3 @@ export interface SocialManagerPublicationRequest {
   readonly destinationIndex: number;
   readonly runAt: string;
 }
-
