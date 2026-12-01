@@ -6,7 +6,10 @@ import { composeAuthorizedApiRuntime } from '@ankhorage/api';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 import { describe, expect, test } from 'bun:test';
 
-import { createSocialManagerDraftStoreAsync, createTrustedSocialManagerHost } from '../src/index.js';
+import {
+  createSocialManagerDraftStoreAsync,
+  createTrustedSocialManagerHost,
+} from '../src/index.js';
 
 const scope = { tenantId: 'tenant-a', projectId: 'project-a', environmentId: 'local' };
 const content = { title: 'Post', text: 'Original', mediaIds: [], destinations: [] };
@@ -59,7 +62,11 @@ describe('Social Manager draft operations', () => {
       };
       const unauthorized = createTrustedSocialManagerHost({
         ...input,
-        authenticateCallerAsync: async () => ({ ...scope, tenantId: 'tenant-b', actorId: 'actor-b' }),
+        authenticateCallerAsync: async () => ({
+          ...scope,
+          tenantId: 'tenant-b',
+          actorId: 'actor-b',
+        }),
       });
       const request = {
         operationId: 'projects.social.drafts.create',

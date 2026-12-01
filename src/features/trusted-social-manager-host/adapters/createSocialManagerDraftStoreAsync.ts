@@ -53,7 +53,9 @@ export async function createSocialManagerDraftStoreAsync(
     readAsync: async (scope, id, revision) => {
       const records = await readRevisionsAsync(root, scopeKey(scope));
       return records
-        .filter((record) => record.id === id && (revision === undefined || record.revision === revision))
+        .filter(
+          (record) => record.id === id && (revision === undefined || record.revision === revision),
+        )
         .at(-1);
     },
     updateAsync: async (scope, id, expectedRevision, content) => {
@@ -91,7 +93,10 @@ function requireContent(content: SocialManagerDraftContent): SocialManagerDraftC
 }
 
 /*** Read an entire atomic scope document and fail closed on invalid persisted revisions. */
-async function readRevisionsAsync(root: string, key: string): Promise<readonly SocialManagerDraft[]> {
+async function readRevisionsAsync(
+  root: string,
+  key: string,
+): Promise<readonly SocialManagerDraft[]> {
   const path = join(root, `${key}.json`);
   try {
     const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
