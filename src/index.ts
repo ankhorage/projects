@@ -12,6 +12,16 @@ export type {
   ProjectRepository,
 } from './features/projects/ports/ProjectRepository.js';
 export { createSocialManagerDraftStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.js';
+export {
+  createSocialManagerPublicationRuntime,
+  type SocialManagerPublicationBinding,
+  type SocialManagerPublicationDependencies,
+  type SocialManagerPublicationRequest,
+} from './features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.js';
+export {
+  createSocialManagerProvider,
+  type SocialManagerProviderConfiguration,
+} from './features/trusted-social-manager-host/composition/createSocialManagerProvider.js';
 export { createTrustedSocialManagerHost } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.js';
 export {
   createTrustedZefixHost,
