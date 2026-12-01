@@ -1,0 +1,192 @@
+import type { ApiHandler, ApiRequest, ComposeAuthorizedApiRuntimeOptions } from '@ankhorage/api';
+import {
+  type FastifyInstance,
+  registerAuthorizedFastifyApiAsync,
+  type RegisterFastifyApiOptions,
+} from '@ankhorage/api-fastify';
+import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
+import { isRecord } from '@ankhorage/utility/object';
+
+import { CAPABILITIES } from '../../../capabilities/index.js';
+import type {
+  SocialManagerCaller,
+  SocialManagerDraftStore,
+  SocialManagerScope,
+} from '../../../types/socialManager.js';
+import { readSocialManagerDraftContent } from '../domain/readSocialManagerDraftContent.js';
+
+type CreateTrustedSocialManagerHostInput = Readonly<{
+  appId: string;
+  scope: SocialManagerScope;
+  definition: InternalRestApiDefinition;
+  drafts: SocialManagerDraftStore;
+  authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>;
+  authorizeCallerAsync: (
+    input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string }>,
+  ) => Promise<boolean>;
+}>;
+
+type TrustedSocialManagerHost = Readonly<{
+  composition: ComposeAuthorizedApiRuntimeOptions;
+  registerFastifyAsync: (
+    server: FastifyInstance,
+    options?: RegisterFastifyApiOptions,
+  ) => Promise<unknown>;
+}>;
+
+type DraftOperation = Readonly<{
+  intent: 'create' | 'read' | 'update';
+  method: 'GET' | 'POST' | 'PATCH';
+  handler: ApiHandler;
+}>;
+
+/***
+ * Compose the Social Manager draft operations with authenticated, scoped API delivery.
+ * Unimplemented provider or execution operations are not registered or simulated.
+ */
+export function createTrustedSocialManagerHost(
+  input: CreateTrustedSocialManagerHostInput,
+): TrustedSocialManagerHost {
+  const scope = Object.freeze({ ...input.scope });
+  if (
+    !input.appId.trim() ||
+    !scope.tenantId.trim() ||
+    !scope.projectId.trim() ||
+    !scope.environmentId.trim()
+  ) {
+    throw new Error('Social Manager host identity is incomplete.');
+  }
+  const operations = createDraftOperations(input.drafts, scope);
+  const composition: ComposeAuthorizedApiRuntimeOptions = {
+    definition: input.definition,
+    context: { appId: input.appId, projectId: scope.projectId },
+    authorizeAsync: async ({ binding, request }) =>
+      authorizeAsync(input, scope, binding.operationId, request),
+    resolveHandler: ({ binding, declaration, context }) => {
+      const capability = CAPABILITIES.find((candidate) => candidate.id === declaration.capability);
+      const operation = Object.hasOwn(operations, binding.operationId)
+        ? operations[binding.operationId]
+        : undefined;
+      if (
+        !capability ||
+        !operation ||
+        binding.operationId !== capability.id ||
+        binding.operation.intent !== operation.intent ||
+        binding.method !== operation.method
+      ) {
+        return undefined;
+      }
+      return {
+        capability,
+        approval: {
+          operationId: binding.operationId,
+          intent: operation.intent,
+          method: operation.method,
+          capabilityId: capability.id,
+          owner: capability.owner,
+          scope: context,
+        },
+        handler: operation.handler,
+      };
+    },
+  };
+  return {
+    composition,
+    registerFastifyAsync: (server, options) =>
+      registerAuthorizedFastifyApiAsync(server, composition, options),
+  };
+}
+
+/*** Authorize the real caller before exposing any draft state or mutation. */
+async function authorizeAsync(
+  input: CreateTrustedSocialManagerHostInput,
+  scope: SocialManagerScope,
+  operationId: string,
+  request: ApiRequest,
+): Promise<boolean> {
+  const caller = await input.authenticateCallerAsync(request);
+  return (
+    caller !== undefined &&
+    typeof caller.actorId === 'string' &&
+    caller.actorId.trim().length > 0 &&
+    caller.tenantId === scope.tenantId &&
+    caller.projectId === scope.projectId &&
+    caller.environmentId === scope.environmentId &&
+    (await input.authorizeCallerAsync({ caller, appId: input.appId, operationId }))
+  );
+}
+
+/*** Bind only the implemented draft operations to the trusted project scope. */
+function createDraftOperations(
+  drafts: SocialManagerDraftStore,
+  scope: SocialManagerScope,
+): Readonly<Record<string, DraftOperation>> {
+  return {
+    'projects.social.drafts.create': {
+      intent: 'create',
+      method: 'POST',
+      handler: async (request) => {
+        const content = readSocialManagerDraftContent(request.body);
+        return content
+          ? { status: 201, body: await drafts.createAsync(scope, content) }
+          : invalidResponse();
+      },
+    },
+    'projects.social.drafts.list': {
+      intent: 'read',
+      method: 'GET',
+      handler: async () => ({ body: await drafts.listAsync(scope) }),
+    },
+    'projects.social.drafts.read': {
+      intent: 'read',
+      method: 'GET',
+      handler: async (request) => {
+        const id = request.params.draftId;
+        if (!id) return invalidResponse();
+        const draft = await drafts.readAsync(scope, id);
+        return draft ? { body: draft } : missingResponse();
+      },
+    },
+    'projects.social.drafts.update': {
+      intent: 'update',
+      method: 'PATCH',
+      handler: async (request) => updateDraftAsync(drafts, scope, request),
+    },
+  };
+}
+
+/*** Apply an optimistic revision check; edits never mutate already approved content revisions. */
+async function updateDraftAsync(
+  drafts: SocialManagerDraftStore,
+  scope: SocialManagerScope,
+  request: ApiRequest,
+) {
+  const id = request.params.draftId;
+  const body = request.body;
+  if (
+    !id ||
+    !isRecord(body) ||
+    typeof body.expectedRevision !== 'number' ||
+    !Number.isSafeInteger(body.expectedRevision) ||
+    body.expectedRevision < 1
+  ) {
+    return invalidResponse();
+  }
+  const content = readSocialManagerDraftContent(body.content);
+  if (!content) return invalidResponse();
+  const result = await drafts.updateAsync(scope, id, body.expectedRevision, content);
+  if (result.status === 'updated') return { body: result.draft };
+  return result.status === 'not-found'
+    ? missingResponse()
+    : { status: 409, body: { error: { code: 'draft_revision_conflict' } } };
+}
+
+/*** Return a stable validation error without echoing untrusted input. */
+function invalidResponse() {
+  return { status: 400, body: { error: { code: 'invalid_draft' } } };
+}
+
+/*** Do not distinguish an absent draft from one outside the authorized scope. */
+function missingResponse() {
+  return { status: 404, body: { error: { code: 'draft_not_found' } } };
+}

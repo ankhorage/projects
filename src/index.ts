@@ -27,3 +27,14 @@ export type {
   SaveProjectManifestInput,
   UpdateProjectInput,
 } from './types/projects.js';
+export { createSocialManagerDraftStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.js';
+export { createTrustedSocialManagerHost } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.js';
+export type {
+  SocialManagerCaller,
+  SocialManagerDestination,
+  SocialManagerDraft,
+  SocialManagerDraftContent,
+  SocialManagerDraftStore,
+  SocialManagerDraftUpdate,
+  SocialManagerScope,
+} from './types/socialManager.js';
