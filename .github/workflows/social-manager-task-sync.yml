@@ -1,4 +1,4 @@
-# Temporary task #27 generation helper. Remove before merge. Validation pass 3.
+# Temporary task #27 generation helper. Remove before merge. Validation pass 4.
 name: Social Manager task synchronization
 on:
   push:
@@ -29,6 +29,7 @@ jobs:
           bun ./node_modules/.bin/ankhorage-repository package sync .
           bun ./node_modules/.bin/ankhorage-repository package status .
           bun run format
+          bun run lint:fix || echo 'Formatting pass reported additional lint findings; mandatory validation below remains authoritative.'
       - name: Return generated files
         if: always()
         run: |
