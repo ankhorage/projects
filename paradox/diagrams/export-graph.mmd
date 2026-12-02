@@ -5,6 +5,7 @@ graph LR
   module_src_features_projects_application_projects_ts["src/features/projects/application/projects.ts"]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts["src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts"]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts["src/features/projects/composition/createExpoProjectMaterializer.ts"]
+  module_src_features_projects_composition_createNavigatorMaterializationFiles_ts["src/features/projects/composition/createNavigatorMaterializationFiles.ts"]
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts["src/features/projects/composition/createProjectsApiHandlerResolver.ts"]
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts["src/features/projects/composition/createRootNavigatorGenerationOptions.ts"]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts["src/features/projects/composition/createSocialManagerServerFiles.ts"]
@@ -39,10 +40,17 @@ graph LR
   module_src_features_trusted_social_manager_host_domain_readSocialManagerDraftContent_ts["src/features/trusted-social-manager-host/domain/readSocialManagerDraftContent.ts"]
   module_src_features_trusted_social_manager_host_domain_socialManagerConnectionIdentity_ts["src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts"]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts["src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts["src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts["src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"]
+  module_src_features_trusted_zefix_host_composition_zefixOperations_ts["src/features/trusted-zefix-host/composition/zefixOperations.ts"]
+  module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts["src/features/worker-materialization/composition/composeWorkerMaterialization.ts"]
+  module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts["src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"]
+  module_src_features_worker_materialization_constants_worker_ts["src/features/worker-materialization/constants/worker.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_projects_ts["src/types/projects.ts"]
   module_src_types_socialManager_ts["src/types/socialManager.ts"]
   module_src_types_socialManagerPublication_ts["src/types/socialManagerPublication.ts"]
+  module_src_worker_index_ts["src/worker/index.ts"]
   module_test_connectionFileSystemStore_test_ts["test/connectionFileSystemStore.test.ts"]
   module_test_expoProjectMaterializer_test_ts["test/expoProjectMaterializer.test.ts"]
   module_test_projects_test_ts["test/projects.test.ts"]
@@ -53,6 +61,8 @@ graph LR
   module_test_socialOperationStores_test_ts["test/socialOperationStores.test.ts"]
   module_test_trustedSocialManagerHost_test_ts["test/trustedSocialManagerHost.test.ts"]
   module_test_trustedZefixHost_test_ts["test/trustedZefixHost.test.ts"]
+  module_test_trustedZefixWorkerEntry_test_ts["test/trustedZefixWorkerEntry.test.ts"]
+  module_test_trustedZefixWorkerHandler_test_ts["test/trustedZefixWorkerHandler.test.ts"]
   export_ConnectionFileSystemStore["ConnectionFileSystemStore"]
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --> export_ConnectionFileSystemStore
   export_createConnectionFileSystemStoreAsync["createConnectionFileSystemStoreAsync"]
@@ -137,6 +147,20 @@ graph LR
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts --> export_createTrustedZefixHost
   export_CreateTrustedZefixHostInput["CreateTrustedZefixHostInput"]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts --> export_CreateTrustedZefixHostInput
+  export_createTrustedZefixWorkerEntry["createTrustedZefixWorkerEntry"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --> export_createTrustedZefixWorkerEntry
+  export_createTrustedZefixWorkerEntry -.-> export_TrustedZefixWorkerCallerAuthentication
+  export_createTrustedZefixWorkerEntry -.-> export_TrustedZefixWorkerEntry
+  export_createTrustedZefixWorkerEntry -.-> export_TrustedZefixWorkerEnvironment
+  export_createTrustedZefixWorkerEntry -.-> export_TrustedZefixWorkerRequestBudget
+  export_CreateTrustedZefixWorkerEntryInput["CreateTrustedZefixWorkerEntryInput"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --> export_CreateTrustedZefixWorkerEntryInput
+  export_createTrustedZefixWorkerHandler["createTrustedZefixWorkerHandler"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --> export_createTrustedZefixWorkerHandler
+  export_createTrustedZefixWorkerHandler -.-> export_TrustedZefixWorkerCredentials
+  export_createTrustedZefixWorkerHandler -.-> export_TrustedZefixWorkerFetch
+  export_CreateTrustedZefixWorkerHandlerInput["CreateTrustedZefixWorkerHandlerInput"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --> export_CreateTrustedZefixWorkerHandlerInput
   export_ExpoProjectMaterializationResult["ExpoProjectMaterializationResult"]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --> export_ExpoProjectMaterializationResult
   export_ExpoProjectMaterializer["ExpoProjectMaterializer"]
@@ -226,5 +250,18 @@ graph LR
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --> export_TrustedSocialManagerLocalServer
   export_TrustedZefixHost["TrustedZefixHost"]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts --> export_TrustedZefixHost
+  export_TrustedZefixWorkerCallerAuthentication["TrustedZefixWorkerCallerAuthentication"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --> export_TrustedZefixWorkerCallerAuthentication
+  export_TrustedZefixWorkerCredentials["TrustedZefixWorkerCredentials"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --> export_TrustedZefixWorkerCredentials
+  export_TrustedZefixWorkerEntry["TrustedZefixWorkerEntry"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --> export_TrustedZefixWorkerEntry
+  export_TrustedZefixWorkerEntry -.-> export_TrustedZefixWorkerEnvironment
+  export_TrustedZefixWorkerEnvironment["TrustedZefixWorkerEnvironment"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --> export_TrustedZefixWorkerEnvironment
+  export_TrustedZefixWorkerFetch["TrustedZefixWorkerFetch"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --> export_TrustedZefixWorkerFetch
+  export_TrustedZefixWorkerRequestBudget["TrustedZefixWorkerRequestBudget"]
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --> export_TrustedZefixWorkerRequestBudget
   export_UpdateProjectInput["UpdateProjectInput"]
   module_src_types_projects_ts --> export_UpdateProjectInput

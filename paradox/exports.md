@@ -26,7 +26,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:62:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:60:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -48,8 +48,9 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| navigator | property | `Readonly<{ readonly bindings: NavigatorGenerationBindings; readonly platform: NavigatorRuntimePlatform; readonly expoRouterVersion: string; }>` | yes |  |
+| navigator | property | `NavigatorMaterializationInput` | yes |  |
 | targetDirectory | property | `string` | yes |  |
+| targetEnvironment | property | `string` | no |  |
 | template | property | `Readonly<{ category: AppCategory; slug: string; }>` | yes |  |
 
 ## CreateProjectInput
@@ -331,7 +332,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `function`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:51:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:44:1`
 
 Compose declared Zefix operations into an authenticated, project-scoped trusted host.
 
@@ -345,13 +346,53 @@ Compose declared Zefix operations into an authenticated, project-scoped trusted 
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:22:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:15:1`
+
+## createTrustedZefixWorkerEntry
+
+Kind: `function`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:47:1`
+
+Compose the deployable Worker entry from injected adapters and server-side bindings.
+
+### Signatures
+
+- `(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry`
+  - input: `Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>`
+  - returns: `TrustedZefixWorkerEntry`
+
+## CreateTrustedZefixWorkerEntryInput
+
+Kind: `unknown`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:28:1`
+
+## createTrustedZefixWorkerHandler
+
+Kind: `function`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:55:1`
+
+Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.
+
+### Signatures
+
+- `(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>) => (request: Request) => Promise<Response>`
+  - input: `Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>`
+  - returns: `(request: Request) => Promise<Response>`
+
+## CreateTrustedZefixWorkerHandlerInput
+
+Kind: `unknown`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:28:1`
 
 ## ExpoProjectMaterializationResult
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:44:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:42:1`
 
 The public result of materializing one runnable, self-contained Expo project directory.
 
@@ -368,7 +409,7 @@ The public result of materializing one runnable, self-contained Expo project dir
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:52:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:50:1`
 
 A concrete Projects materializer composed solely from released owner APIs.
 
@@ -733,7 +774,75 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:42:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:35:1`
+
+## TrustedZefixWorkerCallerAuthentication
+
+Kind: `type`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:16:1`
+
+Provider-neutral caller verification port, structurally compatible with `@ankhorage/auth`.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| authenticateCaller | method | `(input: Readonly<{ credential?: string; }>) => Promise<Readonly<{ status: string; caller?: Readonly<{ id: string; }>; }>>` | yes |  |
+
+## TrustedZefixWorkerCredentials
+
+Kind: `unknown`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:20:1`
+
+Basic credentials resolved by the trusted host, for example from a Worker secret binding.
+
+## TrustedZefixWorkerEntry
+
+Kind: `type`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:42:1`
+
+A Cloudflare Worker module whose fetch handler resolves every binding server-side.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| fetch | method | `(request: Request, env: TrustedZefixWorkerEnvironment) => Promise<Response>` | yes |  |
+
+## TrustedZefixWorkerEnvironment
+
+Kind: `unknown`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:13:1`
+
+Worker bindings; every value is resolved server-side and never reaches the client bundle.
+
+## TrustedZefixWorkerFetch
+
+Kind: `unknown`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:23:1`
+
+Outbound transport that receives the reservation's abort signal and must not follow redirects.
+
+## TrustedZefixWorkerRequestBudget
+
+Kind: `type`
+Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:23:1`
+
+Durable request budget with its explicit schema and connection lifecycle.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| close | method | `() => Promise<void>` | yes |  |
+| ensureSchemaAsync | method | `() => Promise<void>` | yes |  |
+| reserveAsync | method | `(input: { readonly scope: TrustedExternalApiBrokerContext["scope"]; readonly operation: TrustedExternalApiOperation; }) => Promise<PersistentExternalRequestReservation \| undefined>` | yes |  |
 
 ## UpdateProjectInput
 

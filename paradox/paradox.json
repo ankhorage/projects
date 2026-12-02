@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.8.0",
+      "value": "v0.9.0",
       "color": "cb3837"
     },
     {
@@ -132,9 +132,10 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "src/features/projects/composition/createRootNavigatorGenerationOptions.ts",
+        "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "src/features/projects/composition/createSocialManagerServerFiles.ts",
         "src/features/projects/composition/formatTypeScriptLiteral.ts",
+        "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
         "src/types/projects.ts"
       ],
       "exports": [
@@ -142,6 +143,17 @@
         "CreateExpoProjectMaterializerInput",
         "ExpoProjectMaterializationResult",
         "ExpoProjectMaterializer"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/composition/createRootNavigatorGenerationOptions.ts"
+      ],
+      "exports": [
+        "createNavigatorMaterializationFiles",
+        "NavigatorMaterializationInput"
       ]
     },
     {
@@ -543,12 +555,83 @@
       "path": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/capabilities/index.ts"
+        "src/capabilities/index.ts",
+        "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       ],
       "exports": [
         "createTrustedZefixHost",
         "CreateTrustedZefixHostInput",
         "TrustedZefixHost"
+      ]
+    },
+    {
+      "path": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      ],
+      "exports": [
+        "createTrustedZefixWorkerEntry",
+        "CreateTrustedZefixWorkerEntryInput",
+        "TrustedZefixWorkerCallerAuthentication",
+        "TrustedZefixWorkerEntry",
+        "TrustedZefixWorkerEnvironment",
+        "TrustedZefixWorkerRequestBudget"
+      ]
+    },
+    {
+      "path": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      ],
+      "exports": [
+        "createTrustedZefixWorkerHandler",
+        "CreateTrustedZefixWorkerHandlerInput",
+        "TrustedZefixWorkerCredentials",
+        "TrustedZefixWorkerFetch"
+      ]
+    },
+    {
+      "path": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "executeZefixOperationAsync",
+        "isHostBindingRecord",
+        "TrustedZefixOperation"
+      ]
+    },
+    {
+      "path": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "src/features/worker-materialization/constants/worker.ts"
+      ],
+      "exports": [
+        "applyWorkerMaterialization"
+      ]
+    },
+    {
+      "path": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/worker-materialization/constants/worker.ts"
+      ],
+      "exports": [
+        "createWorkerMaterializationFile"
+      ]
+    },
+    {
+      "path": "src/features/worker-materialization/constants/worker.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "WORKER_BUILT_ENTRY",
+        "WORKER_ENTRY_SOURCE_PATH",
+        "WORKER_WEB_DIRECTORY"
       ]
     },
     {
@@ -583,6 +666,10 @@
         "CreateTrustedSocialManagerLocalServerAsyncInput",
         "createTrustedZefixHost",
         "CreateTrustedZefixHostInput",
+        "createTrustedZefixWorkerEntry",
+        "CreateTrustedZefixWorkerEntryInput",
+        "createTrustedZefixWorkerHandler",
+        "CreateTrustedZefixWorkerHandlerInput",
         "ExpoProjectMaterializationResult",
         "ExpoProjectMaterializer",
         "findTrustedSocialManagerApiDefinition",
@@ -617,6 +704,12 @@
         "TrustedSocialManagerFileSystemPersistence",
         "TrustedSocialManagerLocalServer",
         "TrustedZefixHost",
+        "TrustedZefixWorkerCallerAuthentication",
+        "TrustedZefixWorkerCredentials",
+        "TrustedZefixWorkerEntry",
+        "TrustedZefixWorkerEnvironment",
+        "TrustedZefixWorkerFetch",
+        "TrustedZefixWorkerRequestBudget",
         "UpdateProjectInput"
       ]
     },
@@ -663,6 +756,23 @@
         "SocialManagerPublicationBinding",
         "SocialManagerPublicationDependencies",
         "SocialManagerPublicationRequest"
+      ]
+    },
+    {
+      "path": "src/worker/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createTrustedZefixWorkerEntry",
+        "CreateTrustedZefixWorkerEntryInput",
+        "createTrustedZefixWorkerHandler",
+        "CreateTrustedZefixWorkerHandlerInput",
+        "TrustedZefixWorkerCallerAuthentication",
+        "TrustedZefixWorkerCredentials",
+        "TrustedZefixWorkerEntry",
+        "TrustedZefixWorkerEnvironment",
+        "TrustedZefixWorkerFetch",
+        "TrustedZefixWorkerRequestBudget"
       ]
     },
     {
@@ -748,6 +858,22 @@
         "src/index.ts"
       ],
       "exports": []
+    },
+    {
+      "path": "test/trustedZefixWorkerEntry.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/worker/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/trustedZefixWorkerHandler.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
     }
   ],
   "exports": [
@@ -820,7 +946,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 62,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -871,7 +997,7 @@
         {
           "name": "navigator",
           "kind": "property",
-          "type": "Readonly<{ readonly bindings: NavigatorGenerationBindings; readonly platform: NavigatorRuntimePlatform; readonly expoRouterVersion: string; }>",
+          "type": "NavigatorMaterializationInput",
           "required": true,
           "description": null
         },
@@ -880,6 +1006,13 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "targetEnvironment",
+          "kind": "property",
+          "type": "string",
+          "required": false,
           "description": null
         },
         {
@@ -1655,7 +1788,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 51,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -1691,7 +1824,131 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 22,
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createTrustedZefixWorkerEntry",
+      "title": null,
+      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 47,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TrustedZefixWorkerCallerAuthentication",
+        "TrustedZefixWorkerEntry",
+        "TrustedZefixWorkerEnvironment",
+        "TrustedZefixWorkerRequestBudget"
+      ],
+      "signatures": [
+        {
+          "label": "(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "TrustedZefixWorkerEntry",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CreateTrustedZefixWorkerEntryInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createTrustedZefixWorkerHandler",
+      "title": null,
+      "description": "Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 55,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TrustedZefixWorkerCredentials",
+        "TrustedZefixWorkerFetch"
+      ],
+      "signatures": [
+        {
+          "label": "(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>) => (request: Request) => Promise<Response>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "(request: Request) => Promise<Response>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CreateTrustedZefixWorkerHandlerInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -1713,7 +1970,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 44,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -1764,7 +2021,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 52,
+        "line": 50,
         "column": 1
       },
       "exportPaths": [
@@ -2961,7 +3218,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 42,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -2970,6 +3227,178 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedZefixWorkerCallerAuthentication",
+      "title": null,
+      "description": "Provider-neutral caller verification port, structurally compatible with `@ankhorage/auth`.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "authenticateCaller",
+          "kind": "method",
+          "type": "(input: Readonly<{ credential?: string; }>) => Promise<Readonly<{ status: string; caller?: Readonly<{ id: string; }>; }>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedZefixWorkerCredentials",
+      "title": null,
+      "description": "Basic credentials resolved by the trusted host, for example from a Worker secret binding.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedZefixWorkerEntry",
+      "title": null,
+      "description": "A Cloudflare Worker module whose fetch handler resolves every binding server-side.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 42,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TrustedZefixWorkerEnvironment"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "fetch",
+          "kind": "method",
+          "type": "(request: Request, env: TrustedZefixWorkerEnvironment) => Promise<Response>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedZefixWorkerEnvironment",
+      "title": null,
+      "description": "Worker bindings; every value is resolved server-side and never reaches the client bundle.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedZefixWorkerFetch",
+      "title": null,
+      "description": "Outbound transport that receives the reservation's abort signal and must not follow redirects.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TrustedZefixWorkerRequestBudget",
+      "title": null,
+      "description": "Durable request budget with its explicit schema and connection lifecycle.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "close",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ensureSchemaAsync",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "reserveAsync",
+          "kind": "method",
+          "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => Promise<PersistentExternalRequestReservation | undefined>",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -3180,7 +3609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 62,
+        "line": 60,
         "column": 1
       }
     },
@@ -3191,7 +3620,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 72,
+        "line": 70,
         "column": 1
       }
     },
@@ -3202,18 +3631,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 107,
+        "line": 110,
         "column": 1
       }
     },
     {
-      "name": "createGeneratedRuntimeFiles",
-      "description": "Resolve all Runtime-owned files and bindings before Navigator generation merges them.",
+      "name": "createScaffoldMaterializationFiles",
+      "description": "Replace only the scaffold package manifest with the fully composed generated application manifest.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 150,
+        "line": 162,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeSources",
+      "description": "Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "line": 173,
         "column": 1
       }
     },
@@ -3224,7 +3664,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 177,
+        "line": 186,
         "column": 1
       }
     },
@@ -3235,7 +3675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 225,
+        "line": 233,
         "column": 1
       }
     },
@@ -3246,7 +3686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 239,
+        "line": 245,
         "column": 1
       }
     },
@@ -3257,7 +3697,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 252,
+        "line": 258,
         "column": 1
       }
     },
@@ -3268,7 +3708,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 265,
+        "line": 271,
         "column": 1
       }
     },
@@ -3279,7 +3719,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 278,
+        "line": 284,
         "column": 1
       }
     },
@@ -3290,7 +3730,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 291,
+        "line": 297,
         "column": 1
       }
     },
@@ -3301,7 +3741,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 307,
+        "line": 313,
         "column": 1
       }
     },
@@ -3312,7 +3752,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 314,
+        "line": 320,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNavigatorMaterializationFiles",
+      "description": "Generate Navigator's route files from the composed Runtime and caller bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertNoErrors",
+      "description": "Reject Navigator diagnostics that make a generated application invalid before filesystem side effects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
+        "line": 41,
         "column": 1
       }
     },
@@ -6392,7 +6854,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 51,
+        "line": 44,
         "column": 1
       }
     },
@@ -6403,7 +6865,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 97,
+        "line": 95,
         "column": 1
       }
     },
@@ -6414,7 +6876,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 105,
+        "line": 103,
         "column": 1
       }
     },
@@ -6425,84 +6887,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 127,
-        "column": 1
-      }
-    },
-    {
-      "name": "executeZefixOperationAsync",
-      "description": "Execute only an approved Zefix operation and return the curated company projection.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 143,
-        "column": 1
-      }
-    },
-    {
-      "name": "curateZefixResult",
-      "description": "Strip provider wire payloads before any Zefix result crosses the trusted host boundary.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 160,
-        "column": 1
-      }
-    },
-    {
-      "name": "zefixUnavailableResponse",
-      "description": "Return the one credential-safe failure representation for Vault or provider failures.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 172,
-        "column": 1
-      }
-    },
-    {
-      "name": "asZefixCompany",
-      "description": "Narrow unknown endpoint data to the optional-field Zefix short-company DTO.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 177,
-        "column": 1
-      }
-    },
-    {
-      "name": "optionalString",
-      "description": "Accept missing or string wire fields while rejecting non-serializable provider data.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 188,
-        "column": 1
-      }
-    },
-    {
-      "name": "isHostBindingRecord",
-      "description": "Admit only serializable operation input before passing it to Runtime's binding executor.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 200,
-        "column": 1
-      }
-    },
-    {
-      "name": "isHostBindingValue",
-      "description": "Recursively reject host objects and functions from untrusted request input.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 205,
+        "line": 125,
         "column": 1
       }
     },
@@ -6513,7 +6898,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 217,
+        "line": 141,
         "column": 1
       }
     },
@@ -6524,7 +6909,370 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 228,
+        "line": 152,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTrustedZefixWorkerEntry",
+      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBudget",
+      "description": "Create the budget, treating any construction failure as an unavailable host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRequestHandler",
+      "description": "Bind the shared trusted handler to this request's verified, allow-listed caller and secrets.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBearerCredential",
+      "description": "Read the bearer credential from the Authorization header only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "withCredential",
+      "description": "Keep the optional credential property absent rather than undefined.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 117,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseAllowedSubjects",
+      "description": "Parse the server-side subject allow-list: exactly two distinct subject IDs, otherwise nobody is allowed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseCredentials",
+      "description": "Parse the server-side Zefix Basic credentials; malformed values count as unavailable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 134,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCredentialRecord",
+      "description": "Narrow parsed JSON to non-empty Basic credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCallerWithId",
+      "description": "Narrow the verified caller to an identity-bearing record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 158,
+        "column": 1
+      }
+    },
+    {
+      "name": "unavailable",
+      "description": "Return the one caller-safe response for any host failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTrustedZefixWorkerHandler",
+      "description": "Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveOperation",
+      "description": "Admit only allowlisted operation ids bound to their one canonical Zefix endpoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "canonicalEndpointId",
+      "description": "Bind each Zefix operation to its one canonical endpoint id.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeBrokerOperationAsync",
+      "description": "Execute one admitted operation with abort-aware transport and server-side Basic credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSingleRequestFetch",
+      "description": "Allow exactly one upstream request per reservation: no second call, redirect or retry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "defaultFetchAsync",
+      "description": "Use the platform fetch and expose only the response surface the runtime executor reads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "line": 167,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeZefixOperationAsync",
+      "description": "Execute only an approved Zefix operation and return the curated company projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "curateZefixResult",
+      "description": "Strip provider wire payloads before any Zefix result crosses the trusted host boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "zefixUnavailableResponse",
+      "description": "Return the one credential-safe failure representation for Vault or provider failures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "asZefixCompany",
+      "description": "Narrow unknown endpoint data to the optional-field Zefix short-company DTO.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "optionalString",
+      "description": "Accept missing or string wire fields while rejecting non-serializable provider data.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "isHostBindingRecord",
+      "description": "Admit only serializable operation input before passing it to Runtime's binding executor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "isHostBindingValue",
+      "description": "Recursively reject host objects and functions from untrusted request input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "applyWorkerMaterialization",
+      "description": "Add the Worker entry and build scripts to a generated package when the target environment runs on Workers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "composeWorkerMaterialization",
+      "description": "Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTargetEnvironment",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAppEnvironmentId",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorkerScripts",
+      "description": "Map the selected Neon Auth public output into Expo's public build environment only for Neon Auth builds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "composeWorkerPackageSource",
+      "description": "Add the Worker dependencies and build scripts to the generated application's package.json.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveZefixOperations",
+      "description": "Collect the declared Zefix operations the trusted host can execute.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorkerMaterializationFile",
+      "description": "Render the generated Worker entry for either trusted API operations or a static-only application.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorkerEntrySource",
+      "description": "Render the Worker module that delegates trusted API operations to the published host boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "createStaticWorkerEntrySource",
+      "description": "Render the Worker module for an application without server APIs: every Worker-routed request is unknown.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "line": 60,
         "column": 1
       }
     }
@@ -6684,6 +7432,22 @@
     },
     {
       "kind": "export",
+      "name": "createTrustedZefixWorkerEntry",
+      "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+      "symbolName": "createTrustedZefixWorkerEntry",
+      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createTrustedZefixWorkerHandler",
+      "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+      "symbolName": "createTrustedZefixWorkerHandler",
+      "description": "Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "findTrustedSocialManagerApiDefinition",
       "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "symbolName": "findTrustedSocialManagerApiDefinition",
@@ -6795,6 +7559,16 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/projects.ts",
         "sourcePath": "src/index.ts"
       },
@@ -6879,6 +7653,16 @@
         "sourcePath": "test/trustedZefixHost.test.ts"
       },
       {
+        "fromPath": "test/trustedZefixWorkerEntry.test.ts",
+        "toPath": "src/worker/index.ts",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromPath": "test/trustedZefixWorkerHandler.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
         "fromPath": "src/capabilities/index.ts",
         "toPath": "src/capabilities/socialManagerMediaAnalytics.ts",
         "sourcePath": "src/capabilities/index.ts"
@@ -6887,6 +7671,16 @@
         "fromPath": "src/types/socialManagerPublication.ts",
         "toPath": "src/types/socialManager.ts",
         "sourcePath": "src/types/socialManagerPublication.ts"
+      },
+      {
+        "fromPath": "src/worker/index.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "sourcePath": "src/worker/index.ts"
+      },
+      {
+        "fromPath": "src/worker/index.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "sourcePath": "src/worker/index.ts"
       },
       {
         "fromPath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
@@ -6930,12 +7724,17 @@
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "toPath": "src/features/projects/composition/createRootNavigatorGenerationOptions.ts",
+        "toPath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -6947,6 +7746,11 @@
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/projects/composition/formatTypeScriptLiteral.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
+        "toPath": "src/features/projects/composition/createRootNavigatorGenerationOptions.ts",
+        "sourcePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts"
       },
       {
         "fromPath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
@@ -7287,6 +8091,41 @@
         "fromPath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
         "toPath": "src/capabilities/index.ts",
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromPath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "toPath": "src/features/worker-materialization/constants/worker.ts",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromPath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "toPath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromPath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "toPath": "src/features/worker-materialization/constants/worker.ts",
+        "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
       }
     ],
     "calls": [
@@ -7480,6 +8319,18 @@
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
         "toSymbol": "resolveExpoRuntimePlan",
         "callExpression": "resolveExpoRuntimePlan",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "createManifest",
+        "callExpression": "createManifest",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "createZefixPublicRestApi",
+        "callExpression": "createZefixPublicRestApi",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
       },
       {
@@ -8335,6 +9186,150 @@
         "sourcePath": "test/trustedZefixHost.test.ts"
       },
       {
+        "fromSymbol": "createEntry",
+        "toSymbol": "createTrustedZefixWorkerEntry",
+        "callExpression": "createTrustedZefixWorkerEntry",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "createEntry",
+        "callExpression": "createEntry",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "fetch",
+        "callExpression": "entry.fetch",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "search",
+        "callExpression": "search",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "fetch",
+        "callExpression": "stranger.fetch",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "fetch",
+        "callExpression": "allowed.fetch",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "fetch",
+        "callExpression": "createEntry(probe, { budgetOpen: false }).fetch",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerEntry.test.ts",
+        "toSymbol": "createTrustedZefixWorkerEntry",
+        "callExpression": "createTrustedZefixWorkerEntry",
+        "sourcePath": "test/trustedZefixWorkerEntry.test.ts"
+      },
+      {
+        "fromSymbol": "createHandler",
+        "toSymbol": "createTrustedZefixWorkerHandler",
+        "callExpression": "createTrustedZefixWorkerHandler",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "fetch",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "createHandler(counters)",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "createHandler",
+        "callExpression": "createHandler",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "search",
+        "callExpression": "search",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "createTrustedZefixWorkerHandler",
+        "callExpression": "createTrustedZefixWorkerHandler",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "handler",
+        "callExpression": "handler",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "createHandler(counters, {\n      authenticateCallerAsync: () => Promise.resolve(undefined),\n    })",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "createHandler(counters, {}, false)",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerHandler.test.ts",
+        "toSymbol": "__type",
+        "callExpression": "createHandler(counters, {\n      resolveCredentialsAsync: () => Promise.resolve(undefined),\n    })",
+        "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
         "fromSymbol": "createProjectRepositoryFileSystemAsync",
         "toSymbol": "join",
         "callExpression": "join",
@@ -8762,8 +9757,26 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "createGeneratedRuntimeFiles",
-        "callExpression": "createGeneratedRuntimeFiles",
+        "toSymbol": "resolveExpoRuntimePlan",
+        "callExpression": "ownerApis.resolveExpoRuntimePlan",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedFiles",
+        "toSymbol": "assertNoErrors",
+        "callExpression": "assertNoErrors",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedFiles",
+        "toSymbol": "createRuntimeSources",
+        "callExpression": "createRuntimeSources",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedFiles",
+        "toSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "callExpression": "ownerApis.resolveExpoRuntimeGeneratedAppScaffold",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -8780,26 +9793,14 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "createNavigatorPlan",
-        "callExpression": "ownerApis.createNavigatorPlan",
+        "toSymbol": "applyWorkerMaterialization",
+        "callExpression": "applyWorkerMaterialization",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "generateNavigator",
-        "callExpression": "ownerApis.generateNavigator",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "createRootNavigatorGenerationOptions",
-        "callExpression": "createRootNavigatorGenerationOptions",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "assertNoErrors",
-        "callExpression": "assertNoErrors",
+        "toSymbol": "createScaffoldMaterializationFiles",
+        "callExpression": "createScaffoldMaterializationFiles",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -8810,32 +9811,26 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
+        "toSymbol": "createNavigatorMaterializationFiles",
+        "callExpression": "createNavigatorMaterializationFiles",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedFiles",
         "toSymbol": "assertUniqueRelativePaths",
         "callExpression": "assertUniqueRelativePaths",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
-        "fromSymbol": "createGeneratedRuntimeFiles",
-        "toSymbol": "resolveExpoRuntimePlan",
-        "callExpression": "ownerApis.resolveExpoRuntimePlan",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedRuntimeFiles",
-        "toSymbol": "assertNoErrors",
-        "callExpression": "assertNoErrors",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedRuntimeFiles",
+        "fromSymbol": "createRuntimeSources",
         "toSymbol": "resolveExpoRuntimeGeneratedAppSources",
         "callExpression": "ownerApis.resolveExpoRuntimeGeneratedAppSources",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
-        "fromSymbol": "createGeneratedRuntimeFiles",
-        "toSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
-        "callExpression": "ownerApis.resolveExpoRuntimeGeneratedAppScaffold",
+        "fromSymbol": "createRuntimeSources",
+        "toSymbol": "assertNoErrors",
+        "callExpression": "assertNoErrors",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -8927,6 +9922,30 @@
         "toSymbol": "basename",
         "callExpression": "basename",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createNavigatorMaterializationFiles",
+        "toSymbol": "createNavigatorPlan",
+        "callExpression": "createNavigatorPlan",
+        "sourcePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts"
+      },
+      {
+        "fromSymbol": "createNavigatorMaterializationFiles",
+        "toSymbol": "generateNavigator",
+        "callExpression": "generateNavigator",
+        "sourcePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts"
+      },
+      {
+        "fromSymbol": "createNavigatorMaterializationFiles",
+        "toSymbol": "createRootNavigatorGenerationOptions",
+        "callExpression": "createRootNavigatorGenerationOptions",
+        "sourcePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts"
+      },
+      {
+        "fromSymbol": "createNavigatorMaterializationFiles",
+        "toSymbol": "assertNoErrors",
+        "callExpression": "assertNoErrors",
+        "sourcePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts"
       },
       {
         "fromSymbol": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
@@ -12499,64 +13518,286 @@
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
       },
       {
+        "fromSymbol": "fetch",
+        "toSymbol": "createBudget",
+        "callExpression": "createBudget",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "fetch",
+        "toSymbol": "unavailable",
+        "callExpression": "unavailable",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "fetch",
+        "toSymbol": "ensureSchemaAsync",
+        "callExpression": "budget.ensureSchemaAsync",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "fetch",
+        "toSymbol": "__type",
+        "callExpression": "createRequestHandler(input, env, budget)",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "fetch",
+        "toSymbol": "createRequestHandler",
+        "callExpression": "createRequestHandler",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "fetch",
+        "toSymbol": "close",
+        "callExpression": "budget.close",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createBudget",
+        "toSymbol": "createRequestBudget",
+        "callExpression": "input.createRequestBudget",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createRequestHandler",
+        "toSymbol": "createCallerAuthentication",
+        "callExpression": "input.createCallerAuthentication",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createRequestHandler",
+        "toSymbol": "parseAllowedSubjects",
+        "callExpression": "parseAllowedSubjects",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createRequestHandler",
+        "toSymbol": "createTrustedZefixWorkerHandler",
+        "callExpression": "createTrustedZefixWorkerHandler",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "authenticateCallerAsync",
+        "toSymbol": "authenticateCaller",
+        "callExpression": "authentication.authenticateCaller",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "authenticateCallerAsync",
+        "toSymbol": "withCredential",
+        "callExpression": "withCredential",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "authenticateCallerAsync",
+        "toSymbol": "readBearerCredential",
+        "callExpression": "readBearerCredential",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "authorizeCallerAsync",
+        "toSymbol": "isCallerWithId",
+        "callExpression": "isCallerWithId",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "resolveCredentialsAsync",
+        "toSymbol": "parseCredentials",
+        "callExpression": "parseCredentials",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "parseCredentials",
+        "toSymbol": "isCredentialRecord",
+        "callExpression": "isCredentialRecord",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerHandler",
+        "toSymbol": "createWorkerTrustedApiHandler",
+        "callExpression": "createWorkerTrustedApiHandler",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "authorizeAsync",
+        "toSymbol": "authorizeCallerAsync",
+        "callExpression": "input\n          .authorizeCallerAsync",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "resolveOperationAsync",
+        "toSymbol": "resolveOperation",
+        "callExpression": "resolveOperation",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "validateInputAsync",
+        "toSymbol": "isHostBindingRecord",
+        "callExpression": "isHostBindingRecord",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "resolveCredentialsAsync",
+        "toSymbol": "resolveCredentialsAsync",
+        "callExpression": "input.resolveCredentialsAsync",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "executeOperationAsync",
+        "toSymbol": "executeBrokerOperationAsync",
+        "callExpression": "executeBrokerOperationAsync",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "resolveOperation",
+        "toSymbol": "canonicalEndpointId",
+        "callExpression": "canonicalEndpointId",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "executeBrokerOperationAsync",
+        "toSymbol": "createRuntimeApiCapabilityExecutor",
+        "callExpression": "createRuntimeApiCapabilityExecutor",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "executeBrokerOperationAsync",
+        "toSymbol": "createZefixPublicRestApi",
+        "callExpression": "createZefixPublicRestApi",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "executeBrokerOperationAsync",
+        "toSymbol": "createSingleRequestFetch",
+        "callExpression": "createSingleRequestFetch",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "executeBrokerOperationAsync",
+        "toSymbol": "executeZefixOperationAsync",
+        "callExpression": "executeZefixOperationAsync",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "toSymbol": "fetchImpl",
+        "callExpression": "fetchImpl",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
         "fromSymbol": "executeZefixOperationAsync",
         "toSymbol": "isHostBindingRecord",
         "callExpression": "isHostBindingRecord",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
         "fromSymbol": "executeZefixOperationAsync",
         "toSymbol": "executor",
         "callExpression": "executor",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
         "fromSymbol": "executeZefixOperationAsync",
         "toSymbol": "zefixUnavailableResponse",
         "callExpression": "zefixUnavailableResponse",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
         "fromSymbol": "executeZefixOperationAsync",
         "toSymbol": "curateZefixResult",
         "callExpression": "curateZefixResult",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
-        "fromSymbol": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
+        "fromSymbol": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
         "toSymbol": "asZefixCompany",
         "callExpression": "asZefixCompany",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
-        "fromSymbol": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
+        "fromSymbol": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
         "toSymbol": "mapZefixCompanyResult",
         "callExpression": "mapZefixCompanyResult",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
         "fromSymbol": "asZefixCompany",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
         "fromSymbol": "asZefixCompany",
         "toSymbol": "optionalString",
         "callExpression": "optionalString",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
         "fromSymbol": "isHostBindingRecord",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
         "fromSymbol": "isHostBindingValue",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
+        "fromSymbol": "applyWorkerMaterialization",
+        "toSymbol": "composeWorkerMaterialization",
+        "callExpression": "composeWorkerMaterialization",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "applyWorkerMaterialization",
+        "toSymbol": "composeWorkerPackageSource",
+        "callExpression": "composeWorkerPackageSource",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "composeWorkerMaterialization",
+        "toSymbol": "resolveTargetEnvironment",
+        "callExpression": "resolveTargetEnvironment",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "composeWorkerMaterialization",
+        "toSymbol": "createWorkerScripts",
+        "callExpression": "createWorkerScripts",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "composeWorkerMaterialization",
+        "toSymbol": "resolveZefixOperations",
+        "callExpression": "resolveZefixOperations",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "composeWorkerMaterialization",
+        "toSymbol": "createWorkerMaterializationFile",
+        "callExpression": "createWorkerMaterializationFile",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "resolveTargetEnvironment",
+        "toSymbol": "isAppEnvironmentId",
+        "callExpression": "isAppEnvironmentId",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "createWorkerMaterializationFile",
+        "toSymbol": "createStaticWorkerEntrySource",
+        "callExpression": "createStaticWorkerEntrySource",
+        "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
+      },
+      {
+        "fromSymbol": "createWorkerMaterializationFile",
+        "toSymbol": "createWorkerEntrySource",
+        "callExpression": "createWorkerEntrySource",
+        "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
       }
     ],
     "typeReferences": [
@@ -12587,12 +13828,7 @@
       },
       {
         "fromSymbol": "CreateExpoProjectMaterializerInput",
-        "toType": "NavigatorGenerationBindings",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "CreateExpoProjectMaterializerInput",
-        "toType": "NavigatorRuntimePlatform",
+        "toType": "NavigatorMaterializationInput",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -13149,6 +14385,106 @@
         "fromSymbol": "createTrustedZefixHost",
         "toType": "TrustedZefixOperation",
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerEntry",
+        "toType": "Readonly",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerEntry",
+        "toType": "TrustedZefixOperation",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerEntry",
+        "toType": "TrustedZefixWorkerCallerAuthentication",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerEntry",
+        "toType": "TrustedZefixWorkerEntry",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerEntry",
+        "toType": "TrustedZefixWorkerEnvironment",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerEntry",
+        "toType": "TrustedZefixWorkerRequestBudget",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "TrustedZefixWorkerCallerAuthentication",
+        "toType": "Readonly",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "TrustedZefixWorkerEntry",
+        "toType": "Request",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "TrustedZefixWorkerEntry",
+        "toType": "Response",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "TrustedZefixWorkerEntry",
+        "toType": "TrustedZefixWorkerEnvironment",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "TrustedZefixWorkerRequestBudget",
+        "toType": "PersistentExternalRequestReservation",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "TrustedZefixWorkerRequestBudget",
+        "toType": "TrustedExternalApiBrokerContext",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "TrustedZefixWorkerRequestBudget",
+        "toType": "TrustedExternalApiOperation",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerHandler",
+        "toType": "PersistentExternalRequestBudgetPort",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerHandler",
+        "toType": "Readonly",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerHandler",
+        "toType": "Request",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerHandler",
+        "toType": "Response",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerHandler",
+        "toType": "TrustedZefixOperation",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerHandler",
+        "toType": "TrustedZefixWorkerCredentials",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
+      },
+      {
+        "fromSymbol": "createTrustedZefixWorkerHandler",
+        "toType": "TrustedZefixWorkerFetch",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"
       },
       {
         "fromSymbol": "SocialManagerDraft",
