@@ -66,7 +66,9 @@ function composeWorkerMaterialization(
   const operations = resolveZefixOperations(manifest);
   return operations.length === 0
     ? {
-        files: [{ relativePath: WORKER_ENTRY_SOURCE_PATH, source: createStaticWorkerEntrySource() }],
+        files: [
+          { relativePath: WORKER_ENTRY_SOURCE_PATH, source: createStaticWorkerEntrySource() },
+        ],
         dependencies: {},
         scripts: WORKER_SCRIPTS,
       }
