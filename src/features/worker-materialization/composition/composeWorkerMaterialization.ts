@@ -62,6 +62,7 @@ function composeWorkerMaterialization(
     throw new Error(`Target environment "${targetEnvironment}" is not declared in the manifest.`);
   }
   if (target.deployment.runtime.provider !== 'workers') return undefined;
+  const scripts = createWorkerScripts(target.auth?.provider);
   // The trusted Zefix handler is composed only when the manifest declares the corresponding API.
   const operations = resolveZefixOperations(manifest);
   return operations.length === 0
@@ -70,7 +71,7 @@ function composeWorkerMaterialization(
           { relativePath: WORKER_ENTRY_SOURCE_PATH, source: createStaticWorkerEntrySource() },
         ],
         dependencies: {},
-        scripts: WORKER_SCRIPTS,
+        scripts,
       }
     : {
         files: [
@@ -85,8 +86,18 @@ function composeWorkerMaterialization(
           },
         ],
         dependencies: WORKER_DEPENDENCIES,
-        scripts: WORKER_SCRIPTS,
+        scripts,
       };
+}
+
+/*** Map the selected Neon Auth public output into Expo's public build environment only for Neon Auth builds. */
+function createWorkerScripts(authProvider: string | undefined): WorkerMaterialization['scripts'] {
+  return authProvider === 'neon'
+    ? {
+        ...WORKER_SCRIPTS,
+        'build:web': `EXPO_PUBLIC_NEON_AUTH_URL="$NEON_AUTH_BASE_URL" ${WORKER_SCRIPTS['build:web']}`,
+      }
+    : WORKER_SCRIPTS;
 }
 
 /*** Add the Worker dependencies and build scripts to the generated application's package.json. */

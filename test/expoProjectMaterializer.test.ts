@@ -217,6 +217,19 @@ describe('createExpoProjectMaterializer', () => {
                 apiRoutes: ['/api/*'],
               },
             },
+            auth: {
+              provider: 'neon',
+              scope: 'global',
+              flow: {
+                signInRoute: 'sign-in',
+                signOutRoute: 'sign-out',
+                forgotPasswordRoute: 'forgot-password',
+                postSignInRoute: '/',
+                unauthorizedRoute: 'sign-in',
+              },
+              signIn: { identifiers: ['email'] },
+              profile: { fields: ['email', 'firstName', 'lastName'] },
+            },
           },
         },
         apis: { zefix: JSON.parse(JSON.stringify(createZefixPublicRestApi())) as never },
@@ -250,7 +263,9 @@ describe('createExpoProjectMaterializer', () => {
       dependencies: Record<string, string>;
       scripts: Record<string, string>;
     };
-    expect(packageJson.scripts['build:web']).toContain('--output-dir dist/web');
+    expect(packageJson.scripts['build:web']).toBe(
+      'EXPO_PUBLIC_NEON_AUTH_URL="$NEON_AUTH_BASE_URL" expo export --platform web --output-dir dist/web',
+    );
     expect(packageJson.scripts['build:worker']).toContain('--outfile dist/worker/index.js');
     expect(packageJson.scripts['build:worker']).toContain('src/worker/index.ts');
     expect(Object.keys(packageJson.dependencies)).toEqual(
