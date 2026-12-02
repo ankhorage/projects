@@ -5,19 +5,19 @@
     "": {
       "name": "@ankhorage/projects",
       "dependencies": {
-        "@ankhorage/api": "^0.5.2",
+        "@ankhorage/api": "^0.7.0",
         "@ankhorage/api-fastify": "^0.4.0",
         "@ankhorage/connection": "^0.3.0",
         "@ankhorage/contracts": "^27.0.1",
         "@ankhorage/data-sources": "^2.4.0",
-        "@ankhorage/expo-runtime": "^7.6.0",
+        "@ankhorage/expo-runtime": "^7.8.3",
         "@ankhorage/flow": "^0.12.0",
-        "@ankhorage/navigator": "^3.7.0",
+        "@ankhorage/navigator": "^3.8.1",
         "@ankhorage/permissions": "^0.2.64",
-        "@ankhorage/runtime": "^5.6.4",
+        "@ankhorage/runtime": "^5.7.9",
         "@ankhorage/secrets": "^0.3.2",
         "@ankhorage/social": "^0.7.0",
-        "@ankhorage/templates": "^12.7.7",
+        "@ankhorage/templates": "^12.7.33",
         "@ankhorage/utility": "^1.11.0",
       },
       "devDependencies": {
@@ -34,7 +34,7 @@
 
     "@ankhorage/ankh": ["@ankhorage/ankh@0.13.7", "", { "dependencies": { "@ankhorage/capability": "^0.2.2", "@ankhorage/contracts": "^26.0.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-5pLXDQToHHsieT/Pq9Ewp1JCdGcuRf8vCK/TmYoSrQ4D/4XgYFr/6o6u6bvNGF6GFloeEAk//ZmJ6GCqMXDFEA=="],
 
-    "@ankhorage/api": ["@ankhorage/api@0.5.2", "", { "dependencies": { "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.10.0" } }, "sha512-KEtH424bVy9847IAQHzlunwt8V+qgfKmoaWNpVwLskORswVboFJg32+ntWh2CD7axspIPc77/9Hbl8F1jSMCCw=="],
+    "@ankhorage/api": ["@ankhorage/api@0.7.0", "", { "dependencies": { "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.10.0" } }, "sha512-YbGidNs5JqczrFHhzl5g7EkPZ50ZNctWUorN9srVqzLmrJL8Fn49luo4ASOCoJz0C0TptoQuiLuauiR4QDOxyA=="],
 
     "@ankhorage/api-fastify": ["@ankhorage/api-fastify@0.4.0", "", { "dependencies": { "@ankhorage/ankh": "^0.13.1", "@ankhorage/api": "^0.6.0", "@ankhorage/contracts": "^26.10.0", "@fastify/cors": "^11.3.0", "fastify": "^5.12.5" } }, "sha512-cIWIuv+pVeaD6n5Mm4/uJcRbO2s61+i7NqGPwFzLRiXPJTUPPVwAco9NUJ1MN/qGT6YHifBFWuDQrJNvo7yp1A=="],
 
@@ -70,7 +70,7 @@
 
     "@ankhorage/project-detector": ["@ankhorage/project-detector@0.3.6", "", { "dependencies": { "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^0.8.0", "minimatch": "^10.2.6", "yaml": "^2.9.1" }, "peerDependencies": { "@ankhorage/ankh": "^0.12.0" }, "optionalPeers": ["@ankhorage/ankh"], "bin": { "project-detector": "dist/cli/runAsync.js" } }, "sha512-REfNjd4BQDzvDMHCEKpzxt7lz42z2fzkJSfGk/E3xnoVQw3SVD9PbxiylOPWyR7w3+X8jPuBYy1zwb/CtqZOyw=="],
 
-    "@ankhorage/reader": ["@ankhorage/reader@0.1.3", "", { "dependencies": { "@readium/navigator": "2.11.1", "@readium/shared": "2.6.0", "@zip.js/zip.js": "2.23.0", "pdfjs-dist": "6.4.299" }, "peerDependencies": { "expo": "^57.0.0", "react": "19.2.3", "react-dom": "19.2.3", "react-native": "0.86.x", "react-native-web": "~0.21.3" }, "optionalPeers": ["expo", "react-dom", "react-native", "react-native-web"] }, "sha512-GtT1NDm5KtQGrjuFPjf4kS4zj7xvGWrtqpy9lPelOEv6YuGC6MocrYlo81q3RRPyP8dKbOJTMsmK0sM3KGnWWQ=="],
+    "@ankhorage/reader": ["@ankhorage/reader@0.1.4", "", { "dependencies": { "@readium/navigator": "2.11.1", "@readium/shared": "2.6.0", "@zip.js/zip.js": "2.23.0", "pdfjs-dist": "6.4.299" }, "peerDependencies": { "expo": "^57.0.0 || ^58.0.0", "react": "19.2.3 || 19.3.0", "react-dom": "19.2.3 || 19.3.0", "react-native": "0.86.x || 0.88.x", "react-native-web": "~0.21.3" }, "optionalPeers": ["expo", "react-dom", "react-native", "react-native-web"] }, "sha512-PN7/wEzIGQTYU2W0CDRgyY3spapurUV3cg3LxT41SMZT7Rymt52U2mqRS53muO3cACebEx+RHr44tDsrjiQB4w=="],
 
     "@ankhorage/rules": ["@ankhorage/rules@0.2.2", "", { "dependencies": { "@ankhorage/ankh": "^0.13.1", "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^1.9.0" }, "bin": { "ankhorage-rules": "dist/cli/standalone.js" } }, "sha512-gVd9PHcqiUVZ/Xu291U6FG2zMxjA9Sy9hrqIKzPgwXYeqJHUSyVaFgPnhlIF1nBfF4mh19m112qenno21B0R1g=="],
 
@@ -78,7 +78,7 @@
 
     "@ankhorage/rules-repository": ["@ankhorage/rules-repository@0.6.2", "", { "dependencies": { "@ankhorage/contracts": "^26.17.0", "@ankhorage/rules": "^0.6.0" } }, "sha512-QQJSK5ySRO4zsRN6+jBxYRtK2bwq2Nc3MIuYY+cETd0TqJB1dSe54XopTK61c4hh6iz764T4zwXYflpzFGyT8A=="],
 
-    "@ankhorage/runtime": ["@ankhorage/runtime@5.7.7", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^27.0.1", "@ankhorage/data-sources": "^2.4.0", "@ankhorage/flow": "^0.11.0", "@ankhorage/utility": "^1.11.0" }, "peerDependencies": { "react": ">=19.2.0 <20", "react-native": ">=0.86.0 <0.88", "react-native-web": "~0.21.3" }, "optionalPeers": ["react-native-web"] }, "sha512-sitgxIrPcl8JvW7o6TLOno0UKySezB8iLpQfaSlT3MfZa9rVrmtXmuJzwGcmTZ6/Q7hBdb01LKA8nFGvbWawNg=="],
+    "@ankhorage/runtime": ["@ankhorage/runtime@5.7.9", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^27.0.1", "@ankhorage/data-sources": "^2.4.0", "@ankhorage/flow": "^0.12.0", "@ankhorage/utility": "^1.11.0" }, "peerDependencies": { "react": ">=19.2.0 <20", "react-native": ">=0.86.0 <0.88", "react-native-web": "~0.21.3" }, "optionalPeers": ["react-native-web"] }, "sha512-SUrdQSuERhiYCuVJwJlg2EjKOtQLV7sySUtThRN0dPY2Ikl9XpTt7+x4/nZhdUmF8jFoGwjfzVj2hgvAFDfygg=="],
 
     "@ankhorage/secrets": ["@ankhorage/secrets@0.3.2", "", { "dependencies": { "@ankhorage/capability": "^0.2.2", "@ankhorage/contracts": "^26.0.0" } }, "sha512-W6+LozWv47Qqiv4nZLlHHNLfvwbpGpshTLSR0a6YzwiTQc3kOpnQln0MuNAPcEWtuHMxdMleUm0U78nc49X6FQ=="],
 
@@ -88,11 +88,11 @@
 
     "@ankhorage/surface": ["@ankhorage/surface@9.8.6", "", { "dependencies": { "@ankhorage/color-theory": "^0.3.4", "@ankhorage/contracts": "^27.0.1", "@ankhorage/utility": "^1.11.0", "@gorhom/bottom-sheet": "^5.2.14" }, "peerDependencies": { "@react-native-vector-icons/fontawesome": "^13.1.4 || 14.0.0", "@react-native-vector-icons/fontawesome5": "^13.1.3 || 14.0.0", "@react-native-vector-icons/fontawesome6": "^13.1.3 || 14.0.0", "@react-native-vector-icons/ionicons": "^13.1.3 || 14.0.0", "@react-native-vector-icons/material-design-icons": "^13.1.3 || 14.0.0", "react": "19.2.3 || 19.3.0 || 19.3", "react-dom": "19.2.3 || 19.3.0 || 19.3", "react-native": "0.86.x || 0.87.x || 0.88.x", "react-native-gesture-handler": "~2.32.0 || ~3.3.0 || ~3.5.0", "react-native-reanimated": "4.5.1 || 4.7.0 || 4.7 || 4.8", "react-native-safe-area-context": "~5.7.0 || ~5.10.0 || ~5.11.0", "react-native-svg": "15.15.4 || 15.15.5 || 15.16.0 || 15.16", "react-native-web": "~0.21.0", "react-native-worklets": "0.10.1 || 0.13.0 || 0.14" }, "optionalPeers": ["react-dom"] }, "sha512-JflaPfSgJB8TM3kQ7esGTkeTeJFSra3uN3LWekzgG5CXOEYDyf1sur8m0x7zxKMaSjX6Km6WsEhKz6v1M9coJg=="],
 
-    "@ankhorage/templates": ["@ankhorage/templates@12.7.29", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/color-theory": "^0.3.4", "@ankhorage/contracts": "^27.0.1", "@ankhorage/data-sources": "^2.4.0", "@ankhorage/navigator": "^3.8.1", "@ankhorage/runtime": "^5.7.7", "@ankhorage/utility": "^1.11.0", "@ankhorage/zora": "^28.6.3" }, "bin": { "ankhorage-templates": "dist/cli/standalone.js" } }, "sha512-VfVlVddEGMcNF146Pdm0t5iXf5OvORylCt5WuTBVzeYLqE/jFRA+dJvYas/L2r+YMoC52ZS7WkJutwFAW9rQkA=="],
+    "@ankhorage/templates": ["@ankhorage/templates@12.7.33", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/color-theory": "^0.3.4", "@ankhorage/contracts": "^27.0.1", "@ankhorage/data-sources": "^2.4.0", "@ankhorage/navigator": "^3.8.1", "@ankhorage/runtime": "^5.7.9", "@ankhorage/utility": "^1.11.0", "@ankhorage/zora": "^28.6.6" }, "bin": { "ankhorage-templates": "dist/cli/standalone.js" } }, "sha512-rAT9IzLQOOt8d3pZrzAfgc5nE0idt0VEtQ/hXyWgtN2mVPoxVEtMsmmDucAKR3mmMOSzRKQDC5su3Gurx/AihA=="],
 
     "@ankhorage/utility": ["@ankhorage/utility@1.11.0", "", { "peerDependencies": { "fastify": "^5.12.5" }, "optionalPeers": ["fastify"] }, "sha512-SskvBXAdU1SNmyi4mWn0Dcv1ljzAVlTE3vcdHQaYiPBCONtLjCgfUFUHooBfKZBPvoM+o9848Yk+EJVTSy5vfA=="],
 
-    "@ankhorage/zora": ["@ankhorage/zora@28.6.3", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/color-theory": "^0.3.4", "@ankhorage/contracts": "^27.0.1", "@ankhorage/game": "^0.1.4", "@ankhorage/graph": "^0.5.0", "@ankhorage/grid-view": "^0.5.0", "@ankhorage/reader": "^0.1.3", "@ankhorage/runtime": "^5.7.7", "@ankhorage/surface": "^9.8.6", "@ankhorage/utility": "^1.11.0", "expo-asset": "~57.0.21", "expo-audio": "~57.0.5", "expo-document-picker": "~57.0.3", "expo-image-picker": "~57.0.20", "expo-video": "~57.0.5", "react-native-enriched-html": "1.3.0", "xss": "^1.0.17" }, "peerDependencies": { "@react-native-vector-icons/fontawesome": "^13.1.3 || ^14.0.0", "@react-native-vector-icons/fontawesome5": "^13.1.3 || ^14.0.0", "@react-native-vector-icons/fontawesome6": "^13.1.4 || ^14.0.0", "@react-native-vector-icons/ionicons": "^13.1.3 || ^14.0.0", "@react-native-vector-icons/material-design-icons": "^13.1.3 || ^14.0.0", "expo": "~57.0.0", "react": "19.2.3 || 19.3", "react-native": "0.86.x", "react-native-gesture-handler": "~2.32.0", "react-native-reanimated": "4.5.1", "react-native-safe-area-context": "~5.7.0", "react-native-svg": "15.15.4", "react-native-web": "~0.21.3", "react-native-worklets": "0.10.1" } }, "sha512-+cYzswy9o0rj/2yfINlVoCm7G8JNX/L9sOF/j/5J6Egsrl9xMmvaHH4Ai+cksN/+4eO56aVKqr1FFYaA2DIeUw=="],
+    "@ankhorage/zora": ["@ankhorage/zora@28.6.6", "", { "dependencies": { "@ankhorage/capability": "^0.2.3", "@ankhorage/color-theory": "^0.3.4", "@ankhorage/contracts": "^27.0.1", "@ankhorage/game": "^0.1.4", "@ankhorage/graph": "^0.5.0", "@ankhorage/grid-view": "^0.5.0", "@ankhorage/reader": "^0.1.4", "@ankhorage/runtime": "^5.7.9", "@ankhorage/surface": "^9.8.6", "@ankhorage/utility": "^1.11.0", "expo-asset": "~57.0.21", "expo-audio": "~57.0.5", "expo-document-picker": "~57.0.3", "expo-image-picker": "~57.0.20", "expo-video": "~57.0.5", "react-native-enriched-html": "1.3.0", "xss": "^1.0.17" }, "peerDependencies": { "@react-native-vector-icons/fontawesome": "^13.1.3 || ^14.0.0", "@react-native-vector-icons/fontawesome5": "^13.1.3 || ^14.0.0", "@react-native-vector-icons/fontawesome6": "^13.1.4 || ^14.0.0", "@react-native-vector-icons/ionicons": "^13.1.3 || ^14.0.0", "@react-native-vector-icons/material-design-icons": "^13.1.3 || ^14.0.0", "expo": "~57.0.0", "react": "19.2.3 || 19.3", "react-native": "0.86.x", "react-native-gesture-handler": "~2.32.0", "react-native-reanimated": "4.5.1", "react-native-safe-area-context": "~5.7.0", "react-native-svg": "15.15.4", "react-native-web": "~0.21.3", "react-native-worklets": "0.10.1" } }, "sha512-TS+c4sg5K5TcqNzoLEIIBK6TH5hw+c3+mkNQbN+1qKb/kW2A1eak3RmhwOxdcX4do+L++a7OM49XswmIt+i7zw=="],
 
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 
@@ -2104,8 +2104,6 @@
 
     "@ankhorage/rules-repository/@ankhorage/rules": ["@ankhorage/rules@0.6.0", "", { "dependencies": { "@ankhorage/ankh": "^0.13.1", "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^1.9.0" }, "bin": { "ankhorage-rules": "dist/cli/standalone.js" } }, "sha512-wb8mqMW1EB7cPV40bu5B8T1KOHXzhnfi153ztj8OUTEb25jzhDTrsY/rgztLZiZMn7qnmWjckgRof/mY7SPvbQ=="],
 
-    "@ankhorage/runtime/@ankhorage/flow": ["@ankhorage/flow@0.11.0", "", { "dependencies": { "@ankhorage/ankh": "^0.13.5", "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^26.7.0" }, "peerDependencies": { "@modelcontextprotocol/sdk": "^1.32.2" }, "optionalPeers": ["@modelcontextprotocol/sdk"], "bin": { "flow": "dist/cli/standalone.js" } }, "sha512-e7u9Rdf2w90ZAfgyCm/uZaMtpXU7/vknRxz4GpMUEbC1cec6dUiwt1c7sAV4xDL6RUiYVpI2Kp79WZUCi+w7ww=="],
-
     "@ankhorage/secrets/@ankhorage/contracts": ["@ankhorage/contracts@26.20.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.3.4", "@ankhorage/utility": "^1.11.0" } }, "sha512-CfEQFqpsxk0FM9zkL8sP40E96tJRpIsAVk+NcHt4y2Y8KWjdxVrrhp38ZjMVwcCi6Wt112FqsCvA61Op6W5hdw=="],
 
     "@ankhorage/zora/expo": ["expo@57.0.34", "", { "dependencies": { "@babel/runtime": "^7.20.0", "@expo/cli": "^57.0.35", "@expo/config": "~57.0.12", "@expo/config-plugins": "~57.0.13", "@expo/devtools": "~57.0.1", "@expo/dom-webview": "~57.0.1", "@expo/fingerprint": "^0.20.17", "@expo/local-build-cache-provider": "^57.0.10", "@expo/log-box": "^57.0.5", "@expo/metro": "~56.0.2", "@expo/metro-config": "~57.0.14", "@ungap/structured-clone": "^1.3.0", "babel-preset-expo": "~57.0.17", "expo-asset": "~57.0.22", "expo-constants": "~57.0.25", "expo-file-system": "~57.0.7", "expo-font": "~57.0.4", "expo-keep-awake": "~57.0.2", "expo-modules-autolinking": "~57.0.18", "expo-modules-core": "~57.0.26", "pretty-format": "^29.7.0", "react-refresh": "^0.14.2", "whatwg-url-minimum": "^0.1.2" }, "peerDependencies": { "@expo/metro-runtime": "*", "react": "*", "react-dom": "*", "react-native": "*", "react-native-web": "*", "react-native-webview": "*" }, "optionalPeers": ["@expo/metro-runtime", "react-dom", "react-native-web", "react-native-webview"], "bin": { "expo": "bin/cli", "fingerprint": "bin/fingerprint", "expo-modules-autolinking": "bin/autolinking" } }, "sha512-xBSP4O+pbc5FT0yOIgMUaW1iwFZwzvrqZwfNbLk03q8HCWov8xYoccw+KmovehK23J5Jqxze+ySTMu2Ty0loDw=="],
@@ -2355,8 +2353,6 @@
     "@ankhorage/paradox/@ankhorage/rules-repository/@ankhorage/rules": ["@ankhorage/rules@0.6.0", "", { "dependencies": { "@ankhorage/ankh": "^0.13.1", "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^1.9.0" }, "bin": { "ankhorage-rules": "dist/cli/standalone.js" } }, "sha512-wb8mqMW1EB7cPV40bu5B8T1KOHXzhnfi153ztj8OUTEb25jzhDTrsY/rgztLZiZMn7qnmWjckgRof/mY7SPvbQ=="],
 
     "@ankhorage/project-detector/@ankhorage/contracts/@ankhorage/utility": ["@ankhorage/utility@1.11.0", "", { "peerDependencies": { "fastify": "^5.12.5" }, "optionalPeers": ["fastify"] }, "sha512-SskvBXAdU1SNmyi4mWn0Dcv1ljzAVlTE3vcdHQaYiPBCONtLjCgfUFUHooBfKZBPvoM+o9848Yk+EJVTSy5vfA=="],
-
-    "@ankhorage/runtime/@ankhorage/flow/@ankhorage/contracts": ["@ankhorage/contracts@26.20.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.3.4", "@ankhorage/utility": "^1.11.0" } }, "sha512-CfEQFqpsxk0FM9zkL8sP40E96tJRpIsAVk+NcHt4y2Y8KWjdxVrrhp38ZjMVwcCi6Wt112FqsCvA61Op6W5hdw=="],
 
     "@ankhorage/zora/expo/@expo/cli": ["@expo/cli@57.0.35", "", { "dependencies": { "@expo/code-signing-certificates": "^0.0.6", "@expo/config": "~57.0.12", "@expo/config-plugins": "~57.0.13", "@expo/devcert": "^1.2.1", "@expo/env": "~2.4.4", "@expo/image-utils": "^0.11.7", "@expo/inline-modules": "^0.1.10", "@expo/json-file": "^11.0.1", "@expo/log-box": "^57.0.5", "@expo/metro": "~56.0.2", "@expo/metro-config": "~57.0.14", "@expo/metro-file-map": "^57.0.5", "@expo/osascript": "^2.7.1", "@expo/package-manager": "^1.13.1", "@expo/plist": "^0.8.2", "@expo/prebuild-config": "^57.0.21", "@expo/require-utils": "^57.0.7", "@expo/router-server": "^57.0.16", "@expo/schema-utils": "^57.0.3", "@expo/spawn-async": "^1.8.0", "@expo/ws-tunnel": "^2.0.0", "@expo/xcpretty": "^4.4.4", "@react-native/dev-middleware": "0.86.3", "accepts": "^1.3.8", "agent-cli-detector": "^0.1.8", "arg": "^5.0.2", "bplist-creator": "0.1.0", "bplist-parser": "^0.3.1", "chalk": "^4.0.0", "ci-info": "^3.3.0", "compression": "^1.7.4", "connect": "^3.7.0", "debug": "^4.3.4", "dnssd-advertise": "^1.1.4", "expo-server": "^57.0.3", "fetch-nodeshim": "^0.4.10", "getenv": "^2.0.0", "glob": "^14.0.3", "lan-network": "^0.2.1", "multitars": "^1.0.2", "node-forge": "^1.3.3", "npm-package-arg": "^11.0.0", "ora": "^3.4.0", "picomatch": "^4.0.4", "pretty-format": "^29.7.0", "progress": "^2.0.3", "prompts": "^2.3.2", "resolve-from": "^5.0.0", "sandbox-cli-detector": "^0.2.0", "semver": "^7.6.0", "send": "^0.19.0", "slugify": "^1.3.4", "stacktrace-parser": "^0.1.10", "structured-headers": "^0.4.1", "terminal-link": "^2.1.1", "toqr": "^0.1.1", "wrap-ansi": "^7.0.0", "ws": "^8.12.1" }, "peerDependencies": { "expo": "*", "expo-mcp": "*", "expo-router": "*", "react-native": "*" }, "optionalPeers": ["expo-mcp", "expo-router", "react-native"], "bin": { "expo-internal": "main.js" } }, "sha512-Vn2HjwHPMq0JSqaRm/67GbPpYzecfTZ/dz/O3ghpmPodpgqmCed7ubq8LWmtKEzVObKqeqOm5e+RbVpBste36w=="],
 
