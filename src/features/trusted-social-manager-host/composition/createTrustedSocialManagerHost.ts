@@ -14,12 +14,17 @@ import type {
   SocialManagerScope,
 } from '../../../types/socialManager.js';
 import { readSocialManagerDraftContent } from '../domain/readSocialManagerDraftContent.js';
+import {
+  createSocialManagerConnectionOperations,
+  type SocialManagerConnectionHostDependencies,
+} from './createSocialManagerConnectionOperations.js';
 
 type CreateTrustedSocialManagerHostInput = Readonly<{
   appId: string;
   scope: SocialManagerScope;
   definition: InternalRestApiDefinition;
   drafts: SocialManagerDraftStore;
+  connection?: SocialManagerConnectionHostDependencies;
   authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>;
   authorizeCallerAsync: (
     input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string }>,
@@ -34,7 +39,7 @@ type TrustedSocialManagerHost = Readonly<{
   ) => Promise<unknown>;
 }>;
 
-type DraftOperation = Readonly<{
+type SocialManagerHostOperation = Readonly<{
   intent: 'create' | 'read' | 'update';
   method: 'GET' | 'POST' | 'PATCH';
   handler: ApiHandler;
@@ -49,12 +54,35 @@ export function createTrustedSocialManagerHost(
 ): TrustedSocialManagerHost {
   const scope = Object.freeze({ ...input.scope });
   assertHostIdentity(input.appId, scope);
-  const operations = createDraftOperations(input.drafts, scope);
-  const composition: ComposeAuthorizedApiRuntimeOptions = {
+  const callers = new WeakMap<object, SocialManagerCaller>();
+  const operations = {
+    ...createDraftOperations(input.drafts, scope),
+    ...(input.connection === undefined
+      ? {}
+      : createSocialManagerConnectionOperations(input.connection, (request) =>
+          callers.get(request),
+        )),
+  };
+  const composition = createHostComposition(input, scope, operations, callers);
+  return {
+    composition,
+    registerFastifyAsync: (server, options) =>
+      registerAuthorizedFastifyApiAsync(server, composition, options),
+  };
+}
+
+/*** Bind declared API operations to the verified caller and canonical capability catalog. */
+function createHostComposition(
+  input: CreateTrustedSocialManagerHostInput,
+  scope: SocialManagerScope,
+  operations: Readonly<Record<string, SocialManagerHostOperation>>,
+  callers: WeakMap<object, SocialManagerCaller>,
+): ComposeAuthorizedApiRuntimeOptions {
+  return {
     definition: input.definition,
     context: { appId: input.appId, projectId: scope.projectId },
     authorizeAsync: async ({ binding, request }) =>
-      authorizeAsync(input, scope, binding.operationId, request),
+      authorizeAsync(input, scope, binding.operationId, request, callers),
     resolveHandler: ({ binding, declaration, context }) => {
       const capability = CAPABILITIES.find((candidate) => candidate.id === declaration.capability);
       const operation = Object.hasOwn(operations, binding.operationId)
@@ -83,11 +111,6 @@ export function createTrustedSocialManagerHost(
       };
     },
   };
-  return {
-    composition,
-    registerFastifyAsync: (server, options) =>
-      registerAuthorizedFastifyApiAsync(server, composition, options),
-  };
 }
 
 /*** Reject incomplete server-owned identity before exposing operations. */
@@ -108,18 +131,20 @@ async function authorizeAsync(
   scope: SocialManagerScope,
   operationId: string,
   request: ApiRequest,
+  callers: WeakMap<object, SocialManagerCaller>,
 ): Promise<boolean> {
   try {
     const caller = await input.authenticateCallerAsync(request);
-    return (
+    const authorized =
       caller !== undefined &&
       typeof caller.actorId === 'string' &&
       caller.actorId.trim().length > 0 &&
       caller.tenantId === scope.tenantId &&
       caller.projectId === scope.projectId &&
       caller.environmentId === scope.environmentId &&
-      (await input.authorizeCallerAsync({ caller, appId: input.appId, operationId }))
-    );
+      (await input.authorizeCallerAsync({ caller, appId: input.appId, operationId }));
+    if (authorized) callers.set(request, caller);
+    return authorized;
   } catch {
     return false;
   }
@@ -129,7 +154,7 @@ async function authorizeAsync(
 function createDraftOperations(
   drafts: SocialManagerDraftStore,
   scope: SocialManagerScope,
-): Readonly<Record<string, DraftOperation>> {
+): Readonly<Record<string, SocialManagerHostOperation>> {
   return {
     'projects.social.drafts.create': {
       intent: 'create',

@@ -44,6 +44,16 @@ describe('projects', () => {
       'projects.social.drafts.list',
       'projects.social.drafts.read',
       'projects.social.drafts.update',
+      'projects.social.connections.list',
+      'projects.social.connections.connect',
+      'projects.social.connections.complete',
+      'projects.social.connections.cancel',
+      'projects.social.connections.reconnect',
+      'projects.social.connections.refresh',
+      'projects.social.connections.health',
+      'projects.social.connections.destinations.list',
+      'projects.social.connections.disconnect',
+      'projects.social.connections.revocation.reconcile',
     ]);
     expect(
       CAPABILITIES.every((capability) => capability.owner === '@ankhorage/projects'),
