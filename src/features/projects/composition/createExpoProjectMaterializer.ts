@@ -22,12 +22,12 @@ import { materializeTemplateRevision } from '@ankhorage/templates';
 import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 import { composeGeneratedRuntimeMaterialization } from './composeGeneratedRuntimeMaterialization.js';
+import { createManifestSource } from './createManifestSource.js';
 import {
   createNavigatorMaterializationFiles,
   type NavigatorMaterializationInput,
 } from './createNavigatorMaterializationFiles.js';
 import { createSocialManagerServerFiles } from './createSocialManagerServerFiles.js';
-import { formatTypeScriptLiteral } from './formatTypeScriptLiteral.js';
 
 /*** Inputs fixed by the host before materializing one immutable Projects revision. */
 export interface CreateExpoProjectMaterializerInput {
@@ -144,7 +144,7 @@ function createGeneratedFiles(
     })),
     {
       relativePath: 'src/ankh.manifest.ts',
-      source: `export default ${formatTypeScriptLiteral(manifest)} as const;\n`,
+      source: createManifestSource(manifest),
     },
     ...app.files,
     ...createNavigatorMaterializationFiles(
@@ -327,7 +327,6 @@ function assertNoPathCollisions(
     throw new Error(`Owner outputs collide at generated file path: ${collision}`);
   }
 }
-
 type MaterializedFile = Readonly<{ relativePath: string; source: string | Uint8Array }>;
 
 type RuntimeGeneratedSources = Readonly<{
