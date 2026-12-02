@@ -18,7 +18,9 @@ function formatTypeScriptArray(values: readonly unknown[], depth: number): strin
 
 /*** Render an object with sorted keys so equal manifests produce equal source. */
 function formatTypeScriptRecord(value: Readonly<Record<string, unknown>>, depth: number): string {
-  const entries = Object.entries(value).sort(([left], [right]) => left.localeCompare(right));
+  const entries = Object.entries(value)
+    .filter(([, entryValue]) => entryValue !== undefined)
+    .sort(([left], [right]) => left.localeCompare(right));
   if (entries.length === 0) return '{}';
   const indentation = '  '.repeat(depth + 1);
   const closingIndentation = '  '.repeat(depth);
