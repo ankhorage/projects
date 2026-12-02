@@ -75,10 +75,14 @@ async function scheduleAsync(
   runtime: FlowRuntime,
   request: SocialManagerPublicationRequest,
 ) {
-  const { caller, draftId, revision, destinationIndex, runAt } = request;
+  const scheduledRequest = {
+    ...request,
+    runAt: request.runAt ?? (input.flow.clock?.now() ?? new Date()).toISOString(),
+  };
+  const { caller, draftId, revision, destinationIndex, runAt } = scheduledRequest;
   assertCallerScope(input.scope, caller);
-  assertScheduleInput(request);
-  const destination = await readDestinationAsync(input, request);
+  assertScheduleInput(scheduledRequest);
+  const destination = await readDestinationAsync(input, scheduledRequest);
   const binding = await requireBindingAsync(input, caller, destination);
   const config: PublicationConfig = {
     caller,
@@ -103,7 +107,7 @@ async function scheduleAsync(
     idempotencyKey: flow.id,
     runAt,
   });
-  const approvalId = await ensureApprovalAsync(input, runtime, request, run.id);
+  const approvalId = await ensureApprovalAsync(input, runtime, scheduledRequest, run.id);
   return { run, approvalId };
 }
 
@@ -141,8 +145,8 @@ function assertScheduleInput(request: SocialManagerPublicationRequest): void {
     revision < 1 ||
     !Number.isSafeInteger(destinationIndex) ||
     destinationIndex < 0 ||
-    !Number.isFinite(Date.parse(runAt)) ||
-    new Date(runAt).toISOString() !== runAt
+    (runAt !== undefined &&
+      (!Number.isFinite(Date.parse(runAt)) || new Date(runAt).toISOString() !== runAt))
   ) {
     throw new Error('Invalid Social Manager publication request.');
   }
@@ -163,7 +167,7 @@ function publicationId(request: SocialManagerPublicationRequest): string {
           draftId,
           revision,
           destinationIndex,
-          runAt,
+          runAt ?? null,
         ]),
       )
       .digest('hex')

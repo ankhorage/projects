@@ -33,7 +33,12 @@ export {
   createTrustedSocialManagerFileSystemPersistenceAsync,
   type TrustedSocialManagerFileSystemPersistence,
 } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.js';
-export { createTrustedSocialManagerHost } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.js';
+export {
+  createTrustedSocialManagerHost,
+  createTrustedSocialManagerHostAsync,
+  type CreateTrustedSocialManagerHostAsyncInput,
+  type CreateTrustedSocialManagerHostInput,
+} from './features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.js';
 export {
   createTrustedZefixHost,
   type CreateTrustedZefixHostInput,

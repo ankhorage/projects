@@ -43,5 +43,5 @@ export interface SocialManagerPublicationRequest {
   readonly draftId: string;
   readonly revision: number;
   readonly destinationIndex: number;
-  readonly runAt: string;
+  readonly runAt?: string;
 }

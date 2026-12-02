@@ -453,6 +453,156 @@
         },
         "label": "Reconcile social disconnection",
         "description": "Reconcile one durable caller-owned social authorization revocation."
+      },
+      {
+        "id": "projects.social.publications.prepare",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Prepare social publication",
+        "description": "Prepare an exact Flow-backed social publication and request approval."
+      },
+      {
+        "id": "projects.social.publications.publish",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Publish social content",
+        "description": "Request immediate approved publication of one immutable social draft destination."
+      },
+      {
+        "id": "projects.social.publications.schedule",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Schedule social publication",
+        "description": "Schedule one approved social publication through Flow."
+      },
+      {
+        "id": "projects.social.publications.cancel",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Cancel social publication",
+        "description": "Cancel one caller-owned pending social publication."
+      },
+      {
+        "id": "projects.social.publications.execution.status",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Read social publication status",
+        "description": "Read one caller-owned social publication execution status."
+      },
+      {
+        "id": "projects.social.publications.approval.status",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Read social publication approval",
+        "description": "Read approval availability for one caller-owned publication."
+      },
+      {
+        "id": "projects.social.publications.approval.resolve",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Resolve social publication approval",
+        "description": "Resolve one caller-owned social publication approval."
+      },
+      {
+        "id": "projects.social.publications.scheduled.list",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "List scheduled social publications",
+        "description": "List active caller-owned social publication executions."
+      },
+      {
+        "id": "projects.social.publications.history.list",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "List social publication history",
+        "description": "List completed caller-owned social publication executions."
+      },
+      {
+        "id": "projects.social.publications.receipts.list",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "List social publication receipts",
+        "description": "List redacted receipts from caller-owned social publications."
       }
     ]
   }

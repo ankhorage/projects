@@ -4,7 +4,11 @@ import {
   registerAuthorizedFastifyApiAsync,
   type RegisterFastifyApiOptions,
 } from '@ankhorage/api-fastify';
-import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
+import type {
+  DataOperationIntent,
+  DataOperationMethod,
+  InternalRestApiDefinition,
+} from '@ankhorage/contracts/data';
 import { isRecord } from '@ankhorage/utility/object';
 
 import { CAPABILITIES } from '../../../capabilities/index.js';
@@ -13,23 +17,47 @@ import type {
   SocialManagerDraftStore,
   SocialManagerScope,
 } from '../../../types/socialManager.js';
+import type { SocialManagerPublicationDependencies } from '../../../types/socialManagerPublication.js';
+import {
+  createSocialManagerFlowSecurityAsync,
+  type CreateSocialManagerFlowSecurityInput,
+} from '../adapters/createSocialManagerFlowSecurityAsync.js';
+import { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
 import { readSocialManagerDraftContent } from '../domain/readSocialManagerDraftContent.js';
 import {
   createSocialManagerConnectionOperations,
   type SocialManagerConnectionHostDependencies,
 } from './createSocialManagerConnectionOperations.js';
+import {
+  createSocialManagerPublicationOperations,
+  type SocialManagerPublicationHostDependencies,
+} from './createSocialManagerPublicationOperations.js';
 
-type CreateTrustedSocialManagerHostInput = Readonly<{
+export type CreateTrustedSocialManagerHostInput = Readonly<{
   appId: string;
   scope: SocialManagerScope;
   definition: InternalRestApiDefinition;
   drafts: SocialManagerDraftStore;
   connection?: SocialManagerConnectionHostDependencies;
+  publication?: SocialManagerPublicationHostDependencies;
   authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>;
   authorizeCallerAsync: (
     input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string }>,
   ) => Promise<boolean>;
 }>;
+
+export type CreateTrustedSocialManagerHostAsyncInput = Omit<
+  CreateTrustedSocialManagerHostInput,
+  'publication'
+> &
+  Readonly<{
+    publication: Omit<SocialManagerPublicationDependencies, 'flow'> & {
+      readonly flow: Omit<SocialManagerPublicationDependencies['flow'], 'security'>;
+      readonly security: Omit<CreateSocialManagerFlowSecurityInput, 'scope' | 'store'> & {
+        readonly directory: string;
+      };
+    };
+  }>;
 
 type TrustedSocialManagerHost = Readonly<{
   composition: ComposeAuthorizedApiRuntimeOptions;
@@ -40,8 +68,8 @@ type TrustedSocialManagerHost = Readonly<{
 }>;
 
 type SocialManagerHostOperation = Readonly<{
-  intent: 'create' | 'read' | 'update';
-  method: 'GET' | 'POST' | 'PATCH';
+  intent: DataOperationIntent;
+  method: DataOperationMethod;
   handler: ApiHandler;
 }>;
 
@@ -62,6 +90,11 @@ export function createTrustedSocialManagerHost(
       : createSocialManagerConnectionOperations(input.connection, (request) =>
           callers.get(request),
         )),
+    ...(input.publication === undefined
+      ? {}
+      : createSocialManagerPublicationOperations(input.publication, (request) =>
+          callers.get(request),
+        )),
   };
   const composition = createHostComposition(input, scope, operations, callers);
   return {
@@ -69,6 +102,26 @@ export function createTrustedSocialManagerHost(
     registerFastifyAsync: (server, options) =>
       registerAuthorizedFastifyApiAsync(server, composition, options),
   };
+}
+
+/***
+ * Compose the canonical durable Flow security port and publication runtime before HTTP delivery.
+ * The embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.
+ */
+export async function createTrustedSocialManagerHostAsync(
+  input: CreateTrustedSocialManagerHostAsyncInput,
+): Promise<TrustedSocialManagerHost> {
+  const { publication } = input;
+  const security = await createSocialManagerFlowSecurityAsync(publication.security.directory, {
+    ...publication.security,
+    scope: input.scope,
+    store: publication.flow.store,
+  });
+  const runtime = createSocialManagerPublicationRuntime({
+    ...publication,
+    flow: { ...publication.flow, security },
+  });
+  return createTrustedSocialManagerHost({ ...input, publication: { runtime } });
 }
 
 /*** Bind declared API operations to the verified caller and canonical capability catalog. */
