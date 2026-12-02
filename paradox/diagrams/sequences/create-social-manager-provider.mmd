@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant participant_createFacebookPagesProvider as createFacebookPagesProvider
+  participant participant_createInstagramProfessionalProvider as createInstagramProfessionalProvider
+  participant participant_createLinkedinProviderAdapter as createLinkedinProviderAdapter
+  participant participant_createPinterestProvider as createPinterestProvider
+  participant participant_createSocialManagerProvider as createSocialManagerProvider
+  participant_createSocialManagerProvider->>participant_createFacebookPagesProvider: createFacebookPagesProvider()
+  participant_createFacebookPagesProvider-->>participant_createSocialManagerProvider: return
+  participant_createSocialManagerProvider->>participant_createInstagramProfessionalProvider: createInstagramProfessionalProvider()
+  participant_createInstagramProfessionalProvider-->>participant_createSocialManagerProvider: return
+  participant_createSocialManagerProvider->>participant_createLinkedinProviderAdapter: createLinkedinProviderAdapter()
+  participant_createLinkedinProviderAdapter-->>participant_createSocialManagerProvider: return
+  participant_createSocialManagerProvider->>participant_createPinterestProvider: createPinterestProvider()
+  participant_createPinterestProvider->>participant_createSocialManagerProvider: createSocialManagerProvider()
+  participant_createSocialManagerProvider-->>participant_createPinterestProvider: return
+  participant_createPinterestProvider-->>participant_createSocialManagerProvider: return

@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant participant_createKeyedAsyncMutex as createKeyedAsyncMutex
+  participant participant_createSocialManagerDraftStoreAsync as createSocialManagerDraftStoreAsync
+  participant participant_join as join
+  participant participant_lstat as lstat
+  participant participant_mkdir as mkdir
+  participant_createSocialManagerDraftStoreAsync->>participant_join: join()
+  participant_join-->>participant_createSocialManagerDraftStoreAsync: return
+  participant_createSocialManagerDraftStoreAsync->>participant_mkdir: mkdir()
+  participant_mkdir-->>participant_createSocialManagerDraftStoreAsync: return
+  participant_createSocialManagerDraftStoreAsync->>participant_lstat: lstat()
+  participant_lstat-->>participant_createSocialManagerDraftStoreAsync: return
+  participant_createSocialManagerDraftStoreAsync->>participant_createKeyedAsyncMutex: createKeyedAsyncMutex()
+  participant_createKeyedAsyncMutex-->>participant_createSocialManagerDraftStoreAsync: return

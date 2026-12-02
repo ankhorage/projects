@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant participant_createKeyedAsyncMutex as createKeyedAsyncMutex
+  participant participant_createSocialManagerMediaStoreAsync as createSocialManagerMediaStoreAsync
+  participant participant_join as join
+  participant participant_lstat as lstat
+  participant participant_mkdir as mkdir
+  participant participant_requirePrivateDirectoryAsync as requirePrivateDirectoryAsync
+  participant_createSocialManagerMediaStoreAsync->>participant_join: join()
+  participant_join-->>participant_createSocialManagerMediaStoreAsync: return
+  participant_createSocialManagerMediaStoreAsync->>participant_mkdir: mkdir()
+  participant_mkdir-->>participant_createSocialManagerMediaStoreAsync: return
+  participant_createSocialManagerMediaStoreAsync->>participant_requirePrivateDirectoryAsync: requirePrivateDirectoryAsync()
+  participant_requirePrivateDirectoryAsync->>participant_lstat: lstat()
+  participant_lstat-->>participant_requirePrivateDirectoryAsync: return
+  participant_requirePrivateDirectoryAsync-->>participant_createSocialManagerMediaStoreAsync: return
+  participant_createSocialManagerMediaStoreAsync->>participant_createKeyedAsyncMutex: createKeyedAsyncMutex()
+  participant_createKeyedAsyncMutex-->>participant_createSocialManagerMediaStoreAsync: return

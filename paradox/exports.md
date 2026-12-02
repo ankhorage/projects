@@ -1,10 +1,32 @@
 # Public API
 
+## ConnectionFileSystemStore
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:22:1`
+
+## createConnectionFileSystemStoreAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:49:1`
+
+Create private single-writer filesystem persistence for Connection's credential-free ports.
+The directory is assigned to one process and one adapter instance; cross-process writers are
+deliberately unsupported and require a database adapter with external coordination.
+
+### Signatures
+
+- `(directory: string) => Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>`
+  - directory: `string`
+  - returns: `Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>`
+
 ## createExpoProjectMaterializer
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:60:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:62:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -18,7 +40,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:31:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:33:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -68,6 +90,243 @@ Create the Projects-owned resolver for host-approved server API operations.
   - input: `Readonly<{ repository: ProjectRepository; materializer?: ProjectMaterializer; allowDelete?: boolean; }>`
   - returns: `ApiHandlerResolver`
 
+## createSocialManagerCapabilityOperations
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:47:1`
+
+Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts.
+
+### Signatures
+
+- `(input: Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: "create" | "read"; method: "GET" | "POST"; handler: ApiHandler; }>>>`
+  - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
+  - input: `Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>`
+  - returns: `Readonly<Record<string, Readonly<{ intent: "create" | "read"; method: "GET" | "POST"; handler: ApiHandler; }>>>`
+
+## createSocialManagerDraftStoreAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.ts:23:1`
+
+Persist immutable draft revisions for one local development host.
+The configured directory must be private and trusted. Assign it to one writer
+process and one adapter instance; this is not a distributed database adapter.
+
+### Signatures
+
+- `(directory: string) => Promise<SocialManagerDraftStore>`
+  - directory: `string`
+  - returns: `Promise<SocialManagerDraftStore>`
+
+## createSocialManagerFlowSecurityAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.ts:44:1`
+
+Compose Flow's canonical permit boundary with host-owned durable publication approvals and claims.
+Approval lookup derives the exact operation identity from the immutable Flow revision.
+
+### Signatures
+
+- `(directory: string, input: Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>) => Promise<FlowSecurityPort>`
+  - directory: `string`
+  - input: `Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>`
+  - returns: `Promise<FlowSecurityPort>`
+
+## CreateSocialManagerFlowSecurityInput
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.ts:26:1`
+
+## createSocialManagerLocalProviderFixtures
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:37:1`
+
+Compose deterministic local protocol boundaries for explicitly selected development fixtures.
+This factory never receives credentials or network endpoints; production hosts must inject their
+own provider boundaries instead.
+
+### Signatures
+
+- `(input: Readonly<{ operations: SocialOperationStores; now: () => string; }>) => Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialProviderPort>>; analytics: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialAnalyticsAdapter>>; }>`
+  - input: `Readonly<{ operations: SocialOperationStores; now: () => string; }>`
+  - returns: `Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialProviderPort>>; analytics: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialAnalyticsAdapter>>; }>`
+
+## createSocialManagerMediaOperations
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:20:1`
+
+Bind immutable caller-owned media operations to authenticated HTTP delivery.
+
+### Signatures
+
+- `(input: Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: "create" | "delete" | "read"; method: "DELETE" | "GET" | "POST"; handler: ApiHandler; }>>>`
+  - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
+  - input: `Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>`
+  - returns: `Readonly<Record<string, Readonly<{ intent: "create" | "delete" | "read"; method: "DELETE" | "GET" | "POST"; handler: ApiHandler; }>>>`
+
+## createSocialManagerMediaPreflight
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts:10:1`
+
+Build provider-capability media validation from immutable host-owned media metadata.
+
+### Signatures
+
+- `(media: SocialManagerMediaStore, getCapabilityAsync: (command: SocialActionCommand) => Promise<SocialProviderCapability | null>) => SocialMediaPreflightPort`
+  - getCapabilityAsync: `(command: SocialActionCommand) => Promise<SocialProviderCapability | null>`
+  - media: `SocialManagerMediaStore`
+  - returns: `SocialMediaPreflightPort`
+
+## createSocialManagerMediaStoreAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:37:1`
+
+Persist immutable caller-owned Social media for one private local host directory.
+Media identifiers contain both a server-derived scope hash and content hash, so they
+remain stable across restarts without making mutable filenames part of publication state.
+
+### Signatures
+
+- `(directory: string) => Promise<SocialManagerMediaStore>`
+  - directory: `string`
+  - returns: `Promise<SocialManagerMediaStore>`
+
+## createSocialManagerProvider
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts:28:1`
+
+Construct a provider bound to one trusted authorization, never from browser-supplied transport options.
+
+### Signatures
+
+- `(configuration: SocialManagerProviderConfiguration) => { readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }`
+  - configuration: `SocialManagerProviderConfiguration`
+  - returns: `{ readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }`
+
+## createSocialManagerPublicationRuntime
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts`
+Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:37:1`
+
+Compose the released Flow engine with one protected Social operation and immutable draft references.
+
+### Signatures
+
+- `(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; readonly approvalId: string; }>; }`
+  - input: `SocialManagerPublicationDependencies`
+  - returns: `{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; readonly approvalId: string; }>; }`
+
+## createSocialOperationStoresAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:50:1`
+
+Create filesystem-backed Social provider operation stores for one trusted local host.
+The directory is explicitly single-writer: atomic writes and this mutex coordinate one
+adapter instance, while multiple processes require an external lock.
+
+### Signatures
+
+- `(directory: string) => Promise<Readonly<{ facebookPages: FacebookPagesOperationStore; instagramProfessional: InstagramProfessionalOperationStore; linkedin: LinkedinOperationStore; pinterest: PinterestOperationStore; }>>`
+  - directory: `string`
+  - returns: `Promise<Readonly<{ facebookPages: FacebookPagesOperationStore; instagramProfessional: InstagramProfessionalOperationStore; linkedin: LinkedinOperationStore; pinterest: PinterestOperationStore; }>>`
+
+## createTrustedSocialManagerFileSystemPersistenceAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts:27:1`
+
+Compose the private, single-writer local stores required by a trusted Social Manager host.
+Credentials remain behind the injected trusted authorization and provider boundaries.
+
+### Signatures
+
+- `(directory: string) => Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>`
+  - directory: `string`
+  - returns: `Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>`
+
+## createTrustedSocialManagerHost
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:92:1`
+
+Compose the Social Manager draft operations with authenticated, scoped API delivery.
+Unimplemented provider or execution operations are not registered or simulated.
+
+### Signatures
+
+- `(input: Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+  - input: `Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>`
+  - returns: `Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+
+## createTrustedSocialManagerHostAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:131:1`
+
+Compose the canonical durable Flow security port and publication runtime before HTTP delivery.
+The embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.
+
+### Signatures
+
+- `(input: CreateTrustedSocialManagerHostAsyncInput) => Promise<Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>>`
+  - input: `CreateTrustedSocialManagerHostAsyncInput`
+  - returns: `Promise<Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>>`
+
+## CreateTrustedSocialManagerHostAsyncInput
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:60:1`
+
+## CreateTrustedSocialManagerHostInput
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:45:1`
+
+## createTrustedSocialManagerLocalServerAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:45:1`
+
+Compose the explicitly enabled loopback-only Social Manager development server.
+It shares one durable Flow runtime between authenticated HTTP operations and the worker.
+
+### Signatures
+
+- `(input: Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: "127.0.0.1" | "::1"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>) => Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>`
+  - input: `Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: "127.0.0.1" | "::1"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>`
+  - returns: `Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>`
+
+## CreateTrustedSocialManagerLocalServerAsyncInput
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:10:1`
+
 ## createTrustedZefixHost
 
 Kind: `function`
@@ -92,7 +351,7 @@ Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:2
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:42:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:44:1`
 
 The public result of materializing one runnable, self-contained Expo project directory.
 
@@ -109,7 +368,7 @@ The public result of materializing one runnable, self-contained Expo project dir
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:50:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:52:1`
 
 A concrete Projects materializer composed solely from released owner APIs.
 
@@ -118,6 +377,20 @@ A concrete Projects materializer composed solely from released owner APIs.
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | materializeAsync | method | `(input: Readonly<{ project: Project; revision: ProjectManifestRevision; }>) => Promise<ExpoProjectMaterializationResult>` | yes |  |
+
+## findTrustedSocialManagerApiDefinition
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:29:1`
+
+Find the manifest-declared internal API that binds one or more Social Manager capabilities.
+
+### Signatures
+
+- `(manifest: AppManifest) => InternalRestApiDefinition | undefined`
+  - manifest: `AppManifest`
+  - returns: `InternalRestApiDefinition | undefined`
 
 ## MaterializeProjectRevisionInput
 
@@ -202,6 +475,259 @@ Source: `src/types/projects.ts:41:1`
 Kind: `unknown`
 Module: `src/types/projects.ts`
 Source: `src/types/projects.ts:35:1`
+
+## SocialManagerCaller
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:61:1`
+
+Identity obtained from a trusted authenticator, not from operation input.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| actorId | property | `string` | yes |  |
+| environmentId | property | `string` | yes |  |
+| projectId | property | `string` | yes |  |
+| tenantId | property | `string` | yes |  |
+
+## SocialManagerCapabilityHostDependencies
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:29:1`
+
+## SocialManagerDestination
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:9:1`
+
+An untrusted selection, not an authorization grant. Resolve it before provider execution.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| connectionId | property | `string` | yes |  |
+| link | property | `string` | no |  |
+| mediaIds | property | `readonly string[]` | yes |  |
+| targetId | property | `string` | yes |  |
+| text | property | `string` | yes |  |
+
+## SocialManagerDraft
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:27:1`
+
+An immutable draft revision suitable for binding subsequent approval to exact content.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| content | property | `SocialManagerDraftContent` | yes |  |
+| createdAt | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| revision | property | `number` | yes |  |
+| updatedAt | property | `string` | yes |  |
+
+## SocialManagerDraftContent
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:18:1`
+
+Editable content contains opaque destination and media references, never credentials.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| destinations | property | `readonly SocialManagerDestination[]` | yes |  |
+| link | property | `string` | no |  |
+| mediaIds | property | `readonly string[]` | yes |  |
+| text | property | `string` | yes |  |
+| title | property | `string` | yes |  |
+
+## SocialManagerDraftStore
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:40:1`
+
+Durable host-owned draft persistence; scope is supplied by the trusted server, never the body.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| createAsync | property | `(scope: SocialManagerScope, content: SocialManagerDraftContent) => Promise<SocialManagerDraft>` | yes |  |
+| isMediaReferencedAsync | property | `(scope: SocialManagerScope, mediaId: string) => Promise<boolean>` | yes |  |
+| listAsync | property | `(scope: SocialManagerScope) => Promise<readonly SocialManagerDraft[]>` | yes |  |
+| readAsync | property | `(scope: SocialManagerScope, id: string, revision?: number) => Promise<SocialManagerDraft \| undefined>` | yes |  |
+| updateAsync | property | `(scope: SocialManagerScope, id: string, expectedRevision: number, content: SocialManagerDraftContent) => Promise<SocialManagerDraftUpdate>` | yes |  |
+
+## SocialManagerDraftUpdate
+
+Kind: `unknown`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:35:1`
+
+## SocialManagerLocalProviderFixtures
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:17:1`
+
+## SocialManagerMedia
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:66:1`
+
+Immutable metadata for host-owned media selected by a Social Manager draft.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| byteLength | property | `number` | yes |  |
+| contentType | property | `string` | yes |  |
+| createdAt | property | `string` | yes |  |
+| kind | property | `"image" \| "video"` | yes |  |
+| mediaId | property | `string` | yes |  |
+
+## SocialManagerMediaHostDependencies
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:14:1`
+
+## SocialManagerMediaStore
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:81:1`
+
+Durable caller-scoped media persistence with immutable content references.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| listAsync | property | `(caller: SocialManagerCaller) => Promise<readonly SocialManagerMedia[]>` | yes |  |
+| loadAsync | property | `(caller: SocialManagerCaller, mediaId: string) => Promise<Readonly<{ media: SocialManagerMedia; bytes: Uint8Array; }> \| undefined>` | yes |  |
+| readAsync | property | `(caller: SocialManagerCaller, mediaId: string) => Promise<SocialManagerMedia \| undefined>` | yes |  |
+| readForPublicationAsync | property | `(input: Readonly<{ tenantId: string; actorId: string; mediaId: string; }>) => Promise<SocialManagerMedia \| undefined>` | yes |  |
+| removeAsync | property | `(caller: SocialManagerCaller, mediaId: string, isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>) => Promise<"removed" \| "not-found" \| "referenced">` | yes |  |
+| uploadAsync | property | `(caller: SocialManagerCaller, upload: SocialManagerMediaUpload) => Promise<SocialManagerMedia>` | yes |  |
+
+## SocialManagerMediaUpload
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:75:1`
+
+Raw upload content accepted only at the trusted Social Manager host boundary.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| bytes | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| contentType | property | `string` | yes |  |
+
+## SocialManagerProviderConfiguration
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts:9:1`
+
+## SocialManagerPublicationBinding
+
+Kind: `type`
+Module: `src/types/socialManagerPublication.ts`
+Source: `src/types/socialManagerPublication.ts:17:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| connection | property | `ManagedConnection` | yes |  |
+| provider | property | `SocialProviderPort` | yes |  |
+| target | property | `SocialTargetRef` | yes |  |
+
+## SocialManagerPublicationDependencies
+
+Kind: `type`
+Module: `src/types/socialManagerPublication.ts`
+Source: `src/types/socialManagerPublication.ts:23:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| discovery | property | `ConnectionTargetDiscoveryPort` | yes |  |
+| drafts | property | `SocialManagerDraftStore` | yes |  |
+| flow | property | `Omit<FlowRuntimeDependencies, "nodeRegistry" \| "security"> & { readonly security: FlowSecurityPort; }` | yes |  |
+| mediaPreflight | property | `SocialMediaPreflightPort` | yes |  |
+| resolveBindingAsync | property | `(caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding \| undefined>` | yes |  |
+| resolveMediaAsync | property | `(caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>` | yes |  |
+| scope | property | `SocialManagerScope` | yes |  |
+
+## SocialManagerPublicationRequest
+
+Kind: `type`
+Module: `src/types/socialManagerPublication.ts`
+Source: `src/types/socialManagerPublication.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| caller | property | `SocialManagerCaller` | yes |  |
+| destinationIndex | property | `number` | yes |  |
+| draftId | property | `string` | yes |  |
+| revision | property | `number` | yes |  |
+| runAt | property | `string` | no |  |
+
+## SocialManagerScope
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:2:1`
+
+The server-resolved boundary within which collaborators may access drafts.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| environmentId | property | `string` | yes |  |
+| projectId | property | `string` | yes |  |
+| tenantId | property | `string` | yes |  |
+
+## SocialOperationStores
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts`
+Source: `src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:19:1`
+
+## TrustedSocialManagerFileSystemPersistence
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts:16:1`
+
+## TrustedSocialManagerLocalServer
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:23:1`
 
 ## TrustedZefixHost
 

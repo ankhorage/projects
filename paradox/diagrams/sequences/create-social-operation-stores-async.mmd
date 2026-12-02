@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant participant_createOperationPersistence as createOperationPersistence
+  participant participant_createSerialAsyncMutex as createSerialAsyncMutex
+  participant participant_createSocialOperationStores as createSocialOperationStores
+  participant participant_createSocialOperationStoresAsync as createSocialOperationStoresAsync
+  participant participant_join as join
+  participant participant_lstat as lstat
+  participant participant_mkdir as mkdir
+  participant_createSocialOperationStoresAsync->>participant_join: join()
+  participant_join-->>participant_createSocialOperationStoresAsync: return
+  participant_createSocialOperationStoresAsync->>participant_mkdir: mkdir()
+  participant_mkdir-->>participant_createSocialOperationStoresAsync: return
+  participant_createSocialOperationStoresAsync->>participant_lstat: lstat()
+  participant_lstat-->>participant_createSocialOperationStoresAsync: return
+  participant_createSocialOperationStoresAsync->>participant_createOperationPersistence: createOperationPersistence()
+  participant_createOperationPersistence-->>participant_createSocialOperationStoresAsync: return
+  participant_createSocialOperationStoresAsync->>participant_createSerialAsyncMutex: createSerialAsyncMutex()
+  participant_createSerialAsyncMutex-->>participant_createSocialOperationStoresAsync: return
+  participant_createSocialOperationStoresAsync->>participant_createSocialOperationStores: createSocialOperationStores()
+  participant_createSocialOperationStores-->>participant_createSocialOperationStoresAsync: return

@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant participant_createOperation as createOperation
+  participant participant_createSocialManagerMediaOperations as createSocialManagerMediaOperations
+  participant participant_deleteOperation as deleteOperation
+  participant participant_readOperation as readOperation
+  participant participant_safeHandler as safeHandler
+  participant participant_targetReference as targetReference
+  participant_createSocialManagerMediaOperations->>participant_createOperation: createOperation()
+  participant_createOperation->>participant_targetReference: targetReference()
+  participant_targetReference-->>participant_createOperation: return
+  participant_createOperation->>participant_safeHandler: safeHandler()
+  participant_safeHandler-->>participant_createOperation: return
+  participant_createOperation-->>participant_createSocialManagerMediaOperations: return
+  participant_createSocialManagerMediaOperations->>participant_readOperation: readOperation()
+  participant_readOperation->>participant_safeHandler: safeHandler()
+  participant_safeHandler-->>participant_readOperation: return
+  participant_readOperation-->>participant_createSocialManagerMediaOperations: return
+  participant_createSocialManagerMediaOperations->>participant_deleteOperation: deleteOperation()
+  participant_deleteOperation->>participant_safeHandler: safeHandler()
+  participant_safeHandler-->>participant_deleteOperation: return
+  participant_deleteOperation-->>participant_createSocialManagerMediaOperations: return

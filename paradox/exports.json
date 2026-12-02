@@ -1,5 +1,63 @@
 [
   {
+    "name": "ConnectionFileSystemStore",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
+      "line": 22,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createConnectionFileSystemStoreAsync",
+    "title": null,
+    "description": "Create private single-writer filesystem persistence for Connection's credential-free ports.\nThe directory is assigned to one process and one adapter instance; cross-process writers are\ndeliberately unsupported and require a database adapter with external coordination.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
+      "line": 49,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(directory: string) => Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
+        "parameters": [
+          {
+            "name": "directory",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createExpoProjectMaterializer",
     "title": null,
     "description": "Create the public, caller-targeted Expo materializer for stored immutable project revisions.",
@@ -10,7 +68,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 60,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -49,7 +107,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 31,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -182,6 +240,659 @@
     "structuredRows": []
   },
   {
+    "name": "createSocialManagerCapabilityOperations",
+    "title": null,
+    "description": "Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
+      "line": 47,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller",
+      "SocialManagerDestination",
+      "SocialManagerDraftStore",
+      "SocialManagerPublicationBinding"
+    ],
+    "signatures": [
+      {
+        "label": "(input: Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+        "parameters": [
+          {
+            "name": "callerOf",
+            "type": "(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "input",
+            "type": "Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Readonly<Record<string, Readonly<{ intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialManagerDraftStoreAsync",
+    "title": null,
+    "description": "Persist immutable draft revisions for one local development host.\nThe configured directory must be private and trusted. Assign it to one writer\nprocess and one adapter instance; this is not a distributed database adapter.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.ts",
+      "line": 23,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerDraftStore"
+    ],
+    "signatures": [
+      {
+        "label": "(directory: string) => Promise<SocialManagerDraftStore>",
+        "parameters": [
+          {
+            "name": "directory",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<SocialManagerDraftStore>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialManagerFlowSecurityAsync",
+    "title": null,
+    "description": "Compose Flow's canonical permit boundary with host-owned durable publication approvals and claims.\nApproval lookup derives the exact operation identity from the immutable Flow revision.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.ts",
+      "line": 44,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(directory: string, input: Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>) => Promise<FlowSecurityPort>",
+        "parameters": [
+          {
+            "name": "directory",
+            "type": "string",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "input",
+            "type": "Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<FlowSecurityPort>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateSocialManagerFlowSecurityInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.ts",
+      "line": 26,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialManagerLocalProviderFixtures",
+    "title": null,
+    "description": "Compose deterministic local protocol boundaries for explicitly selected development fixtures.\nThis factory never receives credentials or network endpoints; production hosts must inject their\nown provider boundaries instead.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
+      "line": 37,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialOperationStores"
+    ],
+    "signatures": [
+      {
+        "label": "(input: Readonly<{ operations: SocialOperationStores; now: () => string; }>) => Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; }>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "Readonly<{ operations: SocialOperationStores; now: () => string; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; }>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialManagerMediaOperations",
+    "title": null,
+    "description": "Bind immutable caller-owned media operations to authenticated HTTP delivery.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller",
+      "SocialManagerMediaStore"
+    ],
+    "signatures": [
+      {
+        "label": "(input: Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+        "parameters": [
+          {
+            "name": "callerOf",
+            "type": "(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "input",
+            "type": "Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Readonly<Record<string, Readonly<{ intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialManagerMediaPreflight",
+    "title": null,
+    "description": "Build provider-capability media validation from immutable host-owned media metadata.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerMediaStore"
+    ],
+    "signatures": [
+      {
+        "label": "(media: SocialManagerMediaStore, getCapabilityAsync: (command: SocialActionCommand) => Promise<SocialProviderCapability | null>) => SocialMediaPreflightPort",
+        "parameters": [
+          {
+            "name": "getCapabilityAsync",
+            "type": "(command: SocialActionCommand) => Promise<SocialProviderCapability | null>",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "media",
+            "type": "SocialManagerMediaStore",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "SocialMediaPreflightPort",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialManagerMediaStoreAsync",
+    "title": null,
+    "description": "Persist immutable caller-owned Social media for one private local host directory.\nMedia identifiers contain both a server-derived scope hash and content hash, so they\nremain stable across restarts without making mutable filenames part of publication state.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
+      "line": 37,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerMediaStore"
+    ],
+    "signatures": [
+      {
+        "label": "(directory: string) => Promise<SocialManagerMediaStore>",
+        "parameters": [
+          {
+            "name": "directory",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<SocialManagerMediaStore>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialManagerProvider",
+    "title": null,
+    "description": "Construct a provider bound to one trusted authorization, never from browser-supplied transport options.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerProviderConfiguration"
+    ],
+    "signatures": [
+      {
+        "label": "(configuration: SocialManagerProviderConfiguration) => { readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }",
+        "parameters": [
+          {
+            "name": "configuration",
+            "type": "SocialManagerProviderConfiguration",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "{ readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialManagerPublicationRuntime",
+    "title": null,
+    "description": "Compose the released Flow engine with one protected Social operation and immutable draft references.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
+      "line": 37,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerPublicationDependencies",
+      "SocialManagerPublicationRequest"
+    ],
+    "signatures": [
+      {
+        "label": "(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; readonly approvalId: string; }>; }",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "SocialManagerPublicationDependencies",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; readonly approvalId: string; }>; }",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createSocialOperationStoresAsync",
+    "title": null,
+    "description": "Create filesystem-backed Social provider operation stores for one trusted local host.\nThe directory is explicitly single-writer: atomic writes and this mutex coordinate one\nadapter instance, while multiple processes require an external lock.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts",
+      "line": 50,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(directory: string) => Promise<Readonly<{ facebookPages: FacebookPagesOperationStore; instagramProfessional: InstagramProfessionalOperationStore; linkedin: LinkedinOperationStore; pinterest: PinterestOperationStore; }>>",
+        "parameters": [
+          {
+            "name": "directory",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<Readonly<{ facebookPages: FacebookPagesOperationStore; instagramProfessional: InstagramProfessionalOperationStore; linkedin: LinkedinOperationStore; pinterest: PinterestOperationStore; }>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createTrustedSocialManagerFileSystemPersistenceAsync",
+    "title": null,
+    "description": "Compose the private, single-writer local stores required by a trusted Social Manager host.\nCredentials remain behind the injected trusted authorization and provider boundaries.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ConnectionFileSystemStore",
+      "SocialManagerDraftStore",
+      "SocialManagerMediaStore",
+      "SocialOperationStores"
+    ],
+    "signatures": [
+      {
+        "label": "(directory: string) => Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>",
+        "parameters": [
+          {
+            "name": "directory",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createTrustedSocialManagerHost",
+    "title": null,
+    "description": "Compose the Social Manager draft operations with authenticated, scoped API delivery.\nUnimplemented provider or execution operations are not registered or simulated.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+      "line": 92,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller",
+      "SocialManagerCapabilityHostDependencies",
+      "SocialManagerDraftStore",
+      "SocialManagerMediaHostDependencies",
+      "SocialManagerScope"
+    ],
+    "signatures": [
+      {
+        "label": "(input: Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createTrustedSocialManagerHostAsync",
+    "title": null,
+    "description": "Compose the canonical durable Flow security port and publication runtime before HTTP delivery.\nThe embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+      "line": 131,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CreateTrustedSocialManagerHostAsyncInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: CreateTrustedSocialManagerHostAsyncInput) => Promise<Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "CreateTrustedSocialManagerHostAsyncInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateTrustedSocialManagerHostAsyncInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+      "line": 60,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateTrustedSocialManagerHostInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+      "line": 45,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createTrustedSocialManagerLocalServerAsync",
+    "title": null,
+    "description": "Compose the explicitly enabled loopback-only Social Manager development server.\nIt shares one durable Flow runtime between authenticated HTTP operations and the worker.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+      "line": 45,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller",
+      "SocialManagerScope"
+    ],
+    "signatures": [
+      {
+        "label": "(input: Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>) => Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateTrustedSocialManagerLocalServerAsyncInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createTrustedZefixHost",
     "title": null,
     "description": "Compose declared Zefix operations into an authenticated, project-scoped trusted host.",
@@ -250,7 +961,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 42,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -301,7 +1012,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 50,
+      "line": 52,
       "column": 1
     },
     "exportPaths": [
@@ -322,6 +1033,42 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "findTrustedSocialManagerApiDefinition",
+    "title": null,
+    "description": "Find the manifest-declared internal API that binds one or more Social Manager capabilities.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(manifest: AppManifest) => InternalRestApiDefinition | undefined",
+        "parameters": [
+          {
+            "name": "manifest",
+            "type": "AppManifest",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "InternalRestApiDefinition | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -583,6 +1330,864 @@
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
       "line": 35,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerCaller",
+    "title": null,
+    "description": "Identity obtained from a trusted authenticator, not from operation input.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 61,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "actorId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerCapabilityHostDependencies",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerDestination",
+    "title": null,
+    "description": "An untrusted selection, not an authorization grant. Resolve it before provider execution.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "link",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mediaIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "text",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerDraft",
+    "title": null,
+    "description": "An immutable draft revision suitable for binding subsequent approval to exact content.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerDraftContent"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "content",
+        "kind": "property",
+        "type": "SocialManagerDraftContent",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createdAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revision",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "updatedAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerDraftContent",
+    "title": null,
+    "description": "Editable content contains opaque destination and media references, never credentials.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerDestination"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "destinations",
+        "kind": "property",
+        "type": "readonly SocialManagerDestination[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "link",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mediaIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "text",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerDraftStore",
+    "title": null,
+    "description": "Durable host-owned draft persistence; scope is supplied by the trusted server, never the body.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerDraft",
+      "SocialManagerDraftContent",
+      "SocialManagerDraftUpdate",
+      "SocialManagerScope"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "createAsync",
+        "kind": "property",
+        "type": "(scope: SocialManagerScope, content: SocialManagerDraftContent) => Promise<SocialManagerDraft>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "isMediaReferencedAsync",
+        "kind": "property",
+        "type": "(scope: SocialManagerScope, mediaId: string) => Promise<boolean>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "listAsync",
+        "kind": "property",
+        "type": "(scope: SocialManagerScope) => Promise<readonly SocialManagerDraft[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "readAsync",
+        "kind": "property",
+        "type": "(scope: SocialManagerScope, id: string, revision?: number) => Promise<SocialManagerDraft | undefined>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "updateAsync",
+        "kind": "property",
+        "type": "(scope: SocialManagerScope, id: string, expectedRevision: number, content: SocialManagerDraftContent) => Promise<SocialManagerDraftUpdate>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerDraftUpdate",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 35,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerLocalProviderFixtures",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerMedia",
+    "title": null,
+    "description": "Immutable metadata for host-owned media selected by a Social Manager draft.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 66,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "byteLength",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "contentType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "createdAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"image\" | \"video\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerMediaHostDependencies",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerMediaStore",
+    "title": null,
+    "description": "Durable caller-scoped media persistence with immutable content references.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 81,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller",
+      "SocialManagerMedia",
+      "SocialManagerMediaUpload"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "listAsync",
+        "kind": "property",
+        "type": "(caller: SocialManagerCaller) => Promise<readonly SocialManagerMedia[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "loadAsync",
+        "kind": "property",
+        "type": "(caller: SocialManagerCaller, mediaId: string) => Promise<Readonly<{ media: SocialManagerMedia; bytes: Uint8Array; }> | undefined>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "readAsync",
+        "kind": "property",
+        "type": "(caller: SocialManagerCaller, mediaId: string) => Promise<SocialManagerMedia | undefined>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "readForPublicationAsync",
+        "kind": "property",
+        "type": "(input: Readonly<{ tenantId: string; actorId: string; mediaId: string; }>) => Promise<SocialManagerMedia | undefined>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "removeAsync",
+        "kind": "property",
+        "type": "(caller: SocialManagerCaller, mediaId: string, isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>) => Promise<\"removed\" | \"not-found\" | \"referenced\">",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "uploadAsync",
+        "kind": "property",
+        "type": "(caller: SocialManagerCaller, upload: SocialManagerMediaUpload) => Promise<SocialManagerMedia>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerMediaUpload",
+    "title": null,
+    "description": "Raw upload content accepted only at the trusted Social Manager host boundary.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 75,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "bytes",
+        "kind": "property",
+        "type": "Uint8Array<ArrayBufferLike>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "contentType",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerProviderConfiguration",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerPublicationBinding",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManagerPublication.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerPublication.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "connection",
+        "kind": "property",
+        "type": "ManagedConnection",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "SocialProviderPort",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "SocialTargetRef",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerPublicationDependencies",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManagerPublication.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerPublication.ts",
+      "line": 23,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller",
+      "SocialManagerDestination",
+      "SocialManagerDraftStore",
+      "SocialManagerPublicationBinding",
+      "SocialManagerScope"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "discovery",
+        "kind": "property",
+        "type": "ConnectionTargetDiscoveryPort",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "drafts",
+        "kind": "property",
+        "type": "SocialManagerDraftStore",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "flow",
+        "kind": "property",
+        "type": "Omit<FlowRuntimeDependencies, \"nodeRegistry\" | \"security\"> & { readonly security: FlowSecurityPort; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaPreflight",
+        "kind": "property",
+        "type": "SocialMediaPreflightPort",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resolveBindingAsync",
+        "kind": "property",
+        "type": "(caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resolveMediaAsync",
+        "kind": "property",
+        "type": "(caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "scope",
+        "kind": "property",
+        "type": "SocialManagerScope",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerPublicationRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManagerPublication.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerPublication.ts",
+      "line": 41,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "caller",
+        "kind": "property",
+        "type": "SocialManagerCaller",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "destinationIndex",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "draftId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revision",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "runAt",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerScope",
+    "title": null,
+    "description": "The server-resolved boundary within which collaborators may access drafts.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "environmentId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "tenantId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialOperationStores",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "TrustedSocialManagerFileSystemPersistence",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "TrustedSocialManagerLocalServer",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+      "line": 23,
       "column": 1
     },
     "exportPaths": [

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0
+
+### Minor Changes
+
+- 7ea9bfb: Add durable Flow permit security composition for trusted Social Manager publication hosts.
+- 8001230: Add trusted Social Manager media, provider capability, preview, analytics, and explicit local provider fixture compositions.
+- 7c1dd85: Add authenticated Social Manager draft operations and durable private local stores for draft,
+  Connection, and Social provider operation state.
+- 542b668: Generate a manifest-declared, loopback-only trusted Social Manager development server with durable Flow worker lifecycle composition.
+
 ## 0.7.3
 
 ### Patch Changes
