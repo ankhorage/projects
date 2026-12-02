@@ -116,9 +116,7 @@ async function readForPublicationAsync(
   const key = scopeKeyFromMediaId(mediaId);
   if (!key) return undefined;
   const record = findMedia(await readDocumentAsync(root, key), mediaId).at(0);
-  return record && record.tenantId === tenantId && record.actorId === actorId
-    ? toMedia(record)
-    : undefined;
+  return record?.tenantId === tenantId && record.actorId === actorId ? toMedia(record) : undefined;
 }
 
 /*** Delete bytes only after the caller has proved no immutable draft revision retains the reference. */

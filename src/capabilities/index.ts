@@ -1,5 +1,7 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
+import { SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES } from './socialManagerMediaAnalytics.js';
+
 /*** Publish the canonical descriptors for project repository operations. */
 export const CAPABILITIES = [
   {
@@ -123,6 +125,7 @@ export const CAPABILITIES = [
     label: 'Update social draft',
     description: 'Append a new draft revision using an expected revision number.',
   },
+  ...SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES,
   {
     id: 'projects.social.connections.list',
     owner: '@ankhorage/projects',

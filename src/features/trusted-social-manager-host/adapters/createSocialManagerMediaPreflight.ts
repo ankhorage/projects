@@ -14,7 +14,7 @@ export function createSocialManagerMediaPreflight(
   return {
     preflightAsync: async (command, references) => {
       const capability = await getCapabilityAsync(command);
-      if (!capability || !capability.enabled || !capability.publishingAllowed)
+      if (!capability?.enabled || !capability.publishingAllowed)
         return rejected('social-provider-capability-unavailable');
       if (capability.maxMediaItems !== undefined && references.length > capability.maxMediaItems)
         return rejected('social-media-item-limit-exceeded');
@@ -32,8 +32,7 @@ export function createSocialManagerMediaPreflight(
       if (
         persisted.some(
           ({ reference, stored }) =>
-            !stored ||
-            stored.kind !== reference.kind ||
+            stored?.kind !== reference.kind ||
             stored.contentType !== reference.contentType ||
             stored.byteLength !== reference.byteLength,
         )

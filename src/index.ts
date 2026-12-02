@@ -16,17 +16,29 @@ export {
   createConnectionFileSystemStoreAsync,
 } from './features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.js';
 export { createSocialManagerDraftStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.js';
-export { createSocialManagerMediaStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.js';
-export { createSocialManagerMediaPreflight } from './features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.js';
 export {
   createSocialManagerFlowSecurityAsync,
   type CreateSocialManagerFlowSecurityInput,
 } from './features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.js';
+export { createSocialManagerMediaPreflight } from './features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.js';
+export { createSocialManagerMediaStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.js';
 export {
   createSocialOperationStoresAsync,
   type SocialOperationStores,
 } from './features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.js';
 export { createSocialManagerPublicationRuntime } from './features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.js';
+export {
+  createSocialManagerCapabilityOperations,
+  type SocialManagerCapabilityHostDependencies,
+} from './features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.js';
+export {
+  createSocialManagerLocalProviderFixtures,
+  type SocialManagerLocalProviderFixtures,
+} from './features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.js';
+export {
+  createSocialManagerMediaOperations,
+  type SocialManagerMediaHostDependencies,
+} from './features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.js';
 export {
   createSocialManagerProvider,
   type SocialManagerProviderConfiguration,

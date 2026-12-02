@@ -5,7 +5,11 @@ import type {
   TrustedDelegatedAuthorizationAdapter,
   TrustedProviderRevocationPort,
 } from '@ankhorage/connection';
-import type { SocialAnalyticsAdapter, SocialProviderPort } from '@ankhorage/social';
+import type {
+  SocialAnalyticsAdapter,
+  SocialProviderPort,
+  SocialTargetRef,
+} from '@ankhorage/social';
 
 import type { SocialOperationStores } from '../adapters/createSocialOperationStoresAsync.js';
 import { createSocialManagerProvider } from './createSocialManagerProvider.js';
@@ -122,20 +126,25 @@ function createInstagramProvider(operations: SocialOperationStores) {
 }
 
 /*** Resolve only a matching local Instagram professional account without storing a credential. */
-function instagramAccount(target: Readonly<Record<string, string>>) {
-  return target.provider === 'instagram' &&
-    target.accountId === target.destinationId &&
-    (target.accountType === 'business' || target.accountType === 'creator')
-    ? {
-        authorizationMode: 'instagram-login' as const,
-        accountType: target.accountType,
-        instagramAccountId: target.accountId,
-        carouselEnabled: true,
-        carouselVideoEnabled: true,
-        commentsEnabled: true,
-        insightsEnabled: true,
-      }
-    : null;
+function instagramAccount(target: SocialTargetRef) {
+  if (target.provider !== 'instagram' || target.accountId !== target.destinationId) return null;
+  if (target.accountType === 'business')
+    return socialInstagramAccount(target.accountId, 'business');
+  if (target.accountType === 'creator') return socialInstagramAccount(target.accountId, 'creator');
+  return null;
+}
+
+/*** Construct one narrowed local Instagram account from an authenticated target identity. */
+function socialInstagramAccount(accountId: string, accountType: 'business' | 'creator') {
+  return {
+    authorizationMode: 'instagram-login' as const,
+    accountType,
+    instagramAccountId: accountId,
+    carouselEnabled: true,
+    carouselVideoEnabled: true,
+    commentsEnabled: true,
+    insightsEnabled: true,
+  };
 }
 
 /*** Bind the published LinkedIn adapter to deterministic authenticated transport and media source ports. */

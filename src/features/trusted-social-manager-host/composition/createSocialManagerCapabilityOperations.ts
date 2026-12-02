@@ -49,19 +49,19 @@ export function createSocialManagerCapabilityOperations(
   callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined,
 ): Readonly<Record<string, SocialManagerCapabilityOperation>> {
   return {
-    'projects.social.capabilities.read': readOperation((request) =>
+    'projects.social.capabilities.read': operation('read', 'GET', (request) =>
       readCapabilityAsync(input, callerOf(request), request.query),
     ),
-    'projects.social.content.validate': createOperation((request) =>
+    'projects.social.content.validate': operation('create', 'POST', (request) =>
       validateContentAsync(input, callerOf(request), request.body),
     ),
-    'projects.social.preview.prepare': createOperation((request) =>
+    'projects.social.preview.prepare': operation('create', 'POST', (request) =>
       preparePreviewAsync(input, callerOf(request), request.body),
     ),
-    'projects.social.analytics.capabilities': readOperation((request) =>
+    'projects.social.analytics.capabilities': operation('read', 'GET', (request) =>
       readAnalyticsCapabilitiesAsync(input, callerOf(request), request.query),
     ),
-    'projects.social.analytics.retrieve': createOperation((request) =>
+    'projects.social.analytics.retrieve': operation('create', 'POST', (request) =>
       retrieveAnalyticsAsync(input, callerOf(request), request.body),
     ),
   };
@@ -74,13 +74,12 @@ async function readCapabilityAsync(
   value: unknown,
 ) {
   const selection = readSelection(value);
-  if (!caller || !selection) return invalidResponse();
+  if (!caller || !selection) return response('invalid');
   const resolved = await resolveDestinationAsync(input, caller, selection);
-  if (!resolved) return missingResponse();
+  if (!resolved) return response('missing');
   const binding = await input.resolveBindingAsync(caller, resolved.destination);
-  if (!binding) return missingResponse();
-  const capability = await binding.provider.getCapabilityAsync(binding.target);
-  return capability ? { body: capability } : missingResponse();
+  const capability = binding && (await binding.provider.getCapabilityAsync(binding.target));
+  return capability ? { body: capability } : response('missing');
 }
 
 /*** Validate exact draft content against the current provider capability and immutable media references. */
@@ -90,15 +89,15 @@ async function validateContentAsync(
   value: unknown,
 ) {
   const selection = readSelection(value);
-  if (!caller || !selection) return invalidResponse();
+  if (!caller || !selection) return response('invalid');
   const resolved = await resolveDestinationAsync(input, caller, selection);
-  if (!resolved) return missingResponse();
+  if (!resolved) return response('missing');
   const binding = await input.resolveBindingAsync(caller, resolved.destination);
-  if (!binding) return missingResponse();
+  if (!binding) return response('missing');
   const capability = await binding.provider.getCapabilityAsync(binding.target);
-  if (!capability) return missingResponse();
+  if (!capability) return response('missing');
   const media = await input.resolveMediaAsync(caller, resolved.destination.mediaIds);
-  if (media.length !== resolved.destination.mediaIds.length) return missingResponse();
+  if (media.length !== resolved.destination.mediaIds.length) return response('missing');
   return { body: validateDestination(capability, resolved.destination, media) };
 }
 
@@ -109,15 +108,15 @@ async function preparePreviewAsync(
   value: unknown,
 ) {
   const selection = readSelection(value);
-  if (!caller || !selection) return invalidResponse();
+  if (!caller || !selection) return response('invalid');
   const resolved = await resolveDestinationAsync(input, caller, selection);
-  if (!resolved) return missingResponse();
+  if (!resolved) return response('missing');
   const binding = await input.resolveBindingAsync(caller, resolved.destination);
-  if (!binding) return missingResponse();
+  if (!binding) return response('missing');
   const capability = await binding.provider.getCapabilityAsync(binding.target);
-  if (!capability) return missingResponse();
+  if (!capability) return response('missing');
   const media = await input.resolveMediaAsync(caller, resolved.destination.mediaIds);
-  if (media.length !== resolved.destination.mediaIds.length) return missingResponse();
+  if (media.length !== resolved.destination.mediaIds.length) return response('missing');
   const validation = validateDestination(capability, resolved.destination, media);
   return validation.valid
     ? {
@@ -141,7 +140,7 @@ async function readAnalyticsCapabilitiesAsync(
   value: unknown,
 ) {
   const analytics = await resolveAnalyticsAsync(input, caller, value);
-  if (!analytics) return missingResponse();
+  if (!analytics) return response('missing');
   return {
     body: await getSocialAnalyticsCapabilitiesAsync({
       adapter: analytics.binding.analytics,
@@ -164,7 +163,7 @@ async function retrieveAnalyticsAsync(
     !Number.isFinite(maximumAgeMs) ||
     maximumAgeMs < 0
   )
-    return invalidResponse();
+    return response('invalid');
   return {
     body: await retrieveSocialAnalyticsAsync({
       adapter: analytics.binding.analytics,
@@ -222,18 +221,14 @@ function readSelection(value: unknown) {
   if (!isRecord(value)) return undefined;
   const { draftId, revision, destinationIndex } = value;
   return typeof draftId === 'string' && draftId.trim().length > 0 && typeof revision === 'string'
-    ? readStringSelection(draftId, revision, destinationIndex)
+    ? readNumberSelection(
+        draftId,
+        Number(revision),
+        typeof destinationIndex === 'string' ? Number(destinationIndex) : destinationIndex,
+      )
     : typeof draftId === 'string' && draftId.trim().length > 0 && typeof revision === 'number'
       ? readNumberSelection(draftId, revision, destinationIndex)
       : undefined;
-}
-
-/*** Parse query-string revisions before resolving the durable immutable draft record. */
-function readStringSelection(draftId: string, revision: string, destinationIndex: unknown) {
-  const parsedRevision = Number(revision);
-  const parsedDestinationIndex =
-    typeof destinationIndex === 'string' ? Number(destinationIndex) : NaN;
-  return readNumberSelection(draftId, parsedRevision, parsedDestinationIndex);
 }
 
 /*** Reject malformed revision and destination indexes before storage or provider work. */
@@ -326,22 +321,18 @@ function mediaCapabilityErrors(
   });
 }
 
-/*** Declare a canonical read operation. */
-function readOperation(handler: ApiHandler): SocialManagerCapabilityOperation {
-  return { intent: 'read', method: 'GET', handler };
+/*** Declare one canonical capability operation. */
+function operation(
+  intent: SocialManagerCapabilityOperation['intent'],
+  method: SocialManagerCapabilityOperation['method'],
+  handler: ApiHandler,
+): SocialManagerCapabilityOperation {
+  return { intent, method, handler };
 }
 
-/*** Declare a canonical creation operation. */
-function createOperation(handler: ApiHandler): SocialManagerCapabilityOperation {
-  return { intent: 'create', method: 'POST', handler };
-}
-
-/*** Return a stable request validation response. */
-function invalidResponse() {
-  return { status: 400, body: { error: { code: 'invalid_social_capability_request' } } };
-}
-
-/*** Do not reveal whether an unresolvable draft, target, binding, or provider capability exists. */
-function missingResponse() {
-  return { status: 404, body: { error: { code: 'social_destination_not_found' } } };
+/*** Return one redacted invalid or absent Social Manager capability response. */
+function response(kind: 'invalid' | 'missing') {
+  const code =
+    kind === 'invalid' ? 'invalid_social_capability_request' : 'social_destination_not_found';
+  return { status: kind === 'invalid' ? 400 : 404, body: { error: { code } } };
 }

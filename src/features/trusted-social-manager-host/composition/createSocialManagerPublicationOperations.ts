@@ -5,6 +5,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import type { SocialManagerCaller } from '../../../types/socialManager.js';
 import type { SocialManagerPublicationRequest } from '../../../types/socialManagerPublication.js';
 import type { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
+import { readPublicationConfig } from '../domain/publicationConfig.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 type PublicationOperation = Readonly<{
@@ -140,8 +141,8 @@ async function listPublicationsAsync(
   scheduled: boolean,
 ) {
   if (!caller) return { body: [] };
-  const runs = await runtime.runtime.listRunsAsync(scopeOf(caller));
-  const publications = runs.filter(isPublicationRun);
+  const runs = await listCallerPublicationRunsAsync(runtime, caller);
+  const publications = runs;
   return { body: publications.filter((run) => isActive(run) === scheduled).map(projectRun) };
 }
 
@@ -151,9 +152,9 @@ async function listReceiptsAsync(
   caller: SocialManagerCaller | undefined,
 ) {
   if (!caller) return { body: [] };
-  const runs = await runtime.runtime.listRunsAsync(scopeOf(caller));
+  const runs = await listCallerPublicationRunsAsync(runtime, caller);
   return {
-    body: runs.filter(isPublicationRun).flatMap((run) => receiptOf(run) ?? []),
+    body: runs.flatMap((run) => receiptOf(run) ?? []),
   };
 }
 
@@ -190,12 +191,47 @@ async function readCallerPublicationAsync(
   runId: string,
 ) {
   const run = await runtime.runtime.getRunAsync(scopeOf(caller), runId);
-  return run && isPublicationRun(run) ? run : undefined;
+  return run && (await isCallerPublicationRunAsync(runtime, caller, run)) ? run : undefined;
 }
 
-/*** Restrict the host to Flow definitions created by the Social publication runtime. */
-function isPublicationRun(run: FlowRunSnapshot): boolean {
-  return run.flow.id.startsWith('social-');
+/*** List only runs whose immutable config matches the current environment and authorized project. */
+async function listCallerPublicationRunsAsync(
+  runtime: PublicationRuntime,
+  caller: SocialManagerCaller,
+): Promise<readonly FlowRunSnapshot[]> {
+  const runs = await runtime.runtime.listRunsAsync(scopeOf(caller));
+  const matches = await Promise.all(
+    runs.map(async (run) =>
+      (await isCallerPublicationRunAsync(runtime, caller, run)) ? run : undefined,
+    ),
+  );
+  return matches.filter((run): run is FlowRunSnapshot => run !== undefined);
+}
+
+/*** Bind a Flow run to the configured environment; host authorization retains collaborator access. */
+async function isCallerPublicationRunAsync(
+  runtime: PublicationRuntime,
+  caller: SocialManagerCaller,
+  run: FlowRunSnapshot,
+): Promise<boolean> {
+  if (!run.flow.id.startsWith('social-')) return false;
+  const workflow = await runtime.runtime.getWorkflowAsync(
+    scopeOf(caller),
+    run.flow.id,
+    run.flow.version,
+  );
+  const node = workflow?.definition.nodes.find((candidate) => candidate.id === 'publication');
+  if (!node) return false;
+  try {
+    const config = readPublicationConfig(node, caller);
+    return (
+      config.caller.tenantId === caller.tenantId &&
+      config.caller.projectId === caller.projectId &&
+      config.caller.environmentId === caller.environmentId
+    );
+  } catch {
+    return false;
+  }
 }
 
 /*** Identify Flow statuses whose durable work is still eligible for future execution. */

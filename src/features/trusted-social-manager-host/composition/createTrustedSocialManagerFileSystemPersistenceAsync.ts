@@ -1,9 +1,13 @@
-import type { SocialManagerDraftStore } from '../../../types/socialManager.js';
+import type {
+  SocialManagerDraftStore,
+  SocialManagerMediaStore,
+} from '../../../types/socialManager.js';
 import {
   type ConnectionFileSystemStore,
   createConnectionFileSystemStoreAsync,
 } from '../adapters/createConnectionFileSystemStoreAsync.js';
 import { createSocialManagerDraftStoreAsync } from '../adapters/createSocialManagerDraftStoreAsync.js';
+import { createSocialManagerMediaStoreAsync } from '../adapters/createSocialManagerMediaStoreAsync.js';
 import {
   createSocialOperationStoresAsync,
   type SocialOperationStores,
@@ -11,6 +15,7 @@ import {
 
 export type TrustedSocialManagerFileSystemPersistence = Readonly<{
   drafts: SocialManagerDraftStore;
+  media: SocialManagerMediaStore;
   connection: ConnectionFileSystemStore;
   operations: SocialOperationStores;
 }>;
@@ -22,10 +27,11 @@ export type TrustedSocialManagerFileSystemPersistence = Readonly<{
 export async function createTrustedSocialManagerFileSystemPersistenceAsync(
   directory: string,
 ): Promise<TrustedSocialManagerFileSystemPersistence> {
-  const [drafts, connection, operations] = await Promise.all([
+  const [drafts, media, connection, operations] = await Promise.all([
     createSocialManagerDraftStoreAsync(directory),
+    createSocialManagerMediaStoreAsync(directory),
     createConnectionFileSystemStoreAsync(directory),
     createSocialOperationStoresAsync(directory),
   ]);
-  return { drafts, connection, operations };
+  return { drafts, media, connection, operations };
 }

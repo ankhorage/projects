@@ -25,9 +25,17 @@ import {
 import { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
 import { readSocialManagerDraftContent } from '../domain/readSocialManagerDraftContent.js';
 import {
+  createSocialManagerCapabilityOperations,
+  type SocialManagerCapabilityHostDependencies,
+} from './createSocialManagerCapabilityOperations.js';
+import {
   createSocialManagerConnectionOperations,
   type SocialManagerConnectionHostDependencies,
 } from './createSocialManagerConnectionOperations.js';
+import {
+  createSocialManagerMediaOperations,
+  type SocialManagerMediaHostDependencies,
+} from './createSocialManagerMediaOperations.js';
 import {
   createSocialManagerPublicationOperations,
   type SocialManagerPublicationHostDependencies,
@@ -39,6 +47,8 @@ export type CreateTrustedSocialManagerHostInput = Readonly<{
   definition: InternalRestApiDefinition;
   drafts: SocialManagerDraftStore;
   connection?: SocialManagerConnectionHostDependencies;
+  media?: SocialManagerMediaHostDependencies;
+  capabilities?: SocialManagerCapabilityHostDependencies;
   publication?: SocialManagerPublicationHostDependencies;
   authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>;
   authorizeCallerAsync: (
@@ -88,6 +98,14 @@ export function createTrustedSocialManagerHost(
     ...(input.connection === undefined
       ? {}
       : createSocialManagerConnectionOperations(input.connection, (request) =>
+          callers.get(request),
+        )),
+    ...(input.media === undefined
+      ? {}
+      : createSocialManagerMediaOperations(input.media, (request) => callers.get(request))),
+    ...(input.capabilities === undefined
+      ? {}
+      : createSocialManagerCapabilityOperations(input.capabilities, (request) =>
           callers.get(request),
         )),
     ...(input.publication === undefined
