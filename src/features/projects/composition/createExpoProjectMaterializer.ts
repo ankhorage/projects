@@ -11,22 +11,21 @@ import {
 import { basename, dirname, relative, resolve } from 'node:path';
 
 import type { AppCategory, AppManifest } from '@ankhorage/contracts';
-import type {
-  NavigatorGenerationBindings,
-  NavigatorRuntimePlatform,
-} from '@ankhorage/contracts/navigator';
+import type { NavigatorGenerationBindings } from '@ankhorage/contracts/navigator';
 import {
   resolveExpoRuntimeGeneratedAppScaffold,
   resolveExpoRuntimeGeneratedAppSources,
 } from '@ankhorage/expo-runtime/generated-app';
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
-import { createNavigatorPlan, generateNavigator } from '@ankhorage/navigator';
 import { materializeTemplateRevision } from '@ankhorage/templates';
 
 import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 import { composeGeneratedRuntimeMaterialization } from './composeGeneratedRuntimeMaterialization.js';
-import { createRootNavigatorGenerationOptions } from './createRootNavigatorGenerationOptions.js';
+import {
+  createNavigatorMaterializationFiles,
+  type NavigatorMaterializationInput,
+} from './createNavigatorMaterializationFiles.js';
 import { createSocialManagerServerFiles } from './createSocialManagerServerFiles.js';
 import { formatTypeScriptLiteral } from './formatTypeScriptLiteral.js';
 
@@ -36,11 +35,7 @@ export interface CreateExpoProjectMaterializerInput {
   readonly template: Readonly<{ category: AppCategory; slug: string }>;
   /** Manifest environment this build targets; Worker hosting is generated only when it runs on Workers. */
   readonly targetEnvironment?: string;
-  readonly navigator: Readonly<{
-    readonly bindings: NavigatorGenerationBindings;
-    readonly platform: NavigatorRuntimePlatform;
-    readonly expoRouterVersion: string;
-  }>;
+  readonly navigator: NavigatorMaterializationInput;
 }
 
 /*** The public result of materializing one runnable, self-contained Expo project directory. */
@@ -118,13 +113,21 @@ function createGeneratedFiles(
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
   targetEnvironment: string | undefined,
 ): readonly MaterializedFile[] {
-  const generatedRuntime = createGeneratedRuntimeFiles(manifest, targetEnvironment);
+  const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
+  assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
+  const runtime = createRuntimeSources(manifest, runtimePlan);
+  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
+    manifest,
+    runtimePlan,
+    targetEnvironment === undefined ? {} : { environment: targetEnvironment },
+  );
   const socialManagerFiles = createSocialManagerServerFiles(manifest);
   const packageSource = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
-    packageSource: generatedRuntime.packageSource,
-    runtimeBindings: generatedRuntime.navigatorBindings,
-    runtimeDependencies: generatedRuntime.dependencies,
+    packageSource:
+      scaffold.files.find(({ relativePath }) => relativePath === 'package.json')?.source ?? '',
+    runtimeBindings: runtime.navigatorBindings,
+    runtimeDependencies: runtime.dependencies,
     socialManager: socialManagerFiles.length > 0,
   });
   const app = applyWorkerMaterialization(
@@ -134,84 +137,41 @@ function createGeneratedFiles(
     targetEnvironment,
   );
   const files = [
-    ...generatedRuntime.files.map((file): MaterializedFile => ({
+    ...scaffold.files.map((file): MaterializedFile => ({
       relativePath: file.relativePath,
       source: file.relativePath === 'package.json' ? app.packageSource : file.source,
+    })),
+    ...runtime.files.map((file): MaterializedFile => ({
+      relativePath: file.relativePath,
+      source: file.source,
     })),
     {
       relativePath: 'src/ankh.manifest.ts',
       source: `export default ${formatTypeScriptLiteral(manifest)} as const;\n`,
     },
     ...app.files,
-    ...createNavigatorFiles(manifest, navigatorInput, packageSource.navigatorBindings),
+    ...createNavigatorMaterializationFiles(
+      manifest,
+      navigatorInput,
+      packageSource.navigatorBindings,
+    ),
     ...socialManagerFiles,
   ];
   assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
   return files;
 }
 
-/*** Generate Navigator's route files from the composed Runtime and caller bindings. */
-function createNavigatorFiles(
+/*** Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files. */
+function createRuntimeSources(
   manifest: AppManifest,
-  navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
-  bindings: NavigatorGenerationBindings,
-): readonly MaterializedFile[] {
-  const navigatorPlan = ownerApis.createNavigatorPlan(manifest.navigator, {
-    platform: navigatorInput.platform,
-    expoRouterVersion: navigatorInput.expoRouterVersion,
-  });
-  const navigator = ownerApis.generateNavigator(
-    navigatorPlan,
-    bindings,
-    createRootNavigatorGenerationOptions(manifest),
-  );
-  assertNoErrors(navigator.diagnostics, 'Navigator');
-  return navigator.files.map((file) => ({ relativePath: file.path, source: file.contents }));
-}
-
-/*** Opt into the generated Runtime provider shell and preserve each manifest's configured public start route. */
-function createRootNavigatorGenerationOptions(manifest: AppManifest) {
-  return {
-    ...(manifest.navigator.initialRouteName === undefined ? {} : { rootRedirect: true as const }),
-    rootLayoutWrapper: {
-      module: '@/generated/runtimeShell',
-      exportName: 'GeneratedRuntimeShell',
-    },
-  };
-}
-
-/*** Resolve all Runtime-owned files and bindings before Navigator generation merges them. */
-function createGeneratedRuntimeFiles(
-  manifest: AppManifest,
-  targetEnvironment: string | undefined,
-): Readonly<{
-  dependencies: Readonly<Record<string, string>>;
-  files: readonly MaterializedFile[];
-  navigatorBindings: NavigatorGenerationBindings;
-  packageSource: string;
-}> {
-  const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
-  assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
+  runtimePlan: RuntimePlan,
+): RuntimeGeneratedSources {
   const runtime = ownerApis.resolveExpoRuntimeGeneratedAppSources(manifest, runtimePlan, {
     manifestModuleSpecifier: '../ankh.manifest',
     screenModuleSpecifier: '../generated/runtimeManifestScreens',
   });
   assertNoErrors(runtime.diagnostics, 'Expo Runtime');
-  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
-    manifest,
-    runtimePlan,
-    targetEnvironment === undefined ? {} : { environment: targetEnvironment },
-  );
-  return {
-    dependencies: runtime.dependencies,
-    files: [
-      ...scaffold.files,
-      ...runtime.files.map((file) => ({ relativePath: file.relativePath, source: file.source })),
-    ],
-    navigatorBindings: runtime.navigatorBindings,
-    packageSource:
-      scaffold.files.find(({ relativePath }) => relativePath === 'package.json')?.source ?? '',
-  };
+  return runtime;
 }
 
 /*** Return the stable public materialization identity and complete sorted generated-file inventory. */
@@ -242,8 +202,6 @@ const ownerApis = {
       manifest: AppManifest;
     }>,
   ) => Promise<Readonly<{ projectPath: string; createdFiles: readonly string[] }>>,
-  createNavigatorPlan: createNavigatorPlan,
-  generateNavigator: generateNavigator,
   resolveExpoRuntimePlan: resolveExpoRuntimePlan as unknown as (
     manifest: Pick<AppManifest, 'screens'>,
   ) => RuntimePlan,
@@ -267,8 +225,6 @@ type RuntimePlan = Readonly<{
 function assertReleasedOwnerApis(): void {
   if (
     typeof ownerApis.materializeTemplateRevision !== 'function' ||
-    typeof ownerApis.createNavigatorPlan !== 'function' ||
-    typeof ownerApis.generateNavigator !== 'function' ||
     typeof ownerApis.resolveExpoRuntimePlan !== 'function' ||
     typeof ownerApis.resolveExpoRuntimeGeneratedAppSources !== 'function' ||
     typeof ownerApis.resolveExpoRuntimeGeneratedAppScaffold !== 'function'

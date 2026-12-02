@@ -1,4 +1,11 @@
-import type { AppManifest } from '@ankhorage/contracts';
+import { APP_ENVIRONMENT_IDS, type AppEnvironmentId, type AppManifest } from '@ankhorage/contracts';
+
+import {
+  WORKER_BUILT_ENTRY,
+  WORKER_ENTRY_SOURCE_PATH,
+  WORKER_WEB_DIRECTORY,
+} from '../constants/worker.js';
+import { createWorkerMaterializationFile } from './createWorkerMaterializationFile.js';
 
 /*** One generated file emitted by the Worker generator. */
 interface WorkerMaterializationFile {
@@ -13,18 +20,9 @@ interface WorkerMaterialization {
   readonly scripts: Readonly<Record<string, string>>;
 }
 
-/** Built Worker module uploaded by the Workers adapter; server code never lives in the asset directory. */
-const WORKER_ENTRY_SOURCE_PATH = 'src/worker/index.ts';
-const WORKER_BUILT_ENTRY = 'dist/worker/index.js';
-/** Public static assets uploaded beside the Worker. */
-const WORKER_WEB_DIRECTORY = 'dist/web';
-
-/** Maximum requests per budget key admitted by the generated Worker. */
-const WORKER_REQUEST_LIMIT = 10;
-
 const WORKER_DEPENDENCIES = {
   '@ankhorage/auth': '^0.3.0',
-  '@ankhorage/auth-neon': '^0.1.0',
+  '@ankhorage/auth-neon': '^0.2.0',
   '@ankhorage/db-postgres': '^0.2.0',
   '@ankhorage/projects': '^0.8.0',
 } as const;
@@ -57,37 +55,48 @@ function composeWorkerMaterialization(
   targetEnvironment: string | undefined,
 ): WorkerMaterialization | undefined {
   if (targetEnvironment === undefined) return undefined;
-  const target = manifest.infra.environments[targetEnvironment];
-  if (target === undefined) {
-    throw new Error(`Target environment "${targetEnvironment}" is not declared in the manifest.`);
-  }
+  const target = resolveTargetEnvironment(manifest, targetEnvironment);
   if (target.deployment.runtime.provider !== 'workers') return undefined;
   const scripts = createWorkerScripts(target.auth?.provider);
   // The trusted Zefix handler is composed only when the manifest declares the corresponding API.
   const operations = resolveZefixOperations(manifest);
   return operations.length === 0
     ? {
-        files: [
-          { relativePath: WORKER_ENTRY_SOURCE_PATH, source: createStaticWorkerEntrySource() },
-        ],
+        files: [createWorkerMaterializationFile()],
         dependencies: {},
         scripts,
       }
     : {
         files: [
-          {
-            relativePath: WORKER_ENTRY_SOURCE_PATH,
-            source: createWorkerEntrySource({
-              appId: manifest.metadata.slug,
-              projectId,
-              environment: targetEnvironment,
-              operations,
-            }),
-          },
+          createWorkerMaterializationFile({
+            appId: manifest.metadata.slug,
+            projectId,
+            environment: targetEnvironment,
+            operations,
+          }),
         ],
         dependencies: WORKER_DEPENDENCIES,
         scripts,
       };
+}
+
+/** Resolve the declared target through the shared application-environment contract. */
+function resolveTargetEnvironment(manifest: AppManifest, targetEnvironment: string) {
+  if (!isAppEnvironmentId(targetEnvironment)) {
+    throw new Error(`Target environment "${targetEnvironment}" is not declared in the manifest.`);
+  }
+  const target = Object.entries(manifest.infra.environments).find(
+    ([environment]) => environment === targetEnvironment,
+  )?.[1];
+  if (target === undefined) {
+    throw new Error(`Target environment "${targetEnvironment}" is not declared in the manifest.`);
+  }
+  return target;
+}
+
+/** Recognize only application environments declared by the portable contracts package. */
+function isAppEnvironmentId(value: string): value is AppEnvironmentId {
+  return APP_ENVIRONMENT_IDS.some((environment) => environment === value);
 }
 
 /*** Map the selected Neon Auth public output into Expo's public build environment only for Neon Auth builds. */
@@ -128,50 +137,3 @@ function resolveZefixOperations(manifest: AppManifest): readonly string[] {
 }
 
 /*** Render the thin Worker module: bindings are resolved server-side by the shared host. */
-function createWorkerEntrySource(
-  input: Readonly<{
-    appId: string;
-    projectId: string;
-    environment: string;
-    operations: readonly string[];
-  }>,
-): string {
-  const operations = Object.fromEntries(
-    input.operations.map((operation) => [operation, operation]),
-  );
-  return `import { createNeonServerCallerAuthenticationPort } from '@ankhorage/auth-neon';
-import { createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';
-import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';
-
-// Server-only: bundled to ${WORKER_BUILT_ENTRY}, never into the public ${WORKER_WEB_DIRECTORY} assets.
-// DATABASE_URL, ZEFIX_CREDENTIALS and ANKH_AUTH_ALLOWED_SUBJECTS are Worker secret bindings;
-// NEON_AUTH_BASE_URL and NEON_AUTH_JWKS_URL are bound from the provisioned Neon Auth outputs.
-export default createTrustedZefixWorkerEntry({
-  appId: ${JSON.stringify(input.appId)},
-  projectId: ${JSON.stringify(input.projectId)},
-  environment: ${JSON.stringify(input.environment)},
-  operations: ${JSON.stringify(operations)},
-  createCallerAuthentication: (env) =>
-    createNeonServerCallerAuthenticationPort({
-      authUrl: env.NEON_AUTH_BASE_URL ?? '',
-      ...(env.NEON_AUTH_JWKS_URL === undefined ? {} : { jwksUrl: env.NEON_AUTH_JWKS_URL }),
-    }),
-  createRequestBudget: (env) =>
-    createNeonPostgresRequestBudget({
-      connectionString: env.DATABASE_URL ?? '',
-      limit: ${WORKER_REQUEST_LIMIT},
-    }),
-});
-`;
-}
-
-/*** Render the Worker module for an application without server APIs: every Worker-routed request is unknown. */
-function createStaticWorkerEntrySource(): string {
-  return `// Server-only: bundled to ${WORKER_BUILT_ENTRY}, never into the public ${WORKER_WEB_DIRECTORY} assets.
-// This application declares no server API, so the Worker serves none.
-export default {
-  fetch: (): Response =>
-    Response.json({ error: { code: 'not_found' } }, { status: 404, headers: { 'cache-control': 'no-store' } }),
-};
-`;
-}
