@@ -25,6 +25,8 @@ import { materializeTemplateRevision } from '@ankhorage/templates';
 
 import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
 import { composeGeneratedRuntimeMaterialization } from './composeGeneratedRuntimeMaterialization.js';
+import { createRootNavigatorGenerationOptions } from './createRootNavigatorGenerationOptions.js';
+import { createSocialManagerServerFiles } from './createSocialManagerServerFiles.js';
 import { formatTypeScriptLiteral } from './formatTypeScriptLiteral.js';
 
 /*** Inputs fixed by the host before materializing one immutable Projects revision. */
@@ -106,20 +108,14 @@ function createGeneratedFiles(
   manifest: AppManifest,
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
 ): readonly MaterializedFile[] {
-  const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
-  assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
-  const runtime = ownerApis.resolveExpoRuntimeGeneratedAppSources(manifest, runtimePlan, {
-    manifestModuleSpecifier: '../ankh.manifest',
-    screenModuleSpecifier: '../generated/runtimeManifestScreens',
-  });
-  assertNoErrors(runtime.diagnostics, 'Expo Runtime');
-  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(manifest, runtimePlan);
+  const generatedRuntime = createGeneratedRuntimeFiles(manifest);
+  const socialManagerFiles = createSocialManagerServerFiles(manifest);
   const packageSource = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
-    packageSource:
-      scaffold.files.find(({ relativePath }) => relativePath === 'package.json')?.source ?? '',
-    runtimeBindings: runtime.navigatorBindings,
-    runtimeDependencies: runtime.dependencies,
+    packageSource: generatedRuntime.packageSource,
+    runtimeBindings: generatedRuntime.navigatorBindings,
+    runtimeDependencies: generatedRuntime.dependencies,
+    socialManager: socialManagerFiles.length > 0,
   });
   const navigatorPlan = ownerApis.createNavigatorPlan(manifest.navigator, {
     platform: navigatorInput.platform,
@@ -132,13 +128,9 @@ function createGeneratedFiles(
   );
   assertNoErrors(navigator.diagnostics, 'Navigator');
   const files = [
-    ...scaffold.files.map((file): MaterializedFile => ({
+    ...generatedRuntime.files.map((file): MaterializedFile => ({
       relativePath: file.relativePath,
       source: file.relativePath === 'package.json' ? packageSource.packageSource : file.source,
-    })),
-    ...runtime.files.map((file): MaterializedFile => ({
-      relativePath: file.relativePath,
-      source: file.source,
     })),
     {
       relativePath: 'src/ankh.manifest.ts',
@@ -148,19 +140,36 @@ function createGeneratedFiles(
       relativePath: file.path,
       source: file.contents,
     })),
+    ...socialManagerFiles,
   ];
   assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
   return files;
 }
 
-/*** Opt into the generated Runtime provider shell and preserve each manifest's configured public start route. */
-function createRootNavigatorGenerationOptions(manifest: AppManifest) {
+/*** Resolve all Runtime-owned files and bindings before Navigator generation merges them. */
+function createGeneratedRuntimeFiles(manifest: AppManifest): Readonly<{
+  dependencies: Readonly<Record<string, string>>;
+  files: readonly MaterializedFile[];
+  navigatorBindings: NavigatorGenerationBindings;
+  packageSource: string;
+}> {
+  const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
+  assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
+  const runtime = ownerApis.resolveExpoRuntimeGeneratedAppSources(manifest, runtimePlan, {
+    manifestModuleSpecifier: '../ankh.manifest',
+    screenModuleSpecifier: '../generated/runtimeManifestScreens',
+  });
+  assertNoErrors(runtime.diagnostics, 'Expo Runtime');
+  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(manifest, runtimePlan);
   return {
-    ...(manifest.navigator.initialRouteName === undefined ? {} : { rootRedirect: true as const }),
-    rootLayoutWrapper: {
-      module: '@/generated/runtimeShell',
-      exportName: 'GeneratedRuntimeShell',
-    },
+    dependencies: runtime.dependencies,
+    files: [
+      ...scaffold.files,
+      ...runtime.files.map((file) => ({ relativePath: file.relativePath, source: file.source })),
+    ],
+    navigatorBindings: runtime.navigatorBindings,
+    packageSource:
+      scaffold.files.find(({ relativePath }) => relativePath === 'package.json')?.source ?? '',
   };
 }
 

@@ -1,0 +1,77 @@
+import type { Capability } from '@ankhorage/contracts/capability';
+
+/*** Publish static media, validation, preview, and analytics descriptors for the Social Manager host. */
+export const SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES = [
+  {
+    id: 'projects.social.media.upload',
+    owner: '@ankhorage/projects',
+    access: ['write'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Upload social media',
+    description: 'Persist immutable caller-owned social media content.',
+  },
+  {
+    id: 'projects.social.media.list',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'List social media',
+    description: 'List immutable social media metadata in the authenticated caller scope.',
+  },
+  {
+    id: 'projects.social.media.read',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Read social media',
+    description: 'Read one immutable social media metadata record.',
+  },
+  {
+    id: 'projects.social.media.remove',
+    owner: '@ankhorage/projects',
+    access: ['write'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Remove social media',
+    description: 'Remove unreferenced immutable social media content.',
+  },
+  {
+    id: 'projects.social.capabilities.read',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Read social capability',
+    description: 'Read the authenticated destination provider capability.',
+  },
+  {
+    id: 'projects.social.content.validate',
+    owner: '@ankhorage/projects',
+    access: ['write'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Validate social content',
+    description: 'Validate an immutable social draft destination against provider constraints.',
+  },
+  {
+    id: 'projects.social.preview.prepare',
+    owner: '@ankhorage/projects',
+    access: ['write'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Prepare social preview',
+    description: 'Prepare a validated redaction-safe social publication preview.',
+  },
+  {
+    id: 'projects.social.analytics.capabilities',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Read social analytics capabilities',
+    description: 'Read provider-native availability for social analytics metrics.',
+  },
+  {
+    id: 'projects.social.analytics.retrieve',
+    owner: '@ankhorage/projects',
+    access: ['write'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Retrieve social analytics',
+    description: 'Retrieve provider-native social analytics observations.',
+  },
+] as const satisfies readonly Capability[];

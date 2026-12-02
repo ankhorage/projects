@@ -219,6 +219,36 @@ describe('createExpoProjectMaterializer', () => {
       }),
     ).rejects.toThrow("Navigator binding conflicts with generated Runtime screen 'home'.");
   });
+
+  test('generates the loopback Social Manager server only for a declared Social Manager API', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest: createSocialManagerManifest() },
+    });
+
+    expect(result.files).toContain('src/server/socialManager.ts');
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as { dependencies: Record<string, string>; scripts: Record<string, string> };
+    expect(packageJson.dependencies['@ankhorage/projects']).toBe('^0.8.0');
+    expect(packageJson.scripts['social-manager:server']).toBe('bun src/server/socialManager.ts');
+    expect(await readFile(join(targetDirectory, 'src/server/socialManager.ts'), 'utf8')).toContain(
+      "hostname: '127.0.0.1'",
+    );
+  });
 });
 
 /*** Create the smallest persisted Project that owns the immutable revision used in this composition test. */
@@ -289,6 +319,44 @@ function createRuntimeScreenManifest(): AppManifest {
     },
     screens: {
       home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
+    },
+  };
+}
+
+/*** Declare a Social Manager capability through its manifest API contract rather than template identity. */
+function createSocialManagerManifest(): AppManifest {
+  return {
+    ...createManifest(),
+    infra: {
+      ...createManifest().infra,
+      apis: {
+        socialManager: {
+          id: 'social-manager',
+          origin: 'internal',
+          protocol: 'rest',
+          basePath: '/internal/social',
+          endpoints: {
+            drafts: {
+              id: 'drafts',
+              kind: 'http',
+              operations: {
+                'projects.social.drafts.list': {
+                  id: 'projects.social.drafts.list',
+                  protocol: 'http',
+                  intent: 'read',
+                  method: 'GET',
+                },
+              },
+            },
+          },
+          handlers: {
+            drafts: {
+              operationId: 'projects.social.drafts.list',
+              capability: 'projects.social.drafts.list',
+            },
+          },
+        },
+      },
     },
   };
 }
