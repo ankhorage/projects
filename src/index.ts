@@ -17,6 +17,10 @@ export {
 } from './features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.js';
 export { createSocialManagerDraftStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.js';
 export {
+  createSocialManagerFlowSecurityAsync,
+  type CreateSocialManagerFlowSecurityInput,
+} from './features/trusted-social-manager-host/adapters/createSocialManagerFlowSecurityAsync.js';
+export {
   createSocialOperationStoresAsync,
   type SocialOperationStores,
 } from './features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.js';

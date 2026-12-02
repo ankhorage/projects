@@ -12,10 +12,7 @@ import type {
   StartConnectInput,
 } from '@ankhorage/connection';
 
-import type {
-  ConnectionFileSystemDocument,
-  ConnectionFileSystemStore,
-} from './createConnectionFileSystemStoreAsync.js';
+import type { ConnectionFileSystemDocument } from './createConnectionFileSystemStoreAsync.js';
 
 export type ConnectionFileSystemMutationAsync = <Value>(
   operation: (
@@ -30,9 +27,12 @@ type CreateRepositoriesInput = Readonly<{
 }>;
 
 /*** Construct Connection ports over one validated, atomically rewritten state document. */
-export function createConnectionFileSystemRepositories(
-  input: CreateRepositoriesInput,
-): ConnectionFileSystemStore {
+export function createConnectionFileSystemRepositories(input: CreateRepositoriesInput): Readonly<{
+  delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort;
+  connectionRepository: ConnectionRepositoryPort;
+  targetDiscovery: ConnectionTargetDiscoveryPort;
+  revocationRepository: RevocationRepositoryPort;
+}> {
   return {
     delegatedAuthorizationRepository: createDelegatedAuthorizationRepository(input),
     connectionRepository: createConnectionRepository(input),

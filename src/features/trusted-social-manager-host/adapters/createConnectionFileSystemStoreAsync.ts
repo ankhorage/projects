@@ -24,6 +24,14 @@ export type ConnectionFileSystemStore = Readonly<{
   connectionRepository: ConnectionRepositoryPort;
   targetDiscovery: ConnectionTargetDiscoveryPort;
   revocationRepository: RevocationRepositoryPort;
+  listConnectionsAsync: (
+    scope: Readonly<{
+      tenantId: string;
+      projectId: string;
+      environmentId: string;
+      actorId: string;
+    }>,
+  ) => Promise<readonly ManagedConnection[]>;
 }>;
 
 export type ConnectionFileSystemDocument = Readonly<{
@@ -49,7 +57,22 @@ export async function createConnectionFileSystemStoreAsync(
   }
   const documentPath = join(root, 'state.json');
   const mutateAsync = createMutationAsync(documentPath);
-  return createConnectionFileSystemRepositories({ documentPath, mutateAsync, readDocumentAsync });
+  const repositories = createConnectionFileSystemRepositories({
+    documentPath,
+    mutateAsync,
+    readDocumentAsync,
+  });
+  return {
+    ...repositories,
+    listConnectionsAsync: async (scope) =>
+      (await readDocumentAsync(documentPath)).connections.filter(
+        (connection) =>
+          connection.tenantId === scope.tenantId &&
+          connection.projectId === scope.projectId &&
+          connection.environmentId === scope.environmentId &&
+          connection.actorId === scope.actorId,
+      ),
+  };
 }
 
 /*** Serialize durable mutations within the explicitly supported adapter instance. */
