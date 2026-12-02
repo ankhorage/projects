@@ -254,8 +254,8 @@ describe('createExpoProjectMaterializer', () => {
     expect(result.files).toContain('src/worker/index.ts');
     const entry = await readFile(join(targetDirectory, 'src/worker/index.ts'), 'utf8');
     expect(entry).toContain("createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker'");
-    expect(entry).toContain('environment: "production"');
-    expect(entry).toContain('"company.search":"company.search"');
+    expect(entry).toContain("environment: 'production'");
+    expect(entry).toContain("    'company.search': 'company.search',");
     expect(entry).not.toContain('ZEFIX_CREDENTIALS: ');
     const packageJson = JSON.parse(
       await readFile(join(targetDirectory, 'package.json'), 'utf8'),

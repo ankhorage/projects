@@ -1,3 +1,5 @@
+import { quoteJavaScriptString } from '@ankhorage/utility/string';
+
 import { WORKER_ENTRY_SOURCE_PATH, WORKER_WEB_DIRECTORY } from '../constants/worker.js';
 
 /** Maximum requests per budget key admitted by the generated Worker. */
@@ -27,9 +29,6 @@ export function createWorkerMaterializationFile(
 
 /*** Render the Worker module that delegates trusted API operations to the published host boundary. */
 function createWorkerEntrySource(input: WorkerEntryInput): string {
-  const operations = Object.fromEntries(
-    input.operations.map((operation) => [operation, operation]),
-  );
   return `import { createNeonServerCallerAuthenticationPort } from '@ankhorage/auth-neon';
 import { createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';
 import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';
@@ -38,10 +37,12 @@ import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';
 // DATABASE_URL, ZEFIX_CREDENTIALS and ANKH_AUTH_ALLOWED_SUBJECTS are Worker secret bindings;
 // NEON_AUTH_BASE_URL and NEON_AUTH_JWKS_URL are bound from the provisioned Neon Auth outputs.
 export default createTrustedZefixWorkerEntry({
-  appId: ${JSON.stringify(input.appId)},
-  projectId: ${JSON.stringify(input.projectId)},
-  environment: ${JSON.stringify(input.environment)},
-  operations: ${JSON.stringify(operations)},
+  appId: ${quoteJavaScriptString(input.appId)},
+  projectId: ${quoteJavaScriptString(input.projectId)},
+  environment: ${quoteJavaScriptString(input.environment)},
+  operations: {
+${renderWorkerOperations(input.operations)}
+  },
   createCallerAuthentication: (env) =>
     createNeonServerCallerAuthenticationPort({
       authUrl: env.NEON_AUTH_BASE_URL ?? '',
@@ -54,6 +55,16 @@ export default createTrustedZefixWorkerEntry({
     }),
 });
 `;
+}
+
+/*** Render the declared Worker operation map in the generated application's canonical source format. */
+function renderWorkerOperations(operations: readonly string[]): string {
+  return operations
+    .map(
+      (operation) =>
+        `    ${quoteJavaScriptString(operation)}: ${quoteJavaScriptString(operation)},`,
+    )
+    .join('\n');
 }
 
 /*** Render the Worker module for an application without server APIs: every Worker-routed request is unknown. */
