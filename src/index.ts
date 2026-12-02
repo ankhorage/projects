@@ -11,12 +11,24 @@ export type {
   ProjectMaterializer,
   ProjectRepository,
 } from './features/projects/ports/ProjectRepository.js';
+export {
+  type ConnectionFileSystemStore,
+  createConnectionFileSystemStoreAsync,
+} from './features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.js';
 export { createSocialManagerDraftStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.js';
+export {
+  createSocialOperationStoresAsync,
+  type SocialOperationStores,
+} from './features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.js';
 export { createSocialManagerPublicationRuntime } from './features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.js';
 export {
   createSocialManagerProvider,
   type SocialManagerProviderConfiguration,
 } from './features/trusted-social-manager-host/composition/createSocialManagerProvider.js';
+export {
+  createTrustedSocialManagerFileSystemPersistenceAsync,
+  type TrustedSocialManagerFileSystemPersistence,
+} from './features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.js';
 export { createTrustedSocialManagerHost } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.js';
 export {
   createTrustedZefixHost,
