@@ -54,9 +54,50 @@ export interface SocialManagerDraftStore {
     expectedRevision: number,
     content: SocialManagerDraftContent,
   ) => Promise<SocialManagerDraftUpdate>;
+  readonly isMediaReferencedAsync: (scope: SocialManagerScope, mediaId: string) => Promise<boolean>;
 }
 
 /*** Identity obtained from a trusted authenticator, not from operation input. */
 export interface SocialManagerCaller extends SocialManagerScope {
   readonly actorId: string;
+}
+
+/*** Immutable metadata for host-owned media selected by a Social Manager draft. */
+export interface SocialManagerMedia {
+  readonly mediaId: string;
+  readonly kind: 'image' | 'video';
+  readonly contentType: string;
+  readonly byteLength: number;
+  readonly createdAt: string;
+}
+
+/*** Raw upload content accepted only at the trusted Social Manager host boundary. */
+export interface SocialManagerMediaUpload {
+  readonly contentType: string;
+  readonly bytes: Uint8Array;
+}
+
+/*** Durable caller-scoped media persistence with immutable content references. */
+export interface SocialManagerMediaStore {
+  readonly uploadAsync: (
+    caller: SocialManagerCaller,
+    upload: SocialManagerMediaUpload,
+  ) => Promise<SocialManagerMedia>;
+  readonly listAsync: (caller: SocialManagerCaller) => Promise<readonly SocialManagerMedia[]>;
+  readonly readAsync: (
+    caller: SocialManagerCaller,
+    mediaId: string,
+  ) => Promise<SocialManagerMedia | undefined>;
+  readonly loadAsync: (
+    caller: SocialManagerCaller,
+    mediaId: string,
+  ) => Promise<Readonly<{ media: SocialManagerMedia; bytes: Uint8Array }> | undefined>;
+  readonly readForPublicationAsync: (
+    input: Readonly<{ tenantId: string; actorId: string; mediaId: string }>,
+  ) => Promise<SocialManagerMedia | undefined>;
+  readonly removeAsync: (
+    caller: SocialManagerCaller,
+    mediaId: string,
+    isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>,
+  ) => Promise<'removed' | 'not-found' | 'referenced'>;
 }

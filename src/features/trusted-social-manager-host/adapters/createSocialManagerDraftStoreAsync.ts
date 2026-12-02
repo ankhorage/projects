@@ -51,6 +51,10 @@ export async function createSocialManagerDraftStoreAsync(
       const key = scopeKey(scope);
       return mutations.run(key, () => updateDraftAsync(root, key, id, expectedRevision, content));
     },
+    isMediaReferencedAsync: async (scope, mediaId) =>
+      readRevisionsAsync(root, scopeKey(scope)).then((records) =>
+        records.some((record) => hasMediaReference(record.content, mediaId)),
+      ),
   };
 }
 
@@ -169,6 +173,14 @@ function hasSequentialRevisions(records: readonly SocialManagerDraft[]): boolean
     previous.set(record.id, record);
     return true;
   });
+}
+
+/*** Preserve media referenced by any immutable draft revision, including already approved revisions. */
+function hasMediaReference(content: SocialManagerDraftContent, mediaId: string): boolean {
+  return (
+    content.mediaIds.includes(mediaId) ||
+    content.destinations.some((destination) => destination.mediaIds.includes(mediaId))
+  );
 }
 
 /*** Atomically persist all revisions under the server-owned scope. */

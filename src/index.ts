@@ -16,6 +16,8 @@ export {
   createConnectionFileSystemStoreAsync,
 } from './features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.js';
 export { createSocialManagerDraftStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.js';
+export { createSocialManagerMediaStoreAsync } from './features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.js';
+export { createSocialManagerMediaPreflight } from './features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.js';
 export {
   createSocialManagerFlowSecurityAsync,
   type CreateSocialManagerFlowSecurityInput,
@@ -62,6 +64,9 @@ export type {
   SocialManagerDraftContent,
   SocialManagerDraftStore,
   SocialManagerDraftUpdate,
+  SocialManagerMedia,
+  SocialManagerMediaStore,
+  SocialManagerMediaUpload,
   SocialManagerScope,
 } from './types/socialManager.js';
 export type {
