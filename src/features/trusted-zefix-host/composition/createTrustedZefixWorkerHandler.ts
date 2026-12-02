@@ -19,10 +19,10 @@ import {
 /*** Basic credentials resolved by the trusted host, for example from a Worker secret binding. */
 export type TrustedZefixWorkerCredentials = Readonly<{ username: string; password: string }>;
 
-/*** Outbound transport that receives the reservation's abort signal for its single request. */
+/*** Outbound transport that receives the reservation's abort signal and must not follow redirects. */
 export type TrustedZefixWorkerFetch = (
   url: string,
-  init: EndpointTestFetchInit & Readonly<{ signal?: AbortSignal }>,
+  init: EndpointTestFetchInit & Readonly<{ signal?: AbortSignal; redirect: 'error' }>,
 ) => ReturnType<EndpointTestFetch>;
 
 export type CreateTrustedZefixWorkerHandlerInput = Readonly<{
@@ -136,7 +136,7 @@ async function executeBrokerOperationAsync(
             },
       ),
     // Every admitted execution is abortable and issues at most the one Zefix request.
-    fetch: (url, init) => fetchImpl(url, { ...init, ...(signal === undefined ? {} : { signal }) }),
+    fetch: createSingleRequestFetch(fetchImpl, signal),
   });
   const result = await executeZefixOperationAsync(
     executor,
@@ -144,6 +144,23 @@ async function executeBrokerOperationAsync(
     execution.input,
   );
   return { status: 'status' in result ? result.status : 200, publicBody: result.body };
+}
+
+/*** Allow exactly one upstream request per reservation: no second call, redirect or retry. */
+function createSingleRequestFetch(
+  fetchImpl: TrustedZefixWorkerFetch,
+  signal: AbortSignal | undefined,
+): EndpointTestFetch {
+  const state = { used: false };
+  return (url, init) => {
+    if (state.used) return Promise.reject(new Error('Only one upstream request is permitted.'));
+    state.used = true;
+    return fetchImpl(url, {
+      ...init,
+      redirect: 'error',
+      ...(signal === undefined ? {} : { signal }),
+    });
+  };
 }
 
 /*** Use the platform fetch and expose only the response surface the runtime executor reads. */

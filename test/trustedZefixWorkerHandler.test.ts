@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { createTrustedZefixWorkerHandler } from '../src/index.js';
 
 interface Counters {
+  redirect?: string | undefined;
   fetch: number;
   reserve: number;
   release: number;
@@ -42,6 +43,7 @@ function createHandler(
     fetch: (_url, init) => {
       counters.fetch += 1;
       counters.signal = init.signal;
+      counters.redirect = init.redirect;
       expect(init.headers.authorization).toBe(`Basic ${btoa('user:password')}`);
       return Promise.resolve({
         status: 200,
@@ -66,6 +68,43 @@ describe('createTrustedZefixWorkerHandler', () => {
     expect(await response.json()).toEqual([{ uid: 'CHE-123.456.789', name: 'Acme' }]);
     expect(counters).toMatchObject({ fetch: 1, reserve: 1, release: 1 });
     expect(counters.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  test('forbids redirects so one reservation issues exactly one upstream request', async () => {
+    const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
+    await createHandler(counters)(search());
+    expect(counters.redirect).toBe('error');
+
+    const platform: { init?: RequestInit; calls: number } = { calls: 0 };
+    const original = globalThis.fetch;
+    globalThis.fetch = ((_url: unknown, init?: RequestInit) => {
+      platform.calls += 1;
+      if (init !== undefined) platform.init = init;
+      return Promise.resolve(new Response('[]', { status: 200 }));
+    }) as typeof fetch;
+    try {
+      const handler = createTrustedZefixWorkerHandler({
+        appId: 'acquisition',
+        projectId: 'acquisition',
+        environment: 'production',
+        operations: { 'zefix.search': 'company.search' },
+        authenticateCallerAsync: () => Promise.resolve({ subject: 'user-a' }),
+        authorizeCallerAsync: () => Promise.resolve(true),
+        requestBudget: {
+          reserveAsync: () =>
+            Promise.resolve({
+              signal: new AbortController().signal,
+              releaseAsync: () => Promise.resolve(),
+            }),
+        },
+        resolveCredentialsAsync: () => Promise.resolve({ username: 'user', password: 'password' }),
+      });
+      expect((await handler(search())).status).toBe(200);
+    } finally {
+      globalThis.fetch = original;
+    }
+    expect(platform.calls).toBe(1);
+    expect(platform.init?.redirect).toBe('error');
   });
 
   test('rejects an unauthenticated caller before the budget or transport', async () => {

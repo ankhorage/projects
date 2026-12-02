@@ -65,6 +65,14 @@ export {
   type TrustedZefixHost,
 } from './features/trusted-zefix-host/composition/createTrustedZefixHost.js';
 export {
+  createTrustedZefixWorkerEntry,
+  type CreateTrustedZefixWorkerEntryInput,
+  type TrustedZefixWorkerCallerAuthentication,
+  type TrustedZefixWorkerEntry,
+  type TrustedZefixWorkerEnvironment,
+  type TrustedZefixWorkerRequestBudget,
+} from './features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.js';
+export {
   createTrustedZefixWorkerHandler,
   type CreateTrustedZefixWorkerHandlerInput,
   type TrustedZefixWorkerCredentials,

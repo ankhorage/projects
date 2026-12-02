@@ -24,6 +24,7 @@ import { createNavigatorPlan, generateNavigator } from '@ankhorage/navigator';
 import { materializeTemplateRevision } from '@ankhorage/templates';
 
 import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
+import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 import { composeGeneratedRuntimeMaterialization } from './composeGeneratedRuntimeMaterialization.js';
 import { createRootNavigatorGenerationOptions } from './createRootNavigatorGenerationOptions.js';
 import { createSocialManagerServerFiles } from './createSocialManagerServerFiles.js';
@@ -76,7 +77,7 @@ async function materializeExpoProjectAsync(
 ): Promise<ExpoProjectMaterializationResult> {
   assertReleasedOwnerApis();
   const targetDirectory = await assertEmptyTargetDirectoryAsync(input.targetDirectory);
-  const generatedFiles = createGeneratedFiles(revision.manifest, input.navigator);
+  const generatedFiles = createGeneratedFiles(revision.manifest, project.id, input.navigator);
   const stagingDirectory = await mkdtemp(`${dirname(targetDirectory)}/.ankhorage-projects-`);
   try {
     const template = await ownerApis.materializeTemplateRevision({
@@ -106,6 +107,7 @@ async function materializeExpoProjectAsync(
 /*** Produce every Runtime- and Navigator-owned file before Template or target filesystem writes. */
 function createGeneratedFiles(
   manifest: AppManifest,
+  projectId: string,
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
 ): readonly MaterializedFile[] {
   const generatedRuntime = createGeneratedRuntimeFiles(manifest);
@@ -117,33 +119,52 @@ function createGeneratedFiles(
     runtimeDependencies: generatedRuntime.dependencies,
     socialManager: socialManagerFiles.length > 0,
   });
+  const app = applyWorkerMaterialization(manifest, projectId, packageSource.packageSource);
+  const files = [
+    ...generatedRuntime.files.map((file): MaterializedFile => ({
+      relativePath: file.relativePath,
+      source: file.relativePath === 'package.json' ? app.packageSource : file.source,
+    })),
+    {
+      relativePath: 'src/ankh.manifest.ts',
+      source: `export default ${formatTypeScriptLiteral(manifest)} as const;\n`,
+    },
+    ...app.files,
+    ...createNavigatorFiles(manifest, navigatorInput, packageSource.navigatorBindings),
+    ...socialManagerFiles,
+  ];
+  assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
+  return files;
+}
+
+/*** Generate Navigator's route files from the composed Runtime and caller bindings. */
+function createNavigatorFiles(
+  manifest: AppManifest,
+  navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
+  bindings: NavigatorGenerationBindings,
+): readonly MaterializedFile[] {
   const navigatorPlan = ownerApis.createNavigatorPlan(manifest.navigator, {
     platform: navigatorInput.platform,
     expoRouterVersion: navigatorInput.expoRouterVersion,
   });
   const navigator = ownerApis.generateNavigator(
     navigatorPlan,
-    packageSource.navigatorBindings,
+    bindings,
     createRootNavigatorGenerationOptions(manifest),
   );
   assertNoErrors(navigator.diagnostics, 'Navigator');
-  const files = [
-    ...generatedRuntime.files.map((file): MaterializedFile => ({
-      relativePath: file.relativePath,
-      source: file.relativePath === 'package.json' ? packageSource.packageSource : file.source,
-    })),
-    {
-      relativePath: 'src/ankh.manifest.ts',
-      source: `export default ${formatTypeScriptLiteral(manifest)} as const;\n`,
+  return navigator.files.map((file) => ({ relativePath: file.path, source: file.contents }));
+}
+
+/*** Opt into the generated Runtime provider shell and preserve each manifest's configured public start route. */
+function createRootNavigatorGenerationOptions(manifest: AppManifest) {
+  return {
+    ...(manifest.navigator.initialRouteName === undefined ? {} : { rootRedirect: true as const }),
+    rootLayoutWrapper: {
+      module: '@/generated/runtimeShell',
+      exportName: 'GeneratedRuntimeShell',
     },
-    ...navigator.files.map((file): MaterializedFile => ({
-      relativePath: file.path,
-      source: file.contents,
-    })),
-    ...socialManagerFiles,
-  ];
-  assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
-  return files;
+  };
 }
 
 /*** Resolve all Runtime-owned files and bindings before Navigator generation merges them. */
