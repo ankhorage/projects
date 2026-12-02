@@ -83,6 +83,11 @@ describe('createTrustedZefixWorkerEntry', () => {
     expect(
       (await allowed.fetch(search(), { ...ENV, ANKH_AUTH_ALLOWED_SUBJECTS: ' ' })).status,
     ).toBe(403);
+    for (const invalid of ['user-a', 'user-a, user-a', 'user-a, user-b, user-c']) {
+      expect(
+        (await allowed.fetch(search(), { ...ENV, ANKH_AUTH_ALLOWED_SUBJECTS: invalid })).status,
+      ).toBe(403);
+    }
     expect(probe.reserved).toBe(0);
   });
 

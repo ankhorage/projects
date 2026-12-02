@@ -37,46 +37,54 @@ const WORKER_SCRIPTS = {
 
 const ZEFIX_OPERATIONS = ['company.search', 'company.get-by-uid'] as const;
 
-/*** Add the Worker entry and build scripts to a generated package when the manifest deploys to Workers. */
+/*** Add the Worker entry and build scripts to a generated package when the target environment runs on Workers. */
 export function applyWorkerMaterialization(
   manifest: AppManifest,
   projectId: string,
   packageSource: string,
+  targetEnvironment: string | undefined,
 ): Readonly<{ packageSource: string; files: readonly WorkerMaterializationFile[] }> {
-  const worker = composeWorkerMaterialization(manifest, projectId);
+  const worker = composeWorkerMaterialization(manifest, projectId, targetEnvironment);
   return worker === undefined
     ? { packageSource, files: [] }
     : { packageSource: composeWorkerPackageSource(packageSource, worker), files: worker.files };
 }
 
-/*** Generate the Worker entry and build scripts for a manifest that deploys to Cloudflare Workers. */
+/*** Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers. */
 function composeWorkerMaterialization(
   manifest: AppManifest,
   projectId: string,
+  targetEnvironment: string | undefined,
 ): WorkerMaterialization | undefined {
-  const environment = resolveWorkersEnvironment(manifest);
-  if (environment === undefined) return undefined;
-  const operations = resolveZefixOperations(manifest);
-  if (operations.length === 0) {
-    throw new Error(
-      'Workers deployment requires the Zefix API: the generated Worker host serves only trusted Zefix operations.',
-    );
+  if (targetEnvironment === undefined) return undefined;
+  const target = manifest.infra.environments[targetEnvironment];
+  if (target === undefined) {
+    throw new Error(`Target environment "${targetEnvironment}" is not declared in the manifest.`);
   }
-  return {
-    files: [
-      {
-        relativePath: WORKER_ENTRY_SOURCE_PATH,
-        source: createWorkerEntrySource({
-          appId: manifest.metadata.slug,
-          projectId,
-          environment,
-          operations,
-        }),
-      },
-    ],
-    dependencies: WORKER_DEPENDENCIES,
-    scripts: WORKER_SCRIPTS,
-  };
+  if (target.deployment.runtime.provider !== 'workers') return undefined;
+  // The trusted Zefix handler is composed only when the manifest declares the corresponding API.
+  const operations = resolveZefixOperations(manifest);
+  return operations.length === 0
+    ? {
+        files: [{ relativePath: WORKER_ENTRY_SOURCE_PATH, source: createStaticWorkerEntrySource() }],
+        dependencies: {},
+        scripts: WORKER_SCRIPTS,
+      }
+    : {
+        files: [
+          {
+            relativePath: WORKER_ENTRY_SOURCE_PATH,
+            source: createWorkerEntrySource({
+              appId: manifest.metadata.slug,
+              projectId,
+              environment: targetEnvironment,
+              operations,
+            }),
+          },
+        ],
+        dependencies: WORKER_DEPENDENCIES,
+        scripts: WORKER_SCRIPTS,
+      };
 }
 
 /*** Add the Worker dependencies and build scripts to the generated application's package.json. */
@@ -94,13 +102,6 @@ function composeWorkerPackageSource(packageSource: string, worker: WorkerMateria
     null,
     2,
   )}\n`;
-}
-
-/*** Find the environment whose runtime is Cloudflare Workers. */
-function resolveWorkersEnvironment(manifest: AppManifest): string | undefined {
-  return Object.entries(manifest.infra.environments).find(
-    ([, environment]) => environment.deployment.runtime.provider === 'workers',
-  )?.[0];
 }
 
 /*** Collect the declared Zefix operations the trusted host can execute. */
@@ -148,5 +149,16 @@ export default createTrustedZefixWorkerEntry({
       limit: ${WORKER_REQUEST_LIMIT},
     }),
 });
+`;
+}
+
+/*** Render the Worker module for an application without server APIs: every Worker-routed request is unknown. */
+function createStaticWorkerEntrySource(): string {
+  return `// Server-only: bundled to ${WORKER_BUILT_ENTRY}, never into the public ${WORKER_WEB_DIRECTORY} assets.
+// This application declares no server API, so the Worker serves none.
+export default {
+  fetch: (): Response =>
+    Response.json({ error: { code: 'not_found' } }, { status: 404, headers: { 'cache-control': 'no-store' } }),
+};
 `;
 }

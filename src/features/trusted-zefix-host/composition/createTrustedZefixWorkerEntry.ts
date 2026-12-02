@@ -6,6 +6,9 @@ import {
 } from './createTrustedZefixWorkerHandler.js';
 import type { TrustedZefixOperation } from './zefixOperations.js';
 
+/** Acquisition authorizes exactly two configured subjects; any other configuration denies access. */
+const REQUIRED_SUBJECT_COUNT = 2;
+
 /*** Worker bindings; every value is resolved server-side and never reaches the client bundle. */
 export type TrustedZefixWorkerEnvironment = Readonly<Record<string, string | undefined>>;
 
@@ -115,14 +118,16 @@ function withCredential(credential: string | undefined): Readonly<{ credential?:
   return credential === undefined ? {} : { credential };
 }
 
-/*** Parse the server-side subject allow-list; an absent or empty value allows nobody. */
+/*** Parse the server-side subject allow-list: exactly two distinct subject IDs, otherwise nobody is allowed. */
 function parseAllowedSubjects(value: string | undefined): ReadonlySet<string> {
-  return new Set(
-    (value ?? '')
-      .split(/[\s,]+/u)
-      .map((subject) => subject.trim())
-      .filter((subject) => subject.length > 0),
-  );
+  const subjects = (value ?? '')
+    .split(/[\s,]+/u)
+    .map((subject) => subject.trim())
+    .filter((subject) => subject.length > 0);
+  const distinct = new Set(subjects);
+  return subjects.length === REQUIRED_SUBJECT_COUNT && distinct.size === REQUIRED_SUBJECT_COUNT
+    ? distinct
+    : new Set();
 }
 
 /*** Parse the server-side Zefix Basic credentials; malformed values count as unavailable. */

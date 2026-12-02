@@ -34,6 +34,8 @@ import { formatTypeScriptLiteral } from './formatTypeScriptLiteral.js';
 export interface CreateExpoProjectMaterializerInput {
   readonly targetDirectory: string;
   readonly template: Readonly<{ category: AppCategory; slug: string }>;
+  /** Manifest environment this build targets; Worker hosting is generated only when it runs on Workers. */
+  readonly targetEnvironment?: string;
   readonly navigator: Readonly<{
     readonly bindings: NavigatorGenerationBindings;
     readonly platform: NavigatorRuntimePlatform;
@@ -77,7 +79,12 @@ async function materializeExpoProjectAsync(
 ): Promise<ExpoProjectMaterializationResult> {
   assertReleasedOwnerApis();
   const targetDirectory = await assertEmptyTargetDirectoryAsync(input.targetDirectory);
-  const generatedFiles = createGeneratedFiles(revision.manifest, project.id, input.navigator);
+  const generatedFiles = createGeneratedFiles(
+    revision.manifest,
+    project.id,
+    input.navigator,
+    input.targetEnvironment,
+  );
   const stagingDirectory = await mkdtemp(`${dirname(targetDirectory)}/.ankhorage-projects-`);
   try {
     const template = await ownerApis.materializeTemplateRevision({
@@ -109,6 +116,7 @@ function createGeneratedFiles(
   manifest: AppManifest,
   projectId: string,
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
+  targetEnvironment: string | undefined,
 ): readonly MaterializedFile[] {
   const generatedRuntime = createGeneratedRuntimeFiles(manifest);
   const socialManagerFiles = createSocialManagerServerFiles(manifest);
@@ -119,7 +127,12 @@ function createGeneratedFiles(
     runtimeDependencies: generatedRuntime.dependencies,
     socialManager: socialManagerFiles.length > 0,
   });
-  const app = applyWorkerMaterialization(manifest, projectId, packageSource.packageSource);
+  const app = applyWorkerMaterialization(
+    manifest,
+    projectId,
+    packageSource.packageSource,
+    targetEnvironment,
+  );
   const files = [
     ...generatedRuntime.files.map((file): MaterializedFile => ({
       relativePath: file.relativePath,
