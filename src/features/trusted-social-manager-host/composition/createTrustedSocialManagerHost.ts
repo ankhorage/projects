@@ -9,6 +9,7 @@ import type {
   DataOperationMethod,
   InternalRestApiDefinition,
 } from '@ankhorage/contracts/data';
+import { startFlowWorkerAsync } from '@ankhorage/flow/server';
 import { isRecord } from '@ankhorage/utility/object';
 
 import { CAPABILITIES } from '../../../capabilities/index.js';
@@ -69,12 +70,13 @@ export type CreateTrustedSocialManagerHostAsyncInput = Omit<
     };
   }>;
 
-type TrustedSocialManagerHost = Readonly<{
+export type TrustedSocialManagerHost = Readonly<{
   composition: ComposeAuthorizedApiRuntimeOptions;
   registerFastifyAsync: (
     server: FastifyInstance,
     options?: RegisterFastifyApiOptions,
   ) => Promise<unknown>;
+  startWorkerAsync?: () => Readonly<{ stop: () => Promise<void> }>;
 }>;
 
 type SocialManagerHostOperation = Readonly<{
@@ -139,7 +141,12 @@ export async function createTrustedSocialManagerHostAsync(
     ...publication,
     flow: { ...publication.flow, security },
   });
-  return createTrustedSocialManagerHost({ ...input, publication: { runtime } });
+  return {
+    ...createTrustedSocialManagerHost({ ...input, publication: { runtime } }),
+    // The worker is deliberately created from this exact runtime; a second scheduler would
+    // break durable publication and approval ownership across the HTTP and worker boundaries.
+    startWorkerAsync: () => startFlowWorkerAsync({ runtime: runtime.runtime }),
+  };
 }
 
 /*** Bind declared API operations to the verified caller and canonical capability catalog. */

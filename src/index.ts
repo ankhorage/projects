@@ -54,6 +54,12 @@ export {
   type CreateTrustedSocialManagerHostInput,
 } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.js';
 export {
+  createTrustedSocialManagerLocalServerAsync,
+  type CreateTrustedSocialManagerLocalServerAsyncInput,
+  findTrustedSocialManagerApiDefinition,
+  type TrustedSocialManagerLocalServer,
+} from './features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.js';
+export {
   createTrustedZefixHost,
   type CreateTrustedZefixHostInput,
   type TrustedZefixHost,
