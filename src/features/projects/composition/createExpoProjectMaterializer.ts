@@ -118,7 +118,7 @@ function createGeneratedFiles(
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
   targetEnvironment: string | undefined,
 ): readonly MaterializedFile[] {
-  const generatedRuntime = createGeneratedRuntimeFiles(manifest);
+  const generatedRuntime = createGeneratedRuntimeFiles(manifest, targetEnvironment);
   const socialManagerFiles = createSocialManagerServerFiles(manifest);
   const packageSource = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
@@ -181,7 +181,10 @@ function createRootNavigatorGenerationOptions(manifest: AppManifest) {
 }
 
 /*** Resolve all Runtime-owned files and bindings before Navigator generation merges them. */
-function createGeneratedRuntimeFiles(manifest: AppManifest): Readonly<{
+function createGeneratedRuntimeFiles(
+  manifest: AppManifest,
+  targetEnvironment: string | undefined,
+): Readonly<{
   dependencies: Readonly<Record<string, string>>;
   files: readonly MaterializedFile[];
   navigatorBindings: NavigatorGenerationBindings;
@@ -194,7 +197,11 @@ function createGeneratedRuntimeFiles(manifest: AppManifest): Readonly<{
     screenModuleSpecifier: '../generated/runtimeManifestScreens',
   });
   assertNoErrors(runtime.diagnostics, 'Expo Runtime');
-  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(manifest, runtimePlan);
+  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
+    manifest,
+    runtimePlan,
+    targetEnvironment === undefined ? {} : { environment: targetEnvironment },
+  );
   return {
     dependencies: runtime.dependencies,
     files: [
@@ -248,6 +255,7 @@ const ownerApis = {
   resolveExpoRuntimeGeneratedAppScaffold: resolveExpoRuntimeGeneratedAppScaffold as unknown as (
     manifest: Pick<AppManifest, 'metadata'>,
     plan: RuntimePlan,
+    options: Readonly<{ environment?: string }>,
   ) => Readonly<{ files: readonly Readonly<{ relativePath: string; source: string }>[] }>,
 };
 
