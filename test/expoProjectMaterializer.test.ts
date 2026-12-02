@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'bun:test';
 import type { AppManifest } from '@ankhorage/contracts';
+import { createZefixPublicRestApi } from '@ankhorage/data-sources';
 import { resolveExpoRuntimeGeneratedAppSources } from '@ankhorage/expo-runtime/generated-app';
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
 import { createExpoProjectMaterializer } from '../src/index.js';
@@ -195,6 +196,183 @@ describe('createExpoProjectMaterializer', () => {
     );
   });
 
+  test('generates the Worker entry and build scripts outside the public web assets for a Workers environment', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const base = createManifest();
+    const manifest: AppManifest = {
+      ...base,
+      infra: {
+        ...base.infra,
+        environments: {
+          ...base.infra.environments,
+          production: {
+            deployment: {
+              runtime: {
+                provider: 'workers',
+                credentials: { source: 'control-plane', name: 'cloudflare' },
+                compatibilityDate: '2026-11-01',
+                assets: { directory: 'dist/web' },
+                apiRoutes: ['/api/*'],
+              },
+            },
+            auth: {
+              provider: 'neon',
+              scope: 'global',
+              flow: {
+                signInRoute: 'sign-in',
+                signOutRoute: 'sign-out',
+                forgotPasswordRoute: 'forgot-password',
+                postSignInRoute: '/',
+                unauthorizedRoute: 'sign-in',
+              },
+              signIn: { identifiers: ['email'] },
+              profile: { fields: ['email', 'firstName', 'lastName'] },
+            },
+          },
+        },
+        apis: { zefix: JSON.parse(JSON.stringify(createZefixPublicRestApi())) as never },
+      },
+    };
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      targetEnvironment: 'production',
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest },
+    });
+
+    expect(result.files).toContain('src/worker/index.ts');
+    const entry = await readFile(join(targetDirectory, 'src/worker/index.ts'), 'utf8');
+    expect(entry).toContain("createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker'");
+    expect(entry).toContain('environment: "production"');
+    expect(entry).toContain('"company.search":"company.search"');
+    expect(entry).not.toContain('ZEFIX_CREDENTIALS: ');
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as {
+      dependencies: Record<string, string>;
+      scripts: Record<string, string>;
+    };
+    expect(packageJson.scripts['build:web']).toBe(
+      'EXPO_PUBLIC_NEON_AUTH_URL="$NEON_AUTH_BASE_URL" expo export --platform web --output-dir dist/web',
+    );
+    expect(packageJson.scripts['build:worker']).toContain('--outfile dist/worker/index.js');
+    expect(packageJson.scripts['build:worker']).toContain('src/worker/index.ts');
+    expect(Object.keys(packageJson.dependencies)).toEqual(
+      expect.arrayContaining([
+        '@ankhorage/auth-neon',
+        '@ankhorage/db-postgres',
+        '@ankhorage/projects',
+      ]),
+    );
+    expect(result.files.some((file) => file.startsWith('dist/'))).toBe(false);
+  });
+
+  test('generates a static-only Worker without Zefix when the target environment runs on Workers', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const base = createManifest();
+    const manifest: AppManifest = {
+      ...base,
+      infra: {
+        ...base.infra,
+        environments: {
+          local: base.infra.environments.local,
+          production: {
+            deployment: {
+              runtime: {
+                provider: 'workers',
+                credentials: { source: 'control-plane', name: 'cloudflare' },
+                compatibilityDate: '2026-11-01',
+                assets: { directory: 'dist/web' },
+                apiRoutes: ['/api/*'],
+              },
+            },
+          },
+        },
+      },
+    };
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      targetEnvironment: 'production',
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest },
+    });
+
+    const entry = await readFile(join(targetDirectory, 'src/worker/index.ts'), 'utf8');
+    expect(entry).not.toContain('zefix');
+    expect(entry).not.toContain('@ankhorage/');
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as { dependencies: Record<string, string> };
+    expect(Object.keys(packageJson.dependencies)).not.toContain('@ankhorage/auth-neon');
+    expect(result.files).toContain('src/worker/index.ts');
+  });
+
+  test('generates no Worker when the target environment does not run on Workers', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const base = createManifest();
+    const manifest: AppManifest = {
+      ...base,
+      infra: {
+        ...base.infra,
+        environments: {
+          ...base.infra.environments,
+          production: {
+            deployment: {
+              runtime: {
+                provider: 'workers',
+                credentials: { source: 'control-plane', name: 'cloudflare' },
+                compatibilityDate: '2026-11-01',
+                assets: { directory: 'dist/web' },
+                apiRoutes: ['/api/*'],
+              },
+            },
+          },
+        },
+      },
+    };
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      targetEnvironment: 'local',
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest },
+    });
+
+    expect(result.files).not.toContain('src/worker/index.ts');
+  });
+
   test('rejects a caller binding that replaces a Runtime-owned manifest screen', async () => {
     const parentDirectory = await createDirectoryAsync();
     const targetDirectory = join(parentDirectory, 'generated');
@@ -243,7 +421,7 @@ describe('createExpoProjectMaterializer', () => {
     const packageJson = JSON.parse(
       await readFile(join(targetDirectory, 'package.json'), 'utf8'),
     ) as { dependencies: Record<string, string>; scripts: Record<string, string> };
-    expect(packageJson.dependencies['@ankhorage/projects']).toBe('^0.8.0');
+    expect(packageJson.dependencies['@ankhorage/projects']).toBe('^0.9.0');
     expect(packageJson.scripts['social-manager:server']).toBe('bun src/server/socialManager.ts');
     expect(await readFile(join(targetDirectory, 'src/server/socialManager.ts'), 'utf8')).toContain(
       "hostname: '127.0.0.1'",
