@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1
+
+### Patch Changes
+
+- fdf768d: Serialize optional manifest fields with standard JSON object semantics during Expo project materialization.
+
 ## 0.9.0
 
 ### Minor Changes
