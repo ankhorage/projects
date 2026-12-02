@@ -5,5 +5,6 @@ export function createManifestSource(manifest: AppManifest): string {
   const serializedManifest = JSON.stringify(manifest)
     .replaceAll('\u2028', '\\u2028')
     .replaceAll('\u2029', '\\u2029');
-  return `import type { AppManifest } from '@ankhorage/contracts';\n\nexport default JSON.parse(${JSON.stringify(serializedManifest)}) as AppManifest;\n`;
+  const sourceLiteral = `'${serializedManifest.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
+  return `import type { AppManifest } from '@ankhorage/contracts';\n\nexport default JSON.parse(\n  ${sourceLiteral}\n) as AppManifest;\n`;
 }

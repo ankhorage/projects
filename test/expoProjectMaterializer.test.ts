@@ -78,7 +78,7 @@ describe('createExpoProjectMaterializer', () => {
       'GeneratedRuntimeShell',
     );
     expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toMatch(
-      /^import type \{ AppManifest \} from '@ankhorage\/contracts';\n\nexport default JSON\.parse\(/u,
+      /^import type \{ AppManifest \} from '@ankhorage\/contracts';\n\nexport default JSON\.parse\(\n  '/u,
     );
   });
 
@@ -130,7 +130,7 @@ describe('createExpoProjectMaterializer', () => {
     });
 
     expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toContain(
-      "Reader\\\\u0000's\\\\u2028name",
+      "Reader\\\\u0000\\'s\\\\u2028name",
     );
   });
 
