@@ -137,10 +137,7 @@ function createGeneratedFiles(
     targetEnvironment,
   );
   const files = [
-    ...scaffold.files.map((file): MaterializedFile => ({
-      relativePath: file.relativePath,
-      source: file.relativePath === 'package.json' ? app.packageSource : file.source,
-    })),
+    ...createScaffoldMaterializationFiles(scaffold.files, app.packageSource),
     ...runtime.files.map((file): MaterializedFile => ({
       relativePath: file.relativePath,
       source: file.source,
@@ -159,6 +156,17 @@ function createGeneratedFiles(
   ];
   assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
   return files;
+}
+
+/*** Replace only the scaffold package manifest with the fully composed generated application manifest. */
+function createScaffoldMaterializationFiles(
+  files: readonly Readonly<{ relativePath: string; source: string }>[],
+  packageSource: string,
+): readonly MaterializedFile[] {
+  return files.map((file) => ({
+    relativePath: file.relativePath,
+    source: file.relativePath === 'package.json' ? packageSource : file.source,
+  }));
 }
 
 /*** Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files. */

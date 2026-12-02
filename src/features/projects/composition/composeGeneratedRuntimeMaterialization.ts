@@ -35,7 +35,7 @@ export function composeGeneratedRuntimeMaterialization(
         dependencies: {
           ...packageJson.dependencies,
           ...input.runtimeDependencies,
-          ...(input.socialManager ? { '@ankhorage/projects': '^0.8.0' } : {}),
+          ...(input.socialManager ? { '@ankhorage/projects': '^0.9.0' } : {}),
         },
         devDependencies: {
           ...packageJson.devDependencies,

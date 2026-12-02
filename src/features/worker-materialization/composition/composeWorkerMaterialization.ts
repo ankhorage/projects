@@ -24,7 +24,7 @@ const WORKER_DEPENDENCIES = {
   '@ankhorage/auth': '^0.3.0',
   '@ankhorage/auth-neon': '^0.2.0',
   '@ankhorage/db-postgres': '^0.2.0',
-  '@ankhorage/projects': '^0.8.0',
+  '@ankhorage/projects': '^0.9.0',
 } as const;
 
 const WORKER_SCRIPTS = {
