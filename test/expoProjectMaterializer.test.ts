@@ -232,7 +232,7 @@ describe('createExpoProjectMaterializer', () => {
             },
           },
         },
-        apis: { zefix: JSON.parse(JSON.stringify(createZefixPublicRestApi())) as never },
+        apis: { zefix: createZefixPublicRestApi() },
       },
     };
     const materializer = createExpoProjectMaterializer({
