@@ -64,6 +64,12 @@ export {
   type CreateTrustedZefixHostInput,
   type TrustedZefixHost,
 } from './features/trusted-zefix-host/composition/createTrustedZefixHost.js';
+export {
+  createTrustedZefixWorkerHandler,
+  type CreateTrustedZefixWorkerHandlerInput,
+  type TrustedZefixWorkerCredentials,
+  type TrustedZefixWorkerFetch,
+} from './features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.js';
 export type {
   CreateProjectInput,
   MaterializeProjectRevisionInput,

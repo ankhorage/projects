@@ -61,7 +61,7 @@
     "typescript": "~6.0.3"
   },
   "dependencies": {
-    "@ankhorage/api": "^0.7.0",
+    "@ankhorage/api": "^0.8.0",
     "@ankhorage/api-fastify": "^0.4.0",
     "@ankhorage/connection": "^0.3.0",
     "@ankhorage/contracts": "^27.0.1",
