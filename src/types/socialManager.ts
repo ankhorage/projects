@@ -65,6 +65,7 @@ export interface SocialManagerCaller extends SocialManagerScope {
 /*** Immutable metadata for host-owned media selected by a Social Manager draft. */
 export interface SocialManagerMedia {
   readonly mediaId: string;
+  readonly name: string;
   readonly kind: 'image' | 'video';
   readonly contentType: string;
   readonly byteLength: number;
@@ -73,6 +74,7 @@ export interface SocialManagerMedia {
 
 /*** Raw upload content accepted only at the trusted Social Manager host boundary. */
 export interface SocialManagerMediaUpload {
+  readonly name?: string;
   readonly contentType: string;
   readonly bytes: Uint8Array;
 }
