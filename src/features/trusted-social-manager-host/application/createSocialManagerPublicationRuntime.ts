@@ -75,9 +75,12 @@ async function scheduleAsync(
   runtime: FlowRuntime,
   request: SocialManagerPublicationRequest,
 ) {
+  const scope = { tenantId: request.caller.tenantId, projectId: request.caller.projectId };
+  const id = publicationId(request);
+  const existing = await runtime.getWorkflowAsync(scope, id, 1);
   const scheduledRequest = {
     ...request,
-    runAt: request.runAt ?? (input.flow.clock?.now() ?? new Date()).toISOString(),
+    runAt: request.runAt ?? existingRunAt(existing, input.scope) ?? currentTime(input),
   };
   const { caller, draftId, revision, destinationIndex, runAt } = scheduledRequest;
   assertCallerScope(input.scope, caller);
@@ -93,9 +96,7 @@ async function scheduleAsync(
     connectionRevision: binding.connection.revision,
     target: binding.target,
   };
-  const flow = createPublicationDefinition(config);
-  const scope = { tenantId: caller.tenantId, projectId: caller.projectId };
-  const existing = await runtime.getWorkflowAsync(scope, flow.id, flow.version);
+  const flow = createPublicationDefinition(config, id);
   if (!existing) await runtime.createDraftAsync(scope, flow);
   else if (JSON.stringify(existing.definition) !== JSON.stringify(flow))
     throw new Error('Social publication configuration changed.');
@@ -109,6 +110,20 @@ async function scheduleAsync(
   });
   const approvalId = await ensureApprovalAsync(input, runtime, scheduledRequest, run.id);
   return { run, approvalId };
+}
+
+/*** Reuse the original immediate-run timestamp so an identical retry retains its immutable Flow definition. */
+function existingRunAt(
+  existing: Awaited<ReturnType<FlowRuntime['getWorkflowAsync']>>,
+  scope: SocialManagerPublicationDependencies['scope'],
+): string | undefined {
+  const node = existing?.definition.nodes.find((candidate) => candidate.id === 'publication');
+  return node === undefined ? undefined : readPublicationConfig(node, scope).runAt;
+}
+
+/*** Read the single clock boundary used when an immediate publication first becomes a scheduled Flow run. */
+function currentTime(input: SocialManagerPublicationDependencies): string {
+  return (input.flow.clock?.now() ?? new Date()).toISOString();
 }
 
 /*** Create a pending approval only once, without resetting a previously resolved decision. */
@@ -175,9 +190,9 @@ function publicationId(request: SocialManagerPublicationRequest): string {
 }
 
 /*** Construct a server-owned graph that pins the approved revision and provider destination. */
-function createPublicationDefinition(config: PublicationConfig): FlowDefinition {
+function createPublicationDefinition(config: PublicationConfig, id: string): FlowDefinition {
   return {
-    id: publicationId(config),
+    id,
     version: 1,
     title: 'Social publication',
     triggers: [{ id: 'publish', kind: 'manual' }],
