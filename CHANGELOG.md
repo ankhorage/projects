@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.5
+
+### Patch Changes
+
+- 8498df7: Emit bounded, JSON-backed generated manifest modules so materialized applications satisfy source-size and serialization lint rules.
+
 ## 0.9.4
 
 ### Patch Changes

@@ -143,6 +143,11 @@
       <small>14 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/projects/composition/createManifestSource.ts">
+      src/features/projects/composition/createManifestSource.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/composition/createNavigatorMaterializationFiles.ts">
       src/features/projects/composition/createNavigatorMaterializationFiles.ts
       <small>2 functions</small>
@@ -161,11 +166,6 @@
     <button class="nav-button" type="button" data-target="src/features/projects/composition/createSocialManagerServerFiles.ts">
       src/features/projects/composition/createSocialManagerServerFiles.ts
       <small>2 functions</small>
-    </button>
-  </li><li>
-    <button class="nav-button" type="button" data-target="src/features/projects/composition/formatTypeScriptLiteral.ts">
-      src/features/projects/composition/formatTypeScriptLiteral.ts
-      <small>6 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/domain/createProject.ts">
@@ -350,7 +350,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts">
       src/features/worker-materialization/composition/createWorkerMaterializationFile.ts
-      <small>3 functions</small>
+      <small>4 functions</small>
     </button>
   </li>
           </ul>
@@ -402,11 +402,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>composeGeneratedRuntimeMaterialization</code></p>
-  </article><article class="item" data-search="src/features/projects/composition/createExpoProjectMaterializer.ts src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts src/features/projects/composition/createNavigatorMaterializationFiles.ts src/features/projects/composition/createSocialManagerServerFiles.ts src/features/projects/composition/formatTypeScriptLiteral.ts src/features/worker-materialization/composition/composeWorkerMaterialization.ts src/types/projects.ts createExpoProjectMaterializer CreateExpoProjectMaterializerInput ExpoProjectMaterializationResult ExpoProjectMaterializer">
+  </article><article class="item" data-search="src/features/projects/composition/createExpoProjectMaterializer.ts src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts src/features/projects/composition/createManifestSource.ts src/features/projects/composition/createNavigatorMaterializationFiles.ts src/features/projects/composition/createSocialManagerServerFiles.ts src/features/worker-materialization/composition/composeWorkerMaterialization.ts src/types/projects.ts createExpoProjectMaterializer CreateExpoProjectMaterializerInput ExpoProjectMaterializationResult ExpoProjectMaterializer">
     <h3>src/features/projects/composition/createExpoProjectMaterializer.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts</code>, <code>src/features/projects/composition/createNavigatorMaterializationFiles.ts</code>, <code>src/features/projects/composition/createSocialManagerServerFiles.ts</code>, <code>src/features/projects/composition/formatTypeScriptLiteral.ts</code>, <code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</code>, <code>src/types/projects.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts</code>, <code>src/features/projects/composition/createManifestSource.ts</code>, <code>src/features/projects/composition/createNavigatorMaterializationFiles.ts</code>, <code>src/features/projects/composition/createSocialManagerServerFiles.ts</code>, <code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</code>, <code>src/types/projects.ts</code></p>
     <p><strong>Exports:</strong> <code>createExpoProjectMaterializer</code>, <code>CreateExpoProjectMaterializerInput</code>, <code>ExpoProjectMaterializationResult</code>, <code>ExpoProjectMaterializer</code></p>
+  </article><article class="item" data-search="src/features/projects/composition/createManifestSource.ts createManifestSource">
+    <h3>src/features/projects/composition/createManifestSource.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createManifestSource</code></p>
   </article><article class="item" data-search="src/features/projects/composition/createNavigatorMaterializationFiles.ts src/features/projects/composition/createRootNavigatorGenerationOptions.ts createNavigatorMaterializationFiles NavigatorMaterializationInput">
     <h3>src/features/projects/composition/createNavigatorMaterializationFiles.ts</h3>
     <p class="muted">Referenced module</p>
@@ -427,11 +432,6 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createSocialManagerServerFiles</code></p>
-  </article><article class="item" data-search="src/features/projects/composition/formatTypeScriptLiteral.ts formatTypeScriptLiteral">
-    <h3>src/features/projects/composition/formatTypeScriptLiteral.ts</h3>
-    <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>formatTypeScriptLiteral</code></p>
   </article><article class="item" data-search="src/features/projects/domain/createProject.ts src/features/projects/domain/deriveProjectIdentity.ts src/types/projects.ts createProject">
     <h3>src/features/projects/domain/createProject.ts</h3>
     <p class="muted">Referenced module</p>
@@ -2506,11 +2506,13 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createExpoProjectMaterializer_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
+  module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createNavigatorMaterializationFiles_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createSocialManagerServerFiles_ts
-  module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_formatTypeScriptLiteral_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts[&quot;src/features/projects/composition/createNavigatorMaterializationFiles.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createNavigatorMaterializationFiles_ts
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts --&gt; module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts
@@ -2524,8 +2526,6 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createSocialManagerServerFiles_ts
-  module_src_features_projects_composition_formatTypeScriptLiteral_ts[&quot;src/features/projects/composition/formatTypeScriptLiteral.ts&quot;]
-  package__ankhorage_projects -.-&gt; module_src_features_projects_composition_formatTypeScriptLiteral_ts
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_domain_createProject_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
@@ -2769,11 +2769,13 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createExpoProjectMaterializer_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
+  module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createNavigatorMaterializationFiles_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createSocialManagerServerFiles_ts
-  module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_formatTypeScriptLiteral_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts[&quot;src/features/projects/composition/createNavigatorMaterializationFiles.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createNavigatorMaterializationFiles_ts
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts --&gt; module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts
@@ -2787,8 +2789,6 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_createSocialManagerServerFiles_ts
-  module_src_features_projects_composition_formatTypeScriptLiteral_ts[&quot;src/features/projects/composition/formatTypeScriptLiteral.ts&quot;]
-  package__ankhorage_projects -.-&gt; module_src_features_projects_composition_formatTypeScriptLiteral_ts
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_domain_createProject_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
@@ -3016,11 +3016,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
+  module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts[&quot;src/features/projects/composition/createNavigatorMaterializationFiles.ts&quot;]
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts[&quot;src/features/projects/composition/createProjectsApiHandlerResolver.ts&quot;]
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts[&quot;src/features/projects/composition/createRootNavigatorGenerationOptions.ts&quot;]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
-  module_src_features_projects_composition_formatTypeScriptLiteral_ts[&quot;src/features/projects/composition/formatTypeScriptLiteral.ts&quot;]
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
@@ -3089,9 +3089,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
+  module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createNavigatorMaterializationFiles_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createSocialManagerServerFiles_ts
-  module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_formatTypeScriptLiteral_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts --&gt; module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts
@@ -3207,11 +3207,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
+  module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts[&quot;src/features/projects/composition/createNavigatorMaterializationFiles.ts&quot;]
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts[&quot;src/features/projects/composition/createProjectsApiHandlerResolver.ts&quot;]
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts[&quot;src/features/projects/composition/createRootNavigatorGenerationOptions.ts&quot;]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
-  module_src_features_projects_composition_formatTypeScriptLiteral_ts[&quot;src/features/projects/composition/formatTypeScriptLiteral.ts&quot;]
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
@@ -3280,9 +3280,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
+  module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createNavigatorMaterializationFiles_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createSocialManagerServerFiles_ts
-  module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_formatTypeScriptLiteral_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts --&gt; module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts
@@ -3400,11 +3400,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
+  module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts[&quot;src/features/projects/composition/createNavigatorMaterializationFiles.ts&quot;]
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts[&quot;src/features/projects/composition/createProjectsApiHandlerResolver.ts&quot;]
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts[&quot;src/features/projects/composition/createRootNavigatorGenerationOptions.ts&quot;]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
-  module_src_features_projects_composition_formatTypeScriptLiteral_ts[&quot;src/features/projects/composition/formatTypeScriptLiteral.ts&quot;]
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
@@ -3676,11 +3676,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
+  module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts[&quot;src/features/projects/composition/createNavigatorMaterializationFiles.ts&quot;]
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts[&quot;src/features/projects/composition/createProjectsApiHandlerResolver.ts&quot;]
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts[&quot;src/features/projects/composition/createRootNavigatorGenerationOptions.ts&quot;]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
-  module_src_features_projects_composition_formatTypeScriptLiteral_ts[&quot;src/features/projects/composition/formatTypeScriptLiteral.ts&quot;]
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
@@ -4457,6 +4457,15 @@ requires external locking and is unsupported by this adapter.</p>
     <p>Reject a collision across owner outputs instead of silently selecting one producer.</p>
 </article>
     </section>
+  </section><section id="view-src-features-projects-composition-createmanifestsource-ts" class="view" data-view="src/features/projects/composition/createManifestSource.ts" hidden>
+    <section class="panel">
+      <h2>src/features/projects/composition/createManifestSource.ts</h2>
+      <article class="item" data-search="createManifestSource src/features/projects/composition/createManifestSource.ts Serialize the immutable manifest as one JSON literal so generated source stays bounded and parser-safe.">
+    <h3>createManifestSource</h3>
+    <p class="muted"><code>src/features/projects/composition/createManifestSource.ts:4:1</code></p>
+    <p>Serialize the immutable manifest as one JSON literal so generated source stays bounded and parser-safe.</p>
+</article>
+    </section>
   </section><section id="view-src-features-projects-composition-createnavigatormaterializationfiles-ts" class="view" data-view="src/features/projects/composition/createNavigatorMaterializationFiles.ts" hidden>
     <section class="panel">
       <h2>src/features/projects/composition/createNavigatorMaterializationFiles.ts</h2>
@@ -4571,35 +4580,6 @@ requires external locking and is unsupported by this adapter.</p>
     <h3>hasSocialManagerApiDeclaration</h3>
     <p class="muted"><code>src/features/projects/composition/createSocialManagerServerFiles.ts:18:1</code></p>
     <p>Detect only manifest-bound internal Social Manager operations; template identity is irrelevant.</p>
-</article>
-    </section>
-  </section><section id="view-src-features-projects-composition-formattypescriptliteral-ts" class="view" data-view="src/features/projects/composition/formatTypeScriptLiteral.ts" hidden>
-    <section class="panel">
-      <h2>src/features/projects/composition/formatTypeScriptLiteral.ts</h2>
-      <article class="item" data-search="formatTypeScriptLiteral src/features/projects/composition/formatTypeScriptLiteral.ts Render serializable data as deterministic, policy-compliant TypeScript source.">
-    <h3>formatTypeScriptLiteral</h3>
-    <p class="muted"><code>src/features/projects/composition/formatTypeScriptLiteral.ts:2:1</code></p>
-    <p>Render serializable data as deterministic, policy-compliant TypeScript source.</p>
-</article><article class="item" data-search="formatTypeScriptArray src/features/projects/composition/formatTypeScriptLiteral.ts Render a serializable array with canonical indentation and trailing commas.">
-    <h3>formatTypeScriptArray</h3>
-    <p class="muted"><code>src/features/projects/composition/formatTypeScriptLiteral.ts:12:1</code></p>
-    <p>Render a serializable array with canonical indentation and trailing commas.</p>
-</article><article class="item" data-search="formatTypeScriptRecord src/features/projects/composition/formatTypeScriptLiteral.ts Render an object with sorted keys so equal manifests produce equal source.">
-    <h3>formatTypeScriptRecord</h3>
-    <p class="muted"><code>src/features/projects/composition/formatTypeScriptLiteral.ts:20:1</code></p>
-    <p>Render an object with sorted keys so equal manifests produce equal source.</p>
-</article><article class="item" data-search="formatTypeScriptPropertyKey src/features/projects/composition/formatTypeScriptLiteral.ts Use an identifier key where TypeScript permits it and quote required property names.">
-    <h3>formatTypeScriptPropertyKey</h3>
-    <p class="muted"><code>src/features/projects/composition/formatTypeScriptLiteral.ts:31:1</code></p>
-    <p>Use an identifier key where TypeScript permits it and quote required property names.</p>
-</article><article class="item" data-search="formatTypeScriptString src/features/projects/composition/formatTypeScriptLiteral.ts Emit a single-quoted TypeScript string without a formatter runtime dependency.">
-    <h3>formatTypeScriptString</h3>
-    <p class="muted"><code>src/features/projects/composition/formatTypeScriptLiteral.ts:36:1</code></p>
-    <p>Emit a single-quoted TypeScript string without a formatter runtime dependency.</p>
-</article><article class="item" data-search="isRecord src/features/projects/composition/formatTypeScriptLiteral.ts Narrow a JSON-compatible object for recursive rendering.">
-    <h3>isRecord</h3>
-    <p class="muted"><code>src/features/projects/composition/formatTypeScriptLiteral.ts:42:1</code></p>
-    <p>Narrow a JSON-compatible object for recursive rendering.</p>
 </article>
     </section>
   </section><section id="view-src-features-projects-domain-createproject-ts" class="view" data-view="src/features/projects/domain/createProject.ts" hidden>
@@ -5958,15 +5938,19 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts</h2>
       <article class="item" data-search="createWorkerMaterializationFile src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the generated Worker entry for either trusted API operations or a static-only application.">
     <h3>createWorkerMaterializationFile</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:19:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:21:1</code></p>
     <p>Render the generated Worker entry for either trusted API operations or a static-only application.</p>
 </article><article class="item" data-search="createWorkerEntrySource src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the Worker module that delegates trusted API operations to the published host boundary.">
     <h3>createWorkerEntrySource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:29:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:31:1</code></p>
     <p>Render the Worker module that delegates trusted API operations to the published host boundary.</p>
+</article><article class="item" data-search="renderWorkerOperations src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the declared Worker operation map in the generated application&#39;s canonical source format.">
+    <h3>renderWorkerOperations</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:61:1</code></p>
+    <p>Render the declared Worker operation map in the generated application&#39;s canonical source format.</p>
 </article><article class="item" data-search="createStaticWorkerEntrySource src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the Worker module for an application without server APIs: every Worker-routed request is unknown.">
     <h3>createStaticWorkerEntrySource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:60:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:71:1</code></p>
     <p>Render the Worker module for an application without server APIs: every Worker-routed request is unknown.</p>
 </article>
     </section>

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.9.4",
+      "value": "v0.9.5",
       "color": "cb3837"
     },
     {
@@ -132,9 +132,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
+        "src/features/projects/composition/createManifestSource.ts",
         "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "src/features/projects/composition/createSocialManagerServerFiles.ts",
-        "src/features/projects/composition/formatTypeScriptLiteral.ts",
         "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
         "src/types/projects.ts"
       ],
@@ -143,6 +143,14 @@
         "CreateExpoProjectMaterializerInput",
         "ExpoProjectMaterializationResult",
         "ExpoProjectMaterializer"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/createManifestSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createManifestSource"
       ]
     },
     {
@@ -183,14 +191,6 @@
       "dependencies": [],
       "exports": [
         "createSocialManagerServerFiles"
-      ]
-    },
-    {
-      "path": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "formatTypeScriptLiteral"
       ]
     },
     {
@@ -3814,6 +3814,17 @@
       }
     },
     {
+      "name": "createManifestSource",
+      "description": "Serialize the immutable manifest as one JSON literal so generated source stays bounded and parser-safe.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createManifestSource.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "createNavigatorMaterializationFiles",
       "description": "Generate Navigator's route files from the composed Runtime and caller bindings.",
       "see": [],
@@ -4074,72 +4085,6 @@
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createSocialManagerServerFiles.ts",
         "line": 18,
-        "column": 1
-      }
-    },
-    {
-      "name": "formatTypeScriptLiteral",
-      "description": "Render serializable data as deterministic, policy-compliant TypeScript source.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-        "line": 2,
-        "column": 1
-      }
-    },
-    {
-      "name": "formatTypeScriptArray",
-      "description": "Render a serializable array with canonical indentation and trailing commas.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-        "line": 12,
-        "column": 1
-      }
-    },
-    {
-      "name": "formatTypeScriptRecord",
-      "description": "Render an object with sorted keys so equal manifests produce equal source.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-        "line": 20,
-        "column": 1
-      }
-    },
-    {
-      "name": "formatTypeScriptPropertyKey",
-      "description": "Use an identifier key where TypeScript permits it and quote required property names.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-        "line": 31,
-        "column": 1
-      }
-    },
-    {
-      "name": "formatTypeScriptString",
-      "description": "Emit a single-quoted TypeScript string without a formatter runtime dependency.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-        "line": 36,
-        "column": 1
-      }
-    },
-    {
-      "name": "isRecord",
-      "description": "Narrow a JSON-compatible object for recursive rendering.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-        "line": 42,
         "column": 1
       }
     },
@@ -7329,7 +7274,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 19,
+        "line": 21,
         "column": 1
       }
     },
@@ -7340,7 +7285,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 29,
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderWorkerOperations",
+      "description": "Render the declared Worker operation map in the generated application's canonical source format.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "line": 61,
         "column": 1
       }
     },
@@ -7351,7 +7307,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 60,
+        "line": 71,
         "column": 1
       }
     }
@@ -7828,17 +7784,17 @@
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/projects/composition/createManifestSource.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/projects/composition/createSocialManagerServerFiles.ts",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "toPath": "src/features/projects/composition/formatTypeScriptLiteral.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -8496,6 +8452,12 @@
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
         "toSymbol": "createZefixPublicRestApi",
         "callExpression": "createZefixPublicRestApi",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "createTemplateArtifact",
+        "callExpression": "createTemplateArtifact",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
       },
       {
@@ -10102,8 +10064,8 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "formatTypeScriptLiteral",
-        "callExpression": "formatTypeScriptLiteral",
+        "toSymbol": "createManifestSource",
+        "callExpression": "createManifestSource",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -10459,48 +10421,6 @@
         "toSymbol": "hasSocialManagerApiDeclaration",
         "callExpression": "hasSocialManagerApiDeclaration",
         "sourcePath": "src/features/projects/composition/createSocialManagerServerFiles.ts"
-      },
-      {
-        "fromSymbol": "formatTypeScriptLiteral",
-        "toSymbol": "formatTypeScriptString",
-        "callExpression": "formatTypeScriptString",
-        "sourcePath": "src/features/projects/composition/formatTypeScriptLiteral.ts"
-      },
-      {
-        "fromSymbol": "formatTypeScriptLiteral",
-        "toSymbol": "formatTypeScriptArray",
-        "callExpression": "formatTypeScriptArray",
-        "sourcePath": "src/features/projects/composition/formatTypeScriptLiteral.ts"
-      },
-      {
-        "fromSymbol": "formatTypeScriptLiteral",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/projects/composition/formatTypeScriptLiteral.ts"
-      },
-      {
-        "fromSymbol": "formatTypeScriptLiteral",
-        "toSymbol": "formatTypeScriptRecord",
-        "callExpression": "formatTypeScriptRecord",
-        "sourcePath": "src/features/projects/composition/formatTypeScriptLiteral.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-        "toSymbol": "formatTypeScriptLiteral",
-        "callExpression": "formatTypeScriptLiteral",
-        "sourcePath": "src/features/projects/composition/formatTypeScriptLiteral.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/composition/formatTypeScriptLiteral.ts",
-        "toSymbol": "formatTypeScriptPropertyKey",
-        "callExpression": "formatTypeScriptPropertyKey",
-        "sourcePath": "src/features/projects/composition/formatTypeScriptLiteral.ts"
-      },
-      {
-        "fromSymbol": "formatTypeScriptPropertyKey",
-        "toSymbol": "formatTypeScriptString",
-        "callExpression": "formatTypeScriptString",
-        "sourcePath": "src/features/projects/composition/formatTypeScriptLiteral.ts"
       },
       {
         "fromSymbol": "createProject",
@@ -14118,6 +14038,24 @@
         "fromSymbol": "createWorkerMaterializationFile",
         "toSymbol": "createWorkerEntrySource",
         "callExpression": "createWorkerEntrySource",
+        "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
+      },
+      {
+        "fromSymbol": "createWorkerEntrySource",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
+        "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
+      },
+      {
+        "fromSymbol": "createWorkerEntrySource",
+        "toSymbol": "renderWorkerOperations",
+        "callExpression": "renderWorkerOperations",
+        "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
+      },
+      {
+        "fromSymbol": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
         "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
       }
     ],
