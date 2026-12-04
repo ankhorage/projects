@@ -17,7 +17,6 @@ import type {
   SocialManagerPublicationRequest,
 } from '../../../types/socialManagerPublication.js';
 import {
-  assertCallerScope,
   readPublicationConfig,
   sameTarget,
 } from '../domain/publicationConfig.js';
