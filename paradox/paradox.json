@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.9.1",
+      "value": "v0.9.2",
       "color": "cb3837"
     },
     {
@@ -845,6 +845,14 @@
     },
     {
       "path": "test/trustedSocialManagerHost.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/trustedSocialManagerLocalServer.test.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/index.ts"
@@ -1727,7 +1735,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 45,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -2055,7 +2063,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 29,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -6590,7 +6598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 29,
+        "line": 31,
         "column": 1
       }
     },
@@ -6601,7 +6609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 45,
+        "line": 47,
         "column": 1
       }
     },
@@ -6612,7 +6620,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 52,
+        "line": 54,
         "column": 9
       }
     },
@@ -6623,7 +6631,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 87,
+        "line": 94,
         "column": 1
       }
     },
@@ -6634,7 +6642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 105,
+        "line": 112,
         "column": 1
       }
     },
@@ -7646,6 +7654,11 @@
         "fromPath": "test/trustedSocialManagerHost.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/trustedSocialManagerHost.test.ts"
+      },
+      {
+        "fromPath": "test/trustedSocialManagerLocalServer.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
       },
       {
         "fromPath": "test/trustedZefixHost.test.ts",
@@ -9058,6 +9071,84 @@
         "toSymbol": "createConnectionFileSystemStoreAsync",
         "callExpression": "createConnectionFileSystemStoreAsync",
         "sourcePath": "test/trustedSocialManagerHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "reserveLoopbackPortAsync",
+        "callExpression": "reserveLoopbackPortAsync",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "createTrustedSocialManagerLocalServerAsync",
+        "callExpression": "createTrustedSocialManagerLocalServerAsync",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "createDefinition",
+        "callExpression": "createDefinition",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "listenAsync",
+        "callExpression": "server.listenAsync",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "closeAsync",
+        "callExpression": "server.closeAsync",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "reserveLoopbackPortAsync",
+        "toSymbol": "createServer",
+        "callExpression": "createServer",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerLocalServer.test.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "test/trustedSocialManagerLocalServer.test.ts"
       },
       {
         "fromSymbol": "test/trustedZefixHost.test.ts",
@@ -13329,6 +13420,12 @@
         "fromSymbol": "createTrustedSocialManagerLocalServerAsync",
         "toSymbol": "createFastifyApiServer",
         "callExpression": "createFastifyApiServer",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerLocalServerAsync",
+        "toSymbol": "registerFastifyCorsAsync",
+        "callExpression": "registerFastifyCorsAsync",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
       },
       {

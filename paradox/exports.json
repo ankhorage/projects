@@ -849,7 +849,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-      "line": 45,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -1177,7 +1177,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-      "line": 29,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.2
+
+### Patch Changes
+
+- e297618: Correct the local Social Manager API route registration and permit authenticated Expo Web development requests.
+
 ## 0.9.1
 
 ### Patch Changes
