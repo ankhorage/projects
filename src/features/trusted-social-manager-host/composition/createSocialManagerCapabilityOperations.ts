@@ -295,7 +295,7 @@ function contentTypeErrors(
   media: readonly SocialMediaRef[],
 ): readonly string[] {
   const required = [
-    ...(destination.text.trim() ? ['text'] : []),
+    ...(destination.text.trim() && media.length === 0 ? ['text'] : []),
     ...(destination.link === undefined ? [] : ['link']),
     ...media.map((item) => item.kind),
   ];
