@@ -1,4 +1,4 @@
-import { createFastifyApiServer } from '@ankhorage/api-fastify';
+import { createFastifyApiServer, registerFastifyCorsAsync } from '@ankhorage/api-fastify';
 import type { AppManifest } from '@ankhorage/contracts';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 
@@ -24,6 +24,8 @@ export type TrustedSocialManagerLocalServer = Readonly<{
   readonly closeAsync: () => Promise<void>;
   readonly listenAsync: (port: number) => Promise<void>;
 }>;
+
+const EXPO_WEB_DEVELOPMENT_ORIGIN = 'http://localhost:8081';
 
 /*** Find the manifest-declared internal API that binds one or more Social Manager capabilities. */
 export function findTrustedSocialManagerApiDefinition(
@@ -64,7 +66,12 @@ export async function createTrustedSocialManagerLocalServerAsync(
   if (!worker) throw new Error('Social Manager host did not expose its Flow worker lifecycle.');
   const server = createFastifyApiServer();
   try {
-    await host.registerFastifyAsync(server, { prefix: input.definition.basePath });
+    await registerFastifyCorsAsync(server, {
+      origin: EXPO_WEB_DEVELOPMENT_ORIGIN,
+      methods: ['DELETE', 'GET', 'HEAD', 'OPTIONS', 'PATCH', 'POST', 'PUT'],
+      allowedHeaders: ['authorization', 'content-type'],
+    });
+    await host.registerFastifyAsync(server);
   } catch (error) {
     await worker.stop();
     await server.close();
