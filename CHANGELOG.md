@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.3
+
+### Patch Changes
+
+- 30936d6: Resolve generated Runtime screen imports through the Expo application alias at every route depth.
+
 ## 0.9.2
 
 ### Patch Changes
