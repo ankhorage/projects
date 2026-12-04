@@ -1,6 +1,5 @@
 import { join } from 'node:path';
 
-import type { ManagedConnection } from '@ankhorage/connection';
 import { FileFlowPersistenceAdapter, FileFlowRuntimeStore } from '@ankhorage/flow';
 import type { SocialMediaRef, SocialTargetRef } from '@ankhorage/social';
 
@@ -14,6 +13,7 @@ import type { createSocialManagerLocalProviderFixtures } from './createSocialMan
 import type { createTrustedSocialManagerFileSystemPersistenceAsync } from './createTrustedSocialManagerFileSystemPersistenceAsync.js';
 import { createTrustedSocialManagerHostAsync } from './createTrustedSocialManagerHost.js';
 import type { CreateTrustedSocialManagerLocalServerAsyncInput } from './createTrustedSocialManagerLocalServerAsync.js';
+import { targetForConnection } from './targetForConnection.js';
 
 type LocalHostInput = Readonly<{
   input: CreateTrustedSocialManagerLocalServerAsyncInput;
@@ -177,31 +177,6 @@ function createMediaResolver(
     const items = await Promise.all(mediaIds.map((mediaId) => media.loadAsync(caller, mediaId)));
     return items.flatMap((item) => (item === undefined ? [] : [item.media]));
   };
-}
-
-/*** Verify the durable connection owner and map its selected authorized target to the published provider vocabulary. */
-function targetForConnection(
-  connection: ManagedConnection,
-  targetId: string,
-): SocialTargetRef | undefined {
-  const target = connection.targets.find((candidate) => candidate.targetId === targetId);
-  if (!target || connection.status !== 'connected') return undefined;
-  const base = { accountId: connection.accountId, destinationId: target.targetId };
-  switch (connection.provider) {
-    case 'facebook-login':
-      return { ...base, provider: 'facebook', accountType: 'page', destinationType: 'page' };
-    case 'instagram-login':
-      return {
-        ...base,
-        provider: 'instagram',
-        accountType: 'business',
-        destinationType: 'account',
-      };
-    case 'linkedin':
-      return { ...base, provider: 'linkedin', accountType: 'member', destinationType: 'member' };
-    case 'pinterest':
-      return { ...base, provider: 'pinterest', accountType: 'business', destinationType: 'board' };
-  }
 }
 
 /*** Select exactly one local provider fixture from the server-resolved target provider. */

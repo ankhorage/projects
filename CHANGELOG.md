@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.4
+
+### Patch Changes
+
+- 1b083ab: Resolve provider-native Instagram and Pinterest target identities for authorized local Social Manager previews.
+
+## 0.9.3
+
+### Patch Changes
+
+- 30936d6: Resolve generated Runtime screen imports through the Expo application alias at every route depth.
+
 ## 0.9.2
 
 ### Patch Changes

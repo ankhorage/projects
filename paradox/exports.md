@@ -224,7 +224,7 @@ Construct a provider bound to one trusted authorization, never from browser-supp
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts`
-Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:37:1`
+Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:27:1`
 
 Compose the released Flow engine with one protected Social operation and immutable draft references.
 

@@ -153,6 +153,10 @@ test('schedules an exact draft revision through Flow, restores the run and publi
       destinationIndex: 0,
       runAt: '2027-01-01T11:00:00.000Z',
     };
+    const { runAt: _runAt, ...immediateRequest } = request;
+    const immediate = await first.scheduleAsync(immediateRequest);
+    now = new Date('2027-01-01T10:00:01.000Z');
+    expect((await first.scheduleAsync(immediateRequest)).run.id).toBe(immediate.run.id);
     const scheduled = await first.scheduleAsync(request);
     expect((await first.scheduleAsync(request)).run.id).toBe(scheduled.run.id);
     await drafts.updateAsync(caller, draft.id, 1, {

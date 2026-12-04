@@ -609,7 +609,7 @@
     "modulePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
-      "line": 37,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
