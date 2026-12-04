@@ -6,6 +6,7 @@ import type { AppManifest } from '@ankhorage/contracts';
 import { createZefixPublicRestApi } from '@ankhorage/data-sources';
 import { resolveExpoRuntimeGeneratedAppSources } from '@ankhorage/expo-runtime/generated-app';
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
+import { createTemplateArtifact } from '@ankhorage/templates';
 import { createExpoProjectMaterializer } from '../src/index.js';
 import type { Project, ProjectManifestRevision } from '../src/index.js';
 
@@ -78,7 +79,7 @@ describe('createExpoProjectMaterializer', () => {
       'GeneratedRuntimeShell',
     );
     expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toMatch(
-      /^export default \{\n  activeThemeId: 'default',/u,
+      /^import type \{ AppManifest \} from '@ankhorage\/contracts';\n\nexport default JSON\.parse\(\n  '/u,
     );
   });
 
@@ -130,7 +131,7 @@ describe('createExpoProjectMaterializer', () => {
     });
 
     expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toContain(
-      "name: 'Reader\\u0000\\'s\\u2028name',",
+      "Reader\\\\u0000\\'s\\\\u2028name",
     );
   });
 
@@ -289,8 +290,8 @@ describe('createExpoProjectMaterializer', () => {
     expect(result.files).toContain('src/worker/index.ts');
     const entry = await readFile(join(targetDirectory, 'src/worker/index.ts'), 'utf8');
     expect(entry).toContain("createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker'");
-    expect(entry).toContain('environment: "production"');
-    expect(entry).toContain('"company.search":"company.search"');
+    expect(entry).toContain("environment: 'production'");
+    expect(entry).toContain("    'company.search': 'company.search',");
     expect(entry).not.toContain('ZEFIX_CREDENTIALS: ');
     const packageJson = JSON.parse(
       await readFile(join(targetDirectory, 'package.json'), 'utf8'),
@@ -311,6 +312,55 @@ describe('createExpoProjectMaterializer', () => {
       ]),
     );
     expect(result.files.some((file) => file.startsWith('dist/'))).toBe(false);
+  });
+
+  test('materializes the current Acquisition production revision through the Workers boundary', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    const manifest = createTemplateArtifact({
+      category: 'business_productivity',
+      slug: 'acquisition',
+    }).manifest;
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'business_productivity', slug: 'acquisition' },
+      targetEnvironment: 'production',
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest },
+    });
+
+    expect(manifest.infra.environments.production?.auth?.provider).toBe('neon');
+    expect(manifest.infra.environments.production?.database?.provider).toBe('neon');
+    expect(manifest.infra.environments.production?.deployment.runtime.provider).toBe('workers');
+    expect(JSON.stringify(manifest)).not.toContain('supabase');
+    expect(JSON.stringify(manifest)).not.toContain('vault');
+    expect(
+      manifest.navigator.routes.some(
+        (route: Readonly<{ path: string }>) => route.path === '/sign-in',
+      ),
+    ).toBe(true);
+    expect(result.files).toContain('src/worker/index.ts');
+    const entry = await readFile(join(targetDirectory, 'src/worker/index.ts'), 'utf8');
+    expect(entry).toContain('createNeonServerCallerAuthenticationPort');
+    expect(entry).toContain('createNeonPostgresRequestBudget');
+    expect(entry).not.toContain('ZEFIX_CREDENTIALS: ');
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as { scripts: Record<string, string> };
+    expect(packageJson.scripts['build:web']).toContain('--output-dir dist/web');
+    expect(packageJson.scripts['build:worker']).toContain('--outfile dist/worker/index.js');
+    expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toContain(
+      'export default JSON.parse(',
+    );
   });
 
   test('generates a static-only Worker without Zefix when the target environment runs on Workers', async () => {
