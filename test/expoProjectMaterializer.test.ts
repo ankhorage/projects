@@ -143,7 +143,7 @@ describe('createExpoProjectMaterializer', () => {
       resolveExpoRuntimePlan(manifest),
       {
         manifestModuleSpecifier: '../ankh.manifest',
-        screenModuleSpecifier: '../generated/runtimeManifestScreens',
+        screenModuleSpecifier: '@/generated/runtimeManifestScreens',
       },
     );
     const homeBinding = runtime.navigatorBindings.screens.home;
@@ -152,7 +152,7 @@ describe('createExpoProjectMaterializer', () => {
       guards: {},
       screens: {
         home: {
-          module: '../generated/runtimeManifestScreens',
+          module: '@/generated/runtimeManifestScreens',
           exportName: 'ManifestScreen0',
         },
       },
@@ -193,6 +193,41 @@ describe('createExpoProjectMaterializer', () => {
     ).toMatch(/createManifestScreen\(["']home["']\)/);
     expect(await readFile(join(targetDirectory, 'src/app/index.tsx'), 'utf8')).toContain(
       "<Redirect href='/home' />",
+    );
+  });
+
+  test('uses the generated app alias for Runtime screens at every route depth', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: {
+          guards: {},
+          screens: {},
+        },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest: createNestedRuntimeScreenManifest() },
+    });
+
+    await expectRuntimeScreenImportAsync(targetDirectory, 'home.tsx', 'ManifestScreen0');
+    await expectRuntimeScreenImportAsync(
+      targetDirectory,
+      '(workspace)/insights.tsx',
+      'ManifestScreen1',
+    );
+    await expectRuntimeScreenImportAsync(
+      targetDirectory,
+      '(workspace)/reports/weekly.tsx',
+      'ManifestScreen2',
     );
   });
 
@@ -499,6 +534,54 @@ function createRuntimeScreenManifest(): AppManifest {
       home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
     },
   };
+}
+
+/*** Create Runtime-owned screen routes spanning root, group, and nested Expo Router paths. */
+function createNestedRuntimeScreenManifest(): AppManifest {
+  return {
+    ...createManifest(),
+    navigator: {
+      type: 'stack',
+      initialRouteName: 'home',
+      routes: [
+        { name: 'home', path: '/home', screenId: 'home' },
+        {
+          name: '(workspace)',
+          navigator: {
+            type: 'stack',
+            initialRouteName: 'insights',
+            routes: [
+              { name: 'insights', path: '/insights', screenId: 'insights' },
+              {
+                name: 'reports',
+                navigator: {
+                  type: 'stack',
+                  initialRouteName: 'weekly',
+                  routes: [{ name: 'weekly', path: '/weekly', screenId: 'weekly' }],
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
+    screens: {
+      home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
+      insights: { id: 'insights', name: 'Insights', root: { id: 'insights-root', type: 'Screen' } },
+      weekly: { id: 'weekly', name: 'Weekly', root: { id: 'weekly-root', type: 'Screen' } },
+    },
+  };
+}
+
+/*** Assert one generated route re-exports its Runtime screen through the generated app alias. */
+async function expectRuntimeScreenImportAsync(
+  targetDirectory: string,
+  relativePath: string,
+  exportName: string,
+): Promise<void> {
+  expect(await readFile(join(targetDirectory, 'src/app', relativePath), 'utf8')).toBe(
+    `export { ${exportName} as default } from '@/generated/runtimeManifestScreens';\n`,
+  );
 }
 
 /*** Declare a Social Manager capability through its manifest API contract rather than template identity. */

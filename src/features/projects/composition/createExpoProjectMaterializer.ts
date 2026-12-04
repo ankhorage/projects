@@ -176,7 +176,7 @@ function createRuntimeSources(
 ): RuntimeGeneratedSources {
   const runtime = ownerApis.resolveExpoRuntimeGeneratedAppSources(manifest, runtimePlan, {
     manifestModuleSpecifier: '../ankh.manifest',
-    screenModuleSpecifier: '../generated/runtimeManifestScreens',
+    screenModuleSpecifier: '@/generated/runtimeManifestScreens',
   });
   assertNoErrors(runtime.diagnostics, 'Expo Runtime');
   return runtime;
