@@ -16,10 +16,7 @@ import type {
   SocialManagerPublicationDependencies,
   SocialManagerPublicationRequest,
 } from '../../../types/socialManagerPublication.js';
-import {
-  readPublicationConfig,
-  sameTarget,
-} from '../domain/publicationConfig.js';
+import { readPublicationConfig, sameTarget } from '../domain/publicationConfig.js';
 import { resolveCommandAsync } from './resolveSocialManagerPublication.js';
 import { scheduleSocialManagerPublicationAsync } from './scheduleSocialManagerPublicationAsync.js';
 
