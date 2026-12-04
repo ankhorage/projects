@@ -196,6 +196,9 @@ graph TD
   module_src_types_socialManagerPublication_ts --> module_src_types_socialManager_ts
   module_src_worker_index_ts["src/worker/index.ts"]
   package__ankhorage_projects -.-> module_src_worker_index_ts
+  module_test_composeGeneratedRuntimeMaterialization_test_ts["test/composeGeneratedRuntimeMaterialization.test.ts"]
+  package__ankhorage_projects -.-> module_test_composeGeneratedRuntimeMaterialization_test_ts
+  module_test_composeGeneratedRuntimeMaterialization_test_ts --> module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_test_connectionFileSystemStore_test_ts["test/connectionFileSystemStore.test.ts"]
   package__ankhorage_projects -.-> module_test_connectionFileSystemStore_test_ts
   module_test_connectionFileSystemStore_test_ts --> module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts

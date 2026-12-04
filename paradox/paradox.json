@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.9.2",
+      "value": "v0.9.3",
       "color": "cb3837"
     },
     {
@@ -774,6 +774,14 @@
         "TrustedZefixWorkerFetch",
         "TrustedZefixWorkerRequestBudget"
       ]
+    },
+    {
+      "path": "test/composeGeneratedRuntimeMaterialization.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts"
+      ],
+      "exports": []
     },
     {
       "path": "test/connectionFileSystemStore.test.ts",
@@ -7591,6 +7599,11 @@
         "sourcePath": "src/index.ts"
       },
       {
+        "fromPath": "test/composeGeneratedRuntimeMaterialization.test.ts",
+        "toPath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
+        "sourcePath": "test/composeGeneratedRuntimeMaterialization.test.ts"
+      },
+      {
         "fromPath": "test/connectionFileSystemStore.test.ts",
         "toPath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
         "sourcePath": "test/connectionFileSystemStore.test.ts"
@@ -8143,6 +8156,30 @@
     ],
     "calls": [
       {
+        "fromSymbol": "test/composeGeneratedRuntimeMaterialization.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/composeGeneratedRuntimeMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/composeGeneratedRuntimeMaterialization.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/composeGeneratedRuntimeMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/composeGeneratedRuntimeMaterialization.test.ts",
+        "toSymbol": "composeGeneratedRuntimeMaterialization",
+        "callExpression": "composeGeneratedRuntimeMaterialization",
+        "sourcePath": "test/composeGeneratedRuntimeMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/composeGeneratedRuntimeMaterialization.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/composeGeneratedRuntimeMaterialization.test.ts"
+      },
+      {
         "fromSymbol": "test/connectionFileSystemStore.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -8336,6 +8373,18 @@
       },
       {
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "createNestedRuntimeScreenManifest",
+        "callExpression": "createNestedRuntimeScreenManifest",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "expectRuntimeScreenImportAsync",
+        "callExpression": "expectRuntimeScreenImportAsync",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
         "toSymbol": "createManifest",
         "callExpression": "createManifest",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
@@ -8362,6 +8411,30 @@
         "fromSymbol": "createRuntimeScreenManifest",
         "toSymbol": "createManifest",
         "callExpression": "createManifest",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "createNestedRuntimeScreenManifest",
+        "toSymbol": "createManifest",
+        "callExpression": "createManifest",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "expectRuntimeScreenImportAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "expectRuntimeScreenImportAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "expectRuntimeScreenImportAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
       },
       {

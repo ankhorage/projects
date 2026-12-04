@@ -51,6 +51,7 @@ graph LR
   module_src_types_socialManager_ts["src/types/socialManager.ts"]
   module_src_types_socialManagerPublication_ts["src/types/socialManagerPublication.ts"]
   module_src_worker_index_ts["src/worker/index.ts"]
+  module_test_composeGeneratedRuntimeMaterialization_test_ts["test/composeGeneratedRuntimeMaterialization.test.ts"]
   module_test_connectionFileSystemStore_test_ts["test/connectionFileSystemStore.test.ts"]
   module_test_expoProjectMaterializer_test_ts["test/expoProjectMaterializer.test.ts"]
   module_test_projects_test_ts["test/projects.test.ts"]
@@ -155,6 +156,7 @@ graph LR
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --> module_src_features_worker_materialization_constants_worker_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --> module_src_features_worker_materialization_constants_worker_ts
   module_src_types_socialManagerPublication_ts --> module_src_types_socialManager_ts
+  module_test_composeGeneratedRuntimeMaterialization_test_ts --> module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_test_connectionFileSystemStore_test_ts --> module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_test_expoProjectMaterializer_test_ts --> module_src_index_ts
   module_test_projects_test_ts --> module_src_capabilities_index_ts
