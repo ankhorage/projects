@@ -13,14 +13,21 @@ import type {
   SocialManagerMediaUpload,
 } from '../../../types/socialManager.js';
 
-type StoredMedia = SocialManagerMedia &
-  Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string }>;
+type StoredMedia = Omit<SocialManagerMedia, 'name'> &
+  Readonly<{
+    name?: string;
+    tenantId: string;
+    projectId: string;
+    environmentId: string;
+    actorId: string;
+  }>;
 type StoredDocument = Readonly<{
   version: 1;
   scope: string;
   media: readonly StoredMedia[];
 }>;
 type ValidatedUpload = Readonly<{
+  name?: string;
   kind: SocialManagerMedia['kind'];
   contentType: string;
   byteLength: number;
@@ -145,6 +152,7 @@ function readUpload(upload: SocialManagerMediaUpload): ValidatedUpload {
   const kind = mediaKind(upload.contentType);
   if (
     !kind ||
+    (upload.name !== undefined && !isMediaName(upload.name)) ||
     !(upload.bytes instanceof Uint8Array) ||
     upload.bytes.byteLength === 0 ||
     upload.bytes.byteLength > maximumByteLength
@@ -152,6 +160,7 @@ function readUpload(upload: SocialManagerMediaUpload): ValidatedUpload {
     throw new Error('Invalid Social Manager media upload.');
   }
   return {
+    ...(upload.name === undefined ? {} : { name: upload.name }),
     kind,
     contentType: upload.contentType,
     byteLength: upload.bytes.byteLength,
@@ -166,6 +175,11 @@ function mediaKind(contentType: string): SocialManagerMedia['kind'] | undefined 
     : ['video/mp4', 'video/quicktime'].includes(contentType)
       ? 'video'
       : undefined;
+}
+
+/*** Accept a bounded display name without allowing control characters into durable metadata. */
+function isMediaName(value: string): boolean {
+  return value.trim().length > 0 && value.length <= 255 && !/[\r\n]/u.test(value);
 }
 
 /*** Derive a stable opaque reference from the trusted scope and immutable content bytes. */
@@ -256,7 +270,20 @@ function findMedia(document: StoredDocument, mediaId: string): readonly StoredMe
 /*** Project durable metadata without disclosing scope ownership details. */
 function toMedia(media: StoredMedia): SocialManagerMedia {
   const { mediaId, kind, contentType, byteLength, createdAt } = media;
-  return { mediaId, kind, contentType, byteLength, createdAt };
+  return {
+    mediaId,
+    name: media.name ?? defaultMediaName(kind, contentType),
+    kind,
+    contentType,
+    byteLength,
+    createdAt,
+  };
+}
+
+/*** Derive a stable display name for immutable records created before callers supplied one. */
+function defaultMediaName(kind: SocialManagerMedia['kind'], contentType: string): string {
+  const subtype = contentType.split('/').at(1)?.toUpperCase() ?? 'MEDIA';
+  return `${kind === 'image' ? 'Image' : 'Video'} upload (${subtype})`;
 }
 
 /*** Validate the persisted envelope and every immutable media record before returning it. */
@@ -294,7 +321,8 @@ function isMediaMetadata(value: Record<string, unknown>): boolean {
     Number.isSafeInteger(value.byteLength) &&
     value.byteLength > 0 &&
     value.byteLength <= maximumByteLength &&
-    typeof value.createdAt === 'string'
+    typeof value.createdAt === 'string' &&
+    (value.name === undefined || (typeof value.name === 'string' && isMediaName(value.name)))
   );
 }
 

@@ -21,7 +21,11 @@ describe('Social Manager media persistence', () => {
     const directory = await mkdtemp(join(tmpdir(), 'social-manager-media-'));
     try {
       const store = await createSocialManagerMediaStoreAsync(directory);
-      const upload = { contentType: 'image/png', bytes: new Uint8Array([137, 80, 78, 71]) };
+      const upload = {
+        name: 'launch.png',
+        contentType: 'image/png',
+        bytes: new Uint8Array([137, 80, 78, 71]),
+      };
       const media = await store.uploadAsync(caller, upload);
       expect((await store.uploadAsync(caller, upload)).mediaId).toBe(media.mediaId);
       const reopened = await createSocialManagerMediaStoreAsync(directory);
@@ -30,6 +34,7 @@ describe('Social Manager media persistence', () => {
         media,
         bytes: upload.bytes,
       });
+      expect(media.name).toBe('launch.png');
       expect(
         await reopened.readAsync({ ...caller, actorId: 'actor-b' }, media.mediaId),
       ).toBeUndefined();

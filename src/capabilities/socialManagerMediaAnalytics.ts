@@ -27,6 +27,14 @@ export const SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES = [
     description: 'Read one immutable social media metadata record.',
   },
   {
+    id: 'projects.social.media.content',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'storage', bindableAs: ['target'] },
+    label: 'Read social media content',
+    description: 'Read immutable social media bytes for the authenticated caller.',
+  },
+  {
     id: 'projects.social.media.remove',
     owner: '@ankhorage/projects',
     access: ['write'],

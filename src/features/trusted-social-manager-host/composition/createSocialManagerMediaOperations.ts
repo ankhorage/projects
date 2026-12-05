@@ -31,6 +31,9 @@ export function createSocialManagerMediaOperations(
     'projects.social.media.read': readOperation((request) =>
       readMediaAsync(input, callerOf(request), request.params.mediaId),
     ),
+    'projects.social.media.content': readOperation((request) =>
+      readMediaContentAsync(input, callerOf(request), request.params.mediaId),
+    ),
     'projects.social.media.remove': deleteOperation((request) =>
       removeMediaAsync(input, callerOf(request), request.params.mediaId),
     ),
@@ -70,6 +73,25 @@ async function readMediaAsync(
   return media ? { body: media } : missingResponse();
 }
 
+/*** Deliver immutable media bytes only after the host has authenticated the caller scope. */
+async function readMediaContentAsync(
+  input: SocialManagerMediaHostDependencies,
+  caller: SocialManagerCaller | undefined,
+  mediaId: string | undefined,
+) {
+  const item = caller && mediaId ? await input.store.loadAsync(caller, mediaId) : undefined;
+  return item
+    ? {
+        body: item.bytes,
+        headers: {
+          'cache-control': 'private, no-store',
+          'content-type': item.media.contentType,
+          'x-content-type-options': 'nosniff',
+        },
+      }
+    : missingResponse();
+}
+
 /*** Remove media only when no immutable draft or retained publication reference requires it. */
 async function removeMediaAsync(
   input: SocialManagerMediaHostDependencies,
@@ -89,12 +111,28 @@ async function removeMediaAsync(
 
 /*** Decode only canonical nonempty base64 JSON input before durable media validation. */
 function readUpload(value: unknown) {
-  if (!isRecord(value) || typeof value.contentType !== 'string' || typeof value.base64 !== 'string')
+  if (
+    !isRecord(value) ||
+    typeof value.contentType !== 'string' ||
+    typeof value.base64 !== 'string' ||
+    (value.name !== undefined && (typeof value.name !== 'string' || !isMediaName(value.name)))
+  )
     return undefined;
   if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value.base64))
     return undefined;
   const bytes = new Uint8Array(Buffer.from(value.base64, 'base64'));
-  return bytes.byteLength > 0 ? { contentType: value.contentType, bytes } : undefined;
+  return bytes.byteLength > 0
+    ? {
+        contentType: value.contentType,
+        bytes,
+        ...(typeof value.name === 'string' ? { name: value.name } : {}),
+      }
+    : undefined;
+}
+
+/*** Accept a bounded display name without allowing control characters into durable metadata. */
+function isMediaName(value: string): boolean {
+  return value.trim().length > 0 && value.length <= 255 && !/[\r\n]/u.test(value);
 }
 
 /*** Declare a canonical immutable-media read operation. */
