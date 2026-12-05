@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.9.5",
+      "value": "v0.10.0",
       "color": "cb3837"
     },
     {
@@ -133,6 +133,7 @@
       "dependencies": [
         "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
         "src/features/projects/composition/createManifestSource.ts",
+        "src/features/projects/composition/createMaterializationFileSystem.ts",
         "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "src/features/projects/composition/createSocialManagerServerFiles.ts",
         "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
@@ -151,6 +152,16 @@
       "dependencies": [],
       "exports": [
         "createManifestSource"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/createMaterializationFileSystem.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createMaterializationFileSystem",
+        "MaterializationFile",
+        "MaterializationFileSystem"
       ]
     },
     {
@@ -191,6 +202,18 @@
       "dependencies": [],
       "exports": [
         "createSocialManagerServerFiles"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/composition/createMaterializationFileSystem.ts"
+      ],
+      "exports": [
+        "materializePlainExpoAppAsync",
+        "MaterializePlainExpoAppInput",
+        "PlainExpoAppMaterializationResult"
       ]
     },
     {
@@ -706,7 +729,10 @@
         "ExpoProjectMaterializationResult",
         "ExpoProjectMaterializer",
         "findTrustedSocialManagerApiDefinition",
+        "materializePlainExpoAppAsync",
+        "MaterializePlainExpoAppInput",
         "MaterializeProjectRevisionInput",
+        "PlainExpoAppMaterializationResult",
         "Project",
         "ProjectManifest",
         "ProjectManifestDraft",
@@ -1003,7 +1029,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 60,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -1042,7 +1068,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 33,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -2027,7 +2053,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 42,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -2078,7 +2104,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 50,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -2138,6 +2164,82 @@
       "structuredRows": []
     },
     {
+      "name": "materializePlainExpoAppAsync",
+      "title": null,
+      "description": "Materialize the released Runtime-owned plain Expo scaffold into an empty caller-owned directory.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MaterializePlainExpoAppInput",
+        "PlainExpoAppMaterializationResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: MaterializePlainExpoAppInput) => Promise<PlainExpoAppMaterializationResult>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "MaterializePlainExpoAppInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<PlainExpoAppMaterializationResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "MaterializePlainExpoAppInput",
+      "title": null,
+      "description": "Inputs for materializing the released minimal universal Expo application scaffold.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "project",
+          "kind": "property",
+          "type": "Readonly<{ name: string; slug: string; version: string; }>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "targetDirectory",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "MaterializeProjectRevisionInput",
       "title": null,
       "description": null,
@@ -2157,6 +2259,43 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PlainExpoAppMaterializationResult",
+      "title": null,
+      "description": "The caller-owned target and exact owner-generated file inventory for a plain Expo application.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "files",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "targetDirectory",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -3666,7 +3805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 60,
+        "line": 55,
         "column": 1
       }
     },
@@ -3677,7 +3816,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 70,
+        "line": 65,
         "column": 1
       }
     },
@@ -3732,18 +3871,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 233,
-        "column": 1
-      }
-    },
-    {
-      "name": "assertEmptyTargetDirectoryAsync",
-      "description": "Resolve one existing, empty, non-symlink target directory before writing any output.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 245,
+        "line": 235,
         "column": 1
       }
     },
@@ -3754,7 +3882,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 258,
+        "line": 247,
         "column": 1
       }
     },
@@ -3765,29 +3893,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 271,
-        "column": 1
-      }
-    },
-    {
-      "name": "writeFilesAsync",
-      "description": "Write all materialized files with exclusive creation so no existing caller file is overwritten.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 284,
-        "column": 1
-      }
-    },
-    {
-      "name": "assertSafeRelativePath",
-      "description": "Ensure an owner-reported project-relative path never crosses its designated directory.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 297,
+        "line": 260,
         "column": 1
       }
     },
@@ -3798,7 +3904,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 313,
+        "line": 273,
         "column": 1
       }
     },
@@ -3809,7 +3915,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 320,
+        "line": 280,
         "column": 1
       }
     },
@@ -3821,6 +3927,50 @@
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createManifestSource.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMaterializationFileSystem",
+      "description": "Create the guarded filesystem boundary used by Projects materialization compositions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertEmptyTargetDirectoryAsync",
+      "description": "Resolve one existing, empty, non-symlink target directory before writing any output.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeFilesAsync",
+      "description": "Write all materialized files with exclusive creation so no existing caller file is overwritten.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertSafeRelativePath",
+      "description": "Ensure an owner-reported project-relative path never crosses its designated directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "line": 46,
         "column": 1
       }
     },
@@ -4085,6 +4235,28 @@
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createSocialManagerServerFiles.ts",
         "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializePlainExpoAppAsync",
+      "description": "Materialize the released Runtime-owned plain Expo scaffold into an empty caller-owned directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertUniqueRelativePaths",
+      "description": "Reject duplicate paths emitted by one owner before any write can begin.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+        "line": 45,
         "column": 1
       }
     },
@@ -7488,6 +7660,14 @@
       "symbolName": "findTrustedSocialManagerApiDefinition",
       "description": "Find the manifest-declared internal API that binds one or more Social Manager capabilities.",
       "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "materializePlainExpoAppAsync",
+      "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+      "symbolName": "materializePlainExpoAppAsync",
+      "description": "Materialize the released Runtime-owned plain Expo scaffold into an empty caller-owned directory.",
+      "isReadme": false
     }
   ],
   "graphs": {
@@ -7510,6 +7690,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -7789,6 +7974,11 @@
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
@@ -7821,6 +8011,11 @@
         "fromPath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
         "toPath": "src/features/projects/ports/ProjectRepository.ts",
         "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+        "toPath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
       },
       {
         "fromPath": "src/features/projects/domain/createProject.ts",
@@ -8360,6 +8555,12 @@
       },
       {
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "createTemplateArtifact",
+        "callExpression": "createTemplateArtifact",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
         "toSymbol": "mkdir",
         "callExpression": "mkdir",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
@@ -8456,14 +8657,14 @@
       },
       {
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
-        "toSymbol": "createTemplateArtifact",
-        "callExpression": "createTemplateArtifact",
+        "toSymbol": "createSocialManagerManifest",
+        "callExpression": "createSocialManagerManifest",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
       },
       {
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
-        "toSymbol": "createSocialManagerManifest",
-        "callExpression": "createSocialManagerManifest",
+        "toSymbol": "materializePlainExpoAppAsync",
+        "callExpression": "materializePlainExpoAppAsync",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
       },
       {
@@ -9957,7 +10158,7 @@
       {
         "fromSymbol": "materializeExpoProjectAsync",
         "toSymbol": "assertEmptyTargetDirectoryAsync",
-        "callExpression": "assertEmptyTargetDirectoryAsync",
+        "callExpression": "materializationFileSystem.assertEmptyTargetDirectoryAsync",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -9999,7 +10200,7 @@
       {
         "fromSymbol": "materializeExpoProjectAsync",
         "toSymbol": "writeFilesAsync",
-        "callExpression": "writeFilesAsync",
+        "callExpression": "materializationFileSystem.writeFilesAsync",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -10093,33 +10294,15 @@
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
-        "fromSymbol": "assertEmptyTargetDirectoryAsync",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "assertEmptyTargetDirectoryAsync",
-        "toSymbol": "lstat",
-        "callExpression": "lstat",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "assertEmptyTargetDirectoryAsync",
-        "toSymbol": "readdir",
-        "callExpression": "readdir",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "assertEmptyTargetDirectoryAsync",
-        "toSymbol": "realpath",
-        "callExpression": "realpath",
+        "fromSymbol": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toSymbol": "createMaterializationFileSystem",
+        "callExpression": "createMaterializationFileSystem",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
         "fromSymbol": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toSymbol": "assertSafeRelativePath",
-        "callExpression": "assertSafeRelativePath",
+        "callExpression": "materializationFileSystem.assertSafeRelativePath",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -10135,52 +10318,76 @@
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
+        "fromSymbol": "assertEmptyTargetDirectoryAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
+      },
+      {
+        "fromSymbol": "assertEmptyTargetDirectoryAsync",
+        "toSymbol": "lstat",
+        "callExpression": "lstat",
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
+      },
+      {
+        "fromSymbol": "assertEmptyTargetDirectoryAsync",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
+      },
+      {
+        "fromSymbol": "assertEmptyTargetDirectoryAsync",
+        "toSymbol": "realpath",
+        "callExpression": "realpath",
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
+      },
+      {
         "fromSymbol": "writeFilesAsync",
         "toSymbol": "assertSafeRelativePath",
         "callExpression": "assertSafeRelativePath",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
       },
       {
         "fromSymbol": "writeFilesAsync",
         "toSymbol": "resolve",
         "callExpression": "resolve",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
       },
       {
         "fromSymbol": "writeFilesAsync",
         "toSymbol": "mkdir",
         "callExpression": "mkdir",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
       },
       {
         "fromSymbol": "writeFilesAsync",
         "toSymbol": "dirname",
         "callExpression": "dirname",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
       },
       {
         "fromSymbol": "writeFilesAsync",
         "toSymbol": "writeFile",
         "callExpression": "writeFile",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
       },
       {
         "fromSymbol": "assertSafeRelativePath",
         "toSymbol": "resolve",
         "callExpression": "resolve",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
       },
       {
         "fromSymbol": "assertSafeRelativePath",
         "toSymbol": "relative",
         "callExpression": "relative",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
       },
       {
         "fromSymbol": "assertSafeRelativePath",
         "toSymbol": "basename",
         "callExpression": "basename",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+        "sourcePath": "src/features/projects/composition/createMaterializationFileSystem.ts"
       },
       {
         "fromSymbol": "createNavigatorMaterializationFiles",
@@ -10421,6 +10628,36 @@
         "toSymbol": "hasSocialManagerApiDeclaration",
         "callExpression": "hasSocialManagerApiDeclaration",
         "sourcePath": "src/features/projects/composition/createSocialManagerServerFiles.ts"
+      },
+      {
+        "fromSymbol": "materializePlainExpoAppAsync",
+        "toSymbol": "assertEmptyTargetDirectoryAsync",
+        "callExpression": "materializationFileSystem.assertEmptyTargetDirectoryAsync",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromSymbol": "materializePlainExpoAppAsync",
+        "toSymbol": "resolveExpoRuntimePlainExpoAppScaffold",
+        "callExpression": "ownerApi.resolveExpoRuntimePlainExpoAppScaffold",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromSymbol": "materializePlainExpoAppAsync",
+        "toSymbol": "assertUniqueRelativePaths",
+        "callExpression": "assertUniqueRelativePaths",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromSymbol": "materializePlainExpoAppAsync",
+        "toSymbol": "writeFilesAsync",
+        "callExpression": "materializationFileSystem.writeFilesAsync",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+        "toSymbol": "createMaterializationFileSystem",
+        "callExpression": "createMaterializationFileSystem",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
       },
       {
         "fromSymbol": "createProject",
@@ -14134,6 +14371,21 @@
         "fromSymbol": "createProjectsApiHandlerResolver",
         "toType": "Readonly",
         "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
+      },
+      {
+        "fromSymbol": "materializePlainExpoAppAsync",
+        "toType": "MaterializePlainExpoAppInput",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromSymbol": "materializePlainExpoAppAsync",
+        "toType": "PlainExpoAppMaterializationResult",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromSymbol": "MaterializePlainExpoAppInput",
+        "toType": "Readonly",
+        "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
       },
       {
         "fromSymbol": "ProjectMaterializer",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0
+
+### Minor Changes
+
+- db9519d: Add a public plain universal Expo application materializer backed by Expo Runtime's released scaffold.
+
 ## 0.9.5
 
 ### Patch Changes

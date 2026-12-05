@@ -26,7 +26,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:60:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:55:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -40,7 +40,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:33:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:28:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -392,7 +392,7 @@ Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHan
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:42:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:37:1`
 
 The public result of materializing one runnable, self-contained Expo project directory.
 
@@ -409,7 +409,7 @@ The public result of materializing one runnable, self-contained Expo project dir
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:50:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:45:1`
 
 A concrete Projects materializer composed solely from released owner APIs.
 
@@ -433,11 +433,55 @@ Find the manifest-declared internal API that binds one or more Social Manager ca
   - manifest: `AppManifest`
   - returns: `InternalRestApiDefinition | undefined`
 
+## materializePlainExpoAppAsync
+
+Kind: `function`
+Module: `src/features/projects/composition/materializePlainExpoAppAsync.ts`
+Source: `src/features/projects/composition/materializePlainExpoAppAsync.ts:21:1`
+
+Materialize the released Runtime-owned plain Expo scaffold into an empty caller-owned directory.
+
+### Signatures
+
+- `(input: MaterializePlainExpoAppInput) => Promise<PlainExpoAppMaterializationResult>`
+  - input: `MaterializePlainExpoAppInput`
+  - returns: `Promise<PlainExpoAppMaterializationResult>`
+
+## MaterializePlainExpoAppInput
+
+Kind: `type`
+Module: `src/features/projects/composition/materializePlainExpoAppAsync.ts`
+Source: `src/features/projects/composition/materializePlainExpoAppAsync.ts:9:1`
+
+Inputs for materializing the released minimal universal Expo application scaffold.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| project | property | `Readonly<{ name: string; slug: string; version: string; }>` | yes |  |
+| targetDirectory | property | `string` | yes |  |
+
 ## MaterializeProjectRevisionInput
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
 Source: `src/types/projects.ts:43:1`
+
+## PlainExpoAppMaterializationResult
+
+Kind: `type`
+Module: `src/features/projects/composition/materializePlainExpoAppAsync.ts`
+Source: `src/features/projects/composition/materializePlainExpoAppAsync.ts:15:1`
+
+The caller-owned target and exact owner-generated file inventory for a plain Expo application.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| files | property | `readonly string[]` | yes |  |
+| targetDirectory | property | `string` | yes |  |
 
 ## Project
 
