@@ -7,7 +7,7 @@ import { createZefixPublicRestApi } from '@ankhorage/data-sources';
 import { resolveExpoRuntimeGeneratedAppSources } from '@ankhorage/expo-runtime/generated-app';
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
 import { createTemplateArtifact } from '@ankhorage/templates';
-import { createExpoProjectMaterializer } from '../src/index.js';
+import { createExpoProjectMaterializer, materializePlainExpoAppAsync } from '../src/index.js';
 import type { Project, ProjectManifestRevision } from '../src/index.js';
 
 const directories: string[] = [];
@@ -19,6 +19,40 @@ afterEach(async () =>
 );
 
 describe('createExpoProjectMaterializer', () => {
+  test('materializes the published Templates 12.9.8 minimal-application starter', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    const manifest = createTemplateArtifact({
+      category: 'utilities_tools',
+      slug: 'minimal-application',
+    }).manifest;
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'utilities_tools', slug: 'minimal-application' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '57.0.32',
+      },
+    });
+
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest },
+    });
+
+    expect(result.files).toEqual(
+      expect.arrayContaining([
+        'ankh.config.json',
+        'ankh.template.json',
+        'app.config.ts',
+        'package.json',
+        'src/ankh.manifest.ts',
+      ]),
+    );
+  });
+
   test('materializes one immutable revision into an empty caller-owned Expo target', async () => {
     const parentDirectory = await createDirectoryAsync();
     const targetDirectory = join(parentDirectory, 'generated');
@@ -511,6 +545,44 @@ describe('createExpoProjectMaterializer', () => {
     expect(await readFile(join(targetDirectory, 'src/server/socialManager.ts'), 'utf8')).toContain(
       "hostname: '127.0.0.1'",
     );
+  });
+});
+
+describe('materializePlainExpoAppAsync', () => {
+  test('materializes the complete Runtime-owned universal Expo starter without ZORA or Surface', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+
+    const result = await materializePlainExpoAppAsync({
+      targetDirectory,
+      project: { name: 'Plain Expo App', slug: 'plain-expo-app', version: '1.2.3' },
+    });
+
+    expect(result).toEqual({
+      targetDirectory: await realpath(targetDirectory),
+      files: ['package.json', 'app.config.ts', 'tsconfig.json', 'expo-env.d.ts', 'app/index.tsx'],
+    });
+    const packageSource = await readFile(join(targetDirectory, 'package.json'), 'utf8');
+    const screenSource = await readFile(join(targetDirectory, 'app/index.tsx'), 'utf8');
+    expect(packageSource).not.toContain('@ankhorage/zora');
+    expect(packageSource).not.toContain('@ankhorage/surface');
+    expect(screenSource).not.toContain('@ankhorage/');
+  });
+
+  test('refuses a nonempty plain Expo target without overwriting its contents', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    await writeFile(join(targetDirectory, 'keep.txt'), 'keep');
+
+    await expect(
+      materializePlainExpoAppAsync({
+        targetDirectory,
+        project: { name: 'Plain Expo App', slug: 'plain-expo-app', version: '1.2.3' },
+      }),
+    ).rejects.toThrow('Materialization target must be empty');
+    expect(await readFile(join(targetDirectory, 'keep.txt'), 'utf8')).toBe('keep');
   });
 });
 

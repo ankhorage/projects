@@ -7,6 +7,11 @@ export {
   type ExpoProjectMaterializer,
 } from './features/projects/composition/createExpoProjectMaterializer.js';
 export { createProjectsApiHandlerResolver } from './features/projects/composition/createProjectsApiHandlerResolver.js';
+export {
+  materializePlainExpoAppAsync,
+  type MaterializePlainExpoAppInput,
+  type PlainExpoAppMaterializationResult,
+} from './features/projects/composition/materializePlainExpoAppAsync.js';
 export type {
   ProjectMaterializer,
   ProjectRepository,
