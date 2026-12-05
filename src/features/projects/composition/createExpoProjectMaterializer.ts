@@ -1,14 +1,5 @@
-import {
-  lstat,
-  mkdir,
-  mkdtemp,
-  readdir,
-  readFile,
-  realpath,
-  rm,
-  writeFile,
-} from 'node:fs/promises';
-import { basename, dirname, relative, resolve } from 'node:path';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 
 import type { AppCategory, AppManifest } from '@ankhorage/contracts';
 import type { NavigatorGenerationBindings } from '@ankhorage/contracts/navigator';
@@ -23,6 +14,10 @@ import type { Project, ProjectManifestRevision } from '../../../types/projects.j
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 import { composeGeneratedRuntimeMaterialization } from './composeGeneratedRuntimeMaterialization.js';
 import { createManifestSource } from './createManifestSource.js';
+import {
+  createMaterializationFileSystem,
+  type MaterializationFile,
+} from './createMaterializationFileSystem.js';
 import {
   createNavigatorMaterializationFiles,
   type NavigatorMaterializationInput,
@@ -73,7 +68,9 @@ async function materializeExpoProjectAsync(
   revision: ProjectManifestRevision,
 ): Promise<ExpoProjectMaterializationResult> {
   assertReleasedOwnerApis();
-  const targetDirectory = await assertEmptyTargetDirectoryAsync(input.targetDirectory);
+  const targetDirectory = await materializationFileSystem.assertEmptyTargetDirectoryAsync(
+    input.targetDirectory,
+  );
   const generatedFiles = createGeneratedFiles(
     revision.manifest,
     project.id,
@@ -93,7 +90,10 @@ async function materializeExpoProjectAsync(
       templateFiles.map(({ relativePath }) => relativePath),
       generatedFiles.map(({ relativePath }) => relativePath),
     );
-    await writeFilesAsync(targetDirectory, [...templateFiles, ...generatedFiles]);
+    await materializationFileSystem.writeFilesAsync(targetDirectory, [
+      ...templateFiles,
+      ...generatedFiles,
+    ]);
     return createMaterializationResult(
       project,
       revision,
@@ -225,6 +225,8 @@ const ownerApis = {
   ) => Readonly<{ files: readonly Readonly<{ relativePath: string; source: string }>[] }>,
 };
 
+const materializationFileSystem = createMaterializationFileSystem();
+
 type RuntimePlan = Readonly<{
   diagnostics: readonly Readonly<{ severity: 'error' | 'warning'; message: string }>[];
 }>;
@@ -239,19 +241,6 @@ function assertReleasedOwnerApis(): void {
   ) {
     throw new Error('Required released owner materialization API is unavailable.');
   }
-}
-
-/*** Resolve one existing, empty, non-symlink target directory before writing any output. */
-async function assertEmptyTargetDirectoryAsync(target: string): Promise<string> {
-  const resolvedTarget = resolve(target);
-  const stats = await lstat(resolvedTarget);
-  if (!stats.isDirectory() || stats.isSymbolicLink()) {
-    throw new Error(`Materialization target must be a regular directory: ${resolvedTarget}`);
-  }
-  if ((await readdir(resolvedTarget)).length > 0) {
-    throw new Error(`Materialization target must be empty: ${resolvedTarget}`);
-  }
-  return realpath(resolvedTarget);
 }
 
 /*** Reject owner diagnostics that make a generated application invalid before filesystem side effects. */
@@ -274,39 +263,10 @@ async function readTemplateFilesAsync(
 ): Promise<readonly MaterializedFile[]> {
   return Promise.all(
     files.map(async (relativePath) => ({
-      relativePath: assertSafeRelativePath(projectPath, relativePath),
+      relativePath: materializationFileSystem.assertSafeRelativePath(projectPath, relativePath),
       source: await readFile(resolve(projectPath, relativePath)),
     })),
   );
-}
-
-/*** Write all materialized files with exclusive creation so no existing caller file is overwritten. */
-async function writeFilesAsync(
-  targetDirectory: string,
-  files: readonly MaterializedFile[],
-): Promise<void> {
-  for (const file of files) {
-    const relativePath = assertSafeRelativePath(targetDirectory, file.relativePath);
-    const targetPath = resolve(targetDirectory, relativePath);
-    await mkdir(dirname(targetPath), { recursive: true });
-    await writeFile(targetPath, file.source, { flag: 'wx' });
-  }
-}
-
-/*** Ensure an owner-reported project-relative path never crosses its designated directory. */
-function assertSafeRelativePath(directory: string, candidate: string): string {
-  const resolvedPath = resolve(directory, candidate);
-  const pathRelative = relative(directory, resolvedPath);
-  if (
-    candidate.length === 0 ||
-    pathRelative.length === 0 ||
-    pathRelative === '..' ||
-    pathRelative.startsWith('../') ||
-    basename(resolvedPath) === '..'
-  ) {
-    throw new Error(`Materialized file path escapes its target directory: ${candidate}`);
-  }
-  return pathRelative;
 }
 
 /*** Reject duplicate paths emitted by one owner before any write can begin. */
@@ -327,7 +287,7 @@ function assertNoPathCollisions(
     throw new Error(`Owner outputs collide at generated file path: ${collision}`);
   }
 }
-type MaterializedFile = Readonly<{ relativePath: string; source: string | Uint8Array }>;
+type MaterializedFile = MaterializationFile;
 
 type RuntimeGeneratedSources = Readonly<{
   dependencies: Readonly<Record<string, string>>;
