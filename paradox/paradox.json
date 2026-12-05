@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.11.0",
+      "value": "v0.11.1",
       "color": "cb3837"
     },
     {
@@ -3805,7 +3805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -3816,7 +3816,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 61,
+        "line": 62,
         "column": 1
       }
     },

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1
+
+### Patch Changes
+
+- 4e0d849: Generate Social Manager applications with the Projects release that owns their publication calendar projection.
+
 ## 0.11.0
 
 ### Minor Changes
