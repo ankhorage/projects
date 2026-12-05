@@ -7,6 +7,7 @@ const generatedDevelopmentDependencies = {
 } as const;
 
 const generatedScripts = { 'devtools:sync': 'ankh devtools sync .' } as const;
+const generatedProjectsDependency = '^0.11.0';
 
 /*** Compose generated Runtime dependencies and bindings with caller-owned Navigator extensions. */
 export function composeGeneratedRuntimeMaterialization(
@@ -37,7 +38,7 @@ export function composeGeneratedRuntimeMaterialization(
         dependencies: {
           ...packageJson.dependencies,
           ...input.runtimeDependencies,
-          ...(input.socialManager ? { '@ankhorage/projects': '^0.9.0' } : {}),
+          ...(input.socialManager ? { '@ankhorage/projects': generatedProjectsDependency } : {}),
         },
         devDependencies: {
           ...packageJson.devDependencies,
