@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import type { AuthorizedTargetDescriptor, ManagedConnection } from '@ankhorage/connection';
+import { composeAuthorizedApiRuntime } from '@ankhorage/api';
+import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 import {
   FileFlowPersistenceAdapter,
   FileFlowRuntimeStore,
@@ -17,6 +19,7 @@ import {
   createSocialManagerDraftStoreAsync,
   createSocialManagerProvider,
   createSocialManagerPublicationRuntime,
+  createTrustedSocialManagerHost,
 } from '../src/index.js';
 
 const caller = {
@@ -124,10 +127,12 @@ test('schedules an exact draft revision through Flow, restores the run and publi
     const draft = await drafts.createAsync(caller, content);
     const fixture = fixtureProvider();
     let now = new Date('2027-01-01T10:00:00.000Z');
-    const createRuntime = () => {
+    const createRuntime = (runtimeCaller = caller) => {
       const store = FileFlowRuntimeStore(join(directory, 'runtime.json'));
+      const callerConnection = { ...connection, ...runtimeCaller };
+      const callerDescriptor = { ...descriptor, ...runtimeCaller };
       return createSocialManagerPublicationRuntime({
-        scope: caller,
+        scope: runtimeCaller,
         drafts,
         flow: {
           store,
@@ -136,11 +141,11 @@ test('schedules an exact draft revision through Flow, restores the run and publi
           security: fixtureSecurity(store),
         },
         discovery: {
-          discoverAuthorizedTargetsAsync: () => Promise.resolve([descriptor]),
-          resolveAuthorizedTargetAsync: () => Promise.resolve(descriptor),
+          discoverAuthorizedTargetsAsync: () => Promise.resolve([callerDescriptor]),
+          resolveAuthorizedTargetAsync: () => Promise.resolve(callerDescriptor),
         },
         resolveBindingAsync: () =>
-          Promise.resolve({ connection, target, provider: fixture.provider }),
+          Promise.resolve({ connection: callerConnection, target, provider: fixture.provider }),
         resolveMediaAsync: () => Promise.resolve([]),
         mediaPreflight: { preflightAsync: () => Promise.resolve({ accepted: true }) },
       });
@@ -158,6 +163,58 @@ test('schedules an exact draft revision through Flow, restores the run and publi
     now = new Date('2027-01-01T10:00:01.000Z');
     expect((await first.scheduleAsync(immediateRequest)).run.id).toBe(immediate.run.id);
     const scheduled = await first.scheduleAsync(request);
+    const otherCaller = { ...caller, actorId: 'other-actor' };
+    const otherDraft = await drafts.createAsync(otherCaller, content);
+    const other = await createRuntime(otherCaller).scheduleAsync({
+      ...request,
+      caller: otherCaller,
+      draftId: otherDraft.id,
+      runAt: '2027-01-01T12:00:00.000Z',
+    });
+    const host = createTrustedSocialManagerHost({
+      appId: 'social-manager',
+      scope: caller,
+      definition: createCalendarDefinition(),
+      drafts,
+      publication: { runtime: first },
+      authenticateCallerAsync: async () => caller,
+      authorizeCallerAsync: async () => true,
+    });
+    const calendar = await composeAuthorizedApiRuntime(host.composition).dispatchAsync({
+      operationId: 'projects.social.publications.calendar.list',
+      method: 'GET',
+      params: {},
+      query: {},
+      headers: {},
+    });
+    expect(calendar).toMatchObject({
+      status: 200,
+      body: [
+        {
+          id: immediate.run.id,
+          title: 'Social publication',
+          status: 'tentative',
+          range: {
+            allDay: false,
+            start: '2027-01-01T10:00:00.000Z',
+            duration: 'PT1M',
+            timeZone: 'Etc/UTC',
+          },
+        },
+        {
+          id: scheduled.run.id,
+          title: 'Social publication',
+          status: 'tentative',
+          range: {
+            allDay: false,
+            start: request.runAt,
+            duration: 'PT1M',
+            timeZone: 'Etc/UTC',
+          },
+        },
+      ],
+    });
+    expect(JSON.stringify(calendar.body)).not.toContain(other.run.id);
     expect((await first.scheduleAsync(request)).run.id).toBe(scheduled.run.id);
     await drafts.updateAsync(caller, draft.id, 1, {
       ...content,
@@ -187,3 +244,24 @@ test('schedules an exact draft revision through Flow, restores the run and publi
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+/*** Bind the calendar projection through the same capability and API authorization boundary as consumers. */
+function createCalendarDefinition(): InternalRestApiDefinition {
+  const operationId = 'projects.social.publications.calendar.list';
+  return {
+    id: 'social-manager-publications',
+    origin: 'internal',
+    protocol: 'rest',
+    basePath: '/internal',
+    endpoints: {
+      [operationId]: {
+        id: operationId,
+        kind: 'http',
+        operations: {
+          [operationId]: { id: operationId, protocol: 'http', intent: 'read', method: 'GET' },
+        },
+      },
+    },
+    handlers: { [operationId]: { operationId, capability: operationId } },
+  };
+}

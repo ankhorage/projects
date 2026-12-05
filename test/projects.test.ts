@@ -72,6 +72,7 @@ describe('projects', () => {
       'projects.social.publications.approval.status',
       'projects.social.publications.approval.resolve',
       'projects.social.publications.scheduled.list',
+      'projects.social.publications.calendar.list',
       'projects.social.publications.history.list',
       'projects.social.publications.receipts.list',
     ]);

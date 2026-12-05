@@ -46,6 +46,9 @@ export function createSocialManagerPublicationOperations(
     'projects.social.publications.scheduled.list': readOperation((request) =>
       listPublicationsAsync(input.runtime, callerOf(request), true),
     ),
+    'projects.social.publications.calendar.list': readOperation((request) =>
+      listPublicationCalendarEventsAsync(input.runtime, callerOf(request)),
+    ),
     'projects.social.publications.history.list': readOperation((request) =>
       listPublicationsAsync(input.runtime, callerOf(request), false),
     ),
@@ -146,6 +149,19 @@ async function listPublicationsAsync(
   return { body: publications.filter((run) => isActive(run) === scheduled).map(projectRun) };
 }
 
+/*** Project active caller-owned durable publications into ZORA's canonical timed Calendar events. */
+async function listPublicationCalendarEventsAsync(
+  runtime: PublicationRuntime,
+  caller: SocialManagerCaller | undefined,
+) {
+  if (!caller) return { body: [] };
+  const runs = await listCallerPublicationRunsAsync(runtime, caller);
+  const events = await Promise.all(
+    runs.filter(isActive).map((run) => calendarEventOf(runtime, caller, run)),
+  );
+  return { body: events.flat() };
+}
+
 /*** Project redacted Social receipts from terminal or active publication run outputs. */
 async function listReceiptsAsync(
   runtime: PublicationRuntime,
@@ -225,12 +241,41 @@ async function isCallerPublicationRunAsync(
   try {
     const config = readPublicationConfig(node, caller);
     return (
+      config.caller.actorId === caller.actorId &&
       config.caller.tenantId === caller.tenantId &&
       config.caller.projectId === caller.projectId &&
       config.caller.environmentId === caller.environmentId
     );
   } catch {
     return false;
+  }
+}
+
+/*** Convert a configured durable publication run into a short UTC Calendar appointment. */
+async function calendarEventOf(
+  runtime: PublicationRuntime,
+  caller: SocialManagerCaller,
+  run: FlowRunSnapshot,
+) {
+  const workflow = await runtime.runtime.getWorkflowAsync(
+    scopeOf(caller),
+    run.flow.id,
+    run.flow.version,
+  );
+  const node = workflow?.definition.nodes.find((candidate) => candidate.id === 'publication');
+  if (!node) return [];
+  try {
+    const { runAt } = readPublicationConfig(node, caller);
+    return [
+      {
+        id: run.id,
+        title: 'Social publication',
+        status: run.status === 'pending' ? 'tentative' : 'confirmed',
+        range: { allDay: false, start: runAt, duration: 'PT1M', timeZone: 'Etc/UTC' },
+      },
+    ];
+  } catch {
+    return [];
   }
 }
 

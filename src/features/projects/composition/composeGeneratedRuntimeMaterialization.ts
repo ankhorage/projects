@@ -26,6 +26,8 @@ export function composeGeneratedRuntimeMaterialization(
   }>;
   return {
     navigatorBindings: {
+      ...input.callerBindings,
+      ...input.runtimeBindings,
       guards: { ...input.callerBindings.guards, ...input.runtimeBindings.guards },
       screens: { ...input.callerBindings.screens, ...input.runtimeBindings.screens },
     },
