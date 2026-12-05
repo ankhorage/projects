@@ -3,13 +3,15 @@ import { describe, expect, test } from 'bun:test';
 import { composeGeneratedRuntimeMaterialization } from '../src/features/projects/composition/composeGeneratedRuntimeMaterialization.js';
 
 describe('composeGeneratedRuntimeMaterialization', () => {
-  test('retains caller-owned screen bindings alongside Runtime-owned bindings', () => {
+  test('retains caller-owned Navigator bindings alongside Runtime-owned screen bindings', () => {
     const result = composeGeneratedRuntimeMaterialization({
       callerBindings: {
         guards: {},
+        brandingMediaResolver: { module: '@/branding', exportName: 'resolveBrandingMedia' },
         screens: {
           external: { module: '@/features/external/Screen', exportName: 'ExternalScreen' },
         },
+        themeRoleResolver: { module: '@/theme', exportName: 'resolveThemeRole' },
       },
       packageSource: '{"dependencies":{}}',
       runtimeBindings: {
@@ -25,6 +27,14 @@ describe('composeGeneratedRuntimeMaterialization', () => {
     expect(result.navigatorBindings.screens).toEqual({
       external: { module: '@/features/external/Screen', exportName: 'ExternalScreen' },
       home: { module: '@/generated/runtimeManifestScreens', exportName: 'ManifestScreen0' },
+    });
+    expect(result.navigatorBindings.themeRoleResolver).toEqual({
+      module: '@/theme',
+      exportName: 'resolveThemeRole',
+    });
+    expect(result.navigatorBindings.brandingMediaResolver).toEqual({
+      module: '@/branding',
+      exportName: 'resolveBrandingMedia',
     });
   });
 });

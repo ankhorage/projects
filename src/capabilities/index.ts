@@ -272,6 +272,14 @@ export const CAPABILITIES = [
     description: 'List active caller-owned social publication executions.',
   },
   {
+    id: 'projects.social.publications.calendar.list',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'List social publication calendar events',
+    description: 'List active caller-owned social publications as Calendar events.',
+  },
+  {
     id: 'projects.social.publications.history.list',
     owner: '@ankhorage/projects',
     access: ['read'],
