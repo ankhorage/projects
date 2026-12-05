@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.10.0",
+      "value": "v0.10.1",
       "color": "cb3837"
     },
     {
@@ -887,6 +887,14 @@
       "exports": []
     },
     {
+      "path": "test/socialManagerMediaOperations.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/socialManagerMediaStore.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1494,7 +1502,7 @@
       "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 37,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -2957,6 +2965,13 @@
           "type": "string",
           "required": true,
           "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -2994,7 +3009,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 81,
+        "line": 83,
         "column": 1
       },
       "exportPaths": [
@@ -3063,7 +3078,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 75,
+        "line": 76,
         "column": 1
       },
       "exportPaths": [
@@ -3084,6 +3099,13 @@
           "kind": "property",
           "type": "string",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": false,
           "description": null
         }
       ],
@@ -4872,7 +4894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 37,
+        "line": 44,
         "column": 1
       }
     },
@@ -4883,7 +4905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 66,
+        "line": 73,
         "column": 1
       }
     },
@@ -4894,7 +4916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 96,
+        "line": 103,
         "column": 1
       }
     },
@@ -4905,7 +4927,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 110,
+        "line": 117,
         "column": 1
       }
     },
@@ -4916,7 +4938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 123,
+        "line": 130,
         "column": 1
       }
     },
@@ -4927,7 +4949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 144,
+        "line": 151,
         "column": 1
       }
     },
@@ -4938,7 +4960,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 163,
+        "line": 172,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMediaName",
+      "description": "Accept a bounded display name without allowing control characters into durable metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
+        "line": 181,
         "column": 1
       }
     },
@@ -4949,7 +4982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 172,
+        "line": 186,
         "column": 1
       }
     },
@@ -4960,7 +4993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 177,
+        "line": 191,
         "column": 1
       }
     },
@@ -4971,7 +5004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 183,
+        "line": 197,
         "column": 1
       }
     },
@@ -4982,7 +5015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 190,
+        "line": 204,
         "column": 1
       }
     },
@@ -4993,7 +5026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 210,
+        "line": 224,
         "column": 1
       }
     },
@@ -5004,7 +5037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 219,
+        "line": 233,
         "column": 1
       }
     },
@@ -5015,7 +5048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 229,
+        "line": 243,
         "column": 1
       }
     },
@@ -5026,7 +5059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 245,
+        "line": 259,
         "column": 1
       }
     },
@@ -5037,7 +5070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 252,
+        "line": 266,
         "column": 1
       }
     },
@@ -5048,7 +5081,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 257,
+        "line": 271,
+        "column": 1
+      }
+    },
+    {
+      "name": "defaultMediaName",
+      "description": "Derive a stable display name for immutable records created before callers supplied one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
+        "line": 284,
         "column": 1
       }
     },
@@ -5059,7 +5103,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 263,
+        "line": 290,
         "column": 1
       }
     },
@@ -5070,7 +5114,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 274,
+        "line": 301,
         "column": 1
       }
     },
@@ -5081,7 +5125,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 288,
+        "line": 315,
         "column": 1
       }
     },
@@ -5092,7 +5136,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 302,
+        "line": 330,
         "column": 1
       }
     },
@@ -5103,7 +5147,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-        "line": 307,
+        "line": 335,
         "column": 1
       }
     },
@@ -6181,7 +6225,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 41,
+        "line": 44,
         "column": 1
       }
     },
@@ -6192,7 +6236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 56,
+        "line": 59,
         "column": 1
       }
     },
@@ -6203,7 +6247,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 64,
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "readMediaContentAsync",
+      "description": "Deliver immutable media bytes only after the host has authenticated the caller scope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+        "line": 77,
         "column": 1
       }
     },
@@ -6214,7 +6269,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 74,
+        "line": 96,
         "column": 1
       }
     },
@@ -6225,7 +6280,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 91,
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMediaName",
+      "description": "Accept a bounded display name without allowing control characters into durable metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+        "line": 134,
         "column": 1
       }
     },
@@ -6236,7 +6302,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 101,
+        "line": 139,
         "column": 1
       }
     },
@@ -6247,7 +6313,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 106,
+        "line": 144,
         "column": 1
       }
     },
@@ -6258,7 +6324,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 111,
+        "line": 149,
         "column": 1
       }
     },
@@ -6269,7 +6335,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 116,
+        "line": 154,
         "column": 1
       }
     },
@@ -6280,7 +6346,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 121,
+        "line": 159,
         "column": 1
       }
     },
@@ -7853,6 +7919,11 @@
         "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
       },
       {
+        "fromPath": "test/socialManagerMediaOperations.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
         "fromPath": "test/socialManagerMediaStore.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/socialManagerMediaStore.test.ts"
@@ -9050,6 +9121,84 @@
         "toSymbol": "authorizationAttempt",
         "callExpression": "authorizationAttempt",
         "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "createSocialManagerMediaStoreAsync",
+        "callExpression": "createSocialManagerMediaStoreAsync",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "createSocialManagerMediaOperations",
+        "callExpression": "createSocialManagerMediaOperations",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "operation",
+        "callExpression": "operation",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "handler",
+        "callExpression": "uploadOperation.handler",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "request",
+        "callExpression": "request",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "handler",
+        "callExpression": "contentOperation.handler",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
       },
       {
         "fromSymbol": "test/socialManagerMediaStore.test.ts",
@@ -11650,6 +11799,12 @@
         "sourcePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts"
       },
       {
+        "fromSymbol": "readUpload",
+        "toSymbol": "isMediaName",
+        "callExpression": "isMediaName",
+        "sourcePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts"
+      },
+      {
         "fromSymbol": "createMediaId",
         "toSymbol": "createHash",
         "callExpression": "createHash",
@@ -11758,6 +11913,12 @@
         "sourcePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts"
       },
       {
+        "fromSymbol": "toMedia",
+        "toSymbol": "defaultMediaName",
+        "callExpression": "defaultMediaName",
+        "sourcePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts"
+      },
+      {
         "fromSymbol": "isDocument",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -11797,6 +11958,12 @@
         "fromSymbol": "isMediaMetadata",
         "toSymbol": "mediaKind",
         "callExpression": "mediaKind",
+        "sourcePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts"
+      },
+      {
+        "fromSymbol": "isMediaMetadata",
+        "toSymbol": "isMediaName",
+        "callExpression": "isMediaName",
         "sourcePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts"
       },
       {
@@ -13126,6 +13293,12 @@
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
       },
       {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+        "toSymbol": "readMediaContentAsync",
+        "callExpression": "readMediaContentAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
+      },
+      {
         "fromSymbol": "createSocialManagerMediaOperations",
         "toSymbol": "deleteOperation",
         "callExpression": "deleteOperation",
@@ -13180,6 +13353,18 @@
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
       },
       {
+        "fromSymbol": "readMediaContentAsync",
+        "toSymbol": "loadAsync",
+        "callExpression": "input.store.loadAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
+      },
+      {
+        "fromSymbol": "readMediaContentAsync",
+        "toSymbol": "missingResponse",
+        "callExpression": "missingResponse",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
+      },
+      {
         "fromSymbol": "removeMediaAsync",
         "toSymbol": "missingResponse",
         "callExpression": "missingResponse",
@@ -13201,6 +13386,12 @@
         "fromSymbol": "readUpload",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
+      },
+      {
+        "fromSymbol": "readUpload",
+        "toSymbol": "isMediaName",
+        "callExpression": "isMediaName",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
       },
       {

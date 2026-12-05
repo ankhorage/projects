@@ -194,7 +194,7 @@ Build provider-capability media validation from immutable host-owned media metad
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts`
-Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:37:1`
+Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:44:1`
 
 Persist immutable caller-owned Social media for one private local host directory.
 Media identifiers contain both a server-derived scope hash and content hash, so they
@@ -685,6 +685,7 @@ Immutable metadata for host-owned media selected by a Social Manager draft.
 | createdAt | property | `string` | yes |  |
 | kind | property | `"image" \| "video"` | yes |  |
 | mediaId | property | `string` | yes |  |
+| name | property | `string` | yes |  |
 
 ## SocialManagerMediaHostDependencies
 
@@ -696,7 +697,7 @@ Source: `src/features/trusted-social-manager-host/composition/createSocialManage
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:81:1`
+Source: `src/types/socialManager.ts:83:1`
 
 Durable caller-scoped media persistence with immutable content references.
 
@@ -715,7 +716,7 @@ Durable caller-scoped media persistence with immutable content references.
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:75:1`
+Source: `src/types/socialManager.ts:76:1`
 
 Raw upload content accepted only at the trusted Social Manager host boundary.
 
@@ -725,6 +726,7 @@ Raw upload content accepted only at the trusted Social Manager host boundary.
 | --- | --- | --- | --- | --- |
 | bytes | property | `Uint8Array<ArrayBufferLike>` | yes |  |
 | contentType | property | `string` | yes |  |
+| name | property | `string` | no |  |
 
 ## SocialManagerProviderConfiguration
 

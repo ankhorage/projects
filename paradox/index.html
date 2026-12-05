@@ -225,7 +225,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts">
       src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts
-      <small>22 functions</small>
+      <small>24 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts">
@@ -275,7 +275,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts">
       src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts
-      <small>11 functions</small>
+      <small>13 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts">
@@ -374,7 +374,7 @@
       <div class="summary">
         <div><strong>75</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>72</strong><span class="muted">modules</span></div>
+        <div><strong>73</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -701,6 +701,11 @@
     <h3>test/socialManagerLocalProviderFixtures.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts</code>, <code>src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/socialManagerMediaOperations.test.ts src/index.ts">
+    <h3>test/socialManagerMediaOperations.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/socialManagerMediaStore.test.ts src/index.ts">
     <h3>test/socialManagerMediaStore.test.ts</h3>
@@ -1265,7 +1270,7 @@ Approval lookup derives the exact operation identity from the immutable Flow rev
               <article class="item" id="symbol-createsocialmanagermediastoreasync" data-search="createSocialManagerMediaStoreAsync  function src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Persist immutable caller-owned Social media for one private local host directory.&#10;Media identifiers contain both a server-derived scope hash and content hash, so they&#10;remain stable across restarts without making mutable filenames part of publication state. SocialManagerMediaStore (directory: string) =&gt; Promise&lt;SocialManagerMediaStore&gt;">
     <h4>createSocialManagerMediaStoreAsync</h4>
     
-    <p class="muted">function • <code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:37:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:44:1</code></p>
     <p>Persist immutable caller-owned Social media for one private local host directory.
 Media identifiers contain both a server-derived scope hash and content hash, so they
 remain stable across restarts without making mutable filenames part of publication state.</p>
@@ -2319,13 +2324,19 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
             <td><code>string</code></td>
             <td>yes</td>
             <td></td>
+          </tr><tr>
+            <td><code>name</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
           </tr>
     </tbody>
   </table>
   </article><article class="item" id="symbol-socialmanagermediastore" data-search="SocialManagerMediaStore  type src/types/socialManager.ts Durable caller-scoped media persistence with immutable content references. SocialManagerCaller SocialManagerMedia SocialManagerMediaUpload">
     <h4>SocialManagerMediaStore</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:81:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:83:1</code></p>
     <p>Durable caller-scoped media persistence with immutable content references.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2376,7 +2387,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagermediaupload" data-search="SocialManagerMediaUpload  type src/types/socialManager.ts Raw upload content accepted only at the trusted Social Manager host boundary.">
     <h4>SocialManagerMediaUpload</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:75:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:76:1</code></p>
     <p>Raw upload content accepted only at the trusted Social Manager host boundary.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2396,6 +2407,12 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
             <td>property</td>
             <td><code>string</code></td>
             <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>name</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>no</td>
             <td></td>
           </tr>
     </tbody>
@@ -2823,6 +2840,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   package__ankhorage_projects -.-&gt; module_test_socialManagerLocalProviderFixtures_test_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
+  module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_socialManagerMediaOperations_test_ts
+  module_test_socialManagerMediaOperations_test_ts --&gt; module_src_index_ts
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialManagerMediaStore_test_ts
   module_test_socialManagerMediaStore_test_ts --&gt; module_src_index_ts
@@ -3092,6 +3112,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   package__ankhorage_projects -.-&gt; module_test_socialManagerLocalProviderFixtures_test_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
+  module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_socialManagerMediaOperations_test_ts
+  module_test_socialManagerMediaOperations_test_ts --&gt; module_src_index_ts
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialManagerMediaStore_test_ts
   module_test_socialManagerMediaStore_test_ts --&gt; module_src_index_ts
@@ -3188,6 +3211,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
+  module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
@@ -3307,6 +3331,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManagerPublication_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
+  module_test_socialManagerMediaOperations_test_ts --&gt; module_src_index_ts
   module_test_socialManagerMediaStore_test_ts --&gt; module_src_index_ts
   module_test_socialManagerPublication_test_ts --&gt; module_src_index_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
@@ -3383,6 +3408,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
+  module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
@@ -3502,6 +3528,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManagerPublication_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
+  module_test_socialManagerMediaOperations_test_ts --&gt; module_src_index_ts
   module_test_socialManagerMediaStore_test_ts --&gt; module_src_index_ts
   module_test_socialManagerPublication_test_ts --&gt; module_src_index_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
@@ -3580,6 +3607,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
+  module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
@@ -3866,6 +3894,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
+  module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
@@ -5022,93 +5051,101 @@ Approval lookup derives the exact operation identity from the immutable Flow rev
       <h2>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts</h2>
       <article class="item" data-search="createSocialManagerMediaStoreAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Persist immutable caller-owned Social media for one private local host directory.&#10;Media identifiers contain both a server-derived scope hash and content hash, so they&#10;remain stable across restarts without making mutable filenames part of publication state.">
     <h3>createSocialManagerMediaStoreAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:37:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:44:1</code></p>
     <p>Persist immutable caller-owned Social media for one private local host directory.
 Media identifiers contain both a server-derived scope hash and content hash, so they
 remain stable across restarts without making mutable filenames part of publication state.</p>
 </article><article class="item" data-search="uploadAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Store a new content-addressed object or return the existing immutable record.">
     <h3>uploadAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:66:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:73:1</code></p>
     <p>Store a new content-addressed object or return the existing immutable record.</p>
 </article><article class="item" data-search="loadAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Load exact caller-scoped immutable bytes after validating the persisted metadata.">
     <h3>loadAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:96:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:103:1</code></p>
     <p>Load exact caller-scoped immutable bytes after validating the persisted metadata.</p>
 </article><article class="item" data-search="readForPublicationAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Resolve publication metadata only when the opaque reference still names its original actor.">
     <h3>readForPublicationAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:110:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:117:1</code></p>
     <p>Resolve publication metadata only when the opaque reference still names its original actor.</p>
 </article><article class="item" data-search="removeAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Delete bytes only after the caller has proved no immutable draft revision retains the reference.">
     <h3>removeAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:123:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:130:1</code></p>
     <p>Delete bytes only after the caller has proved no immutable draft revision retains the reference.</p>
 </article><article class="item" data-search="readUpload src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Validate the bounded binary upload shape before it can become durable application state.">
     <h3>readUpload</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:144:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:151:1</code></p>
     <p>Validate the bounded binary upload shape before it can become durable application state.</p>
 </article><article class="item" data-search="mediaKind src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Classify only media forms accepted by at least one configured Social provider.">
     <h3>mediaKind</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:163:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:172:1</code></p>
     <p>Classify only media forms accepted by at least one configured Social provider.</p>
+</article><article class="item" data-search="isMediaName src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Accept a bounded display name without allowing control characters into durable metadata.">
+    <h3>isMediaName</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:181:1</code></p>
+    <p>Accept a bounded display name without allowing control characters into durable metadata.</p>
 </article><article class="item" data-search="createMediaId src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Derive a stable opaque reference from the trusted scope and immutable content bytes.">
     <h3>createMediaId</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:172:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:186:1</code></p>
     <p>Derive a stable opaque reference from the trusted scope and immutable content bytes.</p>
 </article><article class="item" data-search="scopeKeyFromMediaId src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Accept only references generated by this adapter before using their embedded scope key.">
     <h3>scopeKeyFromMediaId</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:177:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:191:1</code></p>
     <p>Accept only references generated by this adapter before using their embedded scope key.</p>
 </article><article class="item" data-search="callerKey src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Keep scope filenames independent from all caller-controlled path segments.">
     <h3>callerKey</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:183:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:197:1</code></p>
     <p>Keep scope filenames independent from all caller-controlled path segments.</p>
 </article><article class="item" data-search="readDocumentAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Read a private scope document and fail closed on malformed immutable media records.">
     <h3>readDocumentAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:190:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:204:1</code></p>
     <p>Read a private scope document and fail closed on malformed immutable media records.</p>
 </article><article class="item" data-search="saveDocumentAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Atomically retain all immutable media metadata for one trusted scope.">
     <h3>saveDocumentAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:210:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:224:1</code></p>
     <p>Atomically retain all immutable media metadata for one trusted scope.</p>
 </article><article class="item" data-search="writeContentAtomicAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Write bytes through a private temporary path so a restart never observes a partial object.">
     <h3>writeContentAtomicAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:219:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:233:1</code></p>
     <p>Write bytes through a private temporary path so a restart never observes a partial object.</p>
 </article><article class="item" data-search="readContentAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Read only a regular no-follow content object from the private server-owned directory.">
     <h3>readContentAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:229:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:243:1</code></p>
     <p>Read only a regular no-follow content object from the private server-owned directory.</p>
 </article><article class="item" data-search="requirePrivateDirectoryAsync src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Require directories to remain private before storing credentials-adjacent media content.">
     <h3>requirePrivateDirectoryAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:245:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:259:1</code></p>
     <p>Require directories to remain private before storing credentials-adjacent media content.</p>
 </article><article class="item" data-search="findMedia src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Match one opaque identifier without accepting prefix or path traversal variants.">
     <h3>findMedia</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:252:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:266:1</code></p>
     <p>Match one opaque identifier without accepting prefix or path traversal variants.</p>
 </article><article class="item" data-search="toMedia src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Project durable metadata without disclosing scope ownership details.">
     <h3>toMedia</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:257:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:271:1</code></p>
     <p>Project durable metadata without disclosing scope ownership details.</p>
+</article><article class="item" data-search="defaultMediaName src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Derive a stable display name for immutable records created before callers supplied one.">
+    <h3>defaultMediaName</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:284:1</code></p>
+    <p>Derive a stable display name for immutable records created before callers supplied one.</p>
 </article><article class="item" data-search="isDocument src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Validate the persisted envelope and every immutable media record before returning it.">
     <h3>isDocument</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:263:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:290:1</code></p>
     <p>Validate the persisted envelope and every immutable media record before returning it.</p>
 </article><article class="item" data-search="isStoredMedia src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Validate immutable media metadata and bind its identifier to the persisted scope key.">
     <h3>isStoredMedia</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:274:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:301:1</code></p>
     <p>Validate immutable media metadata and bind its identifier to the persisted scope key.</p>
 </article><article class="item" data-search="isMediaMetadata src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Validate the immutable provider-neutral portion of one persisted media record.">
     <h3>isMediaMetadata</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:288:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:315:1</code></p>
     <p>Validate the immutable provider-neutral portion of one persisted media record.</p>
 </article><article class="item" data-search="isMediaId src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Keep object filenames confined to opaque hashes generated by this adapter.">
     <h3>isMediaId</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:302:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:330:1</code></p>
     <p>Keep object filenames confined to opaque hashes generated by this adapter.</p>
 </article><article class="item" data-search="mediaDirectory src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts Map server-derived scope hashes into the one private media directory tree.">
     <h3>mediaDirectory</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:307:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts:335:1</code></p>
     <p>Map server-derived scope hashes into the one private media directory tree.</p>
 </article>
     </section>
@@ -5554,43 +5591,51 @@ own provider boundaries instead.</p>
     <p>Bind immutable caller-owned media operations to authenticated HTTP delivery.</p>
 </article><article class="item" data-search="uploadMediaAsync src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Persist a bounded base64 upload without accepting client-supplied media identity.">
     <h3>uploadMediaAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:41:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:44:1</code></p>
     <p>Persist a bounded base64 upload without accepting client-supplied media identity.</p>
 </article><article class="item" data-search="listMediaAsync src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts List redaction-safe immutable media metadata for the authenticated caller.">
     <h3>listMediaAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:56:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:59:1</code></p>
     <p>List redaction-safe immutable media metadata for the authenticated caller.</p>
 </article><article class="item" data-search="readMediaAsync src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Resolve exactly one immutable media metadata record in the caller&#39;s scope.">
     <h3>readMediaAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:64:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:67:1</code></p>
     <p>Resolve exactly one immutable media metadata record in the caller&#39;s scope.</p>
+</article><article class="item" data-search="readMediaContentAsync src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Deliver immutable media bytes only after the host has authenticated the caller scope.">
+    <h3>readMediaContentAsync</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:77:1</code></p>
+    <p>Deliver immutable media bytes only after the host has authenticated the caller scope.</p>
 </article><article class="item" data-search="removeMediaAsync src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Remove media only when no immutable draft or retained publication reference requires it.">
     <h3>removeMediaAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:74:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:96:1</code></p>
     <p>Remove media only when no immutable draft or retained publication reference requires it.</p>
 </article><article class="item" data-search="readUpload src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Decode only canonical nonempty base64 JSON input before durable media validation.">
     <h3>readUpload</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:91:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:113:1</code></p>
     <p>Decode only canonical nonempty base64 JSON input before durable media validation.</p>
+</article><article class="item" data-search="isMediaName src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Accept a bounded display name without allowing control characters into durable metadata.">
+    <h3>isMediaName</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:134:1</code></p>
+    <p>Accept a bounded display name without allowing control characters into durable metadata.</p>
 </article><article class="item" data-search="readOperation src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Declare a canonical immutable-media read operation.">
     <h3>readOperation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:101:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:139:1</code></p>
     <p>Declare a canonical immutable-media read operation.</p>
 </article><article class="item" data-search="createOperation src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Declare a canonical immutable-media upload operation.">
     <h3>createOperation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:106:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:144:1</code></p>
     <p>Declare a canonical immutable-media upload operation.</p>
 </article><article class="item" data-search="deleteOperation src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Declare a canonical immutable-media removal operation.">
     <h3>deleteOperation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:111:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:149:1</code></p>
     <p>Declare a canonical immutable-media removal operation.</p>
 </article><article class="item" data-search="invalidResponse src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Return a stable request validation response without echoing untrusted media data.">
     <h3>invalidResponse</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:116:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:154:1</code></p>
     <p>Return a stable request validation response without echoing untrusted media data.</p>
 </article><article class="item" data-search="missingResponse src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts Hide media existence outside the authenticated caller scope.">
     <h3>missingResponse</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:121:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:159:1</code></p>
     <p>Hide media existence outside the authenticated caller scope.</p>
 </article>
     </section>

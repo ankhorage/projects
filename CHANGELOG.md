@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1
+
+### Patch Changes
+
+- 772eb52: Deliver authenticated immutable Social Manager media bytes and meaningful media display names.
+
 ## 0.10.0
 
 ### Minor Changes

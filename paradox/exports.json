@@ -533,7 +533,7 @@
     "modulePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts",
-      "line": 37,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -1996,6 +1996,13 @@
         "type": "string",
         "required": true,
         "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -2033,7 +2040,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 81,
+      "line": 83,
       "column": 1
     },
     "exportPaths": [
@@ -2102,7 +2109,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 75,
+      "line": 76,
       "column": 1
     },
     "exportPaths": [
@@ -2123,6 +2130,13 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": false,
         "description": null
       }
     ],
