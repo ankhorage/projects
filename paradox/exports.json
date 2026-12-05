@@ -68,7 +68,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 60,
+      "line": 55,
       "column": 1
     },
     "exportPaths": [
@@ -107,7 +107,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 33,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -1092,7 +1092,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 42,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -1143,7 +1143,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 50,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -1203,6 +1203,82 @@
     "structuredRows": []
   },
   {
+    "name": "materializePlainExpoAppAsync",
+    "title": null,
+    "description": "Materialize the released Runtime-owned plain Expo scaffold into an empty caller-owned directory.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MaterializePlainExpoAppInput",
+      "PlainExpoAppMaterializationResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: MaterializePlainExpoAppInput) => Promise<PlainExpoAppMaterializationResult>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "MaterializePlainExpoAppInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<PlainExpoAppMaterializationResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MaterializePlainExpoAppInput",
+    "title": null,
+    "description": "Inputs for materializing the released minimal universal Expo application scaffold.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "project",
+        "kind": "property",
+        "type": "Readonly<{ name: string; slug: string; version: string; }>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetDirectory",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "MaterializeProjectRevisionInput",
     "title": null,
     "description": null,
@@ -1222,6 +1298,43 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PlainExpoAppMaterializationResult",
+    "title": null,
+    "description": "The caller-owned target and exact owner-generated file inventory for a plain Expo application.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "files",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targetDirectory",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
