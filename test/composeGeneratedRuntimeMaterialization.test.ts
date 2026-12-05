@@ -37,4 +37,18 @@ describe('composeGeneratedRuntimeMaterialization', () => {
       exportName: 'resolveBrandingMedia',
     });
   });
+
+  test('pins Social Manager materializations to the release that owns their calendar projection', () => {
+    const result = composeGeneratedRuntimeMaterialization({
+      callerBindings: { guards: {}, screens: {} },
+      packageSource: '{"dependencies":{}}',
+      runtimeBindings: { guards: {}, screens: {} },
+      runtimeDependencies: {},
+      socialManager: true,
+    });
+
+    expect(JSON.parse(result.packageSource)).toMatchObject({
+      dependencies: { '@ankhorage/projects': '^0.11.0' },
+    });
+  });
 });

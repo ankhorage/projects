@@ -540,7 +540,7 @@ describe('createExpoProjectMaterializer', () => {
     const packageJson = JSON.parse(
       await readFile(join(targetDirectory, 'package.json'), 'utf8'),
     ) as { dependencies: Record<string, string>; scripts: Record<string, string> };
-    expect(packageJson.dependencies['@ankhorage/projects']).toBe('^0.9.0');
+    expect(packageJson.dependencies['@ankhorage/projects']).toBe('^0.11.0');
     expect(packageJson.scripts['social-manager:server']).toBe('bun src/server/socialManager.ts');
     expect(await readFile(join(targetDirectory, 'src/server/socialManager.ts'), 'utf8')).toContain(
       "hostname: '127.0.0.1'",
