@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0
+
+### Minor Changes
+
+- a9abab1: Publish caller-scoped social publication Calendar events from durable scheduled publication runs.
+
 ## 0.10.1
 
 ### Patch Changes
