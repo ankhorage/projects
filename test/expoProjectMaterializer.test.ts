@@ -184,12 +184,20 @@ describe('createExpoProjectMaterializer', () => {
     const homeBinding = runtime.navigatorBindings.screens.home;
     expect(homeBinding).toBeDefined();
     expect(runtime.navigatorBindings).toEqual({
+      brandingMediaResolver: {
+        module: '@/generated/runtimeNavigatorAppearance',
+        exportName: 'resolveNavigatorBrandingMedia',
+      },
       guards: {},
       screens: {
         home: {
           module: '@/generated/runtimeManifestScreens',
           exportName: 'ManifestScreen0',
         },
+      },
+      themeRoleResolver: {
+        module: '@/generated/runtimeNavigatorAppearance',
+        exportName: 'resolveNavigatorThemeRole',
       },
     });
     await mkdir(targetDirectory);
@@ -377,11 +385,7 @@ describe('createExpoProjectMaterializer', () => {
     expect(manifest.infra.environments.production?.deployment.runtime.provider).toBe('workers');
     expect(JSON.stringify(manifest)).not.toContain('supabase');
     expect(JSON.stringify(manifest)).not.toContain('vault');
-    expect(
-      manifest.navigator.routes.some(
-        (route: Readonly<{ path: string }>) => route.path === '/sign-in',
-      ),
-    ).toBe(true);
+    expect(manifest.navigator.routes.some((route) => route.path === '/sign-in')).toBe(true);
     expect(result.files).toContain('src/worker/index.ts');
     const entry = await readFile(join(targetDirectory, 'src/worker/index.ts'), 'utf8');
     expect(entry).toContain('createNeonServerCallerAuthenticationPort');
