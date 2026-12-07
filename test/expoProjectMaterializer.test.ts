@@ -184,12 +184,20 @@ describe('createExpoProjectMaterializer', () => {
     const homeBinding = runtime.navigatorBindings.screens.home;
     expect(homeBinding).toBeDefined();
     expect(runtime.navigatorBindings).toEqual({
+      brandingMediaResolver: {
+        module: '@/generated/runtimeNavigatorAppearance',
+        exportName: 'resolveNavigatorBrandingMedia',
+      },
       guards: {},
       screens: {
         home: {
           module: '@/generated/runtimeManifestScreens',
           exportName: 'ManifestScreen0',
         },
+      },
+      themeRoleResolver: {
+        module: '@/generated/runtimeNavigatorAppearance',
+        exportName: 'resolveNavigatorThemeRole',
       },
     });
     await mkdir(targetDirectory);
