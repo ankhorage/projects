@@ -202,14 +202,7 @@ function createMaterializationResult(
 
 /*** Narrow the released owner API boundary so optional peer implementations cannot leak into Projects. */
 const ownerApis = {
-  materializeTemplateRevision: materializeTemplateRevision as unknown as (
-    request: Readonly<{
-      cwd: string;
-      projectSlug: string;
-      template: Readonly<{ category: AppCategory; slug: string }>;
-      manifest: AppManifest;
-    }>,
-  ) => Promise<Readonly<{ projectPath: string; createdFiles: readonly string[] }>>,
+  materializeTemplateRevision: materializeTemplateRevision,
   resolveExpoRuntimePlan: resolveExpoRuntimePlan as unknown as (
     manifest: Pick<AppManifest, 'screens'>,
   ) => RuntimePlan,
