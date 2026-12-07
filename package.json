@@ -77,7 +77,7 @@
     "@ankhorage/runtime": "^5.8.1",
     "@ankhorage/secrets": "^0.3.2",
     "@ankhorage/social": "^0.7.0",
-    "@ankhorage/templates": "12.9.8",
+    "@ankhorage/templates": "13.0.5",
     "@ankhorage/utility": "^1.11.0"
   },
   "ankh": {
