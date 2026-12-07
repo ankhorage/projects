@@ -3,7 +3,7 @@
 
 # Ankhorage Projects
 
-![license: MIT](././paradox/badges/license.svg) ![npm: v0.11.1](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: checked](././paradox/badges/eslint.svg) ![prettier: checked](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: canonical](././paradox/badges/docs.svg)
+![license: MIT](././docs/badges/license.svg) ![npm: v0.11.1](././docs/badges/npm.svg) ![runtime: bun](././docs/badges/runtime.svg) ![typescript: strict](././docs/badges/typescript.svg) ![eslint: checked](././docs/badges/eslint.svg) ![prettier: checked](././docs/badges/prettier.svg) ![build: checked](././docs/badges/build.svg) ![tests: configured](././docs/badges/tests.svg) ![paradox: canonical](././docs/badges/docs.svg)
 
 Provides standalone project identity, persistence, and repository-oriented project actions.
 
@@ -11,7 +11,7 @@ Offer a reusable boundary for storing, revising, materializing, and managing app
 
 ## Documentation
 
-Open `./paradox/index.html` locally in your browser to browse the complete documentation.
+Open `./docs/index.html` locally in your browser to browse the complete documentation.
 
 ## Contributors
 
