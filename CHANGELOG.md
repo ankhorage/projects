@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.2
+
+### Patch Changes
+
+- c017bd8: Update Templates to support materializing the Social Media Manager template.
+- 09f8e15: Update Templates to support materializing the Social Media Manager template.
+
 ## 0.11.1
 
 ### Patch Changes
