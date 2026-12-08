@@ -26,6 +26,8 @@ export type TrustedSocialManagerLocalServer = Readonly<{
 }>;
 
 const EXPO_WEB_DEVELOPMENT_ORIGIN = 'http://localhost:8081';
+// Canonical media identifiers are `media-<64 hex>-<64 hex>` (135 characters), above Fastify's default of 100.
+export const MAX_ROUTE_PARAMETER_LENGTH = 135;
 
 /*** Find the manifest-declared internal API that binds one or more Social Manager capabilities. */
 export function findTrustedSocialManagerApiDefinition(
@@ -64,7 +66,9 @@ export async function createTrustedSocialManagerLocalServerAsync(
   });
   const worker = host.startWorkerAsync?.();
   if (!worker) throw new Error('Social Manager host did not expose its Flow worker lifecycle.');
-  const server = createFastifyApiServer();
+  const server = createFastifyApiServer({
+    routerOptions: { maxParamLength: MAX_ROUTE_PARAMETER_LENGTH },
+  });
   try {
     await registerFastifyCorsAsync(server, {
       origin: EXPO_WEB_DEVELOPMENT_ORIGIN,
