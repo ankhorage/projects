@@ -27,7 +27,7 @@ export type TrustedSocialManagerLocalServer = Readonly<{
 
 const EXPO_WEB_DEVELOPMENT_ORIGIN = 'http://localhost:8081';
 // Canonical media identifiers are `media-<64 hex>-<64 hex>` (135 characters), above Fastify's default of 100.
-const MAX_ROUTE_PARAMETER_LENGTH = 135;
+export const MAX_ROUTE_PARAMETER_LENGTH = 135;
 
 /*** Find the manifest-declared internal API that binds one or more Social Manager capabilities. */
 export function findTrustedSocialManagerApiDefinition(

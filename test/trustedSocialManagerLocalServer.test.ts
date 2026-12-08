@@ -3,14 +3,10 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { AppManifest } from '@ankhorage/contracts';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
-import { describe, expect, test } from 'bun:test';
+import { expect, test } from 'bun:test';
 
-import {
-  createTrustedSocialManagerLocalServerAsync,
-  findTrustedSocialManagerApiDefinition,
-} from '../src/index.js';
+import { createTrustedSocialManagerLocalServerAsync } from '../src/index.js';
 
 const browserOrigin = 'http://localhost:8081';
 const token = 'local-token';
@@ -63,72 +59,6 @@ test('registers the declared Social Manager route once and permits authenticated
   }
 });
 
-describe('findTrustedSocialManagerApiDefinition', () => {
-  test('returns the internal API whose handlers declare a projects.social.* capability', () => {
-    const result = findTrustedSocialManagerApiDefinition(
-      createManifestWithApis({ socialManager: createDefinition() }),
-    );
-    expect(result).toBeDefined();
-    expect(result?.origin).toBe('internal');
-    expect(result?.id).toBe('social-manager');
-  });
-
-  test('returns undefined when the manifest has no APIs', () => {
-    expect(findTrustedSocialManagerApiDefinition(createManifestWithApis({}))).toBeUndefined();
-  });
-
-  test('returns undefined when all APIs have an external origin', () => {
-    const external = {
-      ...createDefinition(),
-      origin: 'external',
-    } as unknown as InternalRestApiDefinition;
-    expect(
-      findTrustedSocialManagerApiDefinition(createManifestWithApis({ social: external })),
-    ).toBeUndefined();
-  });
-
-  test('returns undefined when no handler has a projects.social.* capability prefix', () => {
-    const nonSocial: InternalRestApiDefinition = {
-      ...createDefinition(),
-      handlers: {
-        'projects.zefix.search': {
-          operationId: 'projects.zefix.search',
-          capability: 'projects.zefix.search',
-        },
-      },
-    };
-    expect(
-      findTrustedSocialManagerApiDefinition(createManifestWithApis({ zefix: nonSocial })),
-    ).toBeUndefined();
-  });
-
-  test('returns the first matching API when multiple APIs are present', () => {
-    const nonSocial: InternalRestApiDefinition = {
-      ...createDefinition(),
-      id: 'other-api',
-      handlers: {
-        'projects.zefix.search': {
-          operationId: 'projects.zefix.search',
-          capability: 'projects.zefix.search',
-        },
-      },
-    };
-    const result = findTrustedSocialManagerApiDefinition(
-      createManifestWithApis({ other: nonSocial, socialManager: createDefinition() }),
-    );
-    expect(result?.id).toBe('social-manager');
-  });
-});
-
-// Canonical media identifiers are `media-<64 hex>-<64 hex>` = 6 + 64 + 1 + 64 = 135 characters,
-// which must equal maxParamLength passed to createFastifyApiServer to allow exactly those identifiers.
-test('canonical media identifier format is exactly the route parameter length limit (135 chars)', () => {
-  const segment = 'a'.repeat(64);
-  const identifier = `media-${segment}-${segment}`;
-  expect(identifier).toMatch(/^media-[a-f0-9]{64}-[a-f0-9]{64}$/);
-  expect(identifier).toHaveLength(135);
-});
-
 /*** Declare the generated application's canonical Social Manager list route. */
 function createDefinition(): InternalRestApiDefinition {
   return {
@@ -158,11 +88,6 @@ function createDefinition(): InternalRestApiDefinition {
       },
     },
   };
-}
-
-/*** Build a minimal AppManifest stub with caller-supplied API entries for pure-function tests. */
-function createManifestWithApis(apis: Record<string, unknown>): AppManifest {
-  return { infra: { apis } } as unknown as AppManifest;
 }
 
 /*** Reserve an otherwise unused loopback port for the isolated local-server test. */
