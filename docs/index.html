@@ -374,7 +374,7 @@
       <div class="summary">
         <div><strong>75</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>73</strong><span class="muted">modules</span></div>
+        <div><strong>74</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -582,11 +582,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts</code>, <code>src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts</code>, <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts</code>, <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts</code>, <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts</code>, <code>src/features/trusted-social-manager-host/composition/targetForConnection.ts</code>, <code>src/types/socialManager.ts</code>, <code>src/types/socialManagerPublication.ts</code></p>
     <p><strong>Exports:</strong> <code>createTrustedSocialManagerLocalHostAsync</code></p>
-  </article><article class="item" data-search="src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts src/types/socialManager.ts createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput findTrustedSocialManagerApiDefinition TrustedSocialManagerLocalServer">
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts src/types/socialManager.ts createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput findTrustedSocialManagerApiDefinition MAX_ROUTE_PARAMETER_LENGTH TrustedSocialManagerLocalServer">
     <h3>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts</code>, <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts</code>, <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts</code>, <code>src/types/socialManager.ts</code></p>
-    <p><strong>Exports:</strong> <code>createTrustedSocialManagerLocalServerAsync</code>, <code>CreateTrustedSocialManagerLocalServerAsyncInput</code>, <code>findTrustedSocialManagerApiDefinition</code>, <code>TrustedSocialManagerLocalServer</code></p>
+    <p><strong>Exports:</strong> <code>createTrustedSocialManagerLocalServerAsync</code>, <code>CreateTrustedSocialManagerLocalServerAsyncInput</code>, <code>findTrustedSocialManagerApiDefinition</code>, <code>MAX_ROUTE_PARAMETER_LENGTH</code>, <code>TrustedSocialManagerLocalServer</code></p>
   </article><article class="item" data-search="src/features/trusted-social-manager-host/composition/targetForConnection.ts targetForConnection">
     <h3>src/features/trusted-social-manager-host/composition/targetForConnection.ts</h3>
     <p class="muted">Referenced module</p>
@@ -736,6 +736,11 @@
     <h3>test/trustedSocialManagerLocalServer.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/trustedSocialManagerLocalServerRouterOptions.test.ts src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts">
+    <h3>test/trustedSocialManagerLocalServerRouterOptions.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/trustedZefixHost.test.ts src/index.ts">
     <h3>test/trustedZefixHost.test.ts</h3>
@@ -1655,7 +1660,7 @@ The embedding host supplies its durable store, audit, grant, rate-limit, and sec
               <article class="item" id="symbol-createtrustedsocialmanagerlocalserverasync" data-search="createTrustedSocialManagerLocalServerAsync  function src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts Compose the explicitly enabled loopback-only Social Manager development server.&#10;It shares one durable Flow runtime between authenticated HTTP operations and the worker. SocialManagerCaller SocialManagerScope (input: Readonly&lt;{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly&lt;{ readonly enabled: true; readonly hostname: &quot;127.0.0.1&quot; | &quot;::1&quot;; readonly token: string; }&gt;; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }&gt;) =&gt; Promise&lt;Readonly&lt;{ readonly closeAsync: () =&gt; Promise&lt;void&gt;; readonly listenAsync: (port: number) =&gt; Promise&lt;void&gt;; }&gt;&gt;">
     <h4>createTrustedSocialManagerLocalServerAsync</h4>
     
-    <p class="muted">function • <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:47:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:49:1</code></p>
     <p>Compose the explicitly enabled loopback-only Social Manager development server.
 It shares one durable Flow runtime between authenticated HTTP operations and the worker.</p>
     
@@ -1691,7 +1696,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-findtrustedsocialmanagerapidefinition" data-search="findTrustedSocialManagerApiDefinition  function src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts Find the manifest-declared internal API that binds one or more Social Manager capabilities. (manifest: AppManifest) =&gt; InternalRestApiDefinition | undefined">
     <h4>findTrustedSocialManagerApiDefinition</h4>
     
-    <p class="muted">function • <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:31:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:33:1</code></p>
     <p>Find the manifest-declared internal API that binds one or more Social Manager capabilities.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2861,6 +2866,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedSocialManagerLocalServer_test_ts
   module_test_trustedSocialManagerLocalServer_test_ts --&gt; module_src_index_ts
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_trustedSocialManagerLocalServerRouterOptions_test_ts
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedZefixHost_test_ts
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
@@ -3133,6 +3141,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedSocialManagerLocalServer_test_ts
   module_test_trustedSocialManagerLocalServer_test_ts --&gt; module_src_index_ts
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_trustedSocialManagerLocalServerRouterOptions_test_ts
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedZefixHost_test_ts
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
@@ -3218,6 +3229,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
@@ -3338,6 +3350,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_targetForConnection_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
   module_test_trustedSocialManagerHost_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServer_test_ts --&gt; module_src_index_ts
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
@@ -3415,6 +3428,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
@@ -3535,6 +3549,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_targetForConnection_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
   module_test_trustedSocialManagerHost_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServer_test_ts --&gt; module_src_index_ts
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
@@ -3614,6 +3629,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
@@ -3901,6 +3917,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
+  module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
@@ -5856,24 +5873,24 @@ The embedding host supplies its durable store, audit, grant, rate-limit, and sec
       <h2>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts</h2>
       <article class="item" data-search="findTrustedSocialManagerApiDefinition src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts Find the manifest-declared internal API that binds one or more Social Manager capabilities.">
     <h3>findTrustedSocialManagerApiDefinition</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:31:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:33:1</code></p>
     <p>Find the manifest-declared internal API that binds one or more Social Manager capabilities.</p>
 </article><article class="item" data-search="createTrustedSocialManagerLocalServerAsync src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts Compose the explicitly enabled loopback-only Social Manager development server.&#10;It shares one durable Flow runtime between authenticated HTTP operations and the worker.">
     <h3>createTrustedSocialManagerLocalServerAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:47:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:49:1</code></p>
     <p>Compose the explicitly enabled loopback-only Social Manager development server.
 It shares one durable Flow runtime between authenticated HTTP operations and the worker.</p>
 </article><article class="item" data-search="now src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts ">
     <h3>now</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:54:9</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:56:9</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="assertDevelopmentConfiguration src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts Reject production-shaped, non-loopback, or incomplete development configuration before storage is opened.">
     <h3>assertDevelopmentConfiguration</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:94:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:98:1</code></p>
     <p>Reject production-shaped, non-loopback, or incomplete development configuration before storage is opened.</p>
 </article><article class="item" data-search="isLoopbackHost src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts Accept only literal loopback listeners so development fixtures cannot become remotely reachable.">
     <h3>isLoopbackHost</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:112:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:116:1</code></p>
     <p>Accept only literal loopback listeners so development fixtures cannot become remotely reachable.</p>
 </article>
     </section>

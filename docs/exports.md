@@ -311,7 +311,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:47:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:49:1`
 
 Compose the explicitly enabled loopback-only Social Manager development server.
 It shares one durable Flow runtime between authenticated HTTP operations and the worker.
@@ -423,7 +423,7 @@ A concrete Projects materializer composed solely from released owner APIs.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:31:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:33:1`
 
 Find the manifest-declared internal API that binds one or more Social Manager capabilities.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.3
+
+### Patch Changes
+
+- de5c6a8: Accept canonical Social Manager media identifiers in the trusted local server's bounded route parameters.
+
 ## 0.11.2
 
 ### Patch Changes
