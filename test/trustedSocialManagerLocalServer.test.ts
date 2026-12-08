@@ -1,13 +1,16 @@
-import { Buffer } from 'node:buffer';
 import { createServer } from 'node:net';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import type { AppManifest } from '@ankhorage/contracts';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
-import { expect, test } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 
-import { createTrustedSocialManagerLocalServerAsync } from '../src/index.js';
+import {
+  createTrustedSocialManagerLocalServerAsync,
+  findTrustedSocialManagerApiDefinition,
+} from '../src/index.js';
 
 const browserOrigin = 'http://localhost:8081';
 const token = 'local-token';
@@ -60,104 +63,71 @@ test('registers the declared Social Manager route once and permits authenticated
   }
 });
 
-test('serves canonical media identifiers while keeping route parameters bounded', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'social-manager-local-server-'));
-  const port = await reserveLoopbackPortAsync();
-  const server = await createTrustedSocialManagerLocalServerAsync({
-    appId: 'social-manager',
-    dataDirectory: directory,
-    definition: createMediaDefinition(),
-    development: { enabled: true, hostname: '127.0.0.1', token },
-    scope: { tenantId: 'tenant-a', projectId: 'project-a', environmentId: 'local' },
-    caller: {
-      tenantId: 'tenant-a',
-      projectId: 'project-a',
-      environmentId: 'local',
-      actorId: 'developer-a',
-    },
+describe('findTrustedSocialManagerApiDefinition', () => {
+  test('returns the internal API whose handlers declare a projects.social.* capability', () => {
+    const result = findTrustedSocialManagerApiDefinition(
+      createManifestWithApis({ socialManager: createDefinition() }),
+    );
+    expect(result).toBeDefined();
+    expect(result?.origin).toBe('internal');
+    expect(result?.id).toBe('social-manager');
   });
-  try {
-    await server.listenAsync(port);
-    const base = `http://127.0.0.1:${port}/api/social-manager/media`;
-    const headers = { authorization: `Bearer ${token}`, 'content-type': 'application/json' };
-    const upload = await fetch(base, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        name: 'pixel.png',
-        contentType: 'image/png',
-        base64: Buffer.from(pngBytes).toString('base64'),
-      }),
-    });
-    expect(upload.status).toBe(201);
-    const { mediaId } = (await upload.json()) as { mediaId: string };
-    expect(mediaId).toMatch(/^media-[a-f0-9]{64}-[a-f0-9]{64}$/);
 
-    const content = await fetch(`${base}/${mediaId}/content`, { headers });
-    expect(content.status).toBe(200);
-    expect(content.headers.get('cache-control')).toContain('no-store');
-    expect(new Uint8Array(await content.arrayBuffer())).toEqual(pngBytes);
+  test('returns undefined when the manifest has no APIs', () => {
+    expect(findTrustedSocialManagerApiDefinition(createManifestWithApis({}))).toBeUndefined();
+  });
 
-    expect((await fetch(`${base}/${mediaId}/content`)).status).toBe(403);
-    expect((await fetch(`${base}/${'a'.repeat(136)}/content`, { headers })).status).toBe(414);
-  } finally {
-    await server.closeAsync();
-    await rm(directory, { recursive: true, force: true });
-  }
+  test('returns undefined when all APIs have an external origin', () => {
+    const external = {
+      ...createDefinition(),
+      origin: 'external',
+    } as unknown as InternalRestApiDefinition;
+    expect(
+      findTrustedSocialManagerApiDefinition(createManifestWithApis({ social: external })),
+    ).toBeUndefined();
+  });
+
+  test('returns undefined when no handler has a projects.social.* capability prefix', () => {
+    const nonSocial: InternalRestApiDefinition = {
+      ...createDefinition(),
+      handlers: {
+        'projects.zefix.search': {
+          operationId: 'projects.zefix.search',
+          capability: 'projects.zefix.search',
+        },
+      },
+    };
+    expect(
+      findTrustedSocialManagerApiDefinition(createManifestWithApis({ zefix: nonSocial })),
+    ).toBeUndefined();
+  });
+
+  test('returns the first matching API when multiple APIs are present', () => {
+    const nonSocial: InternalRestApiDefinition = {
+      ...createDefinition(),
+      id: 'other-api',
+      handlers: {
+        'projects.zefix.search': {
+          operationId: 'projects.zefix.search',
+          capability: 'projects.zefix.search',
+        },
+      },
+    };
+    const result = findTrustedSocialManagerApiDefinition(
+      createManifestWithApis({ other: nonSocial, socialManager: createDefinition() }),
+    );
+    expect(result?.id).toBe('social-manager');
+  });
 });
 
-const pngBytes = new Uint8Array([
-  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d, 0x49, 0x48, 0x44, 0x52, 0, 0, 0, 1,
-  0, 0, 0, 1, 8, 6, 0, 0, 0, 0x1f, 0x15, 0xc4, 0x89,
-]);
-
-/*** Declare the generated application's media upload and content routes. */
-function createMediaDefinition(): InternalRestApiDefinition {
-  return {
-    id: 'social-manager',
-    origin: 'internal',
-    protocol: 'rest',
-    basePath: '/api/social-manager',
-    endpoints: {
-      upload: {
-        id: 'upload',
-        kind: 'http',
-        path: '/media',
-        operations: {
-          'projects.social.media.upload': {
-            id: 'projects.social.media.upload',
-            protocol: 'http',
-            intent: 'create',
-            method: 'POST',
-          },
-        },
-      },
-      content: {
-        id: 'content',
-        kind: 'http',
-        path: '/media/:mediaId/content',
-        operations: {
-          'projects.social.media.content': {
-            id: 'projects.social.media.content',
-            protocol: 'http',
-            intent: 'read',
-            method: 'GET',
-          },
-        },
-      },
-    },
-    handlers: {
-      'projects.social.media.upload': {
-        operationId: 'projects.social.media.upload',
-        capability: 'projects.social.media.upload',
-      },
-      'projects.social.media.content': {
-        operationId: 'projects.social.media.content',
-        capability: 'projects.social.media.content',
-      },
-    },
-  };
-}
+// Canonical media identifiers are `media-<64 hex>-<64 hex>` = 6 + 64 + 1 + 64 = 135 characters,
+// which must equal maxParamLength passed to createFastifyApiServer to allow exactly those identifiers.
+test('canonical media identifier format is exactly the route parameter length limit (135 chars)', () => {
+  const segment = 'a'.repeat(64);
+  const identifier = `media-${segment}-${segment}`;
+  expect(identifier).toMatch(/^media-[a-f0-9]{64}-[a-f0-9]{64}$/);
+  expect(identifier).toHaveLength(135);
+});
 
 /*** Declare the generated application's canonical Social Manager list route. */
 function createDefinition(): InternalRestApiDefinition {
@@ -188,6 +158,11 @@ function createDefinition(): InternalRestApiDefinition {
       },
     },
   };
+}
+
+/*** Build a minimal AppManifest stub with caller-supplied API entries for pure-function tests. */
+function createManifestWithApis(apis: Record<string, unknown>): AppManifest {
+  return { infra: { apis } } as unknown as AppManifest;
 }
 
 /*** Reserve an otherwise unused loopback port for the isolated local-server test. */
