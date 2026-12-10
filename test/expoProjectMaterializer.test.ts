@@ -33,7 +33,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -63,7 +63,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -95,8 +95,8 @@ describe('createExpoProjectMaterializer', () => {
       {
         main: 'expo-router/entry',
         dependencies: {
-          expo: '57.0.34',
-          'expo-router': '~57.0.32',
+          expo: '58.1.2',
+          'expo-router': '~58.0.35',
         },
         devDependencies: {
           '@ankhorage/ankh': expect.stringMatching(/^\^0\./),
@@ -128,7 +128,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -148,7 +148,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
     const revision = createRevision();
@@ -208,7 +208,7 @@ describe('createExpoProjectMaterializer', () => {
         // A matching caller binding remains supported and merges with the Runtime-owned binding.
         bindings: { guards: {}, screens: { home: homeBinding! } },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -252,7 +252,7 @@ describe('createExpoProjectMaterializer', () => {
           screens: {},
         },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -320,7 +320,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -371,7 +371,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -433,7 +433,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -484,7 +484,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -509,7 +509,7 @@ describe('createExpoProjectMaterializer', () => {
           screens: { home: { module: '../caller/Home', exportName: 'Home' } },
         },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
@@ -531,7 +531,7 @@ describe('createExpoProjectMaterializer', () => {
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
-        expoRouterVersion: '57.0.32',
+        expoRouterVersion: '58.0.35',
       },
     });
 
