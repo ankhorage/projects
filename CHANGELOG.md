@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.4
+
+### Patch Changes
+
+- 1782b50: Consume the published Expo SDK 58 platform contract (Expo Runtime 8, Navigator 3.9.11, Runtime 5.10.3, Templates 13.1.7).
+
 ## 0.11.3
 
 ### Patch Changes
