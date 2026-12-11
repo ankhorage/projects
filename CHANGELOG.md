@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.5
+
+### Patch Changes
+
+- 45ff97f: Consume the published Expo SDK 58 and ZORA 29 generation contract by updating `@ankhorage/expo-runtime` to 9.0.0 and `@ankhorage/templates` to 13.1.9.
+
 ## 0.11.4
 
 ### Patch Changes
