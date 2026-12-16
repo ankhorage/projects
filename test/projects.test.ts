@@ -113,12 +113,16 @@ describe('projects', () => {
 
   test('rejects traversal identities and does not follow a project-file symlink', async () => {
     const directory = await createDirectoryAsync();
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const target = join(directory, 'outside.json');
     const id = 'first-project';
     await mkdir(join(directory, 'projects'));
     await writeFile(target, '{"secret":true}');
     await symlink(target, join(directory, 'projects', `${id}.json`));
 
+    await expect(projects.read(repository, '../outside')).rejects.toThrow(
+      'Project identity is invalid.',
+    );
     await expect(createProjectRepositoryLocalAsync({ directory })).rejects.toThrow(
       'must be a regular file',
     );
@@ -288,11 +292,11 @@ describe('projects', () => {
     expect(await readFile(file, 'utf8')).toBe(source);
   });
 
-  test('serializes an overlapping update and delete through the database repository', async () => {
+  test('resolves an overlapping update and delete consistently under canonical CAS', async () => {
     const directory = await createDirectoryAsync();
     const repository = await createProjectRepositoryLocalAsync({ directory });
     const created = await projects.create(repository, { name: 'First project' });
-    const results = await Promise.allSettled([
+    const [updating, deleting] = await Promise.allSettled([
       repository.updateAsync(created.id, (project) => ({
         ...project,
         name: 'Updated project',
@@ -300,10 +304,17 @@ describe('projects', () => {
       })),
       repository.deleteAsync(created.id),
     ]);
-
-    expect(results.some((result) => result.status === 'fulfilled')).toBeTrue();
     const current = await projects.read(repository, created.id);
-    expect(current === null || current.name === 'Updated project').toBeTrue();
+
+    if (deleting.status === 'fulfilled') {
+      expect(deleting.value?.id).toBe(created.id);
+      expect(current).toBeNull();
+      expect(updating.status).toBe('fulfilled');
+    } else {
+      expect(String(deleting.reason)).toContain(`Project identity '${created.id}' is busy.`);
+      expect(updating.status).toBe('fulfilled');
+      expect(current?.name).toBe('Updated project');
+    }
   });
 
   test('saves, reloads, reads, and materializes immutable manifest revisions', async () => {
@@ -383,7 +394,7 @@ describe('projects', () => {
     ).toBe('Example');
   });
 
-  test('rejects an overlapping manifest save while one save owns the project identity', async () => {
+  test('accepts exactly one concurrent initial save and rejects the stale one', async () => {
     const directory = await createDirectoryAsync();
     const repository = await createProjectRepositoryLocalAsync({ directory });
     const project = await projects.create(repository, { name: 'First project' });
@@ -399,10 +410,13 @@ describe('projects', () => {
         expectedRevisionId: null,
       }),
     ]);
-    expect(results.some((result) => result.status === 'fulfilled')).toBeTrue();
-    expect(
-      (await projects.reload(repository, { id: project.id }))?.revisions.length,
-    ).toBeGreaterThan(0);
+    const fulfilled = results.filter((result) => result.status === 'fulfilled');
+    const rejected = results.filter((result) => result.status === 'rejected');
+
+    expect(fulfilled).toHaveLength(1);
+    expect(rejected).toHaveLength(1);
+    expect(fulfilled[0]?.value).not.toBeNull();
+    expect((await projects.reload(repository, { id: project.id }))?.revisions).toHaveLength(1);
   });
 });
 

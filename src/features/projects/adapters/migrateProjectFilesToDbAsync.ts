@@ -1,5 +1,5 @@
 import type { Dirent } from 'node:fs';
-import { constants, open, readdir } from 'node:fs/promises';
+import { constants, link, open, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { isDeepEqual, isRecord } from '@ankhorage/utility/object';
@@ -18,6 +18,7 @@ type StoredProjectW1Value = Readonly<{
 }>;
 type StoredProjectW2 = Readonly<{ project: Project; version: 1 }>;
 const MIGRATION_MARKER = '.projects-db-fs-migrated-v1';
+const MARKER_CONTENT = 'v1\n';
 
 /*** Import validated legacy project files into the canonical repository without changing the source.
  *
@@ -57,7 +58,7 @@ async function hasMigrationMarkerAsync(directory: string): Promise<boolean> {
     handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
     if (
       !(await handle.stat()).isFile() ||
-      (await handle.readFile({ encoding: 'utf8' })) !== 'v1\n'
+      (await handle.readFile({ encoding: 'utf8' })) !== MARKER_CONTENT
     ) {
       throw new Error('Project migration marker is invalid.');
     }
@@ -73,27 +74,41 @@ async function hasMigrationMarkerAsync(directory: string): Promise<boolean> {
   }
 }
 
-/*** Persist a completion marker only after every source project has reached the database. */
+/*** Publish a complete completion marker atomically, only after every source project is imported.
+ *
+ * The full content is written to a private temporary file first and then linked to the marker
+ * name. A link never replaces an existing destination, so a crash leaves either no marker or a
+ * complete one, and a retry can always proceed. The temporary file is removed afterwards.
+ */
 async function writeMigrationMarkerAsync(directory: string): Promise<void> {
   const path = join(directory, MIGRATION_MARKER);
-  let handle: Awaited<ReturnType<typeof open>> | undefined;
+  const temporaryPath = `${path}.${crypto.randomUUID()}.tmp`;
   try {
-    handle = await open(
-      path,
-      constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW,
-      0o600,
-    );
-    await handle.writeFile('v1\n', 'utf8');
+    await writeCompleteFileAsync(temporaryPath, MARKER_CONTENT);
+    await link(temporaryPath, path);
   } catch (error: unknown) {
-    if (isExistingPathError(error)) {
-      if (!(await hasMigrationMarkerAsync(directory))) {
-        throw new Error('Project migration marker is invalid.', { cause: error });
-      }
-      return;
+    if (!isExistingPathError(error)) throw error;
+    // A concurrent constructor won the exclusive publication; its marker must be valid.
+    if (!(await hasMigrationMarkerAsync(directory))) {
+      throw new Error('Project migration marker is invalid.', { cause: error });
     }
-    throw error;
   } finally {
-    await handle?.close();
+    await rm(temporaryPath, { force: true });
+  }
+}
+
+/*** Create a new private file exclusively, write its whole content, and flush it to storage. */
+async function writeCompleteFileAsync(path: string, content: string): Promise<void> {
+  const handle = await open(
+    path,
+    constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW,
+    0o600,
+  );
+  try {
+    await handle.writeFile(content, 'utf8');
+    await handle.sync();
+  } finally {
+    await handle.close();
   }
 }
 
