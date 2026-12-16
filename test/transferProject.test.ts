@@ -297,6 +297,34 @@ describe('transferProjectAsync', () => {
     expect(await cloud.readAsync(id)).toEqual(await local.readAsync(id));
   });
 
+  test('refuses a destination with revision history but no draft', async () => {
+    const { local, cloud, transfer } = createFixture();
+    const { id } = await projects.create(local, { name: 'Alpha' });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'first.png' }),
+      expectedRevisionId: null,
+    });
+    await transfer(local, cloud, id);
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'second.png' }),
+      expectedRevisionId: 'revision-1',
+    });
+    const malformedDestination: ProjectRepository = {
+      ...cloud,
+      readAsync: async (projectId) => {
+        const project = await cloud.readAsync(projectId);
+        return project === null
+          ? null
+          : { ...project, manifest: { ...project.manifest, draft: null } };
+      },
+    };
+
+    await expect(transfer(local, malformedDestination, id)).rejects.toThrow('conflict');
+    expect(await cloud.readAsync(id)).not.toEqual(await local.readAsync(id));
+  });
+
   test('treats equivalent persisted manifest objects with different key order as unchanged', async () => {
     const { local, cloud, transfer } = createFixture();
     const { id } = await projects.create(local, { name: 'Alpha' });

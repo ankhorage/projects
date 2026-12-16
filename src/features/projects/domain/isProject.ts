@@ -29,7 +29,13 @@ function isProjectManifest(value: unknown): boolean {
       !ids.has(revision.id) &&
       (ids.add(revision.id), true),
   );
-  if (!areRevisionsValid || (draft !== null && !isRecord(draft))) return false;
+  if (
+    !areRevisionsValid ||
+    (draft === null && revisions.length > 0) ||
+    (draft !== null && !isRecord(draft))
+  ) {
+    return false;
+  }
   return (
     draft === null ||
     (typeof draft.revisionId === 'string' &&

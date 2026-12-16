@@ -83,7 +83,7 @@ function isManifestAncestor(
     isDeepEqual(ancestor.revisions, descendant.revisions.slice(0, ancestor.revisions.length));
   if (!revisionsMatch) return false;
   const { draft } = ancestor;
-  if (draft === null) return true;
+  if (draft === null) return ancestor.revisions.length === 0;
   return descendant.revisions.some(
     (revision) =>
       revision.id === draft.revisionId &&
