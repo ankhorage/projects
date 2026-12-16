@@ -20,11 +20,11 @@ import {
 import type { SocialManagerCaller } from '../../../types/socialManager.js';
 import type { ConnectionFileSystemStore } from '../adapters/createConnectionFileSystemStoreAsync.js';
 import {
-  isSocialManagerConnectionHealth,
-  projectSocialManagerConnection,
   socialManagerConnectionForbidden as forbiddenResponse,
   socialManagerConnectionInvalid as invalidResponse,
+  isSocialManagerConnectionHealth,
   socialManagerConnectionMissing as missingResponse,
+  projectSocialManagerConnection,
   socialManagerConnectionSuccess as successResponse,
   socialManagerConnectionUnavailable as unavailableResponse,
 } from '../adapters/projectSocialManagerConnection.js';
@@ -41,17 +41,17 @@ import {
 } from '../domain/socialManagerConnectionIdentity.js';
 
 export type SocialManagerConnectionHostDependencies = Readonly<{
-  store: ConnectionFileSystemStore;
   authorization: DelegatedAuthorizationDependencies['adapter'];
   now: DelegatedAuthorizationDependencies['now'];
-  healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>;
   revocation: Omit<RevocationDependencies, 'repository'>;
+  store: ConnectionFileSystemStore;
+  healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>;
 }>;
 
 type ConnectionOperation = Readonly<{
+  handler: ApiHandler;
   intent: 'action' | 'create' | 'delete' | 'read' | 'update';
   method: 'DELETE' | 'GET' | 'POST';
-  handler: ApiHandler;
 }>;
 
 export type SocialManagerConnectionOperations = Readonly<Record<string, ConnectionOperation>>;
@@ -254,7 +254,7 @@ async function discoverDestinationsAsync(
   store: ConnectionFileSystemStore,
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
-  query: Readonly<Record<string, string | readonly string[]>>,
+  query: Readonly<Record<string, readonly string[] | string>>,
 ) {
   const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
   const requirement = connection && readSocialManagerDiscoveryRequirement(query, connection);

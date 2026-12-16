@@ -4,7 +4,10 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'bun:test';
 import type { AppManifest } from '@ankhorage/contracts';
 import { createZefixPublicRestApi } from '@ankhorage/data-sources';
-import { resolveExpoRuntimeGeneratedAppSources } from '@ankhorage/expo-runtime/generated-app';
+import {
+  resolveExpoRuntimeGeneratedAppScaffold,
+  resolveExpoRuntimeGeneratedAppSources,
+} from '@ankhorage/expo-runtime/generated-app';
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
 import { createTemplateArtifact } from '@ankhorage/templates';
 import { createExpoProjectMaterializer, materializePlainExpoAppAsync } from '../src/index.js';
@@ -56,6 +59,14 @@ describe('createExpoProjectMaterializer', () => {
   test('materializes one immutable revision into an empty caller-owned Expo target', async () => {
     const parentDirectory = await createDirectoryAsync();
     const targetDirectory = join(parentDirectory, 'generated');
+    const revision = createRevision();
+    const runtimePlan = resolveExpoRuntimePlan(revision.manifest);
+    const scaffold = resolveExpoRuntimeGeneratedAppScaffold(revision.manifest, runtimePlan, {});
+    const scaffoldPackageJson = JSON.parse(
+      scaffold.files.find(
+        ({ relativePath }: { readonly relativePath: string }) => relativePath === 'package.json',
+      )?.source ?? '',
+    ) as { dependencies: Record<string, string> };
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
       targetDirectory,
@@ -69,7 +80,7 @@ describe('createExpoProjectMaterializer', () => {
 
     const result = await materializer.materializeAsync({
       project: createProject(),
-      revision: createRevision(),
+      revision,
     });
 
     expect(result).toMatchObject({
@@ -91,23 +102,26 @@ describe('createExpoProjectMaterializer', () => {
         'src/generated/runtimeShell.tsx',
       ]),
     );
-    expect(JSON.parse(await readFile(join(targetDirectory, 'package.json'), 'utf8'))).toMatchObject(
-      {
-        main: 'expo-router/entry',
-        dependencies: {
-          expo: '58.1.2',
-          'expo-router': '~58.0.35',
-        },
-        devDependencies: {
-          '@ankhorage/ankh': expect.stringMatching(/^\^0\./),
-          '@ankhorage/devtools': expect.stringMatching(/^\^2\./),
-          typescript: '~6.0.3',
-        },
-        scripts: {
-          'devtools:sync': 'ankh devtools sync .',
-        },
-      },
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as {
+      dependencies: Record<string, string>;
+    };
+    expect(packageJson.dependencies.expo).toBe(scaffoldPackageJson.dependencies.expo);
+    expect(packageJson.dependencies['expo-router']).toBe(
+      scaffoldPackageJson.dependencies['expo-router'],
     );
+    expect(packageJson).toMatchObject({
+      main: 'expo-router/entry',
+      devDependencies: {
+        '@ankhorage/ankh': expect.stringMatching(/^\^0\./),
+        '@ankhorage/devtools': expect.stringMatching(/^\^2\./),
+        typescript: '~6.0.3',
+      },
+      scripts: {
+        'devtools:sync': 'ankh devtools sync .',
+      },
+    });
     expect(await readFile(join(targetDirectory, 'src/app/_layout.tsx'), 'utf8')).toContain('Stack');
     expect(await readFile(join(targetDirectory, 'src/app/_layout.tsx'), 'utf8')).toContain(
       'GeneratedRuntimeShell',

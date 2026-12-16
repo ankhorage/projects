@@ -18,9 +18,9 @@ type DbProjectRepositoryOptions = Readonly<{
 type ProjectRecord = Readonly<{
   id: string;
   incarnation: string;
+  project: Project;
   tenantId: string;
   version: number;
-  project: Project;
 }>;
 
 const DEFAULT_TABLE = 'projects';
@@ -44,15 +44,15 @@ export function createProjectRepositoryDb(options: DbProjectRepositoryOptions): 
   return {
     listAsync: async (): Promise<readonly Project[]> =>
       [...(await listPageAsync(context, 0))].sort((left, right) => left.id.localeCompare(right.id)),
-    readAsync: async (id: string): Promise<Project | null> =>
+    readAsync: async (id: string): Promise<null | Project> =>
       (await readRecordAsync(context, id))?.project ?? null,
     createAsync: async (project: Project): Promise<void> => createRecordAsync(context, project),
     updateAsync: async (id, update) => updateRecordAsync(context, id, update, 0, null),
-    deleteAsync: async (id: string): Promise<Project | null> => deleteRecordAsync(context, id),
+    deleteAsync: async (id: string): Promise<null | Project> => deleteRecordAsync(context, id),
   };
 }
 
-type Context = Readonly<{ db: DbAdapter; tenantId: string; table: string }>;
+type Context = Readonly<{ db: DbAdapter; table: string; tenantId: string }>;
 
 /*** Build the tenant-qualified primary key of one project record. */
 function recordId(context: Context, id: string): string {
@@ -60,7 +60,7 @@ function recordId(context: Context, id: string): string {
 }
 
 /*** Read and validate one project record, or null when the tenant has no such project. */
-async function readRecordAsync(context: Context, id: string): Promise<ProjectRecord | null> {
+async function readRecordAsync(context: Context, id: string): Promise<null | ProjectRecord> {
   const found = unwrap(
     await context.db.findById<Record<string, unknown>>({
       table: context.table,
@@ -76,7 +76,7 @@ async function listPageAsync(context: Context, offset: number): Promise<readonly
     await context.db.select<Record<string, unknown>>({
       table: context.table,
       filters: [{ field: 'tenantId', operator: 'eq', value: context.tenantId }],
-      sort: [{ field: 'id', direction: 'asc' }],
+      sort: [{ direction: 'asc', field: 'id' }],
       page: { limit: PAGE_SIZE, offset },
     }),
   );
@@ -114,8 +114,8 @@ async function updateRecordAsync(
   id: string,
   update: (project: Project) => Project,
   attempt: number,
-  expectedIncarnation: string | null,
-): Promise<Project | null> {
+  expectedIncarnation: null | string,
+): Promise<null | Project> {
   const current = await readRecordAsync(context, id);
   if (current === null) return null;
   if (expectedIncarnation !== null && current.incarnation !== expectedIncarnation) {
@@ -142,7 +142,7 @@ async function updateRecordAsync(
 }
 
 /*** Delete a record only while it is still at the version that was read. */
-async function deleteRecordAsync(context: Context, id: string): Promise<Project | null> {
+async function deleteRecordAsync(context: Context, id: string): Promise<null | Project> {
   const current = await readRecordAsync(context, id);
   if (current === null) return null;
   const removed = unwrap(
@@ -186,7 +186,7 @@ function assertValidProject(project: Project): void {
 function parseRecord(
   value: Record<string, unknown>,
   tenantId: string,
-  expectedProjectId: string | null,
+  expectedProjectId: null | string,
 ): ProjectRecord {
   const { id, incarnation, project, version } = value;
   if (

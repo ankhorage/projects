@@ -28,10 +28,10 @@ type CreateRepositoriesInput = Readonly<{
 
 /*** Construct Connection ports over one validated, atomically rewritten state document. */
 export function createConnectionFileSystemRepositories(input: CreateRepositoriesInput): Readonly<{
-  delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort;
   connectionRepository: ConnectionRepositoryPort;
-  targetDiscovery: ConnectionTargetDiscoveryPort;
+  delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort;
   revocationRepository: RevocationRepositoryPort;
+  targetDiscovery: ConnectionTargetDiscoveryPort;
 }> {
   return {
     delegatedAuthorizationRepository: createDelegatedAuthorizationRepository(input),
@@ -124,7 +124,7 @@ async function loadConnectionAsync(
 function saveConnectionAsync(
   mutateAsync: ConnectionFileSystemMutationAsync,
   connection: ManagedConnection,
-  expectedRevision: string | null,
+  expectedRevision: null | string,
 ): Promise<ManagedConnection | null> {
   assertManagedConnection(connection);
   return mutateAsync((document) => {
@@ -258,13 +258,13 @@ function toConnectionDescriptor(connection: ManagedConnection): ConnectionDescri
 async function loadExactConnectionAsync(
   input: CreateRepositoriesInput,
   reference: Readonly<{
-    connectionId: string;
-    tenantId: string;
-    projectId: string;
-    environmentId: string;
-    actorId: string;
-    provider: string;
     accountId: string;
+    actorId: string;
+    connectionId: string;
+    environmentId: string;
+    projectId: string;
+    provider: string;
+    tenantId: string;
   }>,
 ): Promise<ManagedConnection | null> {
   const connection = await loadConnectionAsync(input, reference.connectionId);
@@ -283,23 +283,23 @@ async function loadExactConnectionAsync(
 /*** Compare every authorization dimension without allowing partial identity matches. */
 function matchesReference(
   value: Readonly<{
-    tenantId: string;
-    projectId: string;
-    environmentId: string;
-    actorId: string;
-    provider: string;
-    connectionId: string;
     accountId: string;
+    actorId: string;
+    connectionId: string;
+    environmentId: string;
+    projectId: string;
+    provider: string;
+    tenantId: string;
     targetId?: string;
   }>,
   reference: Readonly<{
-    tenantId: string;
-    projectId: string;
-    environmentId: string;
-    actorId: string;
-    provider: string;
-    connectionId: string;
     accountId: string;
+    actorId: string;
+    connectionId: string;
+    environmentId: string;
+    projectId: string;
+    provider: string;
+    tenantId: string;
     targetId?: string;
   }>,
 ): boolean {

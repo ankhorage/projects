@@ -16,17 +16,18 @@ import type {
 
 export interface SocialManagerPublicationBinding {
   readonly connection: ManagedConnection;
-  readonly target: SocialTargetRef;
   readonly provider: SocialProviderPort;
+  readonly target: SocialTargetRef;
 }
 
 export interface SocialManagerPublicationDependencies {
-  readonly scope: SocialManagerScope;
+  readonly discovery: ConnectionTargetDiscoveryPort;
   readonly drafts: SocialManagerDraftStore;
   readonly flow: Omit<FlowRuntimeDependencies, 'nodeRegistry' | 'security'> & {
     readonly security: FlowSecurityPort;
   };
-  readonly discovery: ConnectionTargetDiscoveryPort;
+  readonly mediaPreflight: SocialMediaPreflightPort;
+  readonly scope: SocialManagerScope;
   readonly resolveBindingAsync: (
     caller: SocialManagerCaller,
     destination: SocialManagerDestination,
@@ -35,13 +36,12 @@ export interface SocialManagerPublicationDependencies {
     caller: SocialManagerCaller,
     mediaIds: readonly string[],
   ) => Promise<readonly SocialMediaRef[]>;
-  readonly mediaPreflight: SocialMediaPreflightPort;
 }
 
 export interface SocialManagerPublicationRequest {
   readonly caller: SocialManagerCaller;
+  readonly destinationIndex: number;
   readonly draftId: string;
   readonly revision: number;
-  readonly destinationIndex: number;
   readonly runAt?: string;
 }

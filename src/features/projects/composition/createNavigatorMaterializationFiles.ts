@@ -9,8 +9,8 @@ import { createRootNavigatorGenerationOptions } from './createRootNavigatorGener
 
 export interface NavigatorMaterializationInput {
   readonly bindings: NavigatorGenerationBindings;
-  readonly platform: NavigatorRuntimePlatform;
   readonly expoRouterVersion: string;
+  readonly platform: NavigatorRuntimePlatform;
 }
 
 interface MaterializedFile {
@@ -39,7 +39,7 @@ export function createNavigatorMaterializationFiles(
 
 /*** Reject Navigator diagnostics that make a generated application invalid before filesystem side effects. */
 function assertNoErrors(
-  diagnostics: readonly Readonly<{ severity: 'error' | 'warning'; message: string }>[],
+  diagnostics: readonly Readonly<{ message: string; severity: 'error' | 'warning' }>[],
 ): void {
   const errors = diagnostics.filter(({ severity }) => severity === 'error');
   if (errors.length > 0) {

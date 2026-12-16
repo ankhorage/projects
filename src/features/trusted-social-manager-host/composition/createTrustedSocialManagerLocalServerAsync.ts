@@ -3,12 +3,14 @@ import type { AppManifest } from '@ankhorage/contracts';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 
 import type { SocialManagerCaller, SocialManagerScope } from '../../../types/socialManager.js';
+
 import { createSocialManagerLocalProviderFixtures } from './createSocialManagerLocalProviderFixtures.js';
 import { createTrustedSocialManagerFileSystemPersistenceAsync } from './createTrustedSocialManagerFileSystemPersistenceAsync.js';
 import { createTrustedSocialManagerLocalHostAsync } from './createTrustedSocialManagerLocalHostAsync.js';
 
 export type CreateTrustedSocialManagerLocalServerAsyncInput = Readonly<{
   readonly appId: string;
+  readonly caller: SocialManagerCaller;
   readonly dataDirectory: string;
   readonly definition: InternalRestApiDefinition;
   readonly development: Readonly<{
@@ -17,7 +19,6 @@ export type CreateTrustedSocialManagerLocalServerAsyncInput = Readonly<{
     readonly token: string;
   }>;
   readonly scope: SocialManagerScope;
-  readonly caller: SocialManagerCaller;
 }>;
 
 export type TrustedSocialManagerLocalServer = Readonly<{

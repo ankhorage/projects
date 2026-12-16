@@ -10,26 +10,27 @@ import { createRuntimeApiCapabilityExecutor } from '@ankhorage/runtime/api-capab
 import type { SecretStoreAdapter } from '@ankhorage/secrets/port';
 
 import { CAPABILITIES } from '../../../capabilities/index.js';
+
 import { executeZefixOperationAsync, type TrustedZefixOperation } from './zefixOperations.js';
 
 export type CreateTrustedZefixHostInput = Readonly<{
   appId: string;
-  projectId: string;
-  environment: string;
   definition: InternalRestApiDefinition;
+  environment: string;
   operations: Readonly<Record<string, TrustedZefixOperation>>;
+  projectId: string;
+  secretStore: SecretStoreAdapter;
+  fetch?: EndpointTestFetch;
   authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>;
   authorizeCallerAsync: (
     input: Readonly<{
-      caller: unknown;
       appId: string;
-      projectId: string;
+      caller: unknown;
       environment: string;
       operationId: string;
+      projectId: string;
     }>,
   ) => Promise<boolean>;
-  secretStore: SecretStoreAdapter;
-  fetch?: EndpointTestFetch;
 }>;
 
 export type TrustedZefixHost = Readonly<{

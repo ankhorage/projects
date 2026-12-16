@@ -21,15 +21,15 @@ export interface TrustedZefixWorkerCallerAuthentication {
 
 /*** Durable request budget with its explicit schema and connection lifecycle. */
 export interface TrustedZefixWorkerRequestBudget extends PersistentExternalRequestBudgetPort {
-  ensureSchemaAsync(): Promise<void>;
   close(): Promise<void>;
+  ensureSchemaAsync(): Promise<void>;
 }
 
 export type CreateTrustedZefixWorkerEntryInput = Readonly<{
   appId: string;
-  projectId: string;
   environment: string;
   operations: Readonly<Record<string, TrustedZefixOperation>>;
+  projectId: string;
   /** Build the caller verifier from the Worker bindings, for example with Neon Auth. */
   createCallerAuthentication: (
     env: TrustedZefixWorkerEnvironment,

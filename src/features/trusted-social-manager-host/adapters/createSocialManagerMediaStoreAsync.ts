@@ -15,23 +15,23 @@ import type {
 
 type StoredMedia = Omit<SocialManagerMedia, 'name'> &
   Readonly<{
-    name?: string;
-    tenantId: string;
-    projectId: string;
-    environmentId: string;
     actorId: string;
+    environmentId: string;
+    projectId: string;
+    tenantId: string;
+    name?: string;
   }>;
 type StoredDocument = Readonly<{
-  version: 1;
-  scope: string;
   media: readonly StoredMedia[];
+  scope: string;
+  version: 1;
 }>;
 type ValidatedUpload = Readonly<{
-  name?: string;
-  kind: SocialManagerMedia['kind'];
-  contentType: string;
   byteLength: number;
   bytes: Uint8Array;
+  contentType: string;
+  kind: SocialManagerMedia['kind'];
+  name?: string;
 }>;
 
 const maximumByteLength = 2_000_000_000;
@@ -104,7 +104,7 @@ async function loadAsync(
   root: string,
   key: string,
   mediaId: string,
-): Promise<Readonly<{ media: SocialManagerMedia; bytes: Uint8Array }> | undefined> {
+): Promise<Readonly<{ bytes: Uint8Array; media: SocialManagerMedia }> | undefined> {
   const record = findMedia(await readDocumentAsync(root, key), mediaId).at(0);
   if (!record) return undefined;
   const bytes = await readContentAsync(join(mediaDirectory(root, key), `${mediaId}.bin`));
@@ -132,7 +132,7 @@ async function removeAsync(
   key: string,
   mediaId: string,
   isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>,
-): Promise<'removed' | 'not-found' | 'referenced'> {
+): Promise<'not-found' | 'referenced' | 'removed'> {
   const document = await readDocumentAsync(root, key);
   const record = findMedia(document, mediaId).at(0);
   if (!record) return 'not-found';
@@ -170,7 +170,7 @@ function readUpload(upload: SocialManagerMediaUpload): ValidatedUpload {
 
 /*** Classify only media forms accepted by at least one configured Social provider. */
 function mediaKind(contentType: string): SocialManagerMedia['kind'] | undefined {
-  return ['image/jpeg', 'image/png', 'image/gif', 'image/webp'].includes(contentType)
+  return ['image/gif', 'image/jpeg', 'image/png', 'image/webp'].includes(contentType)
     ? 'image'
     : ['video/mp4', 'video/quicktime'].includes(contentType)
       ? 'video'

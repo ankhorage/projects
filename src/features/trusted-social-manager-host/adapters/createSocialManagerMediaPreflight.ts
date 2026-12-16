@@ -9,7 +9,7 @@ import type { SocialManagerMediaStore } from '../../../types/socialManager.js';
 /*** Build provider-capability media validation from immutable host-owned media metadata. */
 export function createSocialManagerMediaPreflight(
   media: SocialManagerMediaStore,
-  getCapabilityAsync: (command: SocialActionCommand) => Promise<SocialProviderCapability | null>,
+  getCapabilityAsync: (command: SocialActionCommand) => Promise<null | SocialProviderCapability>,
 ): SocialMediaPreflightPort {
   return {
     preflightAsync: async (command, references) => {
@@ -49,7 +49,7 @@ export function createSocialManagerMediaPreflight(
 /*** Check the exact kind, content type, and byte size declared by the current provider capability. */
 function supportsMedia(
   capability: SocialProviderCapability,
-  media: Readonly<{ kind: string; contentType: string; byteLength: number }>,
+  media: Readonly<{ byteLength: number; contentType: string; kind: string }>,
 ): boolean {
   return capability.media.some(
     (supported) =>

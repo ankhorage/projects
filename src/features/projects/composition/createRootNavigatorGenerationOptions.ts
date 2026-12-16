@@ -5,8 +5,8 @@ export function createRootNavigatorGenerationOptions(manifest: AppManifest) {
   return {
     ...(manifest.navigator.initialRouteName === undefined ? {} : { rootRedirect: true as const }),
     rootLayoutWrapper: {
-      module: '@/generated/runtimeShell',
       exportName: 'GeneratedRuntimeShell',
+      module: '@/generated/runtimeShell',
     },
   };
 }

@@ -12,21 +12,22 @@ import type {
 } from '@ankhorage/social';
 
 import type { SocialOperationStores } from '../adapters/createSocialOperationStoresAsync.js';
+
 import { createSocialManagerProvider } from './createSocialManagerProvider.js';
 
 export type SocialManagerLocalProviderFixtures = Readonly<{
-  authorization: TrustedDelegatedAuthorizationAdapter;
-  healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>;
-  revocation: Readonly<{
-    provider: TrustedProviderRevocationPort;
-    credentials: TrustedCredentialRemovalPort;
-  }>;
-  providers: Readonly<
-    Record<'facebook' | 'instagram' | 'linkedin' | 'pinterest', SocialProviderPort>
-  >;
   analytics: Readonly<
     Record<'facebook' | 'instagram' | 'linkedin' | 'pinterest', SocialAnalyticsAdapter>
   >;
+  authorization: TrustedDelegatedAuthorizationAdapter;
+  providers: Readonly<
+    Record<'facebook' | 'instagram' | 'linkedin' | 'pinterest', SocialProviderPort>
+  >;
+  revocation: Readonly<{
+    credentials: TrustedCredentialRemovalPort;
+    provider: TrustedProviderRevocationPort;
+  }>;
+  healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>;
 }>;
 
 /***
@@ -153,8 +154,8 @@ function createLinkedinProvider(operations: SocialOperationStores) {
     provider: 'linkedin',
     input: {
       apiVersion: '202601',
-      identity: { kind: 'member', author: 'urn:li:person:local-social-manager' },
-      access: { communityManagement: 'confirmed', commentsAndReactions: true, analytics: true },
+      identity: { author: 'urn:li:person:local-social-manager', kind: 'member' },
+      access: { analytics: true, commentsAndReactions: true, communityManagement: 'confirmed' },
       mediaSource: {
         loadAsync: () =>
           Promise.resolve({ owner: 'urn:li:person:local-social-manager', bytes: new Uint8Array() }),
@@ -180,7 +181,7 @@ function createPinterestProvider(operations: SocialOperationStores, now: () => s
 }
 
 /*** Resolve a local opaque Social media reference to its deterministic Pinterest source shape. */
-function pinterestMedia(media: Readonly<{ mediaId: string; kind: 'image' | 'video' }>) {
+function pinterestMedia(media: Readonly<{ kind: 'image' | 'video'; mediaId: string }>) {
   const path = `https://social-manager.local/media/${encodeURIComponent(media.mediaId)}`;
   return media.kind === 'image'
     ? { kind: 'image' as const, url: path }
@@ -321,8 +322,8 @@ function linkedinResponse(request: Readonly<{ method: string; url: string }>) {
       headers: {},
       body: {
         value: {
-          uploadUrl: 'https://social-manager.local/linkedin/upload',
           image: 'urn:li:image:local',
+          uploadUrl: 'https://social-manager.local/linkedin/upload',
           video: 'urn:li:video:local',
         },
       },

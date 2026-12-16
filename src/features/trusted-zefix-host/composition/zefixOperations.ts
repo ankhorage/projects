@@ -2,7 +2,7 @@ import { mapZefixCompanyResult, type ZefixCompanyShort } from '@ankhorage/data-s
 import type { createRuntimeApiCapabilityExecutor } from '@ankhorage/runtime/api-capabilities';
 import { isRecord } from '@ankhorage/utility/object';
 
-export type TrustedZefixOperation = 'company.search' | 'company.get-by-uid';
+export type TrustedZefixOperation = 'company.get-by-uid' | 'company.search';
 
 /*** Execute only an approved Zefix operation and return the curated company projection. */
 export async function executeZefixOperationAsync(
@@ -38,7 +38,7 @@ function zefixUnavailableResponse() {
 }
 
 /*** Narrow unknown endpoint data to the optional-field Zefix short-company DTO. */
-function asZefixCompany(value: unknown): ZefixCompanyShort | undefined {
+function asZefixCompany(value: unknown): undefined | ZefixCompanyShort {
   return isRecord(value) &&
     optionalString(value.name) &&
     optionalString(value.uid) &&
@@ -54,7 +54,7 @@ function optionalString(value: unknown): boolean {
 }
 
 type HostBindingValue =
-  string | number | boolean | null | readonly HostBindingValue[] | HostBindingRecord;
+  boolean | HostBindingRecord | null | number | readonly HostBindingValue[] | string;
 
 interface HostBindingRecord {
   readonly [key: string]: HostBindingValue;

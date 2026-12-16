@@ -1,11 +1,11 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
 export type Project = Readonly<{
-  id: string;
-  name: string;
   createdAt: string;
-  updatedAt: string;
+  id: string;
   manifest: ProjectManifest;
+  name: string;
+  updatedAt: string;
 }>;
 
 export type CreateProjectInput = Readonly<{ name: string }>;
@@ -14,14 +14,14 @@ export type UpdateProjectInput = Readonly<{ id: string; name: string }>;
 
 /*** Persisted draft pointer and immutable AppManifest revision history for one project. */
 export type ProjectManifest = Readonly<{
-  draft: ProjectManifestDraft | null;
+  draft: null | ProjectManifestDraft;
   revisions: readonly ProjectManifestRevision[];
 }>;
 
 /*** A persisted draft always points at the immutable revision produced by its last save. */
 export type ProjectManifestDraft = Readonly<{
-  revisionId: string;
   manifest: AppManifest;
+  revisionId: string;
   savedAt: string;
 }>;
 
@@ -33,9 +33,9 @@ export type ProjectManifestRevision = Readonly<{
 }>;
 
 export type SaveProjectManifestInput = Readonly<{
+  expectedRevisionId: null | string;
   id: string;
   manifest: AppManifest;
-  expectedRevisionId: string | null;
 }>;
 
 export type ReloadProjectManifestInput = Readonly<{ id: string }>;
