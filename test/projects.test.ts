@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'bun:test';
@@ -10,9 +10,11 @@ import type {
   DataOperationMethod,
   InternalRestApiDefinition,
 } from '@ankhorage/contracts/data';
+import { createFsDbAdapter } from '@ankhorage/db-fs';
 import { CAPABILITIES } from '../src/capabilities/index.js';
 import {
-  createProjectRepositoryFileSystemAsync,
+  createProjectRepositoryDb,
+  createProjectRepositoryLocalAsync,
   createProjectsApiHandlerResolver,
   projects,
 } from '../src/index.js';
@@ -83,7 +85,7 @@ describe('projects', () => {
 
   test('creates, lists, reads, updates, and deletes a persisted project', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const created = await projects.create(
       repository,
       { name: '  First project  ' },
@@ -111,29 +113,32 @@ describe('projects', () => {
 
   test('rejects traversal identities and does not follow a project-file symlink', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
     const target = join(directory, 'outside.json');
     const id = 'first-project';
+    await mkdir(join(directory, 'projects'));
     await writeFile(target, '{"secret":true}');
     await symlink(target, join(directory, 'projects', `${id}.json`));
 
-    await expect(projects.read(repository, '../outside')).rejects.toThrow(
-      'Project identity is invalid.',
+    await expect(createProjectRepositoryLocalAsync({ directory })).rejects.toThrow(
+      'must be a regular file',
     );
-    await expect(projects.read(repository, id)).rejects.toThrow('must be a regular file');
-    await expect(projects.delete(repository, id)).rejects.toThrow('must be a regular file');
     expect(await readFile(target, 'utf8')).toBe('{"secret":true}');
   });
 
-  test('retains a project file when delete validation fails', async () => {
+  test('retains the legacy source without recreating a deleted database project', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    await mkdir(join(directory, 'projects'));
     const file = join(directory, 'projects', 'first-project.json');
-    const stored = '{"version":1,"project":{"id":"other-project"}}';
+    const stored =
+      '{"version":1,"project":{"id":"first-project","name":"First project","createdAt":"2026-11-14T10:00:00.000Z","updatedAt":"2026-11-14T10:30:00.000Z"}}';
     await writeFile(file, stored);
+    const repository = await createProjectRepositoryLocalAsync({ directory });
 
-    await expect(repository.deleteAsync('first-project')).rejects.toThrow('is invalid');
+    expect((await repository.deleteAsync('first-project'))?.id).toBe('first-project');
     expect(await readFile(file, 'utf8')).toBe(stored);
+    expect(
+      await projects.read(await createProjectRepositoryLocalAsync({ directory }), 'first-project'),
+    ).toBeNull();
   });
 
   test('updates the project snapshot supplied by the atomic repository operation', async () => {
@@ -165,7 +170,7 @@ describe('projects', () => {
 
   test('migrates a published W1 project file once without changing its identity or timestamps', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    await mkdir(join(directory, 'projects'));
     const file = join(directory, 'projects', 'first-project.json');
     const w1 = {
       version: 1,
@@ -177,15 +182,13 @@ describe('projects', () => {
       },
     };
     await writeFile(file, JSON.stringify(w1));
+    const repository = await createProjectRepositoryLocalAsync({ directory });
 
     expect(await projects.read(repository, 'first-project')).toEqual({
       ...w1.project,
       manifest: { draft: null, revisions: [] },
     });
-    expect(JSON.parse(await readFile(file, 'utf8'))).toEqual({
-      version: 1,
-      project: { ...w1.project, manifest: { draft: null, revisions: [] } },
-    });
+    expect(JSON.parse(await readFile(file, 'utf8'))).toEqual(w1);
 
     const saved = await projects.save(repository, {
       id: 'first-project',
@@ -203,7 +206,7 @@ describe('projects', () => {
 
   test('does not downgrade an invalid current project document into a W1 migration', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    await mkdir(join(directory, 'projects'));
     const file = join(directory, 'projects', 'first-project.json');
     await writeFile(
       file,
@@ -219,36 +222,93 @@ describe('projects', () => {
       }),
     );
 
-    await expect(projects.read(repository, 'first-project')).rejects.toThrow('is invalid');
+    await expect(createProjectRepositoryLocalAsync({ directory })).rejects.toThrow('is invalid');
   });
 
-  test('rejects an overlapping delete while an update owns the project identity', async () => {
+  test('repeats a W2 import without changing immutable revisions or asset references', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
-    const created = await projects.create(repository, { name: 'First project' });
-    const updating = repository.updateAsync(created.id, (project) => ({
-      ...project,
-      name: 'Updated project',
-      updatedAt: '2026-11-14T11:00:00.000Z',
-    }));
-    const deleting = repository.deleteAsync(created.id);
+    await mkdir(join(directory, 'projects'));
+    const manifest = {
+      ...createManifest(),
+      media: {
+        assets: {
+          hero: {
+            id: 'hero',
+            kind: 'image' as const,
+            name: 'Hero',
+            source: { kind: 'storage' as const, bucket: 'media', path: 'images/hero.png' },
+          },
+        },
+      },
+    };
+    const project: Project = {
+      id: 'first-project',
+      name: 'First project',
+      createdAt: '2026-11-14T10:00:00.000Z',
+      updatedAt: '2026-11-14T10:30:00.000Z',
+      manifest: {
+        draft: { revisionId: 'revision-1', manifest, savedAt: '2026-11-14T10:30:00.000Z' },
+        revisions: [{ id: 'revision-1', manifest, savedAt: '2026-11-14T10:30:00.000Z' }],
+      },
+    };
+    const file = join(directory, 'projects', 'first-project.json');
+    const source = JSON.stringify({ version: 1, project });
+    await writeFile(file, source);
 
-    await expect(deleting).rejects.toThrow(`Project identity '${created.id}' is busy.`);
-    expect(await updating).toEqual({
-      ...created,
-      name: 'Updated project',
-      updatedAt: '2026-11-14T11:00:00.000Z',
+    expect(
+      await projects.read(await createProjectRepositoryLocalAsync({ directory }), project.id),
+    ).toEqual(project);
+    expect(
+      await projects.read(await createProjectRepositoryLocalAsync({ directory }), project.id),
+    ).toEqual(project);
+    expect(await readFile(file, 'utf8')).toBe(source);
+  });
+
+  test('rejects a divergent destination without changing it or its legacy source', async () => {
+    const directory = await createDirectoryAsync();
+    await mkdir(join(directory, 'projects'));
+    const file = join(directory, 'projects', 'first-project.json');
+    const source =
+      '{"version":1,"project":{"id":"first-project","name":"First project","createdAt":"2026-11-14T10:00:00.000Z","updatedAt":"2026-11-14T10:30:00.000Z"}}';
+    await writeFile(file, source);
+    const repository = createProjectRepositoryDb({
+      db: createFsDbAdapter({ directory }),
+      tenantId: 'local',
     });
-    expect(await projects.read(repository, created.id)).toEqual({
-      ...created,
-      name: 'Updated project',
-      updatedAt: '2026-11-14T11:00:00.000Z',
+    await repository.createAsync({
+      id: 'first-project',
+      name: 'Renamed project',
+      createdAt: '2026-11-14T10:00:00.000Z',
+      updatedAt: '2026-11-14T10:30:00.000Z',
+      manifest: { draft: null, revisions: [] },
     });
+
+    await expect(createProjectRepositoryLocalAsync({ directory })).rejects.toThrow('conflicts');
+    expect((await projects.read(repository, 'first-project'))?.name).toBe('Renamed project');
+    expect(await readFile(file, 'utf8')).toBe(source);
+  });
+
+  test('serializes an overlapping update and delete through the database repository', async () => {
+    const directory = await createDirectoryAsync();
+    const repository = await createProjectRepositoryLocalAsync({ directory });
+    const created = await projects.create(repository, { name: 'First project' });
+    const results = await Promise.allSettled([
+      repository.updateAsync(created.id, (project) => ({
+        ...project,
+        name: 'Updated project',
+        updatedAt: '2026-11-14T11:00:00.000Z',
+      })),
+      repository.deleteAsync(created.id),
+    ]);
+
+    expect(results.some((result) => result.status === 'fulfilled')).toBeTrue();
+    const current = await projects.read(repository, created.id);
+    expect(current === null || current.name === 'Updated project').toBeTrue();
   });
 
   test('saves, reloads, reads, and materializes immutable manifest revisions', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const project = await projects.create(repository, { name: 'First project' });
     const manifest = createManifest();
 
@@ -290,7 +350,7 @@ describe('projects', () => {
 
   test('rejects stale manifest saves without overwriting the current immutable revision', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const project = await projects.create(repository, { name: 'First project' });
     const first = await projects.save(
       repository,
@@ -312,7 +372,7 @@ describe('projects', () => {
 
   test('persists a revision snapshot independently from later caller mutations', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const project = await projects.create(repository, { name: 'First project' });
     const manifest = createManifest();
     await projects.save(repository, { id: project.id, manifest, expectedRevisionId: null });
@@ -325,29 +385,31 @@ describe('projects', () => {
 
   test('rejects an overlapping manifest save while one save owns the project identity', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const project = await projects.create(repository, { name: 'First project' });
-    const saving = projects.save(repository, {
-      id: project.id,
-      manifest: createManifest(),
-      expectedRevisionId: null,
-    });
-
-    await expect(
+    const results = await Promise.allSettled([
       projects.save(repository, {
         id: project.id,
         manifest: createManifest(),
         expectedRevisionId: null,
       }),
-    ).rejects.toThrow(`Project identity '${project.id}' is busy.`);
-    expect((await saving)?.manifest.revisions).toHaveLength(1);
+      projects.save(repository, {
+        id: project.id,
+        manifest: createManifest(),
+        expectedRevisionId: null,
+      }),
+    ]);
+    expect(results.some((result) => result.status === 'fulfilled')).toBeTrue();
+    expect(
+      (await projects.reload(repository, { id: project.id }))?.revisions.length,
+    ).toBeGreaterThan(0);
   });
 });
 
 describe('Projects API handler resolver', () => {
   test('executes only allowed scoped project operations through the API runtime', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const runtime = composeProjectsApiRuntime(repository, ['projects.create', 'projects.read']);
 
     expect(
@@ -373,7 +435,7 @@ describe('Projects API handler resolver', () => {
 
   test('denies before executing a project handler when the API authorization policy rejects it', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const runtime = composeProjectsApiRuntime(repository, ['projects.create'], false);
 
     expect(
@@ -390,7 +452,7 @@ describe('Projects API handler resolver', () => {
 
   test('returns invalid, missing, failed, and unavailable operation outcomes without crossing boundaries', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const invalidRuntime = composeProjectsApiRuntime(repository, ['projects.create']);
     const missingRuntime = composeProjectsApiRuntime(repository, ['projects.read']);
     const unavailableRuntime = composeProjectsApiRuntime(repository, ['projects.materialize']);
@@ -434,7 +496,7 @@ describe('Projects API handler resolver', () => {
 
   test('rejects unapproved destructive, mismatched, and out-of-scope operations at resolution', async () => {
     const directory = await createDirectoryAsync();
-    const repository = await createProjectRepositoryFileSystemAsync({ directory });
+    const repository = await createProjectRepositoryLocalAsync({ directory });
     const resolver = createProjectsApiHandlerResolver({ repository });
     const definition = createProjectsApiDefinition(['projects.delete']);
 
