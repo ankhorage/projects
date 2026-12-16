@@ -16,14 +16,14 @@ import type { ProjectMaterializer, ProjectRepository } from '../ports/ProjectRep
 
 type CreateProjectsApiHandlerResolverInput = Readonly<{
   repository: ProjectRepository;
-  materializer?: ProjectMaterializer;
   allowDelete?: boolean;
+  materializer?: ProjectMaterializer;
 }>;
 
 type ProjectsApiOperation = Readonly<{
+  handler: ApiHandler;
   intent: DataOperationIntent;
   method: DataOperationMethod;
-  handler: ApiHandler;
 }>;
 
 /*** Create the Projects-owned resolver for host-approved server API operations. */
@@ -238,7 +238,7 @@ async function readProjectResponse(
 }
 
 /*** Return a typed missing-resource response without exposing storage details. */
-function missingResponse<T>(value: T | null) {
+function missingResponse<T>(value: null | T) {
   return value === null
     ? { status: 404, body: { error: { code: 'project_not_found' } } }
     : { body: value };

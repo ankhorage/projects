@@ -10,15 +10,15 @@ import type { ProjectRepository } from '../ports/ProjectRepository.js';
 
 type FileSystemProjectRepositoryOptions = Readonly<{ directory: string }>;
 type StoredProject = StoredProjectW1 | StoredProjectW2;
-type StoredProjectW1 = Readonly<{ version: 1; project: StoredProjectW1Value }>;
+type StoredProjectW1 = Readonly<{ project: StoredProjectW1Value; version: 1 }>;
 type StoredProjectW1Value = Readonly<{
+  createdAt: string;
   id: string;
   name: string;
-  createdAt: string;
   updatedAt: string;
   manifest?: never;
 }>;
-type StoredProjectW2 = Readonly<{ version: 1; project: Project }>;
+type StoredProjectW2 = Readonly<{ project: Project; version: 1 }>;
 type ReadProjectResult = Readonly<{ project: Project; requiresMigration: boolean }>;
 
 /***
@@ -50,14 +50,14 @@ export async function createProjectRepositoryFileSystemAsync(
         .filter((project): project is Project => project !== null)
         .sort((left, right) => left.id.localeCompare(right.id));
     },
-    readAsync: async (id: string): Promise<Project | null> =>
+    readAsync: async (id: string): Promise<null | Project> =>
       readProjectWithMigrationAsync(directory, mutations, projectFileName(id)),
     createAsync: async (project: Project): Promise<void> =>
       mutations.run(project.id, async () => writeProjectAsync(directory, project, true)),
     updateAsync: async (
       id: string,
       update: (project: Project) => Project,
-    ): Promise<Project | null> =>
+    ): Promise<null | Project> =>
       mutations.run(id, async () => {
         const result = await readProjectAsync(directory, projectFileName(id));
         if (result === null) return null;
@@ -66,7 +66,7 @@ export async function createProjectRepositoryFileSystemAsync(
         await writeProjectAsync(directory, updated, false);
         return updated;
       }),
-    deleteAsync: async (id: string): Promise<Project | null> =>
+    deleteAsync: async (id: string): Promise<null | Project> =>
       mutations.run(id, async () => deleteProjectAsync(directory, id)),
   };
 }
@@ -91,7 +91,7 @@ async function readProjectAsync(
   directory: string,
   fileName: string,
   expectedFileName = fileName,
-): Promise<ReadProjectResult | null> {
+): Promise<null | ReadProjectResult> {
   const path = join(directory, fileName);
   let handle;
   try {
@@ -127,7 +127,7 @@ async function readProjectWithMigrationAsync(
   directory: string,
   mutations: ReturnType<typeof createKeyedAsyncMutex<string>>,
   fileName: string,
-): Promise<Project | null> {
+): Promise<null | Project> {
   const result = await readProjectAsync(directory, fileName);
   if (result === null) return null;
   if (!result.requiresMigration) return result.project;
@@ -173,7 +173,7 @@ async function writeTemporaryProjectAsync(temporary: string, project: Project): 
 }
 
 /*** Atomically detach a project, restoring it when validation or deletion cannot complete. */
-async function deleteProjectAsync(directory: string, id: string): Promise<Project | null> {
+async function deleteProjectAsync(directory: string, id: string): Promise<null | Project> {
   const fileName = projectFileName(id);
   const target = join(directory, fileName);
   const temporary = join(directory, `.${fileName}.${crypto.randomUUID()}.delete`);

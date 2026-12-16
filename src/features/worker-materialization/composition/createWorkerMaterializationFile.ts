@@ -12,9 +12,9 @@ interface WorkerMaterializationFile {
 
 interface WorkerEntryInput {
   readonly appId: string;
-  readonly projectId: string;
   readonly environment: string;
   readonly operations: readonly string[];
+  readonly projectId: string;
 }
 
 /*** Render the generated Worker entry for either trusted API operations or a static-only application. */

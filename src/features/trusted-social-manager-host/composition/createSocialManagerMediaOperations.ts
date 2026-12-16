@@ -6,9 +6,9 @@ import { isRecord } from '@ankhorage/utility/object';
 import type { SocialManagerCaller, SocialManagerMediaStore } from '../../../types/socialManager.js';
 
 type MediaOperation = Readonly<{
+  handler: ApiHandler;
   intent: 'create' | 'delete' | 'read';
   method: 'DELETE' | 'GET' | 'POST';
-  handler: ApiHandler;
 }>;
 
 export type SocialManagerMediaHostDependencies = Readonly<{

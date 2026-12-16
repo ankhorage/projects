@@ -9,9 +9,9 @@ import { readPublicationConfig } from '../domain/publicationConfig.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 type PublicationOperation = Readonly<{
+  handler: ApiHandler;
   intent: 'create' | 'delete' | 'read' | 'update';
   method: 'DELETE' | 'GET' | 'POST';
-  handler: ApiHandler;
 }>;
 
 export type SocialManagerPublicationHostDependencies = Readonly<{ runtime: PublicationRuntime }>;

@@ -9,6 +9,7 @@ import type {
 } from '../../../types/socialManager.js';
 import type { SocialManagerPublicationBinding } from '../../../types/socialManagerPublication.js';
 import { createSocialManagerMediaPreflight } from '../adapters/createSocialManagerMediaPreflight.js';
+
 import type { createSocialManagerLocalProviderFixtures } from './createSocialManagerLocalProviderFixtures.js';
 import type { createTrustedSocialManagerFileSystemPersistenceAsync } from './createTrustedSocialManagerFileSystemPersistenceAsync.js';
 import { createTrustedSocialManagerHostAsync } from './createTrustedSocialManagerHost.js';
@@ -16,9 +17,9 @@ import type { CreateTrustedSocialManagerLocalServerAsyncInput } from './createTr
 import { targetForConnection } from './targetForConnection.js';
 
 type LocalHostInput = Readonly<{
+  fixtures: ReturnType<typeof createSocialManagerLocalProviderFixtures>;
   input: CreateTrustedSocialManagerLocalServerAsyncInput;
   persistence: Awaited<ReturnType<typeof createTrustedSocialManagerFileSystemPersistenceAsync>>;
-  fixtures: ReturnType<typeof createSocialManagerLocalProviderFixtures>;
   now: () => string;
 }>;
 

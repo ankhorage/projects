@@ -17,6 +17,7 @@ import type {
   SocialManagerPublicationRequest,
 } from '../../../types/socialManagerPublication.js';
 import { readPublicationConfig, sameTarget } from '../domain/publicationConfig.js';
+
 import { resolveCommandAsync } from './resolveSocialManagerPublication.js';
 import { scheduleSocialManagerPublicationAsync } from './scheduleSocialManagerPublicationAsync.js';
 
@@ -29,8 +30,8 @@ export function createSocialManagerPublicationRuntime(
 ): {
   readonly runtime: FlowRuntime;
   readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{
-    readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
     readonly approvalId: string;
+    readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
   }>;
 } {
   const operation = createPublicationOperation(input);

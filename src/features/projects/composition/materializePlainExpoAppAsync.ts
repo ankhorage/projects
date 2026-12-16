@@ -7,14 +7,14 @@ import {
 
 /*** Inputs for materializing the released minimal universal Expo application scaffold. */
 export interface MaterializePlainExpoAppInput {
-  readonly targetDirectory: string;
   readonly project: PlainExpoAppIdentity;
+  readonly targetDirectory: string;
 }
 
 /*** The caller-owned target and exact owner-generated file inventory for a plain Expo application. */
 export interface PlainExpoAppMaterializationResult {
-  readonly targetDirectory: string;
   readonly files: readonly string[];
+  readonly targetDirectory: string;
 }
 
 /*** Materialize the released Runtime-owned plain Expo scaffold into an empty caller-owned directory. */

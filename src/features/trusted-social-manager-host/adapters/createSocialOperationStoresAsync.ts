@@ -27,19 +27,19 @@ type Provider = keyof SocialOperationStores;
 type StoredOperation =
   FacebookPagesOperation | InstagramProfessionalOperation | LinkedinOperation | PinterestOperation;
 type StoredDocument = Readonly<{
-  version: 1;
   operations: Readonly<Record<Provider, readonly StoredOperation[]>>;
+  version: 1;
 }>;
 type OperationPersistence = Readonly<{
   getAsync: <T extends StoredOperation>(
     provider: Provider,
     command: SocialActionCommand,
-  ) => Promise<T | null>;
+  ) => Promise<null | T>;
   updateAsync: <T extends StoredOperation>(
     provider: Provider,
     operation: T,
     claim: boolean,
-  ) => Promise<T | null>;
+  ) => Promise<null | T>;
 }>;
 
 /***
@@ -118,11 +118,11 @@ function createOperationPersistence(
     getAsync: async <T extends StoredOperation>(
       provider: Provider,
       command: SocialActionCommand,
-    ): Promise<T | null> => {
+    ): Promise<null | T> => {
       const operation = operationsFor(await readDocumentAsync(root), provider).find(
         (candidate) => operationKey(candidate.command) === operationKey(command),
       );
-      return (operation ?? null) as T | null;
+      return (operation ?? null) as null | T;
     },
     updateAsync: <T extends StoredOperation>(provider: Provider, operation: T, claim: boolean) =>
       mutations.runAsync(async () => {

@@ -8,26 +8,26 @@ import {
 
 export type SocialManagerProviderConfiguration =
   | {
-      readonly provider: 'facebook';
       readonly input: Parameters<typeof createFacebookPagesProvider>[0];
+      readonly provider: 'facebook';
     }
   | {
-      readonly provider: 'instagram';
       readonly input: Parameters<typeof createInstagramProfessionalProvider>[0];
+      readonly provider: 'instagram';
     }
   | {
-      readonly provider: 'linkedin';
       readonly input: Parameters<typeof createLinkedinProviderAdapter>[0];
+      readonly provider: 'linkedin';
     }
   | {
-      readonly provider: 'pinterest';
       readonly input: Parameters<typeof createPinterestProvider>[0];
+      readonly provider: 'pinterest';
     };
 
 /*** Construct a provider bound to one trusted authorization, never from browser-supplied transport options. */
 export function createSocialManagerProvider(configuration: SocialManagerProviderConfiguration): {
-  readonly provider: SocialProviderPort;
   readonly analytics: SocialAnalyticsAdapter;
+  readonly provider: SocialProviderPort;
 } {
   switch (configuration.provider) {
     case 'facebook':

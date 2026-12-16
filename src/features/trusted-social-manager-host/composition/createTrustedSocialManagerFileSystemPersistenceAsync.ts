@@ -14,9 +14,9 @@ import {
 } from '../adapters/createSocialOperationStoresAsync.js';
 
 export type TrustedSocialManagerFileSystemPersistence = Readonly<{
+  connection: ConnectionFileSystemStore;
   drafts: SocialManagerDraftStore;
   media: SocialManagerMediaStore;
-  connection: ConnectionFileSystemStore;
   operations: SocialOperationStores;
 }>;
 

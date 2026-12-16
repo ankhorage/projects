@@ -1,6 +1,7 @@
 import type { ManagedConnection } from '@ankhorage/connection';
 
 import type { SocialManagerCaller } from '../../../types/socialManager.js';
+
 import { socialManagerConnectionReference } from './readSocialManagerConnectionRequest.js';
 
 /*** Compare the authenticated caller with every durable authorization ownership dimension. */

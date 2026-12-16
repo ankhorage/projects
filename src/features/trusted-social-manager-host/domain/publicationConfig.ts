@@ -6,11 +6,11 @@ import type { SocialManagerCaller, SocialManagerScope } from '../../../types/soc
 
 export interface PublicationConfig {
   readonly caller: SocialManagerCaller;
+  readonly connectionRevision: string;
+  readonly destinationIndex: number;
   readonly draftId: string;
   readonly revision: number;
-  readonly destinationIndex: number;
   readonly runAt: string;
-  readonly connectionRevision: string;
   readonly target: SocialTargetRef;
 }
 

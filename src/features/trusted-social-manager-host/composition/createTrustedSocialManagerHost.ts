@@ -25,6 +25,7 @@ import {
 } from '../adapters/createSocialManagerFlowSecurityAsync.js';
 import { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
 import { readSocialManagerDraftContent } from '../domain/readSocialManagerDraftContent.js';
+
 import {
   createSocialManagerCapabilityOperations,
   type SocialManagerCapabilityHostDependencies,
@@ -44,16 +45,16 @@ import {
 
 export type CreateTrustedSocialManagerHostInput = Readonly<{
   appId: string;
-  scope: SocialManagerScope;
   definition: InternalRestApiDefinition;
   drafts: SocialManagerDraftStore;
+  scope: SocialManagerScope;
+  capabilities?: SocialManagerCapabilityHostDependencies;
   connection?: SocialManagerConnectionHostDependencies;
   media?: SocialManagerMediaHostDependencies;
-  capabilities?: SocialManagerCapabilityHostDependencies;
   publication?: SocialManagerPublicationHostDependencies;
   authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>;
   authorizeCallerAsync: (
-    input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string }>,
+    input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string }>,
   ) => Promise<boolean>;
 }>;
 
@@ -80,9 +81,9 @@ export type TrustedSocialManagerHost = Readonly<{
 }>;
 
 type SocialManagerHostOperation = Readonly<{
+  handler: ApiHandler;
   intent: DataOperationIntent;
   method: DataOperationMethod;
-  handler: ApiHandler;
 }>;
 
 /***

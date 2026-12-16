@@ -12,6 +12,7 @@ import { materializeTemplateRevision } from '@ankhorage/templates';
 
 import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
+
 import { composeGeneratedRuntimeMaterialization } from './composeGeneratedRuntimeMaterialization.js';
 import { createManifestSource } from './createManifestSource.js';
 import {
@@ -26,19 +27,19 @@ import { createSocialManagerServerFiles } from './createSocialManagerServerFiles
 
 /*** Inputs fixed by the host before materializing one immutable Projects revision. */
 export interface CreateExpoProjectMaterializerInput {
+  readonly navigator: NavigatorMaterializationInput;
   readonly targetDirectory: string;
   readonly template: Readonly<{ category: AppCategory; slug: string }>;
   /** Manifest environment this build targets; Worker hosting is generated only when it runs on Workers. */
   readonly targetEnvironment?: string;
-  readonly navigator: NavigatorMaterializationInput;
 }
 
 /*** The public result of materializing one runnable, self-contained Expo project directory. */
 export interface ExpoProjectMaterializationResult {
+  readonly files: readonly string[];
   readonly projectId: string;
   readonly revisionId: string;
   readonly targetDirectory: string;
-  readonly files: readonly string[];
 }
 
 /*** A concrete Projects materializer composed solely from released owner APIs. */
@@ -221,7 +222,7 @@ const ownerApis = {
 const materializationFileSystem = createMaterializationFileSystem();
 
 type RuntimePlan = Readonly<{
-  diagnostics: readonly Readonly<{ severity: 'error' | 'warning'; message: string }>[];
+  diagnostics: readonly Readonly<{ message: string; severity: 'error' | 'warning' }>[];
 }>;
 
 /*** Reject unavailable owner emitters rather than reproducing their source in Projects. */
@@ -238,7 +239,7 @@ function assertReleasedOwnerApis(): void {
 
 /*** Reject owner diagnostics that make a generated application invalid before filesystem side effects. */
 function assertNoErrors(
-  diagnostics: readonly Readonly<{ severity: 'error' | 'warning'; message: string }>[],
+  diagnostics: readonly Readonly<{ message: string; severity: 'error' | 'warning' }>[],
   owner: string,
 ): void {
   const errors = diagnostics.filter(({ severity }) => severity === 'error');
@@ -284,7 +285,7 @@ type MaterializedFile = MaterializationFile;
 
 type RuntimeGeneratedSources = Readonly<{
   dependencies: Readonly<Record<string, string>>;
-  diagnostics: readonly Readonly<{ severity: 'error' | 'warning'; message: string }>[];
+  diagnostics: readonly Readonly<{ message: string; severity: 'error' | 'warning' }>[];
   files: readonly Readonly<{ relativePath: string; source: string }>[];
   navigatorBindings: NavigatorGenerationBindings;
 }>;
