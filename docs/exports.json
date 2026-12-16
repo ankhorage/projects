@@ -170,6 +170,44 @@
     "structuredRows": []
   },
   {
+    "name": "createProjectRepositoryDb",
+    "title": null,
+    "description": "Create the project repository port over any published `DbAdapter`, scoped to one tenant.\n\nThe canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a\nversion and incarnation filters so a concurrent writer is detected by the provider's atomic\nfiltered update. Retries stay within the original record incarnation and never mutate a\ndelete/recreate successor.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+    "sourceLocation": {
+      "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+      "line": 37,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ProjectRepository"
+    ],
+    "signatures": [
+      {
+        "label": "(options: Readonly<{ db: DbAdapter; tenantId: string; table?: string; }>) => ProjectRepository",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "Readonly<{ db: DbAdapter; tenantId: string; table?: string; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ProjectRepository",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createProjectRepositoryFileSystemAsync",
     "title": null,
     "description": "Create a path-isolated filesystem implementation of the project repository port.\n\nThe keyed mutex coordinates mutations only through this adapter instance in one Node.js process.\nAssign each storage directory to one writer; coordinating separate adapter instances or processes\nrequires external locking and is unsupported by this adapter.",
@@ -1360,6 +1398,50 @@
     "structuredRows": []
   },
   {
+    "name": "ProjectAssetReference",
+    "title": null,
+    "description": "Stable, provider-neutral identity of one app-owned asset referenced by a project.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projectTransfer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projectTransfer.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ProjectAssetTransferAuthorizationRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projectTransfer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projectTransfer.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "ProjectManifest",
     "title": null,
     "description": "Persisted draft pointer and immutable AppManifest revision history for one project.",
@@ -1531,6 +1613,94 @@
       "filePath": "src/features/projects/application/projects.ts",
       "line": 17,
       "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ProjectTransferAuthorizationRequest",
+    "title": null,
+    "description": "Which side of a transfer a trusted host is asked to authorize.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projectTransfer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projectTransfer.ts",
+      "line": 23,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ProjectTransferDestination",
+    "title": null,
+    "description": "The trusted destination of a transfer: project persistence plus verified asset writes.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projectTransfer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projectTransfer.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ProjectTransferResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projectTransfer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projectTransfer.ts",
+      "line": 45,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ProjectTransferSource",
+    "title": null,
+    "description": "The trusted source of a transfer: project persistence plus caller-scoped asset reads.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projectTransfer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projectTransfer.ts",
+      "line": 11,
+      "column": 1
     },
     "exportPaths": [
       "src/index.ts"
@@ -2402,6 +2572,71 @@
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts",
       "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "transferProjectAsync",
+    "title": null,
+    "description": "Transfer one project and its referenced assets between two trusted compositions.\n\nThe same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are\nauthorized before any read or write, the canonical project is validated, assets are copied before\nthe project becomes visible, and an existing destination project is replaced only when its\ncomplete mutable state is proven to be an ancestor of the source.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/projects/application/transferProjectAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/projects/application/transferProjectAsync.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "Project",
+      "ProjectAssetReference",
+      "ProjectAssetTransferAuthorizationRequest",
+      "ProjectTransferAuthorizationRequest",
+      "ProjectTransferDestination",
+      "ProjectTransferSource"
+    ],
+    "signatures": [
+      {
+        "label": "(input: Readonly<{ id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ project: Project; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; assets: readonly ProjectAssetReference[]; }>>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "Readonly<{ id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<Readonly<{ project: Project; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; assets: readonly ProjectAssetReference[]; }>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "TransferProjectInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projectTransfer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projectTransfer.ts",
+      "line": 35,
       "column": 1
     },
     "exportPaths": [

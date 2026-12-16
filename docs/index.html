@@ -128,9 +128,19 @@
               </button>
             </li>
             <li>
+    <button class="nav-button" type="button" data-target="src/features/projects/adapters/createProjectRepositoryDb.ts">
+      src/features/projects/adapters/createProjectRepositoryDb.ts
+      <small>12 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts">
       src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts
-      <small>14 functions</small>
+      <small>12 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/projects/application/transferProjectAsync.ts">
+      src/features/projects/application/transferProjectAsync.ts
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts">
@@ -178,6 +188,11 @@
       <small>2 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/projects/domain/collectProjectAssetReferences.ts">
+      src/features/projects/domain/collectProjectAssetReferences.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/domain/createProject.ts">
       src/features/projects/domain/createProject.ts
       <small>2 functions</small>
@@ -186,6 +201,11 @@
     <button class="nav-button" type="button" data-target="src/features/projects/domain/deriveProjectIdentity.ts">
       src/features/projects/domain/deriveProjectIdentity.ts
       <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/projects/domain/isProject.ts">
+      src/features/projects/domain/isProject.ts
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/domain/saveProjectManifest.ts">
@@ -372,9 +392,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>75</strong><span class="muted">public exports</span></div>
+        <div><strong>84</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>74</strong><span class="muted">modules</span></div>
+        <div><strong>83</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -397,16 +417,26 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES</code></p>
-  </article><article class="item" data-search="src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts src/features/projects/ports/ProjectRepository.ts src/types/projects.ts createProjectRepositoryFileSystemAsync">
+  </article><article class="item" data-search="src/features/projects/adapters/createProjectRepositoryDb.ts src/features/projects/domain/isProject.ts src/features/projects/ports/ProjectRepository.ts src/types/projects.ts createProjectRepositoryDb">
+    <h3>src/features/projects/adapters/createProjectRepositoryDb.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/projects/domain/isProject.ts</code>, <code>src/features/projects/ports/ProjectRepository.ts</code>, <code>src/types/projects.ts</code></p>
+    <p><strong>Exports:</strong> <code>createProjectRepositoryDb</code></p>
+  </article><article class="item" data-search="src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts src/features/projects/domain/isProject.ts src/features/projects/ports/ProjectRepository.ts src/types/projects.ts createProjectRepositoryFileSystemAsync">
     <h3>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/projects/ports/ProjectRepository.ts</code>, <code>src/types/projects.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/projects/domain/isProject.ts</code>, <code>src/features/projects/ports/ProjectRepository.ts</code>, <code>src/types/projects.ts</code></p>
     <p><strong>Exports:</strong> <code>createProjectRepositoryFileSystemAsync</code></p>
   </article><article class="item" data-search="src/features/projects/application/projects.ts src/features/projects/domain/createProject.ts src/features/projects/domain/saveProjectManifest.ts src/features/projects/domain/updateProject.ts src/features/projects/ports/ProjectRepository.ts src/types/projects.ts projects">
     <h3>src/features/projects/application/projects.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/projects/domain/createProject.ts</code>, <code>src/features/projects/domain/saveProjectManifest.ts</code>, <code>src/features/projects/domain/updateProject.ts</code>, <code>src/features/projects/ports/ProjectRepository.ts</code>, <code>src/types/projects.ts</code></p>
     <p><strong>Exports:</strong> <code>projects</code></p>
+  </article><article class="item" data-search="src/features/projects/application/transferProjectAsync.ts src/features/projects/domain/collectProjectAssetReferences.ts src/features/projects/domain/isProject.ts src/types/projects.ts src/types/projectTransfer.ts transferProjectAsync">
+    <h3>src/features/projects/application/transferProjectAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/projects/domain/collectProjectAssetReferences.ts</code>, <code>src/features/projects/domain/isProject.ts</code>, <code>src/types/projects.ts</code>, <code>src/types/projectTransfer.ts</code></p>
+    <p><strong>Exports:</strong> <code>transferProjectAsync</code></p>
   </article><article class="item" data-search="src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts composeGeneratedRuntimeMaterialization">
     <h3>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts</h3>
     <p class="muted">Referenced module</p>
@@ -452,6 +482,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/projects/composition/createMaterializationFileSystem.ts</code></p>
     <p><strong>Exports:</strong> <code>materializePlainExpoAppAsync</code>, <code>MaterializePlainExpoAppInput</code>, <code>PlainExpoAppMaterializationResult</code></p>
+  </article><article class="item" data-search="src/features/projects/domain/collectProjectAssetReferences.ts src/types/projects.ts src/types/projectTransfer.ts collectProjectAssetReferences">
+    <h3>src/features/projects/domain/collectProjectAssetReferences.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/projects.ts</code>, <code>src/types/projectTransfer.ts</code></p>
+    <p><strong>Exports:</strong> <code>collectProjectAssetReferences</code></p>
   </article><article class="item" data-search="src/features/projects/domain/createProject.ts src/features/projects/domain/deriveProjectIdentity.ts src/types/projects.ts createProject">
     <h3>src/features/projects/domain/createProject.ts</h3>
     <p class="muted">Referenced module</p>
@@ -462,6 +497,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>deriveProjectIdentity</code></p>
+  </article><article class="item" data-search="src/features/projects/domain/isProject.ts src/types/projects.ts isProject">
+    <h3>src/features/projects/domain/isProject.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/projects.ts</code></p>
+    <p><strong>Exports:</strong> <code>isProject</code></p>
   </article><article class="item" data-search="src/features/projects/domain/saveProjectManifest.ts src/types/projects.ts saveProjectManifest">
     <h3>src/features/projects/domain/saveProjectManifest.ts</h3>
     <p class="muted">Referenced module</p>
@@ -647,16 +687,21 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>WORKER_BUILT_ENTRY</code>, <code>WORKER_ENTRY_SOURCE_PATH</code>, <code>WORKER_WEB_DIRECTORY</code></p>
-  </article><article class="item" data-search="src/index.ts ConnectionFileSystemStore createConnectionFileSystemStoreAsync createExpoProjectMaterializer CreateExpoProjectMaterializerInput CreateProjectInput createProjectRepositoryFileSystemAsync createProjectsApiHandlerResolver createSocialManagerCapabilityOperations createSocialManagerDraftStoreAsync createSocialManagerFlowSecurityAsync CreateSocialManagerFlowSecurityInput createSocialManagerLocalProviderFixtures createSocialManagerMediaOperations createSocialManagerMediaPreflight createSocialManagerMediaStoreAsync createSocialManagerProvider createSocialManagerPublicationRuntime createSocialOperationStoresAsync createTrustedSocialManagerFileSystemPersistenceAsync createTrustedSocialManagerHost createTrustedSocialManagerHostAsync CreateTrustedSocialManagerHostAsyncInput CreateTrustedSocialManagerHostInput createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput createTrustedZefixHost CreateTrustedZefixHostInput createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput ExpoProjectMaterializationResult ExpoProjectMaterializer findTrustedSocialManagerApiDefinition materializePlainExpoAppAsync MaterializePlainExpoAppInput MaterializeProjectRevisionInput PlainExpoAppMaterializationResult Project ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectMaterializer ProjectRepository projects ReloadProjectManifestInput SaveProjectManifestInput SocialManagerCaller SocialManagerCapabilityHostDependencies SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerLocalProviderFixtures SocialManagerMedia SocialManagerMediaHostDependencies SocialManagerMediaStore SocialManagerMediaUpload SocialManagerProviderConfiguration SocialManagerPublicationBinding SocialManagerPublicationDependencies SocialManagerPublicationRequest SocialManagerScope SocialOperationStores TrustedSocialManagerFileSystemPersistence TrustedSocialManagerLocalServer TrustedZefixHost TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget UpdateProjectInput">
+  </article><article class="item" data-search="src/index.ts ConnectionFileSystemStore createConnectionFileSystemStoreAsync createExpoProjectMaterializer CreateExpoProjectMaterializerInput CreateProjectInput createProjectRepositoryDb createProjectRepositoryFileSystemAsync createProjectsApiHandlerResolver createSocialManagerCapabilityOperations createSocialManagerDraftStoreAsync createSocialManagerFlowSecurityAsync CreateSocialManagerFlowSecurityInput createSocialManagerLocalProviderFixtures createSocialManagerMediaOperations createSocialManagerMediaPreflight createSocialManagerMediaStoreAsync createSocialManagerProvider createSocialManagerPublicationRuntime createSocialOperationStoresAsync createTrustedSocialManagerFileSystemPersistenceAsync createTrustedSocialManagerHost createTrustedSocialManagerHostAsync CreateTrustedSocialManagerHostAsyncInput CreateTrustedSocialManagerHostInput createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput createTrustedZefixHost CreateTrustedZefixHostInput createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput ExpoProjectMaterializationResult ExpoProjectMaterializer findTrustedSocialManagerApiDefinition materializePlainExpoAppAsync MaterializePlainExpoAppInput MaterializeProjectRevisionInput PlainExpoAppMaterializationResult Project ProjectAssetReference ProjectAssetTransferAuthorizationRequest ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectMaterializer ProjectRepository projects ProjectTransferAuthorizationRequest ProjectTransferDestination ProjectTransferResult ProjectTransferSource ReloadProjectManifestInput SaveProjectManifestInput SocialManagerCaller SocialManagerCapabilityHostDependencies SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerLocalProviderFixtures SocialManagerMedia SocialManagerMediaHostDependencies SocialManagerMediaStore SocialManagerMediaUpload SocialManagerProviderConfiguration SocialManagerPublicationBinding SocialManagerPublicationDependencies SocialManagerPublicationRequest SocialManagerScope SocialOperationStores transferProjectAsync TransferProjectInput TrustedSocialManagerFileSystemPersistence TrustedSocialManagerLocalServer TrustedZefixHost TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget UpdateProjectInput">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>ConnectionFileSystemStore</code>, <code>createConnectionFileSystemStoreAsync</code>, <code>createExpoProjectMaterializer</code>, <code>CreateExpoProjectMaterializerInput</code>, <code>CreateProjectInput</code>, <code>createProjectRepositoryFileSystemAsync</code>, <code>createProjectsApiHandlerResolver</code>, <code>createSocialManagerCapabilityOperations</code>, <code>createSocialManagerDraftStoreAsync</code>, <code>createSocialManagerFlowSecurityAsync</code>, <code>CreateSocialManagerFlowSecurityInput</code>, <code>createSocialManagerLocalProviderFixtures</code>, <code>createSocialManagerMediaOperations</code>, <code>createSocialManagerMediaPreflight</code>, <code>createSocialManagerMediaStoreAsync</code>, <code>createSocialManagerProvider</code>, <code>createSocialManagerPublicationRuntime</code>, <code>createSocialOperationStoresAsync</code>, <code>createTrustedSocialManagerFileSystemPersistenceAsync</code>, <code>createTrustedSocialManagerHost</code>, <code>createTrustedSocialManagerHostAsync</code>, <code>CreateTrustedSocialManagerHostAsyncInput</code>, <code>CreateTrustedSocialManagerHostInput</code>, <code>createTrustedSocialManagerLocalServerAsync</code>, <code>CreateTrustedSocialManagerLocalServerAsyncInput</code>, <code>createTrustedZefixHost</code>, <code>CreateTrustedZefixHostInput</code>, <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>ExpoProjectMaterializationResult</code>, <code>ExpoProjectMaterializer</code>, <code>findTrustedSocialManagerApiDefinition</code>, <code>materializePlainExpoAppAsync</code>, <code>MaterializePlainExpoAppInput</code>, <code>MaterializeProjectRevisionInput</code>, <code>PlainExpoAppMaterializationResult</code>, <code>Project</code>, <code>ProjectManifest</code>, <code>ProjectManifestDraft</code>, <code>ProjectManifestRevision</code>, <code>ProjectMaterializer</code>, <code>ProjectRepository</code>, <code>projects</code>, <code>ReloadProjectManifestInput</code>, <code>SaveProjectManifestInput</code>, <code>SocialManagerCaller</code>, <code>SocialManagerCapabilityHostDependencies</code>, <code>SocialManagerDestination</code>, <code>SocialManagerDraft</code>, <code>SocialManagerDraftContent</code>, <code>SocialManagerDraftStore</code>, <code>SocialManagerDraftUpdate</code>, <code>SocialManagerLocalProviderFixtures</code>, <code>SocialManagerMedia</code>, <code>SocialManagerMediaHostDependencies</code>, <code>SocialManagerMediaStore</code>, <code>SocialManagerMediaUpload</code>, <code>SocialManagerProviderConfiguration</code>, <code>SocialManagerPublicationBinding</code>, <code>SocialManagerPublicationDependencies</code>, <code>SocialManagerPublicationRequest</code>, <code>SocialManagerScope</code>, <code>SocialOperationStores</code>, <code>TrustedSocialManagerFileSystemPersistence</code>, <code>TrustedSocialManagerLocalServer</code>, <code>TrustedZefixHost</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerFetch</code>, <code>TrustedZefixWorkerRequestBudget</code>, <code>UpdateProjectInput</code></p>
+    <p><strong>Exports:</strong> <code>ConnectionFileSystemStore</code>, <code>createConnectionFileSystemStoreAsync</code>, <code>createExpoProjectMaterializer</code>, <code>CreateExpoProjectMaterializerInput</code>, <code>CreateProjectInput</code>, <code>createProjectRepositoryDb</code>, <code>createProjectRepositoryFileSystemAsync</code>, <code>createProjectsApiHandlerResolver</code>, <code>createSocialManagerCapabilityOperations</code>, <code>createSocialManagerDraftStoreAsync</code>, <code>createSocialManagerFlowSecurityAsync</code>, <code>CreateSocialManagerFlowSecurityInput</code>, <code>createSocialManagerLocalProviderFixtures</code>, <code>createSocialManagerMediaOperations</code>, <code>createSocialManagerMediaPreflight</code>, <code>createSocialManagerMediaStoreAsync</code>, <code>createSocialManagerProvider</code>, <code>createSocialManagerPublicationRuntime</code>, <code>createSocialOperationStoresAsync</code>, <code>createTrustedSocialManagerFileSystemPersistenceAsync</code>, <code>createTrustedSocialManagerHost</code>, <code>createTrustedSocialManagerHostAsync</code>, <code>CreateTrustedSocialManagerHostAsyncInput</code>, <code>CreateTrustedSocialManagerHostInput</code>, <code>createTrustedSocialManagerLocalServerAsync</code>, <code>CreateTrustedSocialManagerLocalServerAsyncInput</code>, <code>createTrustedZefixHost</code>, <code>CreateTrustedZefixHostInput</code>, <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>ExpoProjectMaterializationResult</code>, <code>ExpoProjectMaterializer</code>, <code>findTrustedSocialManagerApiDefinition</code>, <code>materializePlainExpoAppAsync</code>, <code>MaterializePlainExpoAppInput</code>, <code>MaterializeProjectRevisionInput</code>, <code>PlainExpoAppMaterializationResult</code>, <code>Project</code>, <code>ProjectAssetReference</code>, <code>ProjectAssetTransferAuthorizationRequest</code>, <code>ProjectManifest</code>, <code>ProjectManifestDraft</code>, <code>ProjectManifestRevision</code>, <code>ProjectMaterializer</code>, <code>ProjectRepository</code>, <code>projects</code>, <code>ProjectTransferAuthorizationRequest</code>, <code>ProjectTransferDestination</code>, <code>ProjectTransferResult</code>, <code>ProjectTransferSource</code>, <code>ReloadProjectManifestInput</code>, <code>SaveProjectManifestInput</code>, <code>SocialManagerCaller</code>, <code>SocialManagerCapabilityHostDependencies</code>, <code>SocialManagerDestination</code>, <code>SocialManagerDraft</code>, <code>SocialManagerDraftContent</code>, <code>SocialManagerDraftStore</code>, <code>SocialManagerDraftUpdate</code>, <code>SocialManagerLocalProviderFixtures</code>, <code>SocialManagerMedia</code>, <code>SocialManagerMediaHostDependencies</code>, <code>SocialManagerMediaStore</code>, <code>SocialManagerMediaUpload</code>, <code>SocialManagerProviderConfiguration</code>, <code>SocialManagerPublicationBinding</code>, <code>SocialManagerPublicationDependencies</code>, <code>SocialManagerPublicationRequest</code>, <code>SocialManagerScope</code>, <code>SocialOperationStores</code>, <code>transferProjectAsync</code>, <code>TransferProjectInput</code>, <code>TrustedSocialManagerFileSystemPersistence</code>, <code>TrustedSocialManagerLocalServer</code>, <code>TrustedZefixHost</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerFetch</code>, <code>TrustedZefixWorkerRequestBudget</code>, <code>UpdateProjectInput</code></p>
   </article><article class="item" data-search="src/types/projects.ts CreateProjectInput MaterializeProjectRevisionInput Project ProjectManifest ProjectManifestDraft ProjectManifestRevision ReloadProjectManifestInput SaveProjectManifestInput UpdateProjectInput">
     <h3>src/types/projects.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>CreateProjectInput</code>, <code>MaterializeProjectRevisionInput</code>, <code>Project</code>, <code>ProjectManifest</code>, <code>ProjectManifestDraft</code>, <code>ProjectManifestRevision</code>, <code>ReloadProjectManifestInput</code>, <code>SaveProjectManifestInput</code>, <code>UpdateProjectInput</code></p>
+  </article><article class="item" data-search="src/types/projectTransfer.ts src/features/projects/ports/ProjectRepository.ts src/types/projects.ts ProjectAssetReference ProjectAssetTransferAuthorizationRequest ProjectTransferAuthorizationRequest ProjectTransferDestination ProjectTransferResult ProjectTransferSource TransferProjectInput">
+    <h3>src/types/projectTransfer.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/projects/ports/ProjectRepository.ts</code>, <code>src/types/projects.ts</code></p>
+    <p><strong>Exports:</strong> <code>ProjectAssetReference</code>, <code>ProjectAssetTransferAuthorizationRequest</code>, <code>ProjectTransferAuthorizationRequest</code>, <code>ProjectTransferDestination</code>, <code>ProjectTransferResult</code>, <code>ProjectTransferSource</code>, <code>TransferProjectInput</code></p>
   </article><article class="item" data-search="src/types/socialManager.ts SocialManagerCaller SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerMedia SocialManagerMediaStore SocialManagerMediaUpload SocialManagerScope">
     <h3>src/types/socialManager.ts</h3>
     <p class="muted">Referenced module</p>
@@ -686,6 +731,11 @@
     <h3>test/expoProjectMaterializer.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/projectRepositoryDb.test.ts src/index.ts test/support/createManifest.ts test/support/createMemoryDbAdapter.ts">
+    <h3>test/projectRepositoryDb.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>test/support/createManifest.ts</code>, <code>test/support/createMemoryDbAdapter.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/projects.test.ts src/capabilities/index.ts src/index.ts">
     <h3>test/projects.test.ts</h3>
@@ -722,10 +772,25 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/support/createManifest.ts createManifest">
+    <h3>test/support/createManifest.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createManifest</code></p>
+  </article><article class="item" data-search="test/support/createMemoryDbAdapter.ts createMemoryDbAdapter">
+    <h3>test/support/createMemoryDbAdapter.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createMemoryDbAdapter</code></p>
   </article><article class="item" data-search="test/targetForConnection.test.ts src/features/trusted-social-manager-host/composition/targetForConnection.ts">
     <h3>test/targetForConnection.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/composition/targetForConnection.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/transferProject.test.ts src/features/projects/domain/collectProjectAssetReferences.ts src/index.ts test/support/createManifest.ts test/support/createMemoryDbAdapter.ts">
+    <h3>test/transferProject.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/projects/domain/collectProjectAssetReferences.ts</code>, <code>src/index.ts</code>, <code>test/support/createManifest.ts</code>, <code>test/support/createMemoryDbAdapter.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/trustedSocialManagerHost.test.ts src/index.ts">
     <h3>test/trustedSocialManagerHost.test.ts</h3>
@@ -762,6 +827,40 @@
     <section class="panel">
       <h2>Public API</h2>
       
+            <section>
+              <h3>src/features/projects/adapters/createProjectRepositoryDb.ts</h3>
+              <article class="item" id="symbol-createprojectrepositorydb" data-search="createProjectRepositoryDb  function src/features/projects/adapters/createProjectRepositoryDb.ts Create the project repository port over any published `DbAdapter`, scoped to one tenant.&#10;&#10;The canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a&#10;version and incarnation filters so a concurrent writer is detected by the provider&#39;s atomic&#10;filtered update. Retries stay within the original record incarnation and never mutate a&#10;delete/recreate successor. ProjectRepository (options: Readonly&lt;{ db: DbAdapter; tenantId: string; table?: string; }&gt;) =&gt; ProjectRepository">
+    <h4>createProjectRepositoryDb</h4>
+    
+    <p class="muted">function • <code>src/features/projects/adapters/createProjectRepositoryDb.ts:37:1</code></p>
+    <p>Create the project repository port over any published `DbAdapter`, scoped to one tenant.
+
+The canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a
+version and incarnation filters so a concurrent writer is detected by the provider&#39;s atomic
+filtered update. Retries stay within the original record incarnation and never mutate a
+delete/recreate successor.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ProjectRepository</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(options: Readonly&lt;{ db: DbAdapter; tenantId: string; table?: string; }&gt;) =&gt; ProjectRepository</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>options</code></td>
+                        <td><code>Readonly&lt;{ db: DbAdapter; tenantId: string; table?: string; }&gt;</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>ProjectRepository</code></p>
+      </div>
+    
+  </article>
+            </section>
             <section>
               <h3>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts</h3>
               <article class="item" id="symbol-createprojectrepositoryfilesystemasync" data-search="createProjectRepositoryFileSystemAsync  function src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts Create a path-isolated filesystem implementation of the project repository port.&#10;&#10;The keyed mutex coordinates mutations only through this adapter instance in one Node.js process.&#10;Assign each storage directory to one writer; coordinating separate adapter instances or processes&#10;requires external locking and is unsupported by this adapter. ProjectRepository (options: Readonly&lt;{ directory: string; }&gt;) =&gt; Promise&lt;ProjectRepository&gt;">
@@ -806,6 +905,40 @@ requires external locking and is unsupported by this adapter.</p>
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/projects/application/transferProjectAsync.ts</h3>
+              <article class="item" id="symbol-transferprojectasync" data-search="transferProjectAsync  function src/features/projects/application/transferProjectAsync.ts Transfer one project and its referenced assets between two trusted compositions.&#10;&#10;The same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are&#10;authorized before any read or write, the canonical project is validated, assets are copied before&#10;the project becomes visible, and an existing destination project is replaced only when its&#10;complete mutable state is proven to be an ancestor of the source. Project ProjectAssetReference ProjectAssetTransferAuthorizationRequest ProjectTransferAuthorizationRequest ProjectTransferDestination ProjectTransferSource (input: Readonly&lt;{ id: string; source: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferSource; destination: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferDestination; authorizeAsync: (request: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferAuthorizationRequest) =&gt; Promise&lt;boolean&gt;; authorizeAssetAsync: (request: import(&quot;../../../types/projectTransfer.js&quot;).ProjectAssetTransferAuthorizationRequest) =&gt; Promise&lt;boolean&gt;; }&gt;) =&gt; Promise&lt;Readonly&lt;{ project: Project; outcome: &quot;created&quot; | &quot;fast-forwarded&quot; | &quot;unchanged&quot;; assets: readonly ProjectAssetReference[]; }&gt;&gt;">
+    <h4>transferProjectAsync</h4>
+    
+    <p class="muted">function • <code>src/features/projects/application/transferProjectAsync.ts:19:1</code></p>
+    <p>Transfer one project and its referenced assets between two trusted compositions.
+
+The same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are
+authorized before any read or write, the canonical project is validated, assets are copied before
+the project becomes visible, and an existing destination project is replaced only when its
+complete mutable state is proven to be an ancestor of the source.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">Project</li><li class="chip">ProjectAssetReference</li><li class="chip">ProjectAssetTransferAuthorizationRequest</li><li class="chip">ProjectTransferAuthorizationRequest</li><li class="chip">ProjectTransferDestination</li><li class="chip">ProjectTransferSource</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(input: Readonly&lt;{ id: string; source: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferSource; destination: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferDestination; authorizeAsync: (request: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferAuthorizationRequest) =&gt; Promise&lt;boolean&gt;; authorizeAssetAsync: (request: import(&quot;../../../types/projectTransfer.js&quot;).ProjectAssetTransferAuthorizationRequest) =&gt; Promise&lt;boolean&gt;; }&gt;) =&gt; Promise&lt;Readonly&lt;{ project: Project; outcome: &quot;created&quot; | &quot;fast-forwarded&quot; | &quot;unchanged&quot;; assets: readonly ProjectAssetReference[]; }&gt;&gt;</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>input</code></td>
+                        <td><code>Readonly&lt;{ id: string; source: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferSource; destination: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferDestination; authorizeAsync: (request: import(&quot;../../../types/projectTransfer.js&quot;).ProjectTransferAuthorizationRequest) =&gt; Promise&lt;boolean&gt;; authorizeAssetAsync: (request: import(&quot;../../../types/projectTransfer.js&quot;).ProjectAssetTransferAuthorizationRequest) =&gt; Promise&lt;boolean&gt;; }&gt;</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>Promise&lt;Readonly&lt;{ project: Project; outcome: &quot;created&quot; | &quot;fast-forwarded&quot; | &quot;unchanged&quot;; assets: readonly ProjectAssetReference[]; }&gt;&gt;</code></p>
+      </div>
     
   </article>
             </section>
@@ -2057,6 +2190,80 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article>
             </section>
             <section>
+              <h3>src/types/projectTransfer.ts</h3>
+              <article class="item" id="symbol-projectassetreference" data-search="ProjectAssetReference  unknown src/types/projectTransfer.ts Stable, provider-neutral identity of one app-owned asset referenced by a project.">
+    <h4>ProjectAssetReference</h4>
+    
+    <p class="muted">unknown • <code>src/types/projectTransfer.ts:8:1</code></p>
+    <p>Stable, provider-neutral identity of one app-owned asset referenced by a project.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-projectassettransferauthorizationrequest" data-search="ProjectAssetTransferAuthorizationRequest  unknown src/types/projectTransfer.ts ">
+    <h4>ProjectAssetTransferAuthorizationRequest</h4>
+    
+    <p class="muted">unknown • <code>src/types/projectTransfer.ts:29:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-projecttransferauthorizationrequest" data-search="ProjectTransferAuthorizationRequest  unknown src/types/projectTransfer.ts Which side of a transfer a trusted host is asked to authorize.">
+    <h4>ProjectTransferAuthorizationRequest</h4>
+    
+    <p class="muted">unknown • <code>src/types/projectTransfer.ts:23:1</code></p>
+    <p>Which side of a transfer a trusted host is asked to authorize.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-projecttransferdestination" data-search="ProjectTransferDestination  unknown src/types/projectTransfer.ts The trusted destination of a transfer: project persistence plus verified asset writes.">
+    <h4>ProjectTransferDestination</h4>
+    
+    <p class="muted">unknown • <code>src/types/projectTransfer.ts:17:1</code></p>
+    <p>The trusted destination of a transfer: project persistence plus verified asset writes.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-projecttransferresult" data-search="ProjectTransferResult  unknown src/types/projectTransfer.ts ">
+    <h4>ProjectTransferResult</h4>
+    
+    <p class="muted">unknown • <code>src/types/projectTransfer.ts:45:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-projecttransfersource" data-search="ProjectTransferSource  unknown src/types/projectTransfer.ts The trusted source of a transfer: project persistence plus caller-scoped asset reads.">
+    <h4>ProjectTransferSource</h4>
+    
+    <p class="muted">unknown • <code>src/types/projectTransfer.ts:11:1</code></p>
+    <p>The trusted source of a transfer: project persistence plus caller-scoped asset reads.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-transferprojectinput" data-search="TransferProjectInput  unknown src/types/projectTransfer.ts ">
+    <h4>TransferProjectInput</h4>
+    
+    <p class="muted">unknown • <code>src/types/projectTransfer.ts:35:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article>
+            </section>
+            <section>
               <h3>src/types/socialManager.ts</h3>
               <article class="item" id="symbol-socialmanagercaller" data-search="SocialManagerCaller  type src/types/socialManager.ts Identity obtained from a trusted authenticator, not from operation input.">
     <h4>SocialManagerCaller</h4>
@@ -2615,8 +2822,14 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_adapters_createProjectRepositoryDb_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts[&quot;src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts
+  module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
@@ -2626,6 +2839,12 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_domain_updateProject_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts[&quot;src/features/projects/application/transferProjectAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_application_transferProjectAsync_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_types_projectTransfer_ts
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
@@ -2657,12 +2876,19 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts[&quot;src/features/projects/composition/materializePlainExpoAppAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_materializePlainExpoAppAsync_ts
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts --&gt; module_src_features_projects_composition_createMaterializationFileSystem_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts[&quot;src/features/projects/domain/collectProjectAssetReferences.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --&gt; module_src_types_projectTransfer_ts
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_domain_createProject_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
+  module_src_features_projects_domain_isProject_ts[&quot;src/features/projects/domain/isProject.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_domain_isProject_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_domain_saveProjectManifest_ts
   module_src_features_projects_domain_saveProjectManifest_ts --&gt; module_src_types_projects_ts
@@ -2816,6 +3042,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_types_projects_ts
+  module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_types_projectTransfer_ts
+  module_src_types_projectTransfer_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
+  module_src_types_projectTransfer_ts --&gt; module_src_types_projects_ts
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_types_socialManager_ts
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
@@ -2832,6 +3062,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_expoProjectMaterializer_test_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
+  module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_projectRepositoryDb_test_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createManifest_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_projects_test_ts
   module_test_projects_test_ts --&gt; module_src_capabilities_index_ts
@@ -2857,9 +3092,19 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialOperationStores_test_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_support_createManifest_ts
+  module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_targetForConnection_test_ts
   module_test_targetForConnection_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
+  module_test_transferProject_test_ts[&quot;test/transferProject.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_transferProject_test_ts
+  module_test_transferProject_test_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_test_transferProject_test_ts --&gt; module_src_index_ts
+  module_test_transferProject_test_ts --&gt; module_test_support_createManifest_ts
+  module_test_transferProject_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedSocialManagerHost_test_ts
   module_test_trustedSocialManagerHost_test_ts --&gt; module_src_index_ts
@@ -2890,8 +3135,14 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_adapters_createProjectRepositoryDb_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts[&quot;src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts
+  module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
@@ -2901,6 +3152,12 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_domain_updateProject_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts[&quot;src/features/projects/application/transferProjectAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_application_transferProjectAsync_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_types_projectTransfer_ts
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
@@ -2932,12 +3189,19 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts[&quot;src/features/projects/composition/materializePlainExpoAppAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_composition_materializePlainExpoAppAsync_ts
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts --&gt; module_src_features_projects_composition_createMaterializationFileSystem_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts[&quot;src/features/projects/domain/collectProjectAssetReferences.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --&gt; module_src_types_projectTransfer_ts
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_domain_createProject_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
+  module_src_features_projects_domain_isProject_ts[&quot;src/features/projects/domain/isProject.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_domain_isProject_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_domain_saveProjectManifest_ts
   module_src_features_projects_domain_saveProjectManifest_ts --&gt; module_src_types_projects_ts
@@ -3091,6 +3355,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_types_projects_ts
+  module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_types_projectTransfer_ts
+  module_src_types_projectTransfer_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
+  module_src_types_projectTransfer_ts --&gt; module_src_types_projects_ts
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_types_socialManager_ts
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
@@ -3107,6 +3375,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_expoProjectMaterializer_test_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
+  module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_projectRepositoryDb_test_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createManifest_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_projects_test_ts
   module_test_projects_test_ts --&gt; module_src_capabilities_index_ts
@@ -3132,9 +3405,19 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialOperationStores_test_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_support_createManifest_ts
+  module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_targetForConnection_test_ts
   module_test_targetForConnection_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
+  module_test_transferProject_test_ts[&quot;test/transferProject.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_transferProject_test_ts
+  module_test_transferProject_test_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_test_transferProject_test_ts --&gt; module_src_index_ts
+  module_test_transferProject_test_ts --&gt; module_test_support_createManifest_ts
+  module_test_transferProject_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedSocialManagerHost_test_ts
   module_test_trustedSocialManagerHost_test_ts --&gt; module_src_index_ts
@@ -3161,8 +3444,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <div class="mermaid">graph LR
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts[&quot;src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts&quot;]
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
+  module_src_features_projects_application_transferProjectAsync_ts[&quot;src/features/projects/application/transferProjectAsync.ts&quot;]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
   module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
@@ -3172,8 +3457,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts[&quot;src/features/projects/composition/createRootNavigatorGenerationOptions.ts&quot;]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts[&quot;src/features/projects/composition/materializePlainExpoAppAsync.ts&quot;]
+  module_src_features_projects_domain_collectProjectAssetReferences_ts[&quot;src/features/projects/domain/collectProjectAssetReferences.ts&quot;]
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
+  module_src_features_projects_domain_isProject_ts[&quot;src/features/projects/domain/isProject.ts&quot;]
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
   module_src_features_projects_domain_updateProject_ts[&quot;src/features/projects/domain/updateProject.ts&quot;]
   module_src_features_projects_ports_ProjectRepository_ts[&quot;src/features/projects/ports/ProjectRepository.ts&quot;]
@@ -3213,12 +3500,14 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
+  module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
+  module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
@@ -3226,7 +3515,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
+  module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
+  module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
+  module_test_transferProject_test_ts[&quot;test/transferProject.test.ts&quot;]
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
@@ -3234,6 +3526,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_domain_createProject_ts
@@ -3241,6 +3537,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_domain_updateProject_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_types_projectTransfer_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createMaterializationFileSystem_ts
@@ -3254,8 +3554,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts --&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts --&gt; module_src_features_projects_composition_createMaterializationFileSystem_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --&gt; module_src_types_projectTransfer_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_domain_isProject_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_domain_saveProjectManifest_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_domain_updateProject_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_ports_ProjectRepository_ts --&gt; module_src_types_projects_ts
@@ -3332,10 +3635,15 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
+  module_src_types_projectTransfer_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
+  module_src_types_projectTransfer_ts --&gt; module_src_types_projects_ts
   module_src_types_socialManagerPublication_ts --&gt; module_src_types_socialManager_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_test_connectionFileSystemStore_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createManifest_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_projects_test_ts --&gt; module_src_capabilities_index_ts
   module_test_projects_test_ts --&gt; module_src_index_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
@@ -3348,6 +3656,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerPublication_test_ts --&gt; module_src_index_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_targetForConnection_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
+  module_test_transferProject_test_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_test_transferProject_test_ts --&gt; module_src_index_ts
+  module_test_transferProject_test_ts --&gt; module_test_support_createManifest_ts
+  module_test_transferProject_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedSocialManagerHost_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServer_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
@@ -3360,8 +3672,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <pre>graph LR
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts[&quot;src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts&quot;]
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
+  module_src_features_projects_application_transferProjectAsync_ts[&quot;src/features/projects/application/transferProjectAsync.ts&quot;]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
   module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
@@ -3371,8 +3685,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts[&quot;src/features/projects/composition/createRootNavigatorGenerationOptions.ts&quot;]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts[&quot;src/features/projects/composition/materializePlainExpoAppAsync.ts&quot;]
+  module_src_features_projects_domain_collectProjectAssetReferences_ts[&quot;src/features/projects/domain/collectProjectAssetReferences.ts&quot;]
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
+  module_src_features_projects_domain_isProject_ts[&quot;src/features/projects/domain/isProject.ts&quot;]
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
   module_src_features_projects_domain_updateProject_ts[&quot;src/features/projects/domain/updateProject.ts&quot;]
   module_src_features_projects_ports_ProjectRepository_ts[&quot;src/features/projects/ports/ProjectRepository.ts&quot;]
@@ -3412,12 +3728,14 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
+  module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
+  module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
@@ -3425,7 +3743,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
+  module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
+  module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
+  module_test_transferProject_test_ts[&quot;test/transferProject.test.ts&quot;]
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
@@ -3433,6 +3754,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_domain_createProject_ts
@@ -3440,6 +3765,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_domain_updateProject_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_application_projects_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; module_src_types_projectTransfer_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; module_src_features_projects_composition_createMaterializationFileSystem_ts
@@ -3453,8 +3782,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts --&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts --&gt; module_src_features_projects_composition_createMaterializationFileSystem_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --&gt; module_src_types_projectTransfer_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_domain_createProject_ts --&gt; module_src_types_projects_ts
+  module_src_features_projects_domain_isProject_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_domain_saveProjectManifest_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_domain_updateProject_ts --&gt; module_src_types_projects_ts
   module_src_features_projects_ports_ProjectRepository_ts --&gt; module_src_types_projects_ts
@@ -3531,10 +3863,15 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
+  module_src_types_projectTransfer_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
+  module_src_types_projectTransfer_ts --&gt; module_src_types_projects_ts
   module_src_types_socialManagerPublication_ts --&gt; module_src_types_socialManager_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_test_connectionFileSystemStore_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createManifest_ts
+  module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_projects_test_ts --&gt; module_src_capabilities_index_ts
   module_test_projects_test_ts --&gt; module_src_index_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
@@ -3547,6 +3884,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerPublication_test_ts --&gt; module_src_index_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_targetForConnection_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
+  module_test_transferProject_test_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_test_transferProject_test_ts --&gt; module_src_index_ts
+  module_test_transferProject_test_ts --&gt; module_test_support_createManifest_ts
+  module_test_transferProject_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedSocialManagerHost_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServer_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
@@ -3561,8 +3902,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <div class="mermaid">graph LR
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts[&quot;src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts&quot;]
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
+  module_src_features_projects_application_transferProjectAsync_ts[&quot;src/features/projects/application/transferProjectAsync.ts&quot;]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
   module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
@@ -3572,8 +3915,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts[&quot;src/features/projects/composition/createRootNavigatorGenerationOptions.ts&quot;]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts[&quot;src/features/projects/composition/materializePlainExpoAppAsync.ts&quot;]
+  module_src_features_projects_domain_collectProjectAssetReferences_ts[&quot;src/features/projects/domain/collectProjectAssetReferences.ts&quot;]
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
+  module_src_features_projects_domain_isProject_ts[&quot;src/features/projects/domain/isProject.ts&quot;]
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
   module_src_features_projects_domain_updateProject_ts[&quot;src/features/projects/domain/updateProject.ts&quot;]
   module_src_features_projects_ports_ProjectRepository_ts[&quot;src/features/projects/ports/ProjectRepository.ts&quot;]
@@ -3613,12 +3958,14 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
+  module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
+  module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
@@ -3626,7 +3973,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
+  module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
+  module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
+  module_test_transferProject_test_ts[&quot;test/transferProject.test.ts&quot;]
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
@@ -3645,6 +3995,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; export_CreateExpoProjectMaterializerInput
   export_CreateProjectInput[&quot;CreateProjectInput&quot;]
   module_src_types_projects_ts --&gt; export_CreateProjectInput
+  export_createProjectRepositoryDb[&quot;createProjectRepositoryDb&quot;]
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; export_createProjectRepositoryDb
+  export_createProjectRepositoryDb -.-&gt; export_ProjectRepository
   export_createProjectRepositoryFileSystemAsync[&quot;createProjectRepositoryFileSystemAsync&quot;]
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; export_createProjectRepositoryFileSystemAsync
   export_createProjectRepositoryFileSystemAsync -.-&gt; export_ProjectRepository
@@ -3752,6 +4105,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts --&gt; export_PlainExpoAppMaterializationResult
   export_Project[&quot;Project&quot;]
   module_src_types_projects_ts --&gt; export_Project
+  export_ProjectAssetReference[&quot;ProjectAssetReference&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectAssetReference
+  export_ProjectAssetTransferAuthorizationRequest[&quot;ProjectAssetTransferAuthorizationRequest&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectAssetTransferAuthorizationRequest
   export_ProjectManifest[&quot;ProjectManifest&quot;]
   module_src_types_projects_ts --&gt; export_ProjectManifest
   export_ProjectManifestDraft[&quot;ProjectManifestDraft&quot;]
@@ -3767,6 +4124,14 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   export_ProjectRepository -.-&gt; export_Project
   export_projects[&quot;projects&quot;]
   module_src_features_projects_application_projects_ts --&gt; export_projects
+  export_ProjectTransferAuthorizationRequest[&quot;ProjectTransferAuthorizationRequest&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectTransferAuthorizationRequest
+  export_ProjectTransferDestination[&quot;ProjectTransferDestination&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectTransferDestination
+  export_ProjectTransferResult[&quot;ProjectTransferResult&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectTransferResult
+  export_ProjectTransferSource[&quot;ProjectTransferSource&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectTransferSource
   export_ReloadProjectManifestInput[&quot;ReloadProjectManifestInput&quot;]
   module_src_types_projects_ts --&gt; export_ReloadProjectManifestInput
   export_SaveProjectManifestInput[&quot;SaveProjectManifestInput&quot;]
@@ -3822,6 +4187,16 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_types_socialManager_ts --&gt; export_SocialManagerScope
   export_SocialOperationStores[&quot;SocialOperationStores&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts --&gt; export_SocialOperationStores
+  export_transferProjectAsync[&quot;transferProjectAsync&quot;]
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; export_transferProjectAsync
+  export_transferProjectAsync -.-&gt; export_Project
+  export_transferProjectAsync -.-&gt; export_ProjectAssetReference
+  export_transferProjectAsync -.-&gt; export_ProjectAssetTransferAuthorizationRequest
+  export_transferProjectAsync -.-&gt; export_ProjectTransferAuthorizationRequest
+  export_transferProjectAsync -.-&gt; export_ProjectTransferDestination
+  export_transferProjectAsync -.-&gt; export_ProjectTransferSource
+  export_TransferProjectInput[&quot;TransferProjectInput&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_TransferProjectInput
   export_TrustedSocialManagerFileSystemPersistence[&quot;TrustedSocialManagerFileSystemPersistence&quot;]
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerFileSystemPersistenceAsync_ts --&gt; export_TrustedSocialManagerFileSystemPersistence
   export_TrustedSocialManagerLocalServer[&quot;TrustedSocialManagerLocalServer&quot;]
@@ -3849,8 +4224,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <pre>graph LR
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts[&quot;src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts&quot;]
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
+  module_src_features_projects_application_transferProjectAsync_ts[&quot;src/features/projects/application/transferProjectAsync.ts&quot;]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts[&quot;src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts[&quot;src/features/projects/composition/createExpoProjectMaterializer.ts&quot;]
   module_src_features_projects_composition_createManifestSource_ts[&quot;src/features/projects/composition/createManifestSource.ts&quot;]
@@ -3860,8 +4237,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts[&quot;src/features/projects/composition/createRootNavigatorGenerationOptions.ts&quot;]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts[&quot;src/features/projects/composition/createSocialManagerServerFiles.ts&quot;]
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts[&quot;src/features/projects/composition/materializePlainExpoAppAsync.ts&quot;]
+  module_src_features_projects_domain_collectProjectAssetReferences_ts[&quot;src/features/projects/domain/collectProjectAssetReferences.ts&quot;]
   module_src_features_projects_domain_createProject_ts[&quot;src/features/projects/domain/createProject.ts&quot;]
   module_src_features_projects_domain_deriveProjectIdentity_ts[&quot;src/features/projects/domain/deriveProjectIdentity.ts&quot;]
+  module_src_features_projects_domain_isProject_ts[&quot;src/features/projects/domain/isProject.ts&quot;]
   module_src_features_projects_domain_saveProjectManifest_ts[&quot;src/features/projects/domain/saveProjectManifest.ts&quot;]
   module_src_features_projects_domain_updateProject_ts[&quot;src/features/projects/domain/updateProject.ts&quot;]
   module_src_features_projects_ports_ProjectRepository_ts[&quot;src/features/projects/ports/ProjectRepository.ts&quot;]
@@ -3901,12 +4280,14 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
+  module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
+  module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
@@ -3914,7 +4295,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
+  module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
+  module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
+  module_test_transferProject_test_ts[&quot;test/transferProject.test.ts&quot;]
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
@@ -3933,6 +4317,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; export_CreateExpoProjectMaterializerInput
   export_CreateProjectInput[&quot;CreateProjectInput&quot;]
   module_src_types_projects_ts --&gt; export_CreateProjectInput
+  export_createProjectRepositoryDb[&quot;createProjectRepositoryDb&quot;]
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; export_createProjectRepositoryDb
+  export_createProjectRepositoryDb -.-&gt; export_ProjectRepository
   export_createProjectRepositoryFileSystemAsync[&quot;createProjectRepositoryFileSystemAsync&quot;]
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --&gt; export_createProjectRepositoryFileSystemAsync
   export_createProjectRepositoryFileSystemAsync -.-&gt; export_ProjectRepository
@@ -4040,6 +4427,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts --&gt; export_PlainExpoAppMaterializationResult
   export_Project[&quot;Project&quot;]
   module_src_types_projects_ts --&gt; export_Project
+  export_ProjectAssetReference[&quot;ProjectAssetReference&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectAssetReference
+  export_ProjectAssetTransferAuthorizationRequest[&quot;ProjectAssetTransferAuthorizationRequest&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectAssetTransferAuthorizationRequest
   export_ProjectManifest[&quot;ProjectManifest&quot;]
   module_src_types_projects_ts --&gt; export_ProjectManifest
   export_ProjectManifestDraft[&quot;ProjectManifestDraft&quot;]
@@ -4055,6 +4446,14 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   export_ProjectRepository -.-&gt; export_Project
   export_projects[&quot;projects&quot;]
   module_src_features_projects_application_projects_ts --&gt; export_projects
+  export_ProjectTransferAuthorizationRequest[&quot;ProjectTransferAuthorizationRequest&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectTransferAuthorizationRequest
+  export_ProjectTransferDestination[&quot;ProjectTransferDestination&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectTransferDestination
+  export_ProjectTransferResult[&quot;ProjectTransferResult&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectTransferResult
+  export_ProjectTransferSource[&quot;ProjectTransferSource&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_ProjectTransferSource
   export_ReloadProjectManifestInput[&quot;ReloadProjectManifestInput&quot;]
   module_src_types_projects_ts --&gt; export_ReloadProjectManifestInput
   export_SaveProjectManifestInput[&quot;SaveProjectManifestInput&quot;]
@@ -4110,6 +4509,16 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_types_socialManager_ts --&gt; export_SocialManagerScope
   export_SocialOperationStores[&quot;SocialOperationStores&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts --&gt; export_SocialOperationStores
+  export_transferProjectAsync[&quot;transferProjectAsync&quot;]
+  module_src_features_projects_application_transferProjectAsync_ts --&gt; export_transferProjectAsync
+  export_transferProjectAsync -.-&gt; export_Project
+  export_transferProjectAsync -.-&gt; export_ProjectAssetReference
+  export_transferProjectAsync -.-&gt; export_ProjectAssetTransferAuthorizationRequest
+  export_transferProjectAsync -.-&gt; export_ProjectTransferAuthorizationRequest
+  export_transferProjectAsync -.-&gt; export_ProjectTransferDestination
+  export_transferProjectAsync -.-&gt; export_ProjectTransferSource
+  export_TransferProjectInput[&quot;TransferProjectInput&quot;]
+  module_src_types_projectTransfer_ts --&gt; export_TransferProjectInput
   export_TrustedSocialManagerFileSystemPersistence[&quot;TrustedSocialManagerFileSystemPersistence&quot;]
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerFileSystemPersistenceAsync_ts --&gt; export_TrustedSocialManagerFileSystemPersistence
   export_TrustedSocialManagerLocalServer[&quot;TrustedSocialManagerLocalServer&quot;]
@@ -4507,7 +4916,65 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
           </section>
         </section>
-        <section id="view-src-features-projects-adapters-createprojectrepositoryfilesystemasync-ts" class="view" data-view="src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts" hidden>
+        <section id="view-src-features-projects-adapters-createprojectrepositorydb-ts" class="view" data-view="src/features/projects/adapters/createProjectRepositoryDb.ts" hidden>
+    <section class="panel">
+      <h2>src/features/projects/adapters/createProjectRepositoryDb.ts</h2>
+      <article class="item" data-search="createProjectRepositoryDb src/features/projects/adapters/createProjectRepositoryDb.ts Create the project repository port over any published `DbAdapter`, scoped to one tenant.&#10;&#10;The canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a&#10;version and incarnation filters so a concurrent writer is detected by the provider&#39;s atomic&#10;filtered update. Retries stay within the original record incarnation and never mutate a&#10;delete/recreate successor.">
+    <h3>createProjectRepositoryDb</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:37:1</code></p>
+    <p>Create the project repository port over any published `DbAdapter`, scoped to one tenant.
+
+The canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a
+version and incarnation filters so a concurrent writer is detected by the provider&#39;s atomic
+filtered update. Retries stay within the original record incarnation and never mutate a
+delete/recreate successor.</p>
+</article><article class="item" data-search="recordId src/features/projects/adapters/createProjectRepositoryDb.ts Build the tenant-qualified primary key of one project record.">
+    <h3>recordId</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:58:1</code></p>
+    <p>Build the tenant-qualified primary key of one project record.</p>
+</article><article class="item" data-search="readRecordAsync src/features/projects/adapters/createProjectRepositoryDb.ts Read and validate one project record, or null when the tenant has no such project.">
+    <h3>readRecordAsync</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:63:1</code></p>
+    <p>Read and validate one project record, or null when the tenant has no such project.</p>
+</article><article class="item" data-search="listPageAsync src/features/projects/adapters/createProjectRepositoryDb.ts Read every project of the tenant, one stable page after another.">
+    <h3>listPageAsync</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:74:1</code></p>
+    <p>Read every project of the tenant, one stable page after another.</p>
+</article><article class="item" data-search="createRecordAsync src/features/projects/adapters/createProjectRepositoryDb.ts Insert a new version-1 record; an existing identity is reported as a duplicate.">
+    <h3>createRecordAsync</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:90:1</code></p>
+    <p>Insert a new version-1 record; an existing identity is reported as a duplicate.</p>
+</article><article class="item" data-search="updateRecordAsync src/features/projects/adapters/createProjectRepositoryDb.ts Apply an update only if the record is unchanged since it was read, retrying on a lost race.">
+    <h3>updateRecordAsync</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:112:1</code></p>
+    <p>Apply an update only if the record is unchanged since it was read, retrying on a lost race.</p>
+</article><article class="item" data-search="deleteRecordAsync src/features/projects/adapters/createProjectRepositoryDb.ts Delete a record only while it is still at the version that was read.">
+    <h3>deleteRecordAsync</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:145:1</code></p>
+    <p>Delete a record only while it is still at the version that was read.</p>
+</article><article class="item" data-search="guardFor src/features/projects/adapters/createProjectRepositoryDb.ts Filters that match one record only while it is still at the version that was read.">
+    <h3>guardFor</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:164:1</code></p>
+    <p>Filters that match one record only while it is still at the version that was read.</p>
+</article><article class="item" data-search="assertProjectId src/features/projects/adapters/createProjectRepositoryDb.ts Accept only canonical project identities, which cannot collide with the tenant delimiter.">
+    <h3>assertProjectId</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:174:1</code></p>
+    <p>Accept only canonical project identities, which cannot collide with the tenant delimiter.</p>
+</article><article class="item" data-search="assertValidProject src/features/projects/adapters/createProjectRepositoryDb.ts Refuse to persist anything that is not the canonical portable project representation.">
+    <h3>assertValidProject</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:180:1</code></p>
+    <p>Refuse to persist anything that is not the canonical portable project representation.</p>
+</article><article class="item" data-search="parseRecord src/features/projects/adapters/createProjectRepositoryDb.ts Validate a stored record, its tenant scope and its key before it enters the application.">
+    <h3>parseRecord</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:186:1</code></p>
+    <p>Validate a stored record, its tenant scope and its key before it enters the application.</p>
+</article><article class="item" data-search="unwrap src/features/projects/adapters/createProjectRepositoryDb.ts Return provider data or raise the provider&#39;s failure with its code and original cause.">
+    <h3>unwrap</h3>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryDb.ts:208:1</code></p>
+    <p>Return provider data or raise the provider&#39;s failure with its code and original cause.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-projects-adapters-createprojectrepositoryfilesystemasync-ts" class="view" data-view="src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts</h2>
       <article class="item" data-search="createProjectRepositoryFileSystemAsync src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts Create a path-isolated filesystem implementation of the project repository port.&#10;&#10;The keyed mutex coordinates mutations only through this adapter instance in one Node.js process.&#10;Assign each storage directory to one writer; coordinating separate adapter instances or processes&#10;requires external locking and is unsupported by this adapter.">
@@ -4552,24 +5019,58 @@ requires external locking and is unsupported by this adapter.</p>
     <p>Verify a parsed current or published-W1 storage document before it enters the application.</p>
 </article><article class="item" data-search="isStoredProjectW1 src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts Recognize only the published W1 document shape that has no persisted manifest field.">
     <h3>isStoredProjectW1</h3>
-    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:216:1</code></p>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:218:1</code></p>
     <p>Recognize only the published W1 document shape that has no persisted manifest field.</p>
-</article><article class="item" data-search="isStoredProjectW2 src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts Validate the current persisted project document at the filesystem boundary.">
-    <h3>isStoredProjectW2</h3>
-    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:231:1</code></p>
-    <p>Validate the current persisted project document at the filesystem boundary.</p>
-</article><article class="item" data-search="isProjectManifest src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts Validate persisted manifest draft and revision invariants at the filesystem boundary.">
-    <h3>isProjectManifest</h3>
-    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:246:1</code></p>
-    <p>Validate persisted manifest draft and revision invariants at the filesystem boundary.</p>
 </article><article class="item" data-search="isMissingFileError src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts Identify the missing-file condition that represents an absent project.">
     <h3>isMissingFileError</h3>
-    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:276:1</code></p>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:233:1</code></p>
     <p>Identify the missing-file condition that represents an absent project.</p>
 </article><article class="item" data-search="isSymlinkError src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts Identify no-follow failures caused by a symbolic link at the opened path.">
     <h3>isSymlinkError</h3>
-    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:281:1</code></p>
+    <p class="muted"><code>src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:238:1</code></p>
     <p>Identify no-follow failures caused by a symbolic link at the opened path.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-projects-application-transferprojectasync-ts" class="view" data-view="src/features/projects/application/transferProjectAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/projects/application/transferProjectAsync.ts</h2>
+      <article class="item" data-search="transferProjectAsync src/features/projects/application/transferProjectAsync.ts Transfer one project and its referenced assets between two trusted compositions.&#10;&#10;The same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are&#10;authorized before any read or write, the canonical project is validated, assets are copied before&#10;the project becomes visible, and an existing destination project is replaced only when its&#10;complete mutable state is proven to be an ancestor of the source.">
+    <h3>transferProjectAsync</h3>
+    <p class="muted"><code>src/features/projects/application/transferProjectAsync.ts:19:1</code></p>
+    <p>Transfer one project and its referenced assets between two trusted compositions.
+
+The same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are
+authorized before any read or write, the canonical project is validated, assets are copied before
+the project becomes visible, and an existing destination project is replaced only when its
+complete mutable state is proven to be an ancestor of the source.</p>
+</article><article class="item" data-search="assertAuthorizedAsync src/features/projects/application/transferProjectAsync.ts Ask the trusted host to authorize one side of the transfer for the acting identity.">
+    <h3>assertAuthorizedAsync</h3>
+    <p class="muted"><code>src/features/projects/application/transferProjectAsync.ts:52:1</code></p>
+    <p>Ask the trusted host to authorize one side of the transfer for the acting identity.</p>
+</article><article class="item" data-search="classifyTransfer src/features/projects/application/transferProjectAsync.ts Decide whether a transfer creates, fast-forwards, is a no-op, or conflicts with the destination.">
+    <h3>classifyTransfer</h3>
+    <p class="muted"><code>src/features/projects/application/transferProjectAsync.ts:62:1</code></p>
+    <p>Decide whether a transfer creates, fast-forwards, is a no-op, or conflicts with the destination.</p>
+</article><article class="item" data-search="isManifestAncestor src/features/projects/application/transferProjectAsync.ts Verify that the complete destination manifest state occurs unchanged in source history.">
+    <h3>isManifestAncestor</h3>
+    <p class="muted"><code>src/features/projects/application/transferProjectAsync.ts:77:1</code></p>
+    <p>Verify that the complete destination manifest state occurs unchanged in source history.</p>
+</article><article class="item" data-search="conflictError src/features/projects/application/transferProjectAsync.ts Create the conflict raised for diverged, unrelated or concurrently changed destination projects.">
+    <h3>conflictError</h3>
+    <p class="muted"><code>src/features/projects/application/transferProjectAsync.ts:96:1</code></p>
+    <p>Create the conflict raised for diverged, unrelated or concurrently changed destination projects.</p>
+</article><article class="item" data-search="copyAssetAsync src/features/projects/application/transferProjectAsync.ts Copy one asset through caller-scoped read/write adapters without overwriting unequal bytes.">
+    <h3>copyAssetAsync</h3>
+    <p class="muted"><code>src/features/projects/application/transferProjectAsync.ts:101:1</code></p>
+    <p>Copy one asset through caller-scoped read/write adapters without overwriting unequal bytes.</p>
+</article><article class="item" data-search="assertAssetAuthorizedAsync src/features/projects/application/transferProjectAsync.ts Ask the trusted host to authorize one referenced object on one side of the transfer.">
+    <h3>assertAssetAuthorizedAsync</h3>
+    <p class="muted"><code>src/features/projects/application/transferProjectAsync.ts:135:1</code></p>
+    <p>Ask the trusted host to authorize one referenced object on one side of the transfer.</p>
+</article><article class="item" data-search="assertSameBytes src/features/projects/application/transferProjectAsync.ts Reject a destination asset when its authorized bytes do not exactly match the source.">
+    <h3>assertSameBytes</h3>
+    <p class="muted"><code>src/features/projects/application/transferProjectAsync.ts:148:1</code></p>
+    <p>Reject a destination asset when its authorized bytes do not exactly match the source.</p>
 </article>
     </section>
   </section><section id="view-src-features-projects-composition-composegeneratedruntimematerialization-ts" class="view" data-view="src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts" hidden>
@@ -4793,6 +5294,19 @@ requires external locking and is unsupported by this adapter.</p>
     <p>Reject duplicate paths emitted by one owner before any write can begin.</p>
 </article>
     </section>
+  </section><section id="view-src-features-projects-domain-collectprojectassetreferences-ts" class="view" data-view="src/features/projects/domain/collectProjectAssetReferences.ts" hidden>
+    <section class="panel">
+      <h2>src/features/projects/domain/collectProjectAssetReferences.ts</h2>
+      <article class="item" data-search="collectProjectAssetReferences src/features/projects/domain/collectProjectAssetReferences.ts Collect the unique storage assets referenced by every immutable revision of a project.">
+    <h3>collectProjectAssetReferences</h3>
+    <p class="muted"><code>src/features/projects/domain/collectProjectAssetReferences.ts:7:1</code></p>
+    <p>Collect the unique storage assets referenced by every immutable revision of a project.</p>
+</article><article class="item" data-search="findAssetReferences src/features/projects/domain/collectProjectAssetReferences.ts Find stable storage references (`kind: &#39;storage&#39;` with a bucket and path) in any manifest value.">
+    <h3>findAssetReferences</h3>
+    <p class="muted"><code>src/features/projects/domain/collectProjectAssetReferences.ts:23:1</code></p>
+    <p>Find stable storage references (`kind: &#39;storage&#39;` with a bucket and path) in any manifest value.</p>
+</article>
+    </section>
   </section><section id="view-src-features-projects-domain-createproject-ts" class="view" data-view="src/features/projects/domain/createProject.ts" hidden>
     <section class="panel">
       <h2>src/features/projects/domain/createProject.ts</h2>
@@ -4813,6 +5327,19 @@ requires external locking and is unsupported by this adapter.</p>
     <h3>deriveProjectIdentity</h3>
     <p class="muted"><code>src/features/projects/domain/deriveProjectIdentity.ts:4:1</code></p>
     <p>Derive the canonical path-safe project identity from a project name.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-projects-domain-isproject-ts" class="view" data-view="src/features/projects/domain/isProject.ts" hidden>
+    <section class="panel">
+      <h2>src/features/projects/domain/isProject.ts</h2>
+      <article class="item" data-search="isProject src/features/projects/domain/isProject.ts Validate the canonical portable project representation shared by every persistence provider.">
+    <h3>isProject</h3>
+    <p class="muted"><code>src/features/projects/domain/isProject.ts:7:1</code></p>
+    <p>Validate the canonical portable project representation shared by every persistence provider.</p>
+</article><article class="item" data-search="isProjectManifest src/features/projects/domain/isProject.ts Validate persisted manifest draft and revision invariants.">
+    <h3>isProjectManifest</h3>
+    <p class="muted"><code>src/features/projects/domain/isProject.ts:19:1</code></p>
+    <p>Validate persisted manifest draft and revision invariants.</p>
 </article>
     </section>
   </section><section id="view-src-features-projects-domain-saveprojectmanifest-ts" class="view" data-view="src/features/projects/domain/saveProjectManifest.ts" hidden>

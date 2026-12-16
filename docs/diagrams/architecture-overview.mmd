@@ -7,8 +7,14 @@ graph TD
   module_src_capabilities_index_ts --> module_src_capabilities_socialManagerMediaAnalytics_ts
   module_src_capabilities_socialManagerMediaAnalytics_ts["src/capabilities/socialManagerMediaAnalytics.ts"]
   package__ankhorage_projects -.-> module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts["src/features/projects/adapters/createProjectRepositoryDb.ts"]
+  package__ankhorage_projects -.-> module_src_features_projects_adapters_createProjectRepositoryDb_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_features_projects_ports_ProjectRepository_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_types_projects_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts["src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"]
   package__ankhorage_projects -.-> module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts
+  module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --> module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --> module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --> module_src_types_projects_ts
   module_src_features_projects_application_projects_ts["src/features/projects/application/projects.ts"]
@@ -18,6 +24,12 @@ graph TD
   module_src_features_projects_application_projects_ts --> module_src_features_projects_domain_updateProject_ts
   module_src_features_projects_application_projects_ts --> module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_application_projects_ts --> module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts["src/features/projects/application/transferProjectAsync.ts"]
+  package__ankhorage_projects -.-> module_src_features_projects_application_transferProjectAsync_ts
+  module_src_features_projects_application_transferProjectAsync_ts --> module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_application_transferProjectAsync_ts --> module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_application_transferProjectAsync_ts --> module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --> module_src_types_projectTransfer_ts
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts["src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts"]
   package__ankhorage_projects -.-> module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts["src/features/projects/composition/createExpoProjectMaterializer.ts"]
@@ -49,12 +61,19 @@ graph TD
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts["src/features/projects/composition/materializePlainExpoAppAsync.ts"]
   package__ankhorage_projects -.-> module_src_features_projects_composition_materializePlainExpoAppAsync_ts
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts --> module_src_features_projects_composition_createMaterializationFileSystem_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts["src/features/projects/domain/collectProjectAssetReferences.ts"]
+  package__ankhorage_projects -.-> module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --> module_src_types_projects_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --> module_src_types_projectTransfer_ts
   module_src_features_projects_domain_createProject_ts["src/features/projects/domain/createProject.ts"]
   package__ankhorage_projects -.-> module_src_features_projects_domain_createProject_ts
   module_src_features_projects_domain_createProject_ts --> module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_domain_createProject_ts --> module_src_types_projects_ts
   module_src_features_projects_domain_deriveProjectIdentity_ts["src/features/projects/domain/deriveProjectIdentity.ts"]
   package__ankhorage_projects -.-> module_src_features_projects_domain_deriveProjectIdentity_ts
+  module_src_features_projects_domain_isProject_ts["src/features/projects/domain/isProject.ts"]
+  package__ankhorage_projects -.-> module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_domain_isProject_ts --> module_src_types_projects_ts
   module_src_features_projects_domain_saveProjectManifest_ts["src/features/projects/domain/saveProjectManifest.ts"]
   package__ankhorage_projects -.-> module_src_features_projects_domain_saveProjectManifest_ts
   module_src_features_projects_domain_saveProjectManifest_ts --> module_src_types_projects_ts
@@ -208,6 +227,10 @@ graph TD
   module_src_index_ts["src/index.ts"]
   module_src_types_projects_ts["src/types/projects.ts"]
   package__ankhorage_projects -.-> module_src_types_projects_ts
+  module_src_types_projectTransfer_ts["src/types/projectTransfer.ts"]
+  package__ankhorage_projects -.-> module_src_types_projectTransfer_ts
+  module_src_types_projectTransfer_ts --> module_src_features_projects_ports_ProjectRepository_ts
+  module_src_types_projectTransfer_ts --> module_src_types_projects_ts
   module_src_types_socialManager_ts["src/types/socialManager.ts"]
   package__ankhorage_projects -.-> module_src_types_socialManager_ts
   module_src_types_socialManagerPublication_ts["src/types/socialManagerPublication.ts"]
@@ -224,6 +247,11 @@ graph TD
   module_test_expoProjectMaterializer_test_ts["test/expoProjectMaterializer.test.ts"]
   package__ankhorage_projects -.-> module_test_expoProjectMaterializer_test_ts
   module_test_expoProjectMaterializer_test_ts --> module_src_index_ts
+  module_test_projectRepositoryDb_test_ts["test/projectRepositoryDb.test.ts"]
+  package__ankhorage_projects -.-> module_test_projectRepositoryDb_test_ts
+  module_test_projectRepositoryDb_test_ts --> module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --> module_test_support_createManifest_ts
+  module_test_projectRepositoryDb_test_ts --> module_test_support_createMemoryDbAdapter_ts
   module_test_projects_test_ts["test/projects.test.ts"]
   package__ankhorage_projects -.-> module_test_projects_test_ts
   module_test_projects_test_ts --> module_src_capabilities_index_ts
@@ -249,9 +277,19 @@ graph TD
   module_test_socialOperationStores_test_ts["test/socialOperationStores.test.ts"]
   package__ankhorage_projects -.-> module_test_socialOperationStores_test_ts
   module_test_socialOperationStores_test_ts --> module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_test_support_createManifest_ts["test/support/createManifest.ts"]
+  package__ankhorage_projects -.-> module_test_support_createManifest_ts
+  module_test_support_createMemoryDbAdapter_ts["test/support/createMemoryDbAdapter.ts"]
+  package__ankhorage_projects -.-> module_test_support_createMemoryDbAdapter_ts
   module_test_targetForConnection_test_ts["test/targetForConnection.test.ts"]
   package__ankhorage_projects -.-> module_test_targetForConnection_test_ts
   module_test_targetForConnection_test_ts --> module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
+  module_test_transferProject_test_ts["test/transferProject.test.ts"]
+  package__ankhorage_projects -.-> module_test_transferProject_test_ts
+  module_test_transferProject_test_ts --> module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_test_transferProject_test_ts --> module_src_index_ts
+  module_test_transferProject_test_ts --> module_test_support_createManifest_ts
+  module_test_transferProject_test_ts --> module_test_support_createMemoryDbAdapter_ts
   module_test_trustedSocialManagerHost_test_ts["test/trustedSocialManagerHost.test.ts"]
   package__ankhorage_projects -.-> module_test_trustedSocialManagerHost_test_ts
   module_test_trustedSocialManagerHost_test_ts --> module_src_index_ts

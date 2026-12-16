@@ -59,6 +59,25 @@ Kind: `unknown`
 Module: `src/types/projects.ts`
 Source: `src/types/projects.ts:11:1`
 
+## createProjectRepositoryDb
+
+Kind: `function`
+Module: `src/features/projects/adapters/createProjectRepositoryDb.ts`
+Source: `src/features/projects/adapters/createProjectRepositoryDb.ts:37:1`
+
+Create the project repository port over any published `DbAdapter`, scoped to one tenant.
+
+The canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a
+version and incarnation filters so a concurrent writer is detected by the provider's atomic
+filtered update. Retries stay within the original record incarnation and never mutate a
+delete/recreate successor.
+
+### Signatures
+
+- `(options: Readonly<{ db: DbAdapter; tenantId: string; table?: string; }>) => ProjectRepository`
+  - options: `Readonly<{ db: DbAdapter; tenantId: string; table?: string; }>`
+  - returns: `ProjectRepository`
+
 ## createProjectRepositoryFileSystemAsync
 
 Kind: `function`
@@ -489,6 +508,20 @@ Kind: `unknown`
 Module: `src/types/projects.ts`
 Source: `src/types/projects.ts:3:1`
 
+## ProjectAssetReference
+
+Kind: `unknown`
+Module: `src/types/projectTransfer.ts`
+Source: `src/types/projectTransfer.ts:8:1`
+
+Stable, provider-neutral identity of one app-owned asset referenced by a project.
+
+## ProjectAssetTransferAuthorizationRequest
+
+Kind: `unknown`
+Module: `src/types/projectTransfer.ts`
+Source: `src/types/projectTransfer.ts:29:1`
+
 ## ProjectManifest
 
 Kind: `unknown`
@@ -548,6 +581,36 @@ Module: `src/features/projects/application/projects.ts`
 Source: `src/features/projects/application/projects.ts:17:14`
 
 Expose the project repository actions through an explicit port.
+
+## ProjectTransferAuthorizationRequest
+
+Kind: `unknown`
+Module: `src/types/projectTransfer.ts`
+Source: `src/types/projectTransfer.ts:23:1`
+
+Which side of a transfer a trusted host is asked to authorize.
+
+## ProjectTransferDestination
+
+Kind: `unknown`
+Module: `src/types/projectTransfer.ts`
+Source: `src/types/projectTransfer.ts:17:1`
+
+The trusted destination of a transfer: project persistence plus verified asset writes.
+
+## ProjectTransferResult
+
+Kind: `unknown`
+Module: `src/types/projectTransfer.ts`
+Source: `src/types/projectTransfer.ts:45:1`
+
+## ProjectTransferSource
+
+Kind: `unknown`
+Module: `src/types/projectTransfer.ts`
+Source: `src/types/projectTransfer.ts:11:1`
+
+The trusted source of a transfer: project persistence plus caller-scoped asset reads.
 
 ## ReloadProjectManifestInput
 
@@ -803,6 +866,31 @@ The server-resolved boundary within which collaborators may access drafts.
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts`
 Source: `src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:19:1`
+
+## transferProjectAsync
+
+Kind: `function`
+Module: `src/features/projects/application/transferProjectAsync.ts`
+Source: `src/features/projects/application/transferProjectAsync.ts:19:1`
+
+Transfer one project and its referenced assets between two trusted compositions.
+
+The same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are
+authorized before any read or write, the canonical project is validated, assets are copied before
+the project becomes visible, and an existing destination project is replaced only when its
+complete mutable state is proven to be an ancestor of the source.
+
+### Signatures
+
+- `(input: Readonly<{ id: string; source: import("../../../types/projectTransfer.js").ProjectTransferSource; destination: import("../../../types/projectTransfer.js").ProjectTransferDestination; authorizeAsync: (request: import("../../../types/projectTransfer.js").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import("../../../types/projectTransfer.js").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ project: Project; outcome: "created" | "fast-forwarded" | "unchanged"; assets: readonly ProjectAssetReference[]; }>>`
+  - input: `Readonly<{ id: string; source: import("../../../types/projectTransfer.js").ProjectTransferSource; destination: import("../../../types/projectTransfer.js").ProjectTransferDestination; authorizeAsync: (request: import("../../../types/projectTransfer.js").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import("../../../types/projectTransfer.js").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>`
+  - returns: `Promise<Readonly<{ project: Project; outcome: "created" | "fast-forwarded" | "unchanged"; assets: readonly ProjectAssetReference[]; }>>`
+
+## TransferProjectInput
+
+Kind: `unknown`
+Module: `src/types/projectTransfer.ts`
+Source: `src/types/projectTransfer.ts:35:1`
 
 ## TrustedSocialManagerFileSystemPersistence
 

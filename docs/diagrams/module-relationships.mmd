@@ -1,8 +1,10 @@
 graph LR
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_capabilities_socialManagerMediaAnalytics_ts["src/capabilities/socialManagerMediaAnalytics.ts"]
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts["src/features/projects/adapters/createProjectRepositoryDb.ts"]
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts["src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"]
   module_src_features_projects_application_projects_ts["src/features/projects/application/projects.ts"]
+  module_src_features_projects_application_transferProjectAsync_ts["src/features/projects/application/transferProjectAsync.ts"]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts["src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts"]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts["src/features/projects/composition/createExpoProjectMaterializer.ts"]
   module_src_features_projects_composition_createManifestSource_ts["src/features/projects/composition/createManifestSource.ts"]
@@ -12,8 +14,10 @@ graph LR
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts["src/features/projects/composition/createRootNavigatorGenerationOptions.ts"]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts["src/features/projects/composition/createSocialManagerServerFiles.ts"]
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts["src/features/projects/composition/materializePlainExpoAppAsync.ts"]
+  module_src_features_projects_domain_collectProjectAssetReferences_ts["src/features/projects/domain/collectProjectAssetReferences.ts"]
   module_src_features_projects_domain_createProject_ts["src/features/projects/domain/createProject.ts"]
   module_src_features_projects_domain_deriveProjectIdentity_ts["src/features/projects/domain/deriveProjectIdentity.ts"]
+  module_src_features_projects_domain_isProject_ts["src/features/projects/domain/isProject.ts"]
   module_src_features_projects_domain_saveProjectManifest_ts["src/features/projects/domain/saveProjectManifest.ts"]
   module_src_features_projects_domain_updateProject_ts["src/features/projects/domain/updateProject.ts"]
   module_src_features_projects_ports_ProjectRepository_ts["src/features/projects/ports/ProjectRepository.ts"]
@@ -53,12 +57,14 @@ graph LR
   module_src_features_worker_materialization_constants_worker_ts["src/features/worker-materialization/constants/worker.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_types_projects_ts["src/types/projects.ts"]
+  module_src_types_projectTransfer_ts["src/types/projectTransfer.ts"]
   module_src_types_socialManager_ts["src/types/socialManager.ts"]
   module_src_types_socialManagerPublication_ts["src/types/socialManagerPublication.ts"]
   module_src_worker_index_ts["src/worker/index.ts"]
   module_test_composeGeneratedRuntimeMaterialization_test_ts["test/composeGeneratedRuntimeMaterialization.test.ts"]
   module_test_connectionFileSystemStore_test_ts["test/connectionFileSystemStore.test.ts"]
   module_test_expoProjectMaterializer_test_ts["test/expoProjectMaterializer.test.ts"]
+  module_test_projectRepositoryDb_test_ts["test/projectRepositoryDb.test.ts"]
   module_test_projects_test_ts["test/projects.test.ts"]
   module_test_socialManagerCapabilityOperations_test_ts["test/socialManagerCapabilityOperations.test.ts"]
   module_test_socialManagerLocalProviderFixtures_test_ts["test/socialManagerLocalProviderFixtures.test.ts"]
@@ -66,7 +72,10 @@ graph LR
   module_test_socialManagerMediaStore_test_ts["test/socialManagerMediaStore.test.ts"]
   module_test_socialManagerPublication_test_ts["test/socialManagerPublication.test.ts"]
   module_test_socialOperationStores_test_ts["test/socialOperationStores.test.ts"]
+  module_test_support_createManifest_ts["test/support/createManifest.ts"]
+  module_test_support_createMemoryDbAdapter_ts["test/support/createMemoryDbAdapter.ts"]
   module_test_targetForConnection_test_ts["test/targetForConnection.test.ts"]
+  module_test_transferProject_test_ts["test/transferProject.test.ts"]
   module_test_trustedSocialManagerHost_test_ts["test/trustedSocialManagerHost.test.ts"]
   module_test_trustedSocialManagerLocalServer_test_ts["test/trustedSocialManagerLocalServer.test.ts"]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts["test/trustedSocialManagerLocalServerRouterOptions.test.ts"]
@@ -74,6 +83,10 @@ graph LR
   module_test_trustedZefixWorkerEntry_test_ts["test/trustedZefixWorkerEntry.test.ts"]
   module_test_trustedZefixWorkerHandler_test_ts["test/trustedZefixWorkerHandler.test.ts"]
   module_src_capabilities_index_ts --> module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_features_projects_ports_ProjectRepository_ts
+  module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_types_projects_ts
+  module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --> module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --> module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --> module_src_types_projects_ts
   module_src_features_projects_application_projects_ts --> module_src_features_projects_domain_createProject_ts
@@ -81,6 +94,10 @@ graph LR
   module_src_features_projects_application_projects_ts --> module_src_features_projects_domain_updateProject_ts
   module_src_features_projects_application_projects_ts --> module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_application_projects_ts --> module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --> module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_src_features_projects_application_transferProjectAsync_ts --> module_src_features_projects_domain_isProject_ts
+  module_src_features_projects_application_transferProjectAsync_ts --> module_src_types_projects_ts
+  module_src_features_projects_application_transferProjectAsync_ts --> module_src_types_projectTransfer_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --> module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --> module_src_features_projects_composition_createManifestSource_ts
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --> module_src_features_projects_composition_createMaterializationFileSystem_ts
@@ -94,8 +111,11 @@ graph LR
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts --> module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts --> module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_composition_materializePlainExpoAppAsync_ts --> module_src_features_projects_composition_createMaterializationFileSystem_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --> module_src_types_projects_ts
+  module_src_features_projects_domain_collectProjectAssetReferences_ts --> module_src_types_projectTransfer_ts
   module_src_features_projects_domain_createProject_ts --> module_src_features_projects_domain_deriveProjectIdentity_ts
   module_src_features_projects_domain_createProject_ts --> module_src_types_projects_ts
+  module_src_features_projects_domain_isProject_ts --> module_src_types_projects_ts
   module_src_features_projects_domain_saveProjectManifest_ts --> module_src_types_projects_ts
   module_src_features_projects_domain_updateProject_ts --> module_src_types_projects_ts
   module_src_features_projects_ports_ProjectRepository_ts --> module_src_types_projects_ts
@@ -172,10 +192,15 @@ graph LR
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --> module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --> module_src_features_worker_materialization_constants_worker_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --> module_src_features_worker_materialization_constants_worker_ts
+  module_src_types_projectTransfer_ts --> module_src_features_projects_ports_ProjectRepository_ts
+  module_src_types_projectTransfer_ts --> module_src_types_projects_ts
   module_src_types_socialManagerPublication_ts --> module_src_types_socialManager_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts --> module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
   module_test_connectionFileSystemStore_test_ts --> module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_test_expoProjectMaterializer_test_ts --> module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --> module_src_index_ts
+  module_test_projectRepositoryDb_test_ts --> module_test_support_createManifest_ts
+  module_test_projectRepositoryDb_test_ts --> module_test_support_createMemoryDbAdapter_ts
   module_test_projects_test_ts --> module_src_capabilities_index_ts
   module_test_projects_test_ts --> module_src_index_ts
   module_test_socialManagerCapabilityOperations_test_ts --> module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
@@ -188,6 +213,10 @@ graph LR
   module_test_socialManagerPublication_test_ts --> module_src_index_ts
   module_test_socialOperationStores_test_ts --> module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_targetForConnection_test_ts --> module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
+  module_test_transferProject_test_ts --> module_src_features_projects_domain_collectProjectAssetReferences_ts
+  module_test_transferProject_test_ts --> module_src_index_ts
+  module_test_transferProject_test_ts --> module_test_support_createManifest_ts
+  module_test_transferProject_test_ts --> module_test_support_createMemoryDbAdapter_ts
   module_test_trustedSocialManagerHost_test_ts --> module_src_index_ts
   module_test_trustedSocialManagerLocalServer_test_ts --> module_src_index_ts
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --> module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts

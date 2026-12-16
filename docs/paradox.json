@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.11.5",
+      "value": "v0.12.0",
       "color": "cb3837"
     },
     {
@@ -95,9 +95,22 @@
       ]
     },
     {
+      "path": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/domain/isProject.ts",
+        "src/features/projects/ports/ProjectRepository.ts",
+        "src/types/projects.ts"
+      ],
+      "exports": [
+        "createProjectRepositoryDb"
+      ]
+    },
+    {
       "path": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/projects/domain/isProject.ts",
         "src/features/projects/ports/ProjectRepository.ts",
         "src/types/projects.ts"
       ],
@@ -117,6 +130,19 @@
       ],
       "exports": [
         "projects"
+      ]
+    },
+    {
+      "path": "src/features/projects/application/transferProjectAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "src/features/projects/domain/isProject.ts",
+        "src/types/projects.ts",
+        "src/types/projectTransfer.ts"
+      ],
+      "exports": [
+        "transferProjectAsync"
       ]
     },
     {
@@ -217,6 +243,17 @@
       ]
     },
     {
+      "path": "src/features/projects/domain/collectProjectAssetReferences.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/projects.ts",
+        "src/types/projectTransfer.ts"
+      ],
+      "exports": [
+        "collectProjectAssetReferences"
+      ]
+    },
+    {
       "path": "src/features/projects/domain/createProject.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -233,6 +270,16 @@
       "dependencies": [],
       "exports": [
         "deriveProjectIdentity"
+      ]
+    },
+    {
+      "path": "src/features/projects/domain/isProject.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/projects.ts"
+      ],
+      "exports": [
+        "isProject"
       ]
     },
     {
@@ -701,6 +748,7 @@
         "createExpoProjectMaterializer",
         "CreateExpoProjectMaterializerInput",
         "CreateProjectInput",
+        "createProjectRepositoryDb",
         "createProjectRepositoryFileSystemAsync",
         "createProjectsApiHandlerResolver",
         "createSocialManagerCapabilityOperations",
@@ -735,12 +783,18 @@
         "MaterializeProjectRevisionInput",
         "PlainExpoAppMaterializationResult",
         "Project",
+        "ProjectAssetReference",
+        "ProjectAssetTransferAuthorizationRequest",
         "ProjectManifest",
         "ProjectManifestDraft",
         "ProjectManifestRevision",
         "ProjectMaterializer",
         "ProjectRepository",
         "projects",
+        "ProjectTransferAuthorizationRequest",
+        "ProjectTransferDestination",
+        "ProjectTransferResult",
+        "ProjectTransferSource",
         "ReloadProjectManifestInput",
         "SaveProjectManifestInput",
         "SocialManagerCaller",
@@ -761,6 +815,8 @@
         "SocialManagerPublicationRequest",
         "SocialManagerScope",
         "SocialOperationStores",
+        "transferProjectAsync",
+        "TransferProjectInput",
         "TrustedSocialManagerFileSystemPersistence",
         "TrustedSocialManagerLocalServer",
         "TrustedZefixHost",
@@ -787,6 +843,23 @@
         "ReloadProjectManifestInput",
         "SaveProjectManifestInput",
         "UpdateProjectInput"
+      ]
+    },
+    {
+      "path": "src/types/projectTransfer.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/ports/ProjectRepository.ts",
+        "src/types/projects.ts"
+      ],
+      "exports": [
+        "ProjectAssetReference",
+        "ProjectAssetTransferAuthorizationRequest",
+        "ProjectTransferAuthorizationRequest",
+        "ProjectTransferDestination",
+        "ProjectTransferResult",
+        "ProjectTransferSource",
+        "TransferProjectInput"
       ]
     },
     {
@@ -860,6 +933,16 @@
       "exports": []
     },
     {
+      "path": "test/projectRepositoryDb.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts",
+        "test/support/createManifest.ts",
+        "test/support/createMemoryDbAdapter.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/projects.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -920,10 +1003,37 @@
       "exports": []
     },
     {
+      "path": "test/support/createManifest.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createManifest"
+      ]
+    },
+    {
+      "path": "test/support/createMemoryDbAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createMemoryDbAdapter"
+      ]
+    },
+    {
       "path": "test/targetForConnection.test.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/trusted-social-manager-host/composition/targetForConnection.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/transferProject.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "src/index.ts",
+        "test/support/createManifest.ts",
+        "test/support/createMemoryDbAdapter.ts"
       ],
       "exports": []
     },
@@ -1144,6 +1254,44 @@
       ],
       "relatedSymbols": [],
       "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createProjectRepositoryDb",
+      "title": null,
+      "description": "Create the project repository port over any published `DbAdapter`, scoped to one tenant.\n\nThe canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a\nversion and incarnation filters so a concurrent writer is detected by the provider's atomic\nfiltered update. Retries stay within the original record incarnation and never mutate a\ndelete/recreate successor.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 37,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ProjectRepository"
+      ],
+      "signatures": [
+        {
+          "label": "(options: Readonly<{ db: DbAdapter; tenantId: string; table?: string; }>) => ProjectRepository",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "Readonly<{ db: DbAdapter; tenantId: string; table?: string; }>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ProjectRepository",
+          "returnDescription": null
+        }
+      ],
       "members": [],
       "structuredRows": []
     },
@@ -2338,6 +2486,50 @@
       "structuredRows": []
     },
     {
+      "name": "ProjectAssetReference",
+      "title": null,
+      "description": "Stable, provider-neutral identity of one app-owned asset referenced by a project.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/projectTransfer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/projectTransfer.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProjectAssetTransferAuthorizationRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/projectTransfer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/projectTransfer.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "ProjectManifest",
       "title": null,
       "description": "Persisted draft pointer and immutable AppManifest revision history for one project.",
@@ -2509,6 +2701,94 @@
         "filePath": "src/features/projects/application/projects.ts",
         "line": 17,
         "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProjectTransferAuthorizationRequest",
+      "title": null,
+      "description": "Which side of a transfer a trusted host is asked to authorize.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/projectTransfer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/projectTransfer.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProjectTransferDestination",
+      "title": null,
+      "description": "The trusted destination of a transfer: project persistence plus verified asset writes.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/projectTransfer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/projectTransfer.ts",
+        "line": 17,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProjectTransferResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/projectTransfer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/projectTransfer.ts",
+        "line": 45,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProjectTransferSource",
+      "title": null,
+      "description": "The trusted source of a transfer: project persistence plus caller-scoped asset reads.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/projectTransfer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/projectTransfer.ts",
+        "line": 11,
+        "column": 1
       },
       "exportPaths": [
         "src/index.ts"
@@ -3391,6 +3671,71 @@
       "structuredRows": []
     },
     {
+      "name": "transferProjectAsync",
+      "title": null,
+      "description": "Transfer one project and its referenced assets between two trusted compositions.\n\nThe same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are\nauthorized before any read or write, the canonical project is validated, assets are copied before\nthe project becomes visible, and an existing destination project is replaced only when its\ncomplete mutable state is proven to be an ancestor of the source.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/projects/application/transferProjectAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 19,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "Project",
+        "ProjectAssetReference",
+        "ProjectAssetTransferAuthorizationRequest",
+        "ProjectTransferAuthorizationRequest",
+        "ProjectTransferDestination",
+        "ProjectTransferSource"
+      ],
+      "signatures": [
+        {
+          "label": "(input: Readonly<{ id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ project: Project; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; assets: readonly ProjectAssetReference[]; }>>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "Readonly<{ id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<Readonly<{ project: Project; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; assets: readonly ProjectAssetReference[]; }>>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TransferProjectInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/projectTransfer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/projectTransfer.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "TrustedSocialManagerFileSystemPersistence",
       "title": null,
       "description": null,
@@ -3654,6 +3999,138 @@
   "components": [],
   "sourceFunctions": [
     {
+      "name": "createProjectRepositoryDb",
+      "description": "Create the project repository port over any published `DbAdapter`, scoped to one tenant.\n\nThe canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a\nversion and incarnation filters so a concurrent writer is detected by the provider's atomic\nfiltered update. Retries stay within the original record incarnation and never mutate a\ndelete/recreate successor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "recordId",
+      "description": "Build the tenant-qualified primary key of one project record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRecordAsync",
+      "description": "Read and validate one project record, or null when the tenant has no such project.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "listPageAsync",
+      "description": "Read every project of the tenant, one stable page after another.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRecordAsync",
+      "description": "Insert a new version-1 record; an existing identity is reported as a duplicate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 90,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateRecordAsync",
+      "description": "Apply an update only if the record is unchanged since it was read, retrying on a lost race.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "deleteRecordAsync",
+      "description": "Delete a record only while it is still at the version that was read.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "guardFor",
+      "description": "Filters that match one record only while it is still at the version that was read.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertProjectId",
+      "description": "Accept only canonical project identities, which cannot collide with the tenant delimiter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 174,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertValidProject",
+      "description": "Refuse to persist anything that is not the canonical portable project representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 180,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseRecord",
+      "description": "Validate a stored record, its tenant scope and its key before it enters the application.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 186,
+        "column": 1
+      }
+    },
+    {
+      "name": "unwrap",
+      "description": "Return provider data or raise the provider's failure with its code and original cause.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "line": 208,
+        "column": 1
+      }
+    },
+    {
       "name": "createProjectRepositoryFileSystemAsync",
       "description": "Create a path-isolated filesystem implementation of the project repository port.\n\nThe keyed mutex coordinates mutations only through this adapter instance in one Node.js process.\nAssign each storage directory to one writer; coordinating separate adapter instances or processes\nrequires external locking and is unsupported by this adapter.",
       "see": [],
@@ -3759,29 +4236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 216,
-        "column": 1
-      }
-    },
-    {
-      "name": "isStoredProjectW2",
-      "description": "Validate the current persisted project document at the filesystem boundary.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 231,
-        "column": 1
-      }
-    },
-    {
-      "name": "isProjectManifest",
-      "description": "Validate persisted manifest draft and revision invariants at the filesystem boundary.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 246,
+        "line": 218,
         "column": 1
       }
     },
@@ -3792,7 +4247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 276,
+        "line": 233,
         "column": 1
       }
     },
@@ -3803,7 +4258,95 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 281,
+        "line": 238,
+        "column": 1
+      }
+    },
+    {
+      "name": "transferProjectAsync",
+      "description": "Transfer one project and its referenced assets between two trusted compositions.\n\nThe same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are\nauthorized before any read or write, the canonical project is validated, assets are copied before\nthe project becomes visible, and an existing destination project is replaced only when its\ncomplete mutable state is proven to be an ancestor of the source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertAuthorizedAsync",
+      "description": "Ask the trusted host to authorize one side of the transfer for the acting identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "classifyTransfer",
+      "description": "Decide whether a transfer creates, fast-forwards, is a no-op, or conflicts with the destination.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "isManifestAncestor",
+      "description": "Verify that the complete destination manifest state occurs unchanged in source history.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "conflictError",
+      "description": "Create the conflict raised for diverged, unrelated or concurrently changed destination projects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "copyAssetAsync",
+      "description": "Copy one asset through caller-scoped read/write adapters without overwriting unequal bytes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 101,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertAssetAuthorizedAsync",
+      "description": "Ask the trusted host to authorize one referenced object on one side of the transfer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertSameBytes",
+      "description": "Reject a destination asset when its authorized bytes do not exactly match the source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/application/transferProjectAsync.ts",
+        "line": 148,
         "column": 1
       }
     },
@@ -4292,6 +4835,28 @@
       }
     },
     {
+      "name": "collectProjectAssetReferences",
+      "description": "Collect the unique storage assets referenced by every immutable revision of a project.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "findAssetReferences",
+      "description": "Find stable storage references (`kind: 'storage'` with a bucket and path) in any manifest value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
       "name": "createProject",
       "description": "Create a valid project with an immutable identity.",
       "see": [],
@@ -4321,6 +4886,28 @@
       "sourceLocation": {
         "filePath": "src/features/projects/domain/deriveProjectIdentity.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isProject",
+      "description": "Validate the canonical portable project representation shared by every persistence provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/domain/isProject.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "isProjectManifest",
+      "description": "Validate persisted manifest draft and revision invariants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/domain/isProject.ts",
+        "line": 19,
         "column": 1
       }
     },
@@ -7600,6 +8187,14 @@
     },
     {
       "kind": "export",
+      "name": "createProjectRepositoryDb",
+      "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+      "symbolName": "createProjectRepositoryDb",
+      "description": "Create the project repository port over any published `DbAdapter`, scoped to one tenant.\n\nThe canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a\nversion and incarnation filters so a concurrent writer is detected by the provider's atomic\nfiltered update. Retries stay within the original record incarnation and never mutate a\ndelete/recreate successor.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createProjectRepositoryFileSystemAsync",
       "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
       "symbolName": "createProjectRepositoryFileSystemAsync",
@@ -7765,10 +8360,23 @@
       "symbolName": "materializePlainExpoAppAsync",
       "description": "Materialize the released Runtime-owned plain Expo scaffold into an empty caller-owned directory.",
       "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "transferProjectAsync",
+      "sourcePath": "src/features/projects/application/transferProjectAsync.ts",
+      "symbolName": "transferProjectAsync",
+      "description": "Transfer one project and its referenced assets between two trusted compositions.\n\nThe same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are\nauthorized before any read or write, the canonical project is validated, assets are copied before\nthe project becomes visible, and an existing destination project is replaced only when its\ncomplete mutable state is proven to be an ancestor of the source.",
+      "isReadme": false
     }
   ],
   "graphs": {
     "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "sourcePath": "src/index.ts"
+      },
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
@@ -7777,6 +8385,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/projects/application/projects.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/projects/application/transferProjectAsync.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -7891,6 +8504,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/types/projectTransfer.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/socialManager.ts",
         "sourcePath": "src/index.ts"
       },
@@ -7913,6 +8531,21 @@
         "fromPath": "test/expoProjectMaterializer.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromPath": "test/projectRepositoryDb.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromPath": "test/projectRepositoryDb.test.ts",
+        "toPath": "test/support/createManifest.ts",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromPath": "test/projectRepositoryDb.test.ts",
+        "toPath": "test/support/createMemoryDbAdapter.ts",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
       },
       {
         "fromPath": "test/projects.test.ts",
@@ -7975,6 +8608,26 @@
         "sourcePath": "test/targetForConnection.test.ts"
       },
       {
+        "fromPath": "test/transferProject.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromPath": "test/transferProject.test.ts",
+        "toPath": "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromPath": "test/transferProject.test.ts",
+        "toPath": "test/support/createManifest.ts",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromPath": "test/transferProject.test.ts",
+        "toPath": "test/support/createMemoryDbAdapter.ts",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
         "fromPath": "test/trustedSocialManagerHost.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/trustedSocialManagerHost.test.ts"
@@ -8010,6 +8663,16 @@
         "sourcePath": "src/capabilities/index.ts"
       },
       {
+        "fromPath": "src/types/projectTransfer.ts",
+        "toPath": "src/features/projects/ports/ProjectRepository.ts",
+        "sourcePath": "src/types/projectTransfer.ts"
+      },
+      {
+        "fromPath": "src/types/projectTransfer.ts",
+        "toPath": "src/types/projects.ts",
+        "sourcePath": "src/types/projectTransfer.ts"
+      },
+      {
         "fromPath": "src/types/socialManagerPublication.ts",
         "toPath": "src/types/socialManager.ts",
         "sourcePath": "src/types/socialManagerPublication.ts"
@@ -8025,8 +8688,28 @@
         "sourcePath": "src/worker/index.ts"
       },
       {
+        "fromPath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "toPath": "src/types/projects.ts",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromPath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "toPath": "src/features/projects/domain/isProject.ts",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromPath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "toPath": "src/features/projects/ports/ProjectRepository.ts",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
         "fromPath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
         "toPath": "src/types/projects.ts",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
+        "toPath": "src/features/projects/domain/isProject.ts",
         "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
       },
       {
@@ -8058,6 +8741,26 @@
         "fromPath": "src/features/projects/application/projects.ts",
         "toPath": "src/features/projects/ports/ProjectRepository.ts",
         "sourcePath": "src/features/projects/application/projects.ts"
+      },
+      {
+        "fromPath": "src/features/projects/application/transferProjectAsync.ts",
+        "toPath": "src/types/projects.ts",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/application/transferProjectAsync.ts",
+        "toPath": "src/types/projectTransfer.ts",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/application/transferProjectAsync.ts",
+        "toPath": "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/application/transferProjectAsync.ts",
+        "toPath": "src/features/projects/domain/isProject.ts",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
@@ -8125,6 +8828,16 @@
         "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
       },
       {
+        "fromPath": "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "toPath": "src/types/projects.ts",
+        "sourcePath": "src/features/projects/domain/collectProjectAssetReferences.ts"
+      },
+      {
+        "fromPath": "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "toPath": "src/types/projectTransfer.ts",
+        "sourcePath": "src/features/projects/domain/collectProjectAssetReferences.ts"
+      },
+      {
         "fromPath": "src/features/projects/domain/createProject.ts",
         "toPath": "src/types/projects.ts",
         "sourcePath": "src/features/projects/domain/createProject.ts"
@@ -8133,6 +8846,11 @@
         "fromPath": "src/features/projects/domain/createProject.ts",
         "toPath": "src/features/projects/domain/deriveProjectIdentity.ts",
         "sourcePath": "src/features/projects/domain/createProject.ts"
+      },
+      {
+        "fromPath": "src/features/projects/domain/isProject.ts",
+        "toPath": "src/types/projects.ts",
+        "sourcePath": "src/features/projects/domain/isProject.ts"
       },
       {
         "fromPath": "src/features/projects/domain/saveProjectManifest.ts",
@@ -8833,6 +9551,102 @@
         "toSymbol": "tmpdir",
         "callExpression": "tmpdir",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "manifest",
+        "toSymbol": "createManifest",
+        "callExpression": "createManifest",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "createProjectRepositoryDb",
+        "callExpression": "createProjectRepositoryDb",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "createMemoryDbAdapter",
+        "callExpression": "createMemoryDbAdapter",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "create",
+        "callExpression": "projects.create",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "read",
+        "callExpression": "projects.read",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "list",
+        "callExpression": "projects.list",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "update",
+        "callExpression": "projects.update",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "save",
+        "callExpression": "projects.save",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "manifest",
+        "callExpression": "manifest",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "reload",
+        "callExpression": "projects.reload",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "revision",
+        "callExpression": "projects.revision",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "delete",
+        "callExpression": "projects.delete",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/projectRepositoryDb.test.ts",
+        "toSymbol": "readAsync",
+        "callExpression": "repository.readAsync",
+        "sourcePath": "test/projectRepositoryDb.test.ts"
       },
       {
         "fromSymbol": "test/projects.test.ts",
@@ -9543,6 +10357,150 @@
         "sourcePath": "test/targetForConnection.test.ts"
       },
       {
+        "fromSymbol": "manifestWith",
+        "toSymbol": "createManifest",
+        "callExpression": "createManifest",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createProjectRepositoryDb",
+        "callExpression": "createProjectRepositoryDb",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createMemoryDbAdapter",
+        "callExpression": "createMemoryDbAdapter",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "transfer",
+        "toSymbol": "transferProjectAsync",
+        "callExpression": "transferProjectAsync",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "createFixture",
+        "callExpression": "createFixture",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "create",
+        "callExpression": "projects.create",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "save",
+        "callExpression": "projects.save",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "manifestWith",
+        "callExpression": "manifestWith",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "read",
+        "callExpression": "projects.read",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "collectProjectAssetReferences",
+        "callExpression": "collectProjectAssetReferences",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "transfer",
+        "callExpression": "transfer",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "readAsync",
+        "callExpression": "cloud.readAsync",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "readAsync",
+        "callExpression": "local.readAsync",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "createProjectRepositoryDb",
+        "callExpression": "createProjectRepositoryDb",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "createMemoryDbAdapter",
+        "callExpression": "createMemoryDbAdapter",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "update",
+        "callExpression": "projects.update",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "readAsync",
+        "callExpression": "cloud.readAsync",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "updateAsync",
+        "callExpression": "cloud.updateAsync",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "reorderObjectKeys",
+        "callExpression": "reorderObjectKeys",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "createAsync",
+        "toSymbol": "createAsync",
+        "callExpression": "cloud.createAsync",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
+        "fromSymbol": "test/transferProject.test.ts",
+        "toSymbol": "transferProjectAsync",
+        "callExpression": "transferProjectAsync",
+        "sourcePath": "test/transferProject.test.ts"
+      },
+      {
         "fromSymbol": "test/trustedSocialManagerHost.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -10065,6 +11023,264 @@
         "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
       },
       {
+        "fromSymbol": "test/support/createMemoryDbAdapter.ts",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "insert",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "insert",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "select",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "test/support/createMemoryDbAdapter.ts",
+        "toSymbol": "matches",
+        "callExpression": "matches",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "select",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "findById",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "findById",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "update",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "update",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "delete",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "delete",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "test/support/createMemoryDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "listAsync",
+        "toSymbol": "listPageAsync",
+        "callExpression": "listPageAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "readRecordAsync",
+        "callExpression": "readRecordAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "createAsync",
+        "toSymbol": "createRecordAsync",
+        "callExpression": "createRecordAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "updateAsync",
+        "toSymbol": "updateRecordAsync",
+        "callExpression": "updateRecordAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "deleteAsync",
+        "toSymbol": "deleteRecordAsync",
+        "callExpression": "deleteRecordAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "recordId",
+        "toSymbol": "assertProjectId",
+        "callExpression": "assertProjectId",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "readRecordAsync",
+        "toSymbol": "unwrap",
+        "callExpression": "unwrap",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "readRecordAsync",
+        "toSymbol": "recordId",
+        "callExpression": "recordId",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "readRecordAsync",
+        "toSymbol": "parseRecord",
+        "callExpression": "parseRecord",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "listPageAsync",
+        "toSymbol": "unwrap",
+        "callExpression": "unwrap",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "toSymbol": "parseRecord",
+        "callExpression": "parseRecord",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "listPageAsync",
+        "toSymbol": "listPageAsync",
+        "callExpression": "listPageAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "createRecordAsync",
+        "toSymbol": "assertValidProject",
+        "callExpression": "assertValidProject",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "createRecordAsync",
+        "toSymbol": "recordId",
+        "callExpression": "recordId",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "createRecordAsync",
+        "toSymbol": "readRecordAsync",
+        "callExpression": "readRecordAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "createRecordAsync",
+        "toSymbol": "unwrap",
+        "callExpression": "unwrap",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "updateRecordAsync",
+        "toSymbol": "readRecordAsync",
+        "callExpression": "readRecordAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "updateRecordAsync",
+        "toSymbol": "update",
+        "callExpression": "update",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "updateRecordAsync",
+        "toSymbol": "assertValidProject",
+        "callExpression": "assertValidProject",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "updateRecordAsync",
+        "toSymbol": "unwrap",
+        "callExpression": "unwrap",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "updateRecordAsync",
+        "toSymbol": "guardFor",
+        "callExpression": "guardFor",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "updateRecordAsync",
+        "toSymbol": "recordId",
+        "callExpression": "recordId",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "updateRecordAsync",
+        "toSymbol": "updateRecordAsync",
+        "callExpression": "updateRecordAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "deleteRecordAsync",
+        "toSymbol": "readRecordAsync",
+        "callExpression": "readRecordAsync",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "deleteRecordAsync",
+        "toSymbol": "unwrap",
+        "callExpression": "unwrap",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "deleteRecordAsync",
+        "toSymbol": "guardFor",
+        "callExpression": "guardFor",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "deleteRecordAsync",
+        "toSymbol": "recordId",
+        "callExpression": "recordId",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "assertValidProject",
+        "toSymbol": "isProject",
+        "callExpression": "isProject",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "assertValidProject",
+        "toSymbol": "assertProjectId",
+        "callExpression": "assertProjectId",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "parseRecord",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "parseRecord",
+        "toSymbol": "isProject",
+        "callExpression": "isProject",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
         "fromSymbol": "createProjectRepositoryFileSystemAsync",
         "toSymbol": "join",
         "callExpression": "join",
@@ -10282,50 +11498,20 @@
       },
       {
         "fromSymbol": "isStoredProject",
-        "toSymbol": "isStoredProjectW2",
-        "callExpression": "isStoredProjectW2",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+      },
+      {
+        "fromSymbol": "isStoredProject",
+        "toSymbol": "isProject",
+        "callExpression": "isProject",
         "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
       },
       {
         "fromSymbol": "isStoredProjectW1",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "isStoredProjectW2",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "isStoredProjectW2",
-        "toSymbol": "isProjectManifest",
-        "callExpression": "isProjectManifest",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "isProjectManifest",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "toSymbol": "isAppManifest",
-        "callExpression": "isAppManifest",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "isProjectManifest",
-        "toSymbol": "isAppManifest",
-        "callExpression": "isAppManifest",
         "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
       },
       {
@@ -10411,6 +11597,132 @@
         "toSymbol": "deleteAsync",
         "callExpression": "repository.deleteAsync",
         "sourcePath": "src/features/projects/application/projects.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "assertAuthorizedAsync",
+        "callExpression": "assertAuthorizedAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "readAsync",
+        "callExpression": "input.source.repository.readAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "isProject",
+        "callExpression": "isProject",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "readAsync",
+        "callExpression": "input.destination.repository.readAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "classifyTransfer",
+        "callExpression": "classifyTransfer",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "collectProjectAssetReferences",
+        "callExpression": "collectProjectAssetReferences",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/application/transferProjectAsync.ts",
+        "toSymbol": "copyAssetAsync",
+        "callExpression": "copyAssetAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "createAsync",
+        "callExpression": "input.destination.repository.createAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "updateAsync",
+        "callExpression": "input.destination.repository.updateAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/application/transferProjectAsync.ts",
+        "toSymbol": "classifyTransfer",
+        "callExpression": "classifyTransfer",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/application/transferProjectAsync.ts",
+        "toSymbol": "conflictError",
+        "callExpression": "conflictError",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toSymbol": "conflictError",
+        "callExpression": "conflictError",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "assertAuthorizedAsync",
+        "toSymbol": "authorizeAsync",
+        "callExpression": "input.authorizeAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "classifyTransfer",
+        "toSymbol": "isManifestAncestor",
+        "callExpression": "isManifestAncestor",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "classifyTransfer",
+        "toSymbol": "conflictError",
+        "callExpression": "conflictError",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "classifyTransfer",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "isManifestAncestor",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/application/transferProjectAsync.ts",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "copyAssetAsync",
+        "toSymbol": "assertAssetAuthorizedAsync",
+        "callExpression": "assertAssetAuthorizedAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "copyAssetAsync",
+        "toSymbol": "assertSameBytes",
+        "callExpression": "assertSameBytes",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "assertAssetAuthorizedAsync",
+        "toSymbol": "authorizeAssetAsync",
+        "callExpression": "input.authorizeAssetAsync",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
       },
       {
         "fromSymbol": "composeGeneratedRuntimeMaterialization",
@@ -10935,6 +12247,18 @@
         "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
       },
       {
+        "fromSymbol": "src/features/projects/domain/collectProjectAssetReferences.ts",
+        "toSymbol": "findAssetReferences",
+        "callExpression": "findAssetReferences",
+        "sourcePath": "src/features/projects/domain/collectProjectAssetReferences.ts"
+      },
+      {
+        "fromSymbol": "findAssetReferences",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/projects/domain/collectProjectAssetReferences.ts"
+      },
+      {
         "fromSymbol": "createProject",
         "toSymbol": "normalizeProjectName",
         "callExpression": "normalizeProjectName",
@@ -10951,6 +12275,48 @@
         "toSymbol": "slugifyAscii",
         "callExpression": "slugifyAscii",
         "sourcePath": "src/features/projects/domain/deriveProjectIdentity.ts"
+      },
+      {
+        "fromSymbol": "isProject",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/projects/domain/isProject.ts"
+      },
+      {
+        "fromSymbol": "isProject",
+        "toSymbol": "isProjectManifest",
+        "callExpression": "isProjectManifest",
+        "sourcePath": "src/features/projects/domain/isProject.ts"
+      },
+      {
+        "fromSymbol": "isProjectManifest",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/projects/domain/isProject.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/domain/isProject.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/projects/domain/isProject.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/domain/isProject.ts",
+        "toSymbol": "isAppManifest",
+        "callExpression": "isAppManifest",
+        "sourcePath": "src/features/projects/domain/isProject.ts"
+      },
+      {
+        "fromSymbol": "isProjectManifest",
+        "toSymbol": "isAppManifest",
+        "callExpression": "isAppManifest",
+        "sourcePath": "src/features/projects/domain/isProject.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/domain/isProject.ts",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/projects/domain/isProject.ts"
       },
       {
         "fromSymbol": "saveProjectManifest",
@@ -14645,6 +16011,21 @@
     ],
     "typeReferences": [
       {
+        "fromSymbol": "createProjectRepositoryDb",
+        "toType": "DbAdapter",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryDb",
+        "toType": "ProjectRepository",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryDb",
+        "toType": "Readonly",
+        "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
+      },
+      {
         "fromSymbol": "createProjectRepositoryFileSystemAsync",
         "toType": "ProjectRepository",
         "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
@@ -14653,6 +16034,41 @@
         "fromSymbol": "createProjectRepositoryFileSystemAsync",
         "toType": "Readonly",
         "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toType": "Project",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toType": "ProjectAssetReference",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toType": "ProjectAssetTransferAuthorizationRequest",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toType": "ProjectTransferAuthorizationRequest",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toType": "ProjectTransferDestination",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toType": "ProjectTransferSource",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
+      },
+      {
+        "fromSymbol": "transferProjectAsync",
+        "toType": "Readonly",
+        "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
       },
       {
         "fromSymbol": "createExpoProjectMaterializer",
