@@ -12,20 +12,41 @@ import { collectProjectAssetReferences } from '../src/features/projects/domain/c
 import { createManifest } from './support/createManifest.js';
 import { createMemoryDbAdapter } from './support/createMemoryDbAdapter.js';
 
-const manifestWith = (...paths: string[]): AppManifest => {
+type Asset = Readonly<{ path: string; storageId?: string }>;
+
+const manifestWith = (...assets: readonly Asset[]): AppManifest => {
   const base = createManifest();
   return {
     ...base,
-    settings: {
-      ...base.settings,
-      assets: paths.map((path) => ({ kind: 'storage', bucket: 'media', path })),
+    media: {
+      assets: Object.fromEntries(
+        assets.map((asset, index) => [
+          `asset-${index + 1}`,
+          {
+            id: `asset-${index + 1}`,
+            kind: 'image',
+            name: asset.path,
+            source: {
+              kind: 'storage',
+              bucket: 'media',
+              path: asset.path,
+              ...(asset.storageId === undefined ? {} : { storageId: asset.storageId }),
+            },
+          },
+        ]),
+      ),
     },
-  } as AppManifest;
+  };
 };
 
 function createFixture() {
   const uploads: StorageUploadInput[] = [];
   const stored = new Map<string, Uint8Array>();
+  const assetAuthorizations: Array<{
+    asset: { bucket: string; path: string; storageId?: string };
+    projectId: string;
+    side: 'source' | 'destination';
+  }> = [];
   const local = createProjectRepositoryDb({ db: createMemoryDbAdapter(), tenantId: 'local' });
   const cloud = createProjectRepositoryDb({ db: createMemoryDbAdapter(), tenantId: 'acme' });
   const transfer = (
@@ -33,6 +54,7 @@ function createFixture() {
     to: ProjectRepository,
     id: string,
     authorized = true,
+    assetAuthorized = true,
   ) =>
     transferProjectAsync({
       id,
@@ -75,18 +97,26 @@ function createFixture() {
         },
       },
       authorizeAsync: async () => authorized,
+      authorizeAssetAsync: async (request) => {
+        assetAuthorizations.push(request);
+        return assetAuthorized;
+      },
     });
-  return { local, cloud, transfer, uploads };
+  return { local, cloud, transfer, uploads, stored, assetAuthorizations };
 }
 
 describe('transferProjectAsync', () => {
   test('collects unique stable asset references across revisions', async () => {
     const { local } = createFixture();
     const { id } = await projects.create(local, { name: 'Alpha' });
-    await projects.save(local, { id, manifest: manifestWith('a.png'), expectedRevisionId: null });
     await projects.save(local, {
       id,
-      manifest: manifestWith('a.png', 'b.png'),
+      manifest: manifestWith({ path: 'a.png' }),
+      expectedRevisionId: null,
+    });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'a.png' }, { path: 'b.png' }),
       expectedRevisionId: 'revision-1',
     });
     const project = await projects.read(local, id);
@@ -99,19 +129,12 @@ describe('transferProjectAsync', () => {
   test('keeps storage identities distinct when bucket and path match', async () => {
     const { local } = createFixture();
     const { id } = await projects.create(local, { name: 'Alpha' });
-    const base = createManifest();
     await projects.save(local, {
       id,
-      manifest: {
-        ...base,
-        settings: {
-          ...base.settings,
-          assets: [
-            { kind: 'storage', bucket: 'media', path: 'a.png', storageId: 'one' },
-            { kind: 'storage', bucket: 'media', path: 'a.png', storageId: 'two' },
-          ],
-        },
-      } as AppManifest,
+      manifest: manifestWith(
+        { path: 'a.png', storageId: 'one' },
+        { path: 'a.png', storageId: 'two' },
+      ),
       expectedRevisionId: null,
     });
     expect(collectProjectAssetReferences((await projects.read(local, id))!)).toEqual([
@@ -123,7 +146,11 @@ describe('transferProjectAsync', () => {
   test('moves a project with its revisions and assets in both directions', async () => {
     const { local, cloud, transfer, uploads } = createFixture();
     const { id } = await projects.create(local, { name: 'Alpha' });
-    await projects.save(local, { id, manifest: manifestWith('a.png'), expectedRevisionId: null });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'a.png' }),
+      expectedRevisionId: null,
+    });
 
     const toCloud = await transfer(local, cloud, id);
     expect(toCloud.outcome).toBe('created');
@@ -134,7 +161,7 @@ describe('transferProjectAsync', () => {
 
     await projects.save(cloud, {
       id,
-      manifest: manifestWith('a.png', 'b.png'),
+      manifest: manifestWith({ path: 'a.png' }, { path: 'b.png' }),
       expectedRevisionId: 'revision-1',
     });
     const toLocal = await transfer(cloud, local, id);
@@ -147,8 +174,16 @@ describe('transferProjectAsync', () => {
     const { local, cloud, transfer } = createFixture();
     const { id } = await projects.create(local, { name: 'Alpha' });
     await transfer(local, cloud, id);
-    await projects.save(local, { id, manifest: manifestWith('a.png'), expectedRevisionId: null });
-    await projects.save(cloud, { id, manifest: manifestWith('b.png'), expectedRevisionId: null });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'a.png' }),
+      expectedRevisionId: null,
+    });
+    await projects.save(cloud, {
+      id,
+      manifest: manifestWith({ path: 'b.png' }),
+      expectedRevisionId: null,
+    });
     const before = await cloud.readAsync(id);
 
     await expect(transfer(local, cloud, id)).rejects.toThrow('conflict');
@@ -176,10 +211,139 @@ describe('transferProjectAsync', () => {
     expect(uploads).toEqual([]);
   });
 
+  test('requires caller-scoped authorization for every canonical media asset', async () => {
+    const { local, cloud, transfer, uploads, assetAuthorizations } = createFixture();
+    const { id } = await projects.create(local, { name: 'Alpha' });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith(
+        { path: 'shared.png', storageId: 'local-media' },
+        { path: 'shared.png', storageId: 'cloud-media' },
+      ),
+      expectedRevisionId: null,
+    });
+
+    await transfer(local, cloud, id);
+
+    expect(
+      assetAuthorizations.toSorted((left, right) => left.side.localeCompare(right.side)),
+    ).toEqual([
+      {
+        asset: { bucket: 'media', path: 'shared.png', storageId: 'local-media' },
+        projectId: id,
+        side: 'destination',
+      },
+      {
+        asset: { bucket: 'media', path: 'shared.png', storageId: 'cloud-media' },
+        projectId: id,
+        side: 'destination',
+      },
+      {
+        asset: { bucket: 'media', path: 'shared.png', storageId: 'local-media' },
+        projectId: id,
+        side: 'source',
+      },
+      {
+        asset: { bucket: 'media', path: 'shared.png', storageId: 'cloud-media' },
+        projectId: id,
+        side: 'source',
+      },
+    ]);
+    expect(uploads.map(({ storageId }) => storageId)).toEqual(['local-media', 'cloud-media']);
+  });
+
+  test('rejects pre-existing canonical media with conflicting bytes without overwriting it', async () => {
+    const { local, cloud, transfer, stored, uploads } = createFixture();
+    const { id } = await projects.create(local, { name: 'Alpha' });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'conflict.png', storageId: 'media' }),
+      expectedRevisionId: null,
+    });
+    const key = 'media\u0000media\u0000conflict.png';
+    stored.set(key, new TextEncoder().encode('different bytes'));
+
+    await expect(transfer(local, cloud, id)).rejects.toThrow('conflicts with destination bytes');
+    expect(uploads).toEqual([]);
+    expect(new TextDecoder().decode(stored.get(key))).toBe('different bytes');
+    expect(await cloud.readAsync(id)).toBeNull();
+  });
+
+  test('rejects an unauthorized canonical media asset before reading or writing it', async () => {
+    const { local, cloud, transfer, uploads } = createFixture();
+    const { id } = await projects.create(local, { name: 'Alpha' });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'private.png', storageId: 'private-media' }),
+      expectedRevisionId: null,
+    });
+
+    await expect(transfer(local, cloud, id, true, false)).rejects.toThrow('not authorized');
+    expect(uploads).toEqual([]);
+    expect(await cloud.readAsync(id)).toBeNull();
+  });
+
+  test('fast-forwards an empty copied project to its first saved revision', async () => {
+    const { local, cloud, transfer } = createFixture();
+    const { id } = await projects.create(local, { name: 'Alpha' });
+    await transfer(local, cloud, id);
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'first.png' }),
+      expectedRevisionId: null,
+    });
+
+    expect((await transfer(local, cloud, id)).outcome).toBe('fast-forwarded');
+    expect(await cloud.readAsync(id)).toEqual(await local.readAsync(id));
+  });
+
+  test('treats equivalent persisted manifest objects with different key order as unchanged', async () => {
+    const { local, cloud, transfer } = createFixture();
+    const { id } = await projects.create(local, { name: 'Alpha' });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'ordered.png', storageId: 'media' }),
+      expectedRevisionId: null,
+    });
+    await transfer(local, cloud, id);
+    await cloud.updateAsync(id, (project) => reorderObjectKeys(project));
+
+    expect((await transfer(local, cloud, id)).outcome).toBe('unchanged');
+  });
+
+  test('reuses equal bytes after a failed project write so transfer can be retried safely', async () => {
+    const { local, cloud, transfer, uploads } = createFixture();
+    const { id } = await projects.create(local, { name: 'Alpha' });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'retry.png' }),
+      expectedRevisionId: null,
+    });
+    let failCreate = true;
+    const interruptedDestination: ProjectRepository = {
+      ...cloud,
+      createAsync: async (project) => {
+        if (failCreate) {
+          failCreate = false;
+          throw new Error('interrupted after asset copy');
+        }
+        await cloud.createAsync(project);
+      },
+    };
+
+    await expect(transfer(local, interruptedDestination, id)).rejects.toThrow('interrupted');
+    expect((await transfer(local, interruptedDestination, id)).outcome).toBe('created');
+    expect(uploads).toHaveLength(1);
+  });
+
   test('does not persist the project when an asset cannot be copied', async () => {
     const { local, cloud } = createFixture();
     const { id } = await projects.create(local, { name: 'Alpha' });
-    await projects.save(local, { id, manifest: manifestWith('a.png'), expectedRevisionId: null });
+    await projects.save(local, {
+      id,
+      manifest: manifestWith({ path: 'a.png' }),
+      expectedRevisionId: null,
+    });
     await expect(
       transferProjectAsync({
         id,
@@ -197,6 +361,7 @@ describe('transferProjectAsync', () => {
           },
         },
         authorizeAsync: async () => true,
+        authorizeAssetAsync: async () => true,
       }),
     ).rejects.toThrow('cannot be read');
     expect(await cloud.readAsync(id)).toBeNull();
@@ -207,3 +372,13 @@ describe('transferProjectAsync', () => {
     await expect(transfer(local, cloud, 'missing')).rejects.toThrow('was not found');
   });
 });
+
+function reorderObjectKeys<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(reorderObjectKeys) as T;
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .reverse()
+      .map(([key, nested]) => [key, reorderObjectKeys(nested)]),
+  ) as T;
+}

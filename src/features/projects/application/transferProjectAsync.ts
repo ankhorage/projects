@@ -1,3 +1,5 @@
+import { isDeepEqual } from '@ankhorage/utility/object';
+
 import type { Project } from '../../../types/projects.js';
 import type {
   ProjectAssetReference,
@@ -68,7 +70,7 @@ function classifyTransfer(
     destination.name === source.name &&
     isManifestAncestor(destination.manifest, source.manifest);
   if (!isSameLineage) throw conflictError(source.id);
-  return JSON.stringify(destination) === JSON.stringify(source) ? 'unchanged' : 'fast-forwarded';
+  return isDeepEqual(destination, source) ? 'unchanged' : 'fast-forwarded';
 }
 
 /*** Verify that the complete destination manifest state occurs unchanged in source history. */
@@ -78,16 +80,15 @@ function isManifestAncestor(
 ): boolean {
   const revisionsMatch =
     ancestor.revisions.length <= descendant.revisions.length &&
-    JSON.stringify(ancestor.revisions) ===
-      JSON.stringify(descendant.revisions.slice(0, ancestor.revisions.length));
+    isDeepEqual(ancestor.revisions, descendant.revisions.slice(0, ancestor.revisions.length));
   if (!revisionsMatch) return false;
   const { draft } = ancestor;
-  if (draft === null) return descendant.draft === null;
+  if (draft === null) return true;
   return descendant.revisions.some(
     (revision) =>
       revision.id === draft.revisionId &&
       revision.savedAt === draft.savedAt &&
-      JSON.stringify(revision.manifest) === JSON.stringify(draft.manifest),
+      isDeepEqual(revision.manifest, draft.manifest),
   );
 }
 
@@ -102,6 +103,8 @@ async function copyAssetAsync(
   asset: ProjectAssetReference,
 ): Promise<void> {
   const label = `${asset.bucket}/${asset.path}`;
+  await assertAssetAuthorizedAsync(input, asset, 'source');
+  await assertAssetAuthorizedAsync(input, asset, 'destination');
   const source = await input.source.assets.read(asset);
   if (!source.ok)
     throw new Error(`Project asset '${label}' cannot be read: ${source.error.message}`);
@@ -126,6 +129,19 @@ async function copyAssetAsync(
     return;
   }
   throw new Error(`Project asset '${label}' cannot be stored: ${uploaded.error.message}`);
+}
+
+/*** Ask the trusted host to authorize one referenced object on one side of the transfer. */
+async function assertAssetAuthorizedAsync(
+  input: TransferProjectInput,
+  asset: ProjectAssetReference,
+  side: 'source' | 'destination',
+): Promise<void> {
+  if (!(await input.authorizeAssetAsync({ asset, side, projectId: input.id }))) {
+    throw new Error(
+      `Project asset '${asset.bucket}/${asset.path}' is not authorized for the ${side}.`,
+    );
+  }
 }
 
 /*** Reject a destination asset when its authorized bytes do not exactly match the source. */

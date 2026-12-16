@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { AppManifest } from '@ankhorage/contracts';
-import type { DbAdapter, DbUpdateInput } from '@ankhorage/contracts/db';
+import type { DbAdapter, DbDeleteInput, DbUpdateInput } from '@ankhorage/contracts/db';
 
 import { createProjectRepositoryDb, projects } from '../src/index.js';
 import { createManifest } from './support/createManifest.js';
@@ -90,6 +90,37 @@ describe('createProjectRepositoryDb', () => {
     await expect(projects.update(repository, { id, name: 'Stale write' })).rejects.toThrow(
       'recreated during update',
     );
+    expect((await projects.read(repository, id))?.name).toBe('Alpha');
+  });
+
+  test('rejects a delete that races with delete and recreate of the same identity', async () => {
+    const base = createMemoryDbAdapter();
+    let replaced = false;
+    const db: DbAdapter = {
+      ...base,
+      delete: async <TRecord extends object>(input: DbDeleteInput) => {
+        if (!replaced && input.filters.some((filter) => filter.field === 'incarnation')) {
+          replaced = true;
+          const id = input.filters.find((filter) => filter.field === 'id')?.value as string;
+          const found = await base.findById<Record<string, unknown>>({ table: input.table, id });
+          if (found.ok && found.data !== null) {
+            await base.delete({
+              table: input.table,
+              filters: [{ field: 'id', operator: 'eq', value: id }],
+            });
+            await base.insert({
+              table: input.table,
+              values: { ...found.data, incarnation: 'replacement', version: 1 },
+            });
+          }
+        }
+        return base.delete<TRecord>(input);
+      },
+    };
+    const repository = createProjectRepositoryDb({ db, tenantId: 'acme' });
+    const { id } = await projects.create(repository, { name: 'Alpha' });
+
+    await expect(projects.delete(repository, id)).rejects.toThrow('busy');
     expect((await projects.read(repository, id))?.name).toBe('Alpha');
   });
 

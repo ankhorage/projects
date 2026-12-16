@@ -1,5 +1,5 @@
 import { isAppManifest } from '@ankhorage/contracts';
-import { isRecord } from '@ankhorage/utility/object';
+import { isDeepEqual, isRecord } from '@ankhorage/utility/object';
 
 import type { Project } from '../../../types/projects.js';
 
@@ -40,7 +40,7 @@ function isProjectManifest(value: unknown): boolean {
           isRecord(revision) &&
           revision.id === draft.revisionId &&
           revision.savedAt === draft.savedAt &&
-          JSON.stringify(revision.manifest) === JSON.stringify(draft.manifest),
+          isDeepEqual(revision.manifest, draft.manifest),
       ))
   );
 }

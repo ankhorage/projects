@@ -98,6 +98,7 @@ export type {
 } from './types/projects.js';
 export type {
   ProjectAssetReference,
+  ProjectAssetTransferAuthorizationRequest,
   ProjectTransferAuthorizationRequest,
   ProjectTransferDestination,
   ProjectTransferResult,
