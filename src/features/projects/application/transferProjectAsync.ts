@@ -1,4 +1,4 @@
-import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
+import type { Project } from '../../../types/projects.js';
 import type {
   ProjectAssetReference,
   ProjectTransferResult,
@@ -11,8 +11,8 @@ import { isProject } from '../domain/isProject.js';
  *
  * The same explicit operation serves local-to-cloud and cloud-to-local transfer. Both sides are
  * authorized before any read or write, the canonical project is validated, assets are copied before
- * the project becomes visible, and an existing destination project is replaced only when it is an
- * ancestor of the source (a fast-forward). Diverged or unrelated destination projects are conflicts.
+ * the project becomes visible, and an existing destination project is replaced only when its
+ * complete mutable state is proven to be an ancestor of the source.
  */
 export async function transferProjectAsync(
   input: TransferProjectInput,
@@ -65,20 +65,29 @@ function classifyTransfer(
   const isSameLineage =
     destination.id === source.id &&
     destination.createdAt === source.createdAt &&
-    destination.updatedAt <= source.updatedAt &&
-    isRevisionPrefix(destination.manifest.revisions, source.manifest.revisions);
+    destination.name === source.name &&
+    isManifestAncestor(destination.manifest, source.manifest);
   if (!isSameLineage) throw conflictError(source.id);
   return JSON.stringify(destination) === JSON.stringify(source) ? 'unchanged' : 'fast-forwarded';
 }
 
-/*** Whether every destination revision is byte-identical to the same position in the source. */
-function isRevisionPrefix(
-  prefix: readonly ProjectManifestRevision[],
-  full: readonly ProjectManifestRevision[],
+/*** Verify that the complete destination manifest state occurs unchanged in source history. */
+function isManifestAncestor(
+  ancestor: Project['manifest'],
+  descendant: Project['manifest'],
 ): boolean {
-  return (
-    prefix.length <= full.length &&
-    JSON.stringify(prefix) === JSON.stringify(full.slice(0, prefix.length))
+  const revisionsMatch =
+    ancestor.revisions.length <= descendant.revisions.length &&
+    JSON.stringify(ancestor.revisions) ===
+      JSON.stringify(descendant.revisions.slice(0, ancestor.revisions.length));
+  if (!revisionsMatch) return false;
+  const { draft } = ancestor;
+  if (draft === null) return descendant.draft === null;
+  return descendant.revisions.some(
+    (revision) =>
+      revision.id === draft.revisionId &&
+      revision.savedAt === draft.savedAt &&
+      JSON.stringify(revision.manifest) === JSON.stringify(draft.manifest),
   );
 }
 
@@ -87,29 +96,50 @@ function conflictError(id: string): Error {
   return new Error(`Project transfer conflict: destination project '${id}' has diverged.`);
 }
 
-/*** Copy one asset's bytes through the source's resolved URL into the destination storage. */
+/*** Copy one asset through caller-scoped read/write adapters without overwriting unequal bytes. */
 async function copyAssetAsync(
   input: TransferProjectInput,
   asset: ProjectAssetReference,
 ): Promise<void> {
   const label = `${asset.bucket}/${asset.path}`;
-  const resolved = await input.source.assets.resolve({ ...asset });
-  if (!resolved.ok) {
-    throw new Error(`Project asset '${label}' cannot be resolved: ${resolved.error.message}`);
+  const source = await input.source.assets.read(asset);
+  if (!source.ok)
+    throw new Error(`Project asset '${label}' cannot be read: ${source.error.message}`);
+  const destination = await input.destination.assets.read(asset);
+  if (destination.ok) {
+    assertSameBytes(asset, source.data.body, destination.data.body);
+    return;
   }
-  const response = await input.fetch(resolved.data.asset.url);
-  if (!response.ok) {
-    throw new Error(`Project asset '${label}' cannot be read (HTTP ${response.status}).`);
+  if (destination.error.code !== 'not_found') {
+    throw new Error(`Project asset '${label}' cannot be verified: ${destination.error.message}`);
   }
-  const contentType = response.headers.get('content-type');
-  // Never overwrite: an existing destination object is a conflict, not a silent replacement.
   const uploaded = await input.destination.assets.upload({
     ...asset,
-    body: new Uint8Array(await response.arrayBuffer()),
+    body: source.data.body,
     upsert: false,
-    ...(contentType === null ? {} : { contentType }),
+    ...(source.data.contentType === undefined ? {} : { contentType: source.data.contentType }),
   });
-  if (!uploaded.ok) {
-    throw new Error(`Project asset '${label}' cannot be stored: ${uploaded.error.message}`);
+  if (uploaded.ok) return;
+  const afterRace = await input.destination.assets.read(asset);
+  if (afterRace.ok) {
+    assertSameBytes(asset, source.data.body, afterRace.data.body);
+    return;
+  }
+  throw new Error(`Project asset '${label}' cannot be stored: ${uploaded.error.message}`);
+}
+
+/*** Reject a destination asset when its authorized bytes do not exactly match the source. */
+function assertSameBytes(
+  asset: ProjectAssetReference,
+  source: Uint8Array,
+  destination: Uint8Array,
+): void {
+  if (
+    source.length !== destination.length ||
+    !Uint8Array.prototype.every.call(source, (value, index) => value === destination.at(index))
+  ) {
+    throw new Error(
+      `Project asset '${asset.bucket}/${asset.path}' conflicts with destination bytes.`,
+    );
   }
 }

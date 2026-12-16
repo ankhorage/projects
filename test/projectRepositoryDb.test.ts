@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { AppManifest } from '@ankhorage/contracts';
+import type { DbAdapter, DbUpdateInput } from '@ankhorage/contracts/db';
 
 import { createProjectRepositoryDb, projects } from '../src/index.js';
 import { createManifest } from './support/createManifest.js';
@@ -57,6 +58,39 @@ describe('createProjectRepositoryDb', () => {
     ]);
     expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
     expect((await projects.read(repository, id))?.manifest.revisions).toHaveLength(1);
+  });
+
+  test('rejects an update that races with delete and recreate of the same identity', async () => {
+    const base = createMemoryDbAdapter();
+    let replaced = false;
+    const db: DbAdapter = {
+      ...base,
+      update: async <TRecord extends object>(input: DbUpdateInput<TRecord>) => {
+        if (!replaced && input.filters.some((filter) => filter.field === 'incarnation')) {
+          replaced = true;
+          const id = input.filters.find((filter) => filter.field === 'id')?.value as string;
+          const found = await base.findById<Record<string, unknown>>({ table: input.table, id });
+          if (found.ok && found.data !== null) {
+            await base.delete({
+              table: input.table,
+              filters: [{ field: 'id', operator: 'eq', value: id }],
+            });
+            await base.insert({
+              table: input.table,
+              values: { ...found.data, incarnation: 'replacement', version: 1 },
+            });
+          }
+        }
+        return base.update<TRecord>(input);
+      },
+    };
+    const repository = createProjectRepositoryDb({ db, tenantId: 'acme' });
+    const { id } = await projects.create(repository, { name: 'Alpha' });
+
+    await expect(projects.update(repository, { id, name: 'Stale write' })).rejects.toThrow(
+      'recreated during update',
+    );
+    expect((await projects.read(repository, id))?.name).toBe('Alpha');
   });
 
   test('isolates tenants sharing one database', async () => {

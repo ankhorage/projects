@@ -8,7 +8,13 @@ export function collectProjectAssetReferences(project: Project): readonly Projec
   const unique = new Map(
     project.manifest.revisions
       .flatMap((revision) => findAssetReferences(revision.manifest))
-      .map((reference) => [`${reference.bucket}\u0000${reference.path}`, reference] as const),
+      .map(
+        (reference) =>
+          [
+            `${reference.storageId ?? ''}\u0000${reference.bucket}\u0000${reference.path}`,
+            reference,
+          ] as const,
+      ),
   );
   return [...unique.values()];
 }
@@ -19,7 +25,13 @@ function findAssetReferences(value: unknown): readonly ProjectAssetReference[] {
   if (!isRecord(value)) return [];
   const own =
     value.kind === 'storage' && typeof value.bucket === 'string' && typeof value.path === 'string'
-      ? [{ bucket: value.bucket, path: value.path }]
+      ? [
+          {
+            bucket: value.bucket,
+            path: value.path,
+            ...(typeof value.storageId === 'string' ? { storageId: value.storageId } : {}),
+          },
+        ]
       : [];
   return [...own, ...Object.values(value).flatMap(findAssetReferences)];
 }

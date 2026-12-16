@@ -15,7 +15,13 @@ type DbProjectRepositoryOptions = Readonly<{
 }>;
 
 /** One stored record: the canonical project plus the envelope used for isolation and concurrency. */
-type ProjectRecord = Readonly<{ id: string; tenantId: string; version: number; project: Project }>;
+type ProjectRecord = Readonly<{
+  id: string;
+  incarnation: string;
+  tenantId: string;
+  version: number;
+  project: Project;
+}>;
 
 const DEFAULT_TABLE = 'projects';
 const PAGE_SIZE = 200;
@@ -24,8 +30,9 @@ const MAX_UPDATE_ATTEMPTS = 3;
 /*** Create the project repository port over any published `DbAdapter`, scoped to one tenant.
  *
  * The canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a
- * version filter so that a concurrent writer is detected by the provider's own atomic filtered
- * update and retried against the freshly read project.
+ * version and incarnation filters so a concurrent writer is detected by the provider's atomic
+ * filtered update. Retries stay within the original record incarnation and never mutate a
+ * delete/recreate successor.
  */
 export function createProjectRepositoryDb(options: DbProjectRepositoryOptions): ProjectRepository {
   const { tenantId } = options;
@@ -40,7 +47,7 @@ export function createProjectRepositoryDb(options: DbProjectRepositoryOptions): 
     readAsync: async (id: string): Promise<Project | null> =>
       (await readRecordAsync(context, id))?.project ?? null,
     createAsync: async (project: Project): Promise<void> => createRecordAsync(context, project),
-    updateAsync: async (id, update) => updateRecordAsync(context, id, update, 0),
+    updateAsync: async (id, update) => updateRecordAsync(context, id, update, 0, null),
     deleteAsync: async (id: string): Promise<Project | null> => deleteRecordAsync(context, id),
   };
 }
@@ -84,6 +91,7 @@ async function createRecordAsync(context: Context, project: Project): Promise<vo
   assertValidProject(project);
   const record: ProjectRecord = {
     id: recordId(context, project.id),
+    incarnation: crypto.randomUUID(),
     tenantId: context.tenantId,
     version: 1,
     project,
@@ -106,22 +114,31 @@ async function updateRecordAsync(
   id: string,
   update: (project: Project) => Project,
   attempt: number,
+  expectedIncarnation: string | null,
 ): Promise<Project | null> {
   const current = await readRecordAsync(context, id);
   if (current === null) return null;
+  if (expectedIncarnation !== null && current.incarnation !== expectedIncarnation) {
+    throw new Error(`Project identity '${id}' was recreated during update.`);
+  }
   const updated = update(current.project);
   if (updated.id !== id) throw new Error('Project update cannot change identity.');
   assertValidProject(updated);
   const written = unwrap(
     await context.db.update<Record<string, unknown>>({
       table: context.table,
-      filters: guardFor(recordId(context, id), context.tenantId, current.version),
+      filters: guardFor(
+        recordId(context, id),
+        context.tenantId,
+        current.version,
+        current.incarnation,
+      ),
       values: { version: current.version + 1, project: updated },
     }),
   );
   if (written.length > 0) return updated;
   if (attempt + 1 >= MAX_UPDATE_ATTEMPTS) throw new Error(`Project identity '${id}' is busy.`);
-  return updateRecordAsync(context, id, update, attempt + 1);
+  return updateRecordAsync(context, id, update, attempt + 1, current.incarnation);
 }
 
 /*** Delete a record only while it is still at the version that was read. */
@@ -131,7 +148,12 @@ async function deleteRecordAsync(context: Context, id: string): Promise<Project 
   const removed = unwrap(
     await context.db.delete({
       table: context.table,
-      filters: guardFor(recordId(context, id), context.tenantId, current.version),
+      filters: guardFor(
+        recordId(context, id),
+        context.tenantId,
+        current.version,
+        current.incarnation,
+      ),
     }),
   );
   if (removed.length === 0) throw new Error(`Project identity '${id}' is busy.`);
@@ -139,11 +161,12 @@ async function deleteRecordAsync(context: Context, id: string): Promise<Project 
 }
 
 /*** Filters that match one record only while it is still at the version that was read. */
-function guardFor(id: string, tenantId: string, version: number) {
+function guardFor(id: string, tenantId: string, version: number, incarnation: string) {
   return [
     { field: 'id', operator: 'eq', value: id },
     { field: 'tenantId', operator: 'eq', value: tenantId },
     { field: 'version', operator: 'eq', value: version },
+    { field: 'incarnation', operator: 'eq', value: incarnation },
   ] as const;
 }
 
@@ -165,10 +188,12 @@ function parseRecord(
   tenantId: string,
   expectedProjectId: string | null,
 ): ProjectRecord {
-  const { id, project, version } = value;
+  const { id, incarnation, project, version } = value;
   if (
     !isRecord(value) ||
     value.tenantId !== tenantId ||
+    typeof incarnation !== 'string' ||
+    incarnation.length === 0 ||
     typeof version !== 'number' ||
     !isProject(project) ||
     id !== `${tenantId}:${project.id}` ||
@@ -176,7 +201,7 @@ function parseRecord(
   ) {
     throw new Error('Project persistence record is invalid.');
   }
-  return { id, tenantId, version, project };
+  return { id, incarnation, tenantId, version, project };
 }
 
 /*** Return provider data or raise the provider's failure with its code and original cause. */
