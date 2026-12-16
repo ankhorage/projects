@@ -6,8 +6,8 @@ export type MaterializationFile = Readonly<{ relativePath: string; source: strin
 
 /*** Filesystem boundary shared by Projects materializers that write into caller-owned empty directories. */
 export interface MaterializationFileSystem {
-  assertSafeRelativePath(directory: string, candidate: string): string;
   assertEmptyTargetDirectoryAsync(target: string): Promise<string>;
+  assertSafeRelativePath(directory: string, candidate: string): string;
   writeFilesAsync(targetDirectory: string, files: readonly MaterializationFile[]): Promise<void>;
 }
 

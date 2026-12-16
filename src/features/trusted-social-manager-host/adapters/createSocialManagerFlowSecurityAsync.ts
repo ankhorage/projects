@@ -24,17 +24,17 @@ const publicationCapability = 'projects.social.publication.execute';
 const publicationStep = ':step:publication';
 
 export type CreateSocialManagerFlowSecurityInput = Readonly<{
-  scope: Readonly<{ tenantId: string; projectId: string; environmentId: string }>;
-  store: FlowRuntimeStorePort;
-  grants: readonly FlowSecurityGrant[];
   audit: FlowSecurityAuditPort;
+  grants: readonly FlowSecurityGrant[];
   rateLimit: FlowRateLimitPort;
+  scope: Readonly<{ environmentId: string; projectId: string; tenantId: string }>;
   secretStore: SecretStoreAdapter;
+  store: FlowRuntimeStorePort;
 }>;
 
 type OperationDocument = Readonly<{
-  version: 1;
   operations: Readonly<Record<string, 'claimed' | 'consumed'>>;
+  version: 1;
 }>;
 
 /***
@@ -116,8 +116,8 @@ function createMutationAsync(root: string) {
   let tail = Promise.resolve();
   return async <T>(
     operation:
-      | ((document: OperationDocument) => readonly [OperationDocument, T])
-      | ((document: OperationDocument) => Promise<readonly [OperationDocument, T]>),
+      | ((document: OperationDocument) => Promise<readonly [OperationDocument, T]>)
+      | ((document: OperationDocument) => readonly [OperationDocument, T]),
   ): Promise<T> => {
     const previous = tail;
     let release: () => void = () => undefined;

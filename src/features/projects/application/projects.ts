@@ -17,7 +17,7 @@ import type { ProjectMaterializer, ProjectRepository } from '../ports/ProjectRep
 export const projects = {
   list: async (repository: ProjectRepository): Promise<readonly Project[]> =>
     repository.listAsync(),
-  read: async (repository: ProjectRepository, id: string): Promise<Project | null> =>
+  read: async (repository: ProjectRepository, id: string): Promise<null | Project> =>
     repository.readAsync(id),
   create: async (
     repository: ProjectRepository,
@@ -36,22 +36,22 @@ export const projects = {
     repository: ProjectRepository,
     input: UpdateProjectInput,
     now = new Date(),
-  ): Promise<Project | null> =>
+  ): Promise<null | Project> =>
     repository.updateAsync(input.id, (project) => updateProject(project, input, now)),
   save: async (
     repository: ProjectRepository,
     input: SaveProjectManifestInput,
     now = new Date(),
-  ): Promise<Project | null> =>
+  ): Promise<null | Project> =>
     repository.updateAsync(input.id, (project) => saveProjectManifest(project, input, now)),
   reload: async (
     repository: ProjectRepository,
     input: ReloadProjectManifestInput,
-  ): Promise<ProjectManifest | null> => (await repository.readAsync(input.id))?.manifest ?? null,
+  ): Promise<null | ProjectManifest> => (await repository.readAsync(input.id))?.manifest ?? null,
   revision: async (
     repository: ProjectRepository,
     input: MaterializeProjectRevisionInput,
-  ): Promise<ProjectManifestRevision | null> => {
+  ): Promise<null | ProjectManifestRevision> => {
     const project = await repository.readAsync(input.id);
     return (
       project?.manifest.revisions.find((candidate) => candidate.id === input.revisionId) ?? null
@@ -61,7 +61,7 @@ export const projects = {
     repository: ProjectRepository,
     materializer: ProjectMaterializer,
     input: MaterializeProjectRevisionInput,
-  ): Promise<ProjectManifestRevision | null> => {
+  ): Promise<null | ProjectManifestRevision> => {
     const project = await repository.readAsync(input.id);
     const revision = project?.manifest.revisions.find(
       (candidate) => candidate.id === input.revisionId,
@@ -70,6 +70,6 @@ export const projects = {
     await materializer.materializeAsync({ project, revision });
     return revision;
   },
-  delete: async (repository: ProjectRepository, id: string): Promise<Project | null> =>
+  delete: async (repository: ProjectRepository, id: string): Promise<null | Project> =>
     repository.deleteAsync(id),
 };

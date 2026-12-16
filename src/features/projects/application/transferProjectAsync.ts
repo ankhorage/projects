@@ -51,7 +51,7 @@ export async function transferProjectAsync(
 /*** Ask the trusted host to authorize one side of the transfer for the acting identity. */
 async function assertAuthorizedAsync(
   input: TransferProjectInput,
-  side: 'source' | 'destination',
+  side: 'destination' | 'source',
 ): Promise<void> {
   if (!(await input.authorizeAsync({ side, projectId: input.id }))) {
     throw new Error(`Project transfer is not authorized for the ${side}.`);
@@ -61,7 +61,7 @@ async function assertAuthorizedAsync(
 /*** Decide whether a transfer creates, fast-forwards, is a no-op, or conflicts with the destination. */
 function classifyTransfer(
   source: Project,
-  destination: Project | null,
+  destination: null | Project,
 ): ProjectTransferResult['outcome'] {
   if (destination === null) return 'created';
   const isSameLineage =
@@ -135,7 +135,7 @@ async function copyAssetAsync(
 async function assertAssetAuthorizedAsync(
   input: TransferProjectInput,
   asset: ProjectAssetReference,
-  side: 'source' | 'destination',
+  side: 'destination' | 'source',
 ): Promise<void> {
   if (!(await input.authorizeAssetAsync({ asset, side, projectId: input.id }))) {
     throw new Error(

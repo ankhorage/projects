@@ -18,9 +18,9 @@ import type {
 import type { SocialManagerPublicationBinding } from '../../../types/socialManagerPublication.js';
 
 type SocialManagerCapabilityOperation = Readonly<{
+  handler: ApiHandler;
   intent: 'create' | 'read';
   method: 'GET' | 'POST';
-  handler: ApiHandler;
 }>;
 
 type AnalyticsBinding = SocialManagerPublicationBinding &
@@ -28,19 +28,19 @@ type AnalyticsBinding = SocialManagerPublicationBinding &
 
 export type SocialManagerCapabilityHostDependencies = Readonly<{
   drafts: SocialManagerDraftStore;
-  resolveBindingAsync: (
-    caller: SocialManagerCaller,
-    destination: SocialManagerDestination,
-  ) => Promise<SocialManagerPublicationBinding | undefined>;
+  now: () => string;
   resolveAnalyticsBindingAsync: (
     caller: SocialManagerCaller,
     destination: SocialManagerDestination,
   ) => Promise<AnalyticsBinding | undefined>;
+  resolveBindingAsync: (
+    caller: SocialManagerCaller,
+    destination: SocialManagerDestination,
+  ) => Promise<SocialManagerPublicationBinding | undefined>;
   resolveMediaAsync: (
     caller: SocialManagerCaller,
     mediaIds: readonly string[],
   ) => Promise<readonly SocialMediaRef[]>;
-  now: () => string;
 }>;
 
 /*** Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts. */
@@ -261,7 +261,7 @@ function readMetricIds(value: unknown): readonly string[] | undefined {
 async function resolveDestinationAsync(
   input: SocialManagerCapabilityHostDependencies,
   caller: SocialManagerCaller,
-  selection: Readonly<{ draftId: string; revision: number; destinationIndex: number }>,
+  selection: Readonly<{ destinationIndex: number; draftId: string; revision: number }>,
 ) {
   const draft = await input.drafts.readAsync(caller, selection.draftId, selection.revision);
   const destination = draft?.content.destinations[selection.destinationIndex];
@@ -301,7 +301,7 @@ function contentTypeErrors(
   ];
   return required
     .filter(
-      (kind) => !capability.contentTypes.includes(kind as 'text' | 'image' | 'video' | 'link'),
+      (kind) => !capability.contentTypes.includes(kind as 'image' | 'link' | 'text' | 'video'),
     )
     .map((kind) => `unsupported_${kind}`);
 }

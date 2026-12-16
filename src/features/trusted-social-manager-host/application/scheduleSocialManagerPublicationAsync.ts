@@ -11,6 +11,7 @@ import {
   type PublicationConfig,
   readPublicationConfig,
 } from '../domain/publicationConfig.js';
+
 import { readDestinationAsync, requireBindingAsync } from './resolveSocialManagerPublication.js';
 import { socialManagerPublicationIdentity } from './socialManagerPublicationIdentity.js';
 
@@ -24,8 +25,8 @@ export async function scheduleSocialManagerPublicationAsync(
   mutex: KeyedAsyncMutex<string>,
   request: SocialManagerPublicationRequest,
 ): Promise<{
-  readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
   readonly approvalId: string;
+  readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
 }> {
   return mutex.run(socialManagerPublicationIdentity(request), async () => {
     const scope = { tenantId: request.caller.tenantId, projectId: request.caller.projectId };
@@ -145,7 +146,7 @@ function createPublicationDefinition(config: PublicationConfig, id: string): Flo
             },
           },
         },
-        ports: [{ id: 'receipt', direction: 'output' }],
+        ports: [{ direction: 'output', id: 'receipt' }],
       },
     ],
   };

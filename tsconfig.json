@@ -1,14 +1,14 @@
 {
   "compilerOptions": {
-    "target": "ES2024",
+    "exactOptionalPropertyTypes": true,
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "strict": true,
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "verbatimModuleSyntax": true,
     "skipLibCheck": true,
-    "types": ["bun", "node"]
+    "strict": true,
+    "target": "ES2024",
+    "types": ["bun", "node"],
+    "verbatimModuleSyntax": true
   },
   "include": ["src/**/*.ts", "test/**/*.ts"]
 }

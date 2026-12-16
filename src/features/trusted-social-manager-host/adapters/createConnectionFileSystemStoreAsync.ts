@@ -20,25 +20,25 @@ import {
 } from './createConnectionFileSystemRepositories.js';
 
 export type ConnectionFileSystemStore = Readonly<{
-  delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort;
   connectionRepository: ConnectionRepositoryPort;
-  targetDiscovery: ConnectionTargetDiscoveryPort;
+  delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort;
   revocationRepository: RevocationRepositoryPort;
+  targetDiscovery: ConnectionTargetDiscoveryPort;
   listConnectionsAsync: (
     scope: Readonly<{
-      tenantId: string;
-      projectId: string;
-      environmentId: string;
       actorId: string;
+      environmentId: string;
+      projectId: string;
+      tenantId: string;
     }>,
   ) => Promise<readonly ManagedConnection[]>;
 }>;
 
 export type ConnectionFileSystemDocument = Readonly<{
-  version: 1;
   attempts: readonly DelegatedAuthorizationAttempt[];
   connections: readonly ManagedConnection[];
   revocations: readonly RevocationRecord[];
+  version: 1;
 }>;
 
 /***

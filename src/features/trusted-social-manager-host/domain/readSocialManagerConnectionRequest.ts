@@ -28,7 +28,7 @@ export function readSocialManagerConnectionCallback(body: unknown) {
 
 /*** Parse an authorized target discovery requirement below a trusted durable connection. */
 export function readSocialManagerDiscoveryRequirement(
-  query: Readonly<Record<string, string | readonly string[]>>,
+  query: Readonly<Record<string, readonly string[] | string>>,
   connection: ManagedConnection,
 ) {
   const { operation } = query;
@@ -95,7 +95,7 @@ function isStringArray(value: unknown): value is readonly string[] {
 }
 
 /*** Split optional comma-separated query values into nonempty canonical requirement entries. */
-function splitQuery(value: string | readonly string[] | undefined): readonly string[] {
+function splitQuery(value: readonly string[] | string | undefined): readonly string[] {
   return (typeof value === 'string' ? value.split(',') : (value ?? [])).filter(
     (item) => item.trim().length > 0,
   );

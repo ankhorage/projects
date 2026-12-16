@@ -5,6 +5,7 @@ import {
   WORKER_ENTRY_SOURCE_PATH,
   WORKER_WEB_DIRECTORY,
 } from '../constants/worker.js';
+
 import { createWorkerMaterializationFile } from './createWorkerMaterializationFile.js';
 
 /*** One generated file emitted by the Worker generator. */
@@ -15,8 +16,8 @@ interface WorkerMaterializationFile {
 
 /*** Generated Worker sources plus the package.json additions that build them. */
 interface WorkerMaterialization {
-  readonly files: readonly WorkerMaterializationFile[];
   readonly dependencies: Readonly<Record<string, string>>;
+  readonly files: readonly WorkerMaterializationFile[];
   readonly scripts: Readonly<Record<string, string>>;
 }
 
@@ -41,7 +42,7 @@ export function applyWorkerMaterialization(
   projectId: string,
   packageSource: string,
   targetEnvironment: string | undefined,
-): Readonly<{ packageSource: string; files: readonly WorkerMaterializationFile[] }> {
+): Readonly<{ files: readonly WorkerMaterializationFile[]; packageSource: string }> {
   const worker = composeWorkerMaterialization(manifest, projectId, targetEnvironment);
   return worker === undefined
     ? { packageSource, files: [] }
@@ -53,7 +54,7 @@ function composeWorkerMaterialization(
   manifest: AppManifest,
   projectId: string,
   targetEnvironment: string | undefined,
-): WorkerMaterialization | undefined {
+): undefined | WorkerMaterialization {
   if (targetEnvironment === undefined) return undefined;
   const target = resolveTargetEnvironment(manifest, targetEnvironment);
   if (target.deployment.runtime.provider !== 'workers') return undefined;

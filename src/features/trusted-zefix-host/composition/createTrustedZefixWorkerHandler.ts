@@ -17,35 +17,35 @@ import {
 } from './zefixOperations.js';
 
 /*** Basic credentials resolved by the trusted host, for example from a Worker secret binding. */
-export type TrustedZefixWorkerCredentials = Readonly<{ username: string; password: string }>;
+export type TrustedZefixWorkerCredentials = Readonly<{ password: string; username: string }>;
 
 /*** Outbound transport that receives the reservation's abort signal and must not follow redirects. */
 export type TrustedZefixWorkerFetch = (
   url: string,
-  init: EndpointTestFetchInit & Readonly<{ signal?: AbortSignal; redirect: 'error' }>,
+  init: EndpointTestFetchInit & Readonly<{ redirect: 'error'; signal?: AbortSignal }>,
 ) => ReturnType<EndpointTestFetch>;
 
 export type CreateTrustedZefixWorkerHandlerInput = Readonly<{
   appId: string;
-  projectId: string;
   environment: string;
   /** The application allowlist: broker operation ids permitted to reach each Zefix operation. */
   operations: Readonly<Record<string, TrustedZefixOperation>>;
+  projectId: string;
+  /** Durable atomic admission, for example the PostgreSQL request budget. */
+  requestBudget: PersistentExternalRequestBudgetPort;
+  fetch?: TrustedZefixWorkerFetch;
   /** Verify the caller session, for example with Neon Auth; never trust caller-supplied identity. */
   authenticateCallerAsync: (request: Request) => Promise<unknown>;
   authorizeCallerAsync: (
     input: Readonly<{
-      caller: unknown;
       appId: string;
-      projectId: string;
+      caller: unknown;
       environment: string;
       operationId: string;
+      projectId: string;
     }>,
   ) => Promise<boolean>;
-  /** Durable atomic admission, for example the PostgreSQL request budget. */
-  requestBudget: PersistentExternalRequestBudgetPort;
   resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>;
-  fetch?: TrustedZefixWorkerFetch;
 }>;
 
 type ZefixBrokerOperation = TrustedExternalApiOperation &
@@ -92,7 +92,7 @@ export function createTrustedZefixWorkerHandler(
 function resolveOperation(
   operations: ReadonlyMap<string, TrustedZefixOperation>,
   request: Readonly<{ apiId: string; endpointId: string; operationId: string }>,
-): ZefixBrokerOperation | undefined {
+): undefined | ZefixBrokerOperation {
   const zefix = operations.get(request.operationId);
   return zefix !== undefined &&
     request.apiId === 'zefix' &&
@@ -116,12 +116,12 @@ function canonicalEndpointId(operation: TrustedZefixOperation): string {
 async function executeBrokerOperationAsync(
   fetchImpl: TrustedZefixWorkerFetch,
   execution: Readonly<{
-    operation: ZefixBrokerOperation;
     input: unknown;
+    operation: ZefixBrokerOperation;
     credentials?: Readonly<{ values: Readonly<Record<string, string>> }>;
     signal?: AbortSignal;
   }>,
-): Promise<{ status: number; publicBody: unknown }> {
+): Promise<{ publicBody: unknown; status: number }> {
   const { credentials, signal } = execution;
   const executor = createRuntimeApiCapabilityExecutor({
     apis: { zefix: createZefixPublicRestApi() },
