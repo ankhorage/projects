@@ -1,5 +1,7 @@
+export { createProjectRepositoryDb } from './features/projects/adapters/createProjectRepositoryDb.js';
 export { createProjectRepositoryFileSystemAsync } from './features/projects/adapters/createProjectRepositoryFileSystemAsync.js';
 export { projects } from './features/projects/application/projects.js';
+export { transferProjectAsync } from './features/projects/application/transferProjectAsync.js';
 export {
   createExpoProjectMaterializer,
   type CreateExpoProjectMaterializerInput,
@@ -94,6 +96,15 @@ export type {
   SaveProjectManifestInput,
   UpdateProjectInput,
 } from './types/projects.js';
+export type {
+  ProjectAssetReference,
+  ProjectAssetTransferAuthorizationRequest,
+  ProjectTransferAuthorizationRequest,
+  ProjectTransferDestination,
+  ProjectTransferResult,
+  ProjectTransferSource,
+  TransferProjectInput,
+} from './types/projectTransfer.js';
 export type {
   SocialManagerCaller,
   SocialManagerDestination,
