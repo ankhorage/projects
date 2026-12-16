@@ -1,11 +1,11 @@
 import { constants, link, mkdir, open, readdir, rename, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { isAppManifest } from '@ankhorage/contracts';
 import { createKeyedAsyncMutex } from '@ankhorage/utility/concurrency';
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { Project } from '../../../types/projects.js';
+import { isProject } from '../domain/isProject.js';
 import type { ProjectRepository } from '../ports/ProjectRepository.js';
 
 type FileSystemProjectRepositoryOptions = Readonly<{ directory: string }>;
@@ -209,7 +209,9 @@ function projectFileName(id: string): string {
 
 /*** Verify a parsed current or published-W1 storage document before it enters the application. */
 function isStoredProject(value: unknown): value is StoredProject {
-  return isStoredProjectW1(value) || isStoredProjectW2(value);
+  return (
+    isStoredProjectW1(value) || (isRecord(value) && value.version === 1 && isProject(value.project))
+  );
 }
 
 /*** Recognize only the published W1 document shape that has no persisted manifest field. */
@@ -224,51 +226,6 @@ function isStoredProjectW1(value: unknown): value is StoredProjectW1 {
     typeof project.createdAt === 'string' &&
     typeof project.updatedAt === 'string' &&
     !('manifest' in project)
-  );
-}
-
-/*** Validate the current persisted project document at the filesystem boundary. */
-function isStoredProjectW2(value: unknown): value is StoredProjectW2 {
-  if (!isRecord(value)) return false;
-  const { project } = value;
-  return (
-    value.version === 1 &&
-    isRecord(project) &&
-    typeof project.id === 'string' &&
-    typeof project.name === 'string' &&
-    typeof project.createdAt === 'string' &&
-    typeof project.updatedAt === 'string' &&
-    isProjectManifest(project.manifest)
-  );
-}
-
-/*** Validate persisted manifest draft and revision invariants at the filesystem boundary. */
-function isProjectManifest(value: unknown): boolean {
-  if (!isRecord(value) || !Array.isArray(value.revisions)) return false;
-  const { revisions, draft } = value;
-  const ids = new Set<string>();
-  const areRevisionsValid = revisions.every(
-    (revision) =>
-      isRecord(revision) &&
-      typeof revision.id === 'string' &&
-      typeof revision.savedAt === 'string' &&
-      isAppManifest(revision.manifest) &&
-      !ids.has(revision.id) &&
-      (ids.add(revision.id), true),
-  );
-  if (!areRevisionsValid || (draft !== null && !isRecord(draft))) return false;
-  return (
-    draft === null ||
-    (typeof draft.revisionId === 'string' &&
-      typeof draft.savedAt === 'string' &&
-      isAppManifest(draft.manifest) &&
-      revisions.some(
-        (revision) =>
-          isRecord(revision) &&
-          revision.id === draft.revisionId &&
-          revision.savedAt === draft.savedAt &&
-          JSON.stringify(revision.manifest) === JSON.stringify(draft.manifest),
-      ))
   );
 }
 
