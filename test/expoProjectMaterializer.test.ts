@@ -95,8 +95,8 @@ describe('createExpoProjectMaterializer', () => {
       {
         main: 'expo-router/entry',
         dependencies: {
-          expo: '58.1.2',
-          'expo-router': '~58.0.35',
+          expo: '58.1.3',
+          'expo-router': '~58.1.0',
         },
         devDependencies: {
           '@ankhorage/ankh': expect.stringMatching(/^\^0\./),
