@@ -1,4 +1,7 @@
 import type { PersistentExternalRequestBudgetPort } from '@ankhorage/api';
+import type { DataSourceRegistry, InternalRestApiDefinition } from '@ankhorage/contracts/data';
+
+import type { TrustedWorkerDatabaseAdapter } from '../../../types/trustedWorkerDatabase.js';
 
 import {
   createTrustedZefixWorkerHandler,
@@ -25,11 +28,21 @@ export interface TrustedZefixWorkerRequestBudget extends PersistentExternalReque
   ensureSchemaAsync(): Promise<void>;
 }
 
+/*** Declared database operations plus the provider boundary that builds their adapter per request. */
+export type TrustedZefixWorkerDatabase = Readonly<{
+  apis: readonly InternalRestApiDefinition[];
+  dataSources: DataSourceRegistry;
+  /** Build the configured adapter from the Worker bindings, for example on Neon PostgreSQL. */
+  createAdapter: (env: TrustedZefixWorkerEnvironment) => TrustedWorkerDatabaseAdapter;
+}>;
+
 export type CreateTrustedZefixWorkerEntryInput = Readonly<{
   appId: string;
   environment: string;
   operations: Readonly<Record<string, TrustedZefixOperation>>;
   projectId: string;
+  /** Declared database operations; the adapter is created and closed with each request. */
+  database?: TrustedZefixWorkerDatabase;
   /** Build the caller verifier from the Worker bindings, for example with Neon Auth. */
   createCallerAuthentication: (
     env: TrustedZefixWorkerEnvironment,
@@ -47,22 +60,32 @@ export interface TrustedZefixWorkerEntry {
 export function createTrustedZefixWorkerEntry(
   input: CreateTrustedZefixWorkerEntryInput,
 ): TrustedZefixWorkerEntry {
+  // One request-scoped adapter serves exactly one declared data source; never share it across several.
+  if (input.database !== undefined && Object.keys(input.database.dataSources).length > 1) {
+    throw new Error('The Worker database composition supports exactly one data source.');
+  }
   // The budget table is created at most once per isolate; a failure is retried, never skipped.
   const schema = { ready: false };
   return {
     fetch: async (request, env) => {
       const budget = createBudget(input, env);
       if (budget === undefined) return unavailable();
+      const adapter = createDatabaseAdapter(input, env);
+      if (adapter === null) {
+        await budget.close().catch(() => undefined);
+        return unavailable();
+      }
       try {
         if (!schema.ready) {
           await budget.ensureSchemaAsync();
           schema.ready = true;
         }
-        return await createRequestHandler(input, env, budget)(request);
+        return await createRequestHandler(input, env, budget, adapter)(request);
       } catch {
         return unavailable();
       } finally {
         await budget.close().catch(() => undefined);
+        await adapter?.close().catch(() => undefined);
       }
     },
   };
@@ -80,11 +103,25 @@ function createBudget(
   }
 }
 
+/*** Create the request-scoped database adapter: undefined without declared operations, null when it cannot be built. */
+function createDatabaseAdapter(
+  input: CreateTrustedZefixWorkerEntryInput,
+  env: TrustedZefixWorkerEnvironment,
+): null | TrustedWorkerDatabaseAdapter | undefined {
+  if (input.database === undefined) return undefined;
+  try {
+    return input.database.createAdapter(env);
+  } catch {
+    return null;
+  }
+}
+
 /*** Bind the shared trusted handler to this request's verified, allow-listed caller and secrets. */
 function createRequestHandler(
   input: CreateTrustedZefixWorkerEntryInput,
   env: TrustedZefixWorkerEnvironment,
   requestBudget: TrustedZefixWorkerRequestBudget,
+  adapter: TrustedWorkerDatabaseAdapter | undefined,
 ): (request: Request) => Promise<Response> {
   const authentication = input.createCallerAuthentication(env);
   const allowedSubjects = parseAllowedSubjects(env.ANKH_AUTH_ALLOWED_SUBJECTS);
@@ -94,6 +131,18 @@ function createRequestHandler(
     environment: input.environment,
     operations: input.operations,
     requestBudget,
+    ...(input.database === undefined || adapter === undefined
+      ? {}
+      : {
+          database: {
+            apis: input.database.apis,
+            dataSources: input.database.dataSources,
+            resolveAdapter: ({ dataSource }) =>
+              Object.keys(input.database?.dataSources ?? {}).includes(dataSource.id)
+                ? adapter
+                : undefined,
+          },
+        }),
     authenticateCallerAsync: async (request) => {
       const result = await authentication.authenticateCaller(
         withCredential(readBearerCredential(request)),

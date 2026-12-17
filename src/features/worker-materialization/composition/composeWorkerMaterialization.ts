@@ -7,6 +7,7 @@ import {
 } from '../constants/worker.js';
 
 import { createWorkerMaterializationFile } from './createWorkerMaterializationFile.js';
+import { resolveWorkerDatabaseApis } from './resolveWorkerDatabaseApis.js';
 
 /*** One generated file emitted by the Worker generator. */
 interface WorkerMaterializationFile {
@@ -34,6 +35,9 @@ const WORKER_SCRIPTS = {
   build: 'bun run build:web && bun run build:worker',
 } as const;
 
+/** First Projects release whose Worker entry composes declared database operations. */
+const WORKER_DATABASE_PROJECTS_RANGE = '^1.3.0';
+
 const ZEFIX_OPERATIONS = ['company.search', 'company.get-by-uid', 'legal-form.list'] as const;
 
 /*** Add the Worker entry and build scripts to a generated package when the target environment runs on Workers. */
@@ -59,26 +63,28 @@ function composeWorkerMaterialization(
   const target = resolveTargetEnvironment(manifest, targetEnvironment);
   if (target.deployment.runtime.provider !== 'workers') return undefined;
   const scripts = createWorkerScripts(target.auth?.provider);
-  // The trusted Zefix handler is composed only when the manifest declares the corresponding API.
+  // The trusted handler is composed only for declared Zefix operations or declared database operations.
   const operations = resolveZefixOperations(manifest);
-  return operations.length === 0
-    ? {
-        files: [createWorkerMaterializationFile()],
-        dependencies: {},
-        scripts,
-      }
-    : {
-        files: [
-          createWorkerMaterializationFile({
-            appId: manifest.metadata.slug,
-            projectId,
-            environment: targetEnvironment,
-            operations,
-          }),
-        ],
-        dependencies: WORKER_DEPENDENCIES,
-        scripts,
-      };
+  const database = resolveWorkerDatabaseApis(manifest, target.database?.provider);
+  if (operations.length === 0 && database === undefined) {
+    return { files: [createWorkerMaterializationFile()], dependencies: {}, scripts };
+  }
+  return {
+    files: [
+      createWorkerMaterializationFile({
+        appId: manifest.metadata.slug,
+        projectId,
+        environment: targetEnvironment,
+        operations,
+        ...(database === undefined ? {} : { database }),
+      }),
+    ],
+    dependencies:
+      database === undefined
+        ? WORKER_DEPENDENCIES
+        : { ...WORKER_DEPENDENCIES, '@ankhorage/projects': WORKER_DATABASE_PROJECTS_RANGE },
+    scripts,
+  };
 }
 
 /** Resolve the declared target through the shared application-environment contract. */
