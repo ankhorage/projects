@@ -41,7 +41,7 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(directory: string) => Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
+        "label": "(directory: string) => Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
         "parameters": [
           {
             "name": "directory",
@@ -50,7 +50,7 @@
             "description": null
           }
         ],
-        "returnType": "Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
+        "returnType": "Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
         "returnDescription": null
       }
     ],
@@ -68,7 +68,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 55,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -107,7 +107,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 28,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -208,17 +208,17 @@
     "structuredRows": []
   },
   {
-    "name": "createProjectRepositoryFileSystemAsync",
+    "name": "createProjectRepositoryLocalAsync",
     "title": null,
-    "description": "Create a path-isolated filesystem implementation of the project repository port.\n\nThe keyed mutex coordinates mutations only through this adapter instance in one Node.js process.\nAssign each storage directory to one writer; coordinating separate adapter instances or processes\nrequires external locking and is unsupported by this adapter.",
+    "description": "Create local project persistence over db-fs and safely import any legacy project documents.",
     "isReadme": false,
     "see": [],
     "security": [],
     "kind": "function",
-    "modulePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
+    "modulePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
     "sourceLocation": {
-      "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-      "line": 31,
+      "filePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -268,11 +268,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ repository: ProjectRepository; materializer?: ProjectMaterializer; allowDelete?: boolean; }>) => ApiHandlerResolver",
+        "label": "(input: Readonly<{ repository: ProjectRepository; allowDelete?: boolean; materializer?: ProjectMaterializer; }>) => ApiHandlerResolver",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ repository: ProjectRepository; materializer?: ProjectMaterializer; allowDelete?: boolean; }>",
+            "type": "Readonly<{ repository: ProjectRepository; allowDelete?: boolean; materializer?: ProjectMaterializer; }>",
             "required": true,
             "description": null
           }
@@ -309,7 +309,7 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+        "label": "(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; }>>>",
         "parameters": [
           {
             "name": "callerOf",
@@ -319,12 +319,12 @@
           },
           {
             "name": "input",
-            "type": "Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>",
+            "type": "Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>",
             "required": true,
             "description": null
           }
         ],
-        "returnType": "Readonly<Record<string, Readonly<{ intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+        "returnType": "Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; }>>>",
         "returnDescription": null
       }
     ],
@@ -389,7 +389,7 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(directory: string, input: Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>) => Promise<FlowSecurityPort>",
+        "label": "(directory: string, input: Readonly<{ audit: FlowSecurityAuditPort; grants: readonly FlowSecurityGrant[]; rateLimit: FlowRateLimitPort; scope: Readonly<{ environmentId: string; projectId: string; tenantId: string; }>; secretStore: SecretStoreAdapter; store: FlowRuntimeStorePort; }>) => Promise<FlowSecurityPort>",
         "parameters": [
           {
             "name": "directory",
@@ -399,7 +399,7 @@
           },
           {
             "name": "input",
-            "type": "Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>",
+            "type": "Readonly<{ audit: FlowSecurityAuditPort; grants: readonly FlowSecurityGrant[]; rateLimit: FlowRateLimitPort; scope: Readonly<{ environmentId: string; projectId: string; tenantId: string; }>; secretStore: SecretStoreAdapter; store: FlowRuntimeStorePort; }>",
             "required": true,
             "description": null
           }
@@ -444,7 +444,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-      "line": 37,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -455,7 +455,7 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ operations: SocialOperationStores; now: () => string; }>) => Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; }>",
+        "label": "(input: Readonly<{ operations: SocialOperationStores; now: () => string; }>) => Readonly<{ analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; authorization: TrustedDelegatedAuthorizationAdapter; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; revocation: Readonly<{ credentials: TrustedCredentialRemovalPort; provider: TrustedProviderRevocationPort; }>; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; }>",
         "parameters": [
           {
             "name": "input",
@@ -464,7 +464,7 @@
             "description": null
           }
         ],
-        "returnType": "Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; }>",
+        "returnType": "Readonly<{ analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; authorization: TrustedDelegatedAuthorizationAdapter; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; revocation: Readonly<{ credentials: TrustedCredentialRemovalPort; provider: TrustedProviderRevocationPort; }>; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; }>",
         "returnDescription": null
       }
     ],
@@ -494,7 +494,7 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+        "label": "(input: Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; }>>>",
         "parameters": [
           {
             "name": "callerOf",
@@ -509,7 +509,7 @@
             "description": null
           }
         ],
-        "returnType": "Readonly<Record<string, Readonly<{ intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+        "returnType": "Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; }>>>",
         "returnDescription": null
       }
     ],
@@ -538,11 +538,11 @@
     ],
     "signatures": [
       {
-        "label": "(media: SocialManagerMediaStore, getCapabilityAsync: (command: SocialActionCommand) => Promise<SocialProviderCapability | null>) => SocialMediaPreflightPort",
+        "label": "(media: SocialManagerMediaStore, getCapabilityAsync: (command: SocialActionCommand) => Promise<null | SocialProviderCapability>) => SocialMediaPreflightPort",
         "parameters": [
           {
             "name": "getCapabilityAsync",
-            "type": "(command: SocialActionCommand) => Promise<SocialProviderCapability | null>",
+            "type": "(command: SocialActionCommand) => Promise<null | SocialProviderCapability>",
             "required": true,
             "description": null
           },
@@ -620,7 +620,7 @@
     ],
     "signatures": [
       {
-        "label": "(configuration: SocialManagerProviderConfiguration) => { readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }",
+        "label": "(configuration: SocialManagerProviderConfiguration) => { readonly analytics: SocialAnalyticsAdapter; readonly provider: SocialProviderPort; }",
         "parameters": [
           {
             "name": "configuration",
@@ -629,7 +629,7 @@
             "description": null
           }
         ],
-        "returnType": "{ readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }",
+        "returnType": "{ readonly analytics: SocialAnalyticsAdapter; readonly provider: SocialProviderPort; }",
         "returnDescription": null
       }
     ],
@@ -647,7 +647,7 @@
     "modulePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
-      "line": 27,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -659,7 +659,7 @@
     ],
     "signatures": [
       {
-        "label": "(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; readonly approvalId: string; }>; }",
+        "label": "(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; }>; }",
         "parameters": [
           {
             "name": "input",
@@ -668,7 +668,7 @@
             "description": null
           }
         ],
-        "returnType": "{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; readonly approvalId: string; }>; }",
+        "returnType": "{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; }>; }",
         "returnDescription": null
       }
     ],
@@ -736,7 +736,7 @@
     ],
     "signatures": [
       {
-        "label": "(directory: string) => Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>",
+        "label": "(directory: string) => Promise<Readonly<{ connection: ConnectionFileSystemStore; drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; operations: SocialOperationStores; }>>",
         "parameters": [
           {
             "name": "directory",
@@ -745,7 +745,7 @@
             "description": null
           }
         ],
-        "returnType": "Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>",
+        "returnType": "Promise<Readonly<{ connection: ConnectionFileSystemStore; drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; operations: SocialOperationStores; }>>",
         "returnDescription": null
       }
     ],
@@ -763,7 +763,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 92,
+      "line": 93,
       "column": 1
     },
     "exportPaths": [
@@ -778,11 +778,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+        "label": "(input: Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>",
+            "type": "Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>",
             "required": true,
             "description": null
           }
@@ -805,7 +805,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 131,
+      "line": 132,
       "column": 1
     },
     "exportPaths": [
@@ -843,7 +843,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 60,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -865,7 +865,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 45,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -887,7 +887,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-      "line": 49,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
@@ -899,11 +899,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>) => Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>",
+        "label": "(input: Readonly<{ readonly appId: string; readonly caller: SocialManagerCaller; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; }>) => Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>",
+            "type": "Readonly<{ readonly appId: string; readonly caller: SocialManagerCaller; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; }>",
             "required": true,
             "description": null
           }
@@ -926,7 +926,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -948,7 +948,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-      "line": 44,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -957,11 +957,11 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(input: Readonly<{ appId: string; projectId: string; environment: string; definition: InternalRestApiDefinition; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; }>",
+        "label": "(input: Readonly<{ appId: string; definition: InternalRestApiDefinition; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; }>",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ appId: string; projectId: string; environment: string; definition: InternalRestApiDefinition; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; }>",
+            "type": "Readonly<{ appId: string; definition: InternalRestApiDefinition; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; }>",
             "required": true,
             "description": null
           }
@@ -984,7 +984,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-      "line": 15,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -1020,11 +1020,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry",
+        "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>",
+            "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>",
             "required": true,
             "description": null
           }
@@ -1081,11 +1081,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>) => (request: Request) => Promise<Response>",
+        "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>",
+            "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>",
             "required": true,
             "description": null
           }
@@ -1130,7 +1130,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 37,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -1181,7 +1181,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 45,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -1215,7 +1215,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-      "line": 33,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -1408,7 +1408,7 @@
     "modulePath": "src/types/projectTransfer.ts",
     "sourceLocation": {
       "filePath": "src/types/projectTransfer.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -1430,7 +1430,7 @@
     "modulePath": "src/types/projectTransfer.ts",
     "sourceLocation": {
       "filePath": "src/types/projectTransfer.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -1572,7 +1572,7 @@
       {
         "name": "deleteAsync",
         "kind": "method",
-        "type": "(id: string) => Promise<Project | null>",
+        "type": "(id: string) => Promise<null | Project>",
         "required": true,
         "description": null
       },
@@ -1586,14 +1586,14 @@
       {
         "name": "readAsync",
         "kind": "method",
-        "type": "(id: string) => Promise<Project | null>",
+        "type": "(id: string) => Promise<null | Project>",
         "required": true,
         "description": null
       },
       {
         "name": "updateAsync",
         "kind": "method",
-        "type": "(id: string, update: (project: Project) => Project) => Promise<Project | null>",
+        "type": "(id: string, update: (project: Project) => Project) => Promise<null | Project>",
         "required": true,
         "description": null
       }
@@ -1633,7 +1633,7 @@
     "modulePath": "src/types/projectTransfer.ts",
     "sourceLocation": {
       "filePath": "src/types/projectTransfer.ts",
-      "line": 23,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -1655,7 +1655,7 @@
     "modulePath": "src/types/projectTransfer.ts",
     "sourceLocation": {
       "filePath": "src/types/projectTransfer.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -1677,7 +1677,7 @@
     "modulePath": "src/types/projectTransfer.ts",
     "sourceLocation": {
       "filePath": "src/types/projectTransfer.ts",
-      "line": 45,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -1699,7 +1699,7 @@
     "modulePath": "src/types/projectTransfer.ts",
     "sourceLocation": {
       "filePath": "src/types/projectTransfer.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -2101,7 +2101,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -2233,7 +2233,7 @@
       {
         "name": "loadAsync",
         "kind": "property",
-        "type": "(caller: SocialManagerCaller, mediaId: string) => Promise<Readonly<{ media: SocialManagerMedia; bytes: Uint8Array; }> | undefined>",
+        "type": "(caller: SocialManagerCaller, mediaId: string) => Promise<Readonly<{ bytes: Uint8Array; media: SocialManagerMedia; }> | undefined>",
         "required": true,
         "description": null
       },
@@ -2247,14 +2247,14 @@
       {
         "name": "readForPublicationAsync",
         "kind": "property",
-        "type": "(input: Readonly<{ tenantId: string; actorId: string; mediaId: string; }>) => Promise<SocialManagerMedia | undefined>",
+        "type": "(input: Readonly<{ actorId: string; mediaId: string; tenantId: string; }>) => Promise<SocialManagerMedia | undefined>",
         "required": true,
         "description": null
       },
       {
         "name": "removeAsync",
         "kind": "property",
-        "type": "(caller: SocialManagerCaller, mediaId: string, isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>) => Promise<\"removed\" | \"not-found\" | \"referenced\">",
+        "type": "(caller: SocialManagerCaller, mediaId: string, isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>) => Promise<\"not-found\" | \"referenced\" | \"removed\">",
         "required": true,
         "description": null
       },
@@ -2609,16 +2609,16 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ project: Project; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; assets: readonly ProjectAssetReference[]; }>>",
+        "label": "(input: Readonly<{ destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ assets: readonly ProjectAssetReference[]; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; project: Project; }>>",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>",
+            "type": "Readonly<{ destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; }>",
             "required": true,
             "description": null
           }
         ],
-        "returnType": "Promise<Readonly<{ project: Project; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; assets: readonly ProjectAssetReference[]; }>>",
+        "returnType": "Promise<Readonly<{ assets: readonly ProjectAssetReference[]; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; project: Project; }>>",
         "returnDescription": null
       }
     ],
@@ -2636,7 +2636,7 @@
     "modulePath": "src/types/projectTransfer.ts",
     "sourceLocation": {
       "filePath": "src/types/projectTransfer.ts",
-      "line": 35,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -2680,7 +2680,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-      "line": 23,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -2702,7 +2702,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-      "line": 35,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [

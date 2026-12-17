@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0
+
+### Major Changes
+
+- e96c06f: Replace the legacy `createProjectRepositoryFileSystemAsync` export with
+  `createProjectRepositoryLocalAsync`, which uses `@ankhorage/db-fs` through the canonical database
+  repository and safely imports retained W1/W2 project files.
+
 ## 0.12.0
 
 ### Minor Changes

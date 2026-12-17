@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.12.0",
+      "value": "v1.0.0",
       "color": "cb3837"
     },
     {
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "path": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
+      "path": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/projects/domain/isProject.ts",
@@ -115,7 +115,7 @@
         "src/types/projects.ts"
       ],
       "exports": [
-        "createProjectRepositoryFileSystemAsync"
+        "migrateProjectFilesToDbAsync"
       ]
     },
     {
@@ -199,6 +199,18 @@
       "exports": [
         "createNavigatorMaterializationFiles",
         "NavigatorMaterializationInput"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "src/features/projects/ports/ProjectRepository.ts"
+      ],
+      "exports": [
+        "createProjectRepositoryLocalAsync"
       ]
     },
     {
@@ -749,7 +761,7 @@
         "CreateExpoProjectMaterializerInput",
         "CreateProjectInput",
         "createProjectRepositoryDb",
-        "createProjectRepositoryFileSystemAsync",
+        "createProjectRepositoryLocalAsync",
         "createProjectsApiHandlerResolver",
         "createSocialManagerCapabilityOperations",
         "createSocialManagerDraftStoreAsync",
@@ -926,6 +938,14 @@
     },
     {
       "path": "test/expoProjectMaterializer.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/migrateProjectFilesToDb.test.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/index.ts"
@@ -1129,7 +1149,7 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(directory: string) => Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
+          "label": "(directory: string) => Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
           "parameters": [
             {
               "name": "directory",
@@ -1138,7 +1158,7 @@
               "description": null
             }
           ],
-          "returnType": "Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
+          "returnType": "Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
           "returnDescription": null
         }
       ],
@@ -1156,7 +1176,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       },
       "exportPaths": [
@@ -1195,7 +1215,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -1296,17 +1316,17 @@
       "structuredRows": []
     },
     {
-      "name": "createProjectRepositoryFileSystemAsync",
+      "name": "createProjectRepositoryLocalAsync",
       "title": null,
-      "description": "Create a path-isolated filesystem implementation of the project repository port.\n\nThe keyed mutex coordinates mutations only through this adapter instance in one Node.js process.\nAssign each storage directory to one writer; coordinating separate adapter instances or processes\nrequires external locking and is unsupported by this adapter.",
+      "description": "Create local project persistence over db-fs and safely import any legacy project documents.",
       "isReadme": false,
       "see": [],
       "security": [],
       "kind": "function",
-      "modulePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
+      "modulePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 31,
+        "filePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -1356,11 +1376,11 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ repository: ProjectRepository; materializer?: ProjectMaterializer; allowDelete?: boolean; }>) => ApiHandlerResolver",
+          "label": "(input: Readonly<{ repository: ProjectRepository; allowDelete?: boolean; materializer?: ProjectMaterializer; }>) => ApiHandlerResolver",
           "parameters": [
             {
               "name": "input",
-              "type": "Readonly<{ repository: ProjectRepository; materializer?: ProjectMaterializer; allowDelete?: boolean; }>",
+              "type": "Readonly<{ repository: ProjectRepository; allowDelete?: boolean; materializer?: ProjectMaterializer; }>",
               "required": true,
               "description": null
             }
@@ -1397,7 +1417,7 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+          "label": "(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; }>>>",
           "parameters": [
             {
               "name": "callerOf",
@@ -1407,12 +1427,12 @@
             },
             {
               "name": "input",
-              "type": "Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>",
+              "type": "Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>",
               "required": true,
               "description": null
             }
           ],
-          "returnType": "Readonly<Record<string, Readonly<{ intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+          "returnType": "Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; }>>>",
           "returnDescription": null
         }
       ],
@@ -1477,7 +1497,7 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(directory: string, input: Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>) => Promise<FlowSecurityPort>",
+          "label": "(directory: string, input: Readonly<{ audit: FlowSecurityAuditPort; grants: readonly FlowSecurityGrant[]; rateLimit: FlowRateLimitPort; scope: Readonly<{ environmentId: string; projectId: string; tenantId: string; }>; secretStore: SecretStoreAdapter; store: FlowRuntimeStorePort; }>) => Promise<FlowSecurityPort>",
           "parameters": [
             {
               "name": "directory",
@@ -1487,7 +1507,7 @@
             },
             {
               "name": "input",
-              "type": "Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>",
+              "type": "Readonly<{ audit: FlowSecurityAuditPort; grants: readonly FlowSecurityGrant[]; rateLimit: FlowRateLimitPort; scope: Readonly<{ environmentId: string; projectId: string; tenantId: string; }>; secretStore: SecretStoreAdapter; store: FlowRuntimeStorePort; }>",
               "required": true,
               "description": null
             }
@@ -1532,7 +1552,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -1543,7 +1563,7 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ operations: SocialOperationStores; now: () => string; }>) => Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; }>",
+          "label": "(input: Readonly<{ operations: SocialOperationStores; now: () => string; }>) => Readonly<{ analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; authorization: TrustedDelegatedAuthorizationAdapter; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; revocation: Readonly<{ credentials: TrustedCredentialRemovalPort; provider: TrustedProviderRevocationPort; }>; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; }>",
           "parameters": [
             {
               "name": "input",
@@ -1552,7 +1572,7 @@
               "description": null
             }
           ],
-          "returnType": "Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; }>",
+          "returnType": "Readonly<{ analytics: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialAnalyticsAdapter>>; authorization: TrustedDelegatedAuthorizationAdapter; providers: Readonly<Record<\"facebook\" | \"instagram\" | \"linkedin\" | \"pinterest\", SocialProviderPort>>; revocation: Readonly<{ credentials: TrustedCredentialRemovalPort; provider: TrustedProviderRevocationPort; }>; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; }>",
           "returnDescription": null
         }
       ],
@@ -1582,7 +1602,7 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+          "label": "(input: Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; }>>>",
           "parameters": [
             {
               "name": "callerOf",
@@ -1597,7 +1617,7 @@
               "description": null
             }
           ],
-          "returnType": "Readonly<Record<string, Readonly<{ intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; handler: ApiHandler; }>>>",
+          "returnType": "Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"delete\" | \"read\"; method: \"DELETE\" | \"GET\" | \"POST\"; }>>>",
           "returnDescription": null
         }
       ],
@@ -1626,11 +1646,11 @@
       ],
       "signatures": [
         {
-          "label": "(media: SocialManagerMediaStore, getCapabilityAsync: (command: SocialActionCommand) => Promise<SocialProviderCapability | null>) => SocialMediaPreflightPort",
+          "label": "(media: SocialManagerMediaStore, getCapabilityAsync: (command: SocialActionCommand) => Promise<null | SocialProviderCapability>) => SocialMediaPreflightPort",
           "parameters": [
             {
               "name": "getCapabilityAsync",
-              "type": "(command: SocialActionCommand) => Promise<SocialProviderCapability | null>",
+              "type": "(command: SocialActionCommand) => Promise<null | SocialProviderCapability>",
               "required": true,
               "description": null
             },
@@ -1708,7 +1728,7 @@
       ],
       "signatures": [
         {
-          "label": "(configuration: SocialManagerProviderConfiguration) => { readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }",
+          "label": "(configuration: SocialManagerProviderConfiguration) => { readonly analytics: SocialAnalyticsAdapter; readonly provider: SocialProviderPort; }",
           "parameters": [
             {
               "name": "configuration",
@@ -1717,7 +1737,7 @@
               "description": null
             }
           ],
-          "returnType": "{ readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }",
+          "returnType": "{ readonly analytics: SocialAnalyticsAdapter; readonly provider: SocialProviderPort; }",
           "returnDescription": null
         }
       ],
@@ -1735,7 +1755,7 @@
       "modulePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -1747,7 +1767,7 @@
       ],
       "signatures": [
         {
-          "label": "(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; readonly approvalId: string; }>; }",
+          "label": "(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; }>; }",
           "parameters": [
             {
               "name": "input",
@@ -1756,7 +1776,7 @@
               "description": null
             }
           ],
-          "returnType": "{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; readonly approvalId: string; }>; }",
+          "returnType": "{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime[\"triggerAsync\"]>>; }>; }",
           "returnDescription": null
         }
       ],
@@ -1824,7 +1844,7 @@
       ],
       "signatures": [
         {
-          "label": "(directory: string) => Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>",
+          "label": "(directory: string) => Promise<Readonly<{ connection: ConnectionFileSystemStore; drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; operations: SocialOperationStores; }>>",
           "parameters": [
             {
               "name": "directory",
@@ -1833,7 +1853,7 @@
               "description": null
             }
           ],
-          "returnType": "Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>",
+          "returnType": "Promise<Readonly<{ connection: ConnectionFileSystemStore; drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; operations: SocialOperationStores; }>>",
           "returnDescription": null
         }
       ],
@@ -1851,7 +1871,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 92,
+        "line": 93,
         "column": 1
       },
       "exportPaths": [
@@ -1866,11 +1886,11 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+          "label": "(input: Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
           "parameters": [
             {
               "name": "input",
-              "type": "Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>",
+              "type": "Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>",
               "required": true,
               "description": null
             }
@@ -1893,7 +1913,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       },
       "exportPaths": [
@@ -1931,7 +1951,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 60,
+        "line": 61,
         "column": 1
       },
       "exportPaths": [
@@ -1953,7 +1973,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -1975,7 +1995,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       },
       "exportPaths": [
@@ -1987,11 +2007,11 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>) => Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>",
+          "label": "(input: Readonly<{ readonly appId: string; readonly caller: SocialManagerCaller; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; }>) => Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>",
           "parameters": [
             {
               "name": "input",
-              "type": "Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>",
+              "type": "Readonly<{ readonly appId: string; readonly caller: SocialManagerCaller; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: \"127.0.0.1\" | \"::1\"; readonly token: string; }>; readonly scope: SocialManagerScope; }>",
               "required": true,
               "description": null
             }
@@ -2014,7 +2034,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -2036,7 +2056,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 44,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -2045,11 +2065,11 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(input: Readonly<{ appId: string; projectId: string; environment: string; definition: InternalRestApiDefinition; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; }>",
+          "label": "(input: Readonly<{ appId: string; definition: InternalRestApiDefinition; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; }>",
           "parameters": [
             {
               "name": "input",
-              "type": "Readonly<{ appId: string; projectId: string; environment: string; definition: InternalRestApiDefinition; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; }>",
+              "type": "Readonly<{ appId: string; definition: InternalRestApiDefinition; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; }>",
               "required": true,
               "description": null
             }
@@ -2072,7 +2092,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -2108,11 +2128,11 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry",
+          "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry",
           "parameters": [
             {
               "name": "input",
-              "type": "Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>",
+              "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>",
               "required": true,
               "description": null
             }
@@ -2169,11 +2189,11 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>) => (request: Request) => Promise<Response>",
+          "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>",
           "parameters": [
             {
               "name": "input",
-              "type": "Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>",
+              "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>",
               "required": true,
               "description": null
             }
@@ -2218,7 +2238,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -2269,7 +2289,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -2303,7 +2323,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -2496,7 +2516,7 @@
       "modulePath": "src/types/projectTransfer.ts",
       "sourceLocation": {
         "filePath": "src/types/projectTransfer.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -2518,7 +2538,7 @@
       "modulePath": "src/types/projectTransfer.ts",
       "sourceLocation": {
         "filePath": "src/types/projectTransfer.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -2660,7 +2680,7 @@
         {
           "name": "deleteAsync",
           "kind": "method",
-          "type": "(id: string) => Promise<Project | null>",
+          "type": "(id: string) => Promise<null | Project>",
           "required": true,
           "description": null
         },
@@ -2674,14 +2694,14 @@
         {
           "name": "readAsync",
           "kind": "method",
-          "type": "(id: string) => Promise<Project | null>",
+          "type": "(id: string) => Promise<null | Project>",
           "required": true,
           "description": null
         },
         {
           "name": "updateAsync",
           "kind": "method",
-          "type": "(id: string, update: (project: Project) => Project) => Promise<Project | null>",
+          "type": "(id: string, update: (project: Project) => Project) => Promise<null | Project>",
           "required": true,
           "description": null
         }
@@ -2721,7 +2741,7 @@
       "modulePath": "src/types/projectTransfer.ts",
       "sourceLocation": {
         "filePath": "src/types/projectTransfer.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -2743,7 +2763,7 @@
       "modulePath": "src/types/projectTransfer.ts",
       "sourceLocation": {
         "filePath": "src/types/projectTransfer.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -2765,7 +2785,7 @@
       "modulePath": "src/types/projectTransfer.ts",
       "sourceLocation": {
         "filePath": "src/types/projectTransfer.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -2787,7 +2807,7 @@
       "modulePath": "src/types/projectTransfer.ts",
       "sourceLocation": {
         "filePath": "src/types/projectTransfer.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -3189,7 +3209,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -3321,7 +3341,7 @@
         {
           "name": "loadAsync",
           "kind": "property",
-          "type": "(caller: SocialManagerCaller, mediaId: string) => Promise<Readonly<{ media: SocialManagerMedia; bytes: Uint8Array; }> | undefined>",
+          "type": "(caller: SocialManagerCaller, mediaId: string) => Promise<Readonly<{ bytes: Uint8Array; media: SocialManagerMedia; }> | undefined>",
           "required": true,
           "description": null
         },
@@ -3335,14 +3355,14 @@
         {
           "name": "readForPublicationAsync",
           "kind": "property",
-          "type": "(input: Readonly<{ tenantId: string; actorId: string; mediaId: string; }>) => Promise<SocialManagerMedia | undefined>",
+          "type": "(input: Readonly<{ actorId: string; mediaId: string; tenantId: string; }>) => Promise<SocialManagerMedia | undefined>",
           "required": true,
           "description": null
         },
         {
           "name": "removeAsync",
           "kind": "property",
-          "type": "(caller: SocialManagerCaller, mediaId: string, isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>) => Promise<\"removed\" | \"not-found\" | \"referenced\">",
+          "type": "(caller: SocialManagerCaller, mediaId: string, isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>) => Promise<\"not-found\" | \"referenced\" | \"removed\">",
           "required": true,
           "description": null
         },
@@ -3697,16 +3717,16 @@
       ],
       "signatures": [
         {
-          "label": "(input: Readonly<{ id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ project: Project; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; assets: readonly ProjectAssetReference[]; }>>",
+          "label": "(input: Readonly<{ destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ assets: readonly ProjectAssetReference[]; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; project: Project; }>>",
           "parameters": [
             {
               "name": "input",
-              "type": "Readonly<{ id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>",
+              "type": "Readonly<{ destination: import(\"../../../types/projectTransfer.js\").ProjectTransferDestination; id: string; source: import(\"../../../types/projectTransfer.js\").ProjectTransferSource; authorizeAssetAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; authorizeAsync: (request: import(\"../../../types/projectTransfer.js\").ProjectTransferAuthorizationRequest) => Promise<boolean>; }>",
               "required": true,
               "description": null
             }
           ],
-          "returnType": "Promise<Readonly<{ project: Project; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; assets: readonly ProjectAssetReference[]; }>>",
+          "returnType": "Promise<Readonly<{ assets: readonly ProjectAssetReference[]; outcome: \"created\" | \"fast-forwarded\" | \"unchanged\"; project: Project; }>>",
           "returnDescription": null
         }
       ],
@@ -3724,7 +3744,7 @@
       "modulePath": "src/types/projectTransfer.ts",
       "sourceLocation": {
         "filePath": "src/types/projectTransfer.ts",
-        "line": 35,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -3768,7 +3788,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -3790,7 +3810,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 35,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -4131,134 +4151,178 @@
       }
     },
     {
-      "name": "createProjectRepositoryFileSystemAsync",
-      "description": "Create a path-isolated filesystem implementation of the project repository port.\n\nThe keyed mutex coordinates mutations only through this adapter instance in one Node.js process.\nAssign each storage directory to one writer; coordinating separate adapter instances or processes\nrequires external locking and is unsupported by this adapter.",
+      "name": "migrateProjectFilesToDbAsync",
+      "description": "Import validated legacy project files into the canonical repository without changing the source.\n\nA source document is never overwritten or removed. Repeating an import accepts an equal\ndestination project and rejects a divergent destination so an operator can resolve it safely.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 31,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 28,
         "column": 1
       }
     },
     {
-      "name": "assertStorageDirectoryAsync",
-      "description": "Confirm that the storage directory itself cannot be a symlink.",
+      "name": "readLegacyProjectsAsync",
+      "description": "Read every legacy project regular file after validating its containing directory.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 75,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 41,
         "column": 1
       }
     },
     {
-      "name": "readProjectAsync",
-      "description": "Read a regular, schema-valid project file through a no-follow file handle.",
+      "name": "hasMigrationMarkerAsync",
+      "description": "Accept one exact completion marker without following a symbolic link.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 90,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 54,
         "column": 1
       }
     },
     {
-      "name": "readProjectWithMigrationAsync",
-      "description": "Read a project and atomically persist the one supported W1-to-W2 document migration.",
+      "name": "writeMigrationMarkerAsync",
+      "description": "Publish a complete completion marker atomically, only after every source project is imported.\n\nThe full content is written to a private temporary file first and then linked to the marker\nname. A link never replaces an existing destination, so a crash leaves either no marker or a\ncomplete one, and a retry can always proceed. The temporary file is removed afterwards.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 126,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 83,
         "column": 1
       }
     },
     {
-      "name": "writeProjectAsync",
-      "description": "Atomically create or replace a project file without exposing a partial document.",
+      "name": "writeCompleteFileAsync",
+      "description": "Create a new private file exclusively, write its whole content, and flush it to storage.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 144,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 101,
         "column": 1
       }
     },
     {
-      "name": "writeTemporaryProjectAsync",
-      "description": "Write a private temporary project file without following or replacing an existing entry.",
+      "name": "readLegacyDirectoryAsync",
+      "description": "Open the legacy directory without following a symlink, or treat its absence as no migration.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 162,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 116,
         "column": 1
       }
     },
     {
-      "name": "deleteProjectAsync",
-      "description": "Atomically detach a project, restoring it when validation or deletion cannot complete.",
+      "name": "readLegacyProjectAsync",
+      "description": "Read one regular legacy JSON document without following a symlink.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 176,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 138,
         "column": 1
       }
     },
     {
-      "name": "projectFileName",
-      "description": "Convert only canonical project identities into a local storage filename.",
+      "name": "projectIdFromFileName",
+      "description": "Convert a validated legacy filename to its canonical identity.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 203,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 172,
         "column": 1
       }
     },
     {
-      "name": "isStoredProject",
-      "description": "Verify a parsed current or published-W1 storage document before it enters the application.",
+      "name": "parseStoredProject",
+      "description": "Validate and normalize either historical W1 or canonical W2 project data.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 211,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 181,
         "column": 1
       }
     },
     {
       "name": "isStoredProjectW1",
-      "description": "Recognize only the published W1 document shape that has no persisted manifest field.",
+      "description": "Recognize the published W1 document shape, which intentionally had no manifest field.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 218,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 189,
         "column": 1
       }
     },
     {
-      "name": "isMissingFileError",
-      "description": "Identify the missing-file condition that represents an absent project.",
+      "name": "isStoredProjectW2",
+      "description": "Recognize the immutable-revision-capable W2 project document.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 233,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 204,
+        "column": 1
+      }
+    },
+    {
+      "name": "importProjectAsync",
+      "description": "Insert one source project, permitting only a structurally identical prior import.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 209,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertEqualProject",
+      "description": "Reject a destination identity whose canonical data differs from the source document.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 222,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMissingPathError",
+      "description": "Identify absence without treating other filesystem failures as an empty legacy store.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 229,
+        "column": 1
+      }
+    },
+    {
+      "name": "isExistingPathError",
+      "description": "Identify an existing path when concurrent migration has already written its marker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 234,
         "column": 1
       }
     },
     {
       "name": "isSymlinkError",
-      "description": "Identify no-follow failures caused by a symbolic link at the opened path.",
+      "description": "Identify a no-follow failure caused by a symbolic link.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "line": 238,
+        "filePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "line": 239,
         "column": 1
       }
     },
@@ -4379,7 +4443,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       }
     },
@@ -4390,7 +4454,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -4401,7 +4465,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 110,
+        "line": 111,
         "column": 1
       }
     },
@@ -4412,7 +4476,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 162,
+        "line": 163,
         "column": 1
       }
     },
@@ -4423,7 +4487,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 173,
+        "line": 174,
         "column": 1
       }
     },
@@ -4434,7 +4498,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 186,
+        "line": 187,
         "column": 1
       }
     },
@@ -4445,7 +4509,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 228,
+        "line": 229,
         "column": 1
       }
     },
@@ -4456,7 +4520,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 240,
+        "line": 241,
         "column": 1
       }
     },
@@ -4467,7 +4531,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 253,
+        "line": 254,
         "column": 1
       }
     },
@@ -4478,7 +4542,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 266,
+        "line": 267,
         "column": 1
       }
     },
@@ -4489,7 +4553,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 273,
+        "line": 274,
         "column": 1
       }
     },
@@ -4567,6 +4631,28 @@
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProjectRepositoryLocalAsync",
+      "description": "Create local project persistence over db-fs and safely import any legacy project documents.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertStorageDirectoryAsync",
+      "description": "Confirm that the configured persistence root itself cannot be a symbolic link.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+        "line": 28,
         "column": 1
       }
     },
@@ -4863,7 +4949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/domain/createProject.ts",
-        "line": 5,
+        "line": 6,
         "column": 1
       }
     },
@@ -4874,7 +4960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/domain/createProject.ts",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -6029,7 +6115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -6040,7 +6126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -6051,7 +6137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
-        "line": 115,
+        "line": 116,
         "column": 1
       }
     },
@@ -6062,7 +6148,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
-        "line": 139,
+        "line": 140,
         "column": 1
       }
     },
@@ -6073,7 +6159,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },
@@ -6139,7 +6225,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       }
     },
@@ -6150,7 +6236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts",
-        "line": 70,
+        "line": 71,
         "column": 1
       }
     },
@@ -6161,7 +6247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts",
-        "line": 79,
+        "line": 80,
         "column": 1
       }
     },
@@ -6172,7 +6258,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts",
-        "line": 84,
+        "line": 85,
         "column": 1
       }
     },
@@ -6183,7 +6269,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts",
-        "line": 108,
+        "line": 109,
         "column": 1
       }
     },
@@ -6194,7 +6280,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts",
-        "line": 123,
+        "line": 124,
         "column": 1
       }
     },
@@ -6601,7 +6687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       }
     },
@@ -6612,7 +6698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 81,
+        "line": 82,
         "column": 1
       }
     },
@@ -6623,7 +6709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
       }
     },
@@ -6634,7 +6720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 108,
+        "line": 109,
         "column": 1
       }
     },
@@ -6645,7 +6731,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 129,
+        "line": 130,
         "column": 1
       }
     },
@@ -6656,7 +6742,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 138,
+        "line": 139,
         "column": 1
       }
     },
@@ -6667,7 +6753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 151,
+        "line": 152,
         "column": 1
       }
     },
@@ -6678,7 +6764,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 169,
+        "line": 170,
         "column": 1
       }
     },
@@ -6689,7 +6775,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 183,
+        "line": 184,
         "column": 1
       }
     },
@@ -6700,7 +6786,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 191,
+        "line": 192,
         "column": 1
       }
     },
@@ -6711,7 +6797,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 217,
+        "line": 218,
         "column": 1
       }
     },
@@ -6722,7 +6808,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 222,
+        "line": 223,
         "column": 1
       }
     },
@@ -6733,7 +6819,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 245,
+        "line": 246,
         "column": 1
       }
     },
@@ -6744,7 +6830,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 269,
+        "line": 270,
         "column": 1
       }
     },
@@ -6755,7 +6841,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 283,
+        "line": 284,
         "column": 1
       }
     },
@@ -6766,7 +6852,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 295,
+        "line": 296,
         "column": 1
       }
     },
@@ -6777,7 +6863,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 308,
+        "line": 309,
         "column": 1
       }
     },
@@ -6788,7 +6874,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 317,
+        "line": 318,
         "column": 1
       }
     },
@@ -6799,7 +6885,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 334,
+        "line": 335,
         "column": 1
       }
     },
@@ -7239,7 +7325,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 92,
+        "line": 93,
         "column": 1
       }
     },
@@ -7250,7 +7336,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       }
     },
@@ -7261,7 +7347,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 153,
+        "line": 154,
         "column": 1
       }
     },
@@ -7272,7 +7358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 195,
+        "line": 196,
         "column": 1
       }
     },
@@ -7283,7 +7369,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 207,
+        "line": 208,
         "column": 1
       }
     },
@@ -7294,7 +7380,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 232,
+        "line": 233,
         "column": 1
       }
     },
@@ -7305,7 +7391,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 271,
+        "line": 272,
         "column": 1
       }
     },
@@ -7316,7 +7402,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 297,
+        "line": 298,
         "column": 1
       }
     },
@@ -7327,7 +7413,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-        "line": 302,
+        "line": 303,
         "column": 1
       }
     },
@@ -7338,7 +7424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -7349,7 +7435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 70,
+        "line": 71,
         "column": 1
       }
     },
@@ -7360,7 +7446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 85,
+        "line": 86,
         "column": 1
       }
     },
@@ -7371,7 +7457,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 110,
+        "line": 111,
         "column": 1
       }
     },
@@ -7382,7 +7468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 149,
+        "line": 150,
         "column": 1
       }
     },
@@ -7393,7 +7479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 170,
+        "line": 171,
         "column": 1
       }
     },
@@ -7404,7 +7490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 183,
+        "line": 184,
         "column": 1
       }
     },
@@ -7415,7 +7501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 199,
+        "line": 200,
         "column": 1
       }
     },
@@ -7426,7 +7512,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 215,
+        "line": 216,
         "column": 1
       }
     },
@@ -7437,7 +7523,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 225,
+        "line": 226,
         "column": 1
       }
     },
@@ -7448,7 +7534,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
-        "line": 226,
+        "line": 227,
         "column": 9
       }
     },
@@ -7459,7 +7545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -7470,7 +7556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -7481,7 +7567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 56,
+        "line": 57,
         "column": 9
       }
     },
@@ -7492,7 +7578,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 98,
+        "line": 99,
         "column": 1
       }
     },
@@ -7503,7 +7589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 116,
+        "line": 117,
         "column": 1
       }
     },
@@ -7712,7 +7798,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       }
     },
@@ -7723,7 +7809,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -7734,7 +7820,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 44,
+        "line": 45,
         "column": 1
       }
     },
@@ -7745,7 +7831,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -7756,7 +7842,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 103,
+        "line": 104,
         "column": 1
       }
     },
@@ -7767,7 +7853,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 125,
+        "line": 126,
         "column": 1
       }
     },
@@ -7778,7 +7864,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 141,
+        "line": 142,
         "column": 1
       }
     },
@@ -7789,7 +7875,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 152,
+        "line": 153,
         "column": 1
       }
     },
@@ -8053,7 +8139,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       }
     },
@@ -8064,7 +8150,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 52,
+        "line": 53,
         "column": 1
       }
     },
@@ -8075,7 +8161,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 84,
+        "line": 85,
         "column": 1
       }
     },
@@ -8086,7 +8172,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 98,
+        "line": 99,
         "column": 1
       }
     },
@@ -8097,7 +8183,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 103,
+        "line": 104,
         "column": 1
       }
     },
@@ -8108,7 +8194,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 113,
+        "line": 114,
         "column": 1
       }
     },
@@ -8119,7 +8205,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 130,
+        "line": 131,
         "column": 1
       }
     },
@@ -8195,10 +8281,10 @@
     },
     {
       "kind": "export",
-      "name": "createProjectRepositoryFileSystemAsync",
-      "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-      "symbolName": "createProjectRepositoryFileSystemAsync",
-      "description": "Create a path-isolated filesystem implementation of the project repository port.\n\nThe keyed mutex coordinates mutations only through this adapter instance in one Node.js process.\nAssign each storage directory to one writer; coordinating separate adapter instances or processes\nrequires external locking and is unsupported by this adapter.",
+      "name": "createProjectRepositoryLocalAsync",
+      "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+      "symbolName": "createProjectRepositoryLocalAsync",
+      "description": "Create local project persistence over db-fs and safely import any legacy project documents.",
       "isReadme": false
     },
     {
@@ -8379,11 +8465,6 @@
       },
       {
         "fromPath": "src/index.ts",
-        "toPath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromPath": "src/index.ts",
         "toPath": "src/features/projects/application/projects.ts",
         "sourcePath": "src/index.ts"
       },
@@ -8395,6 +8476,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -8531,6 +8617,11 @@
         "fromPath": "test/expoProjectMaterializer.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromPath": "test/migrateProjectFilesToDb.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
       },
       {
         "fromPath": "test/projectRepositoryDb.test.ts",
@@ -8703,19 +8794,19 @@
         "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
       },
       {
-        "fromPath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
+        "fromPath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
         "toPath": "src/types/projects.ts",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromPath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
+        "fromPath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
         "toPath": "src/features/projects/domain/isProject.ts",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromPath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
+        "fromPath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
         "toPath": "src/features/projects/ports/ProjectRepository.ts",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
         "fromPath": "src/features/projects/application/projects.ts",
@@ -8801,6 +8892,21 @@
         "fromPath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "toPath": "src/features/projects/composition/createRootNavigatorGenerationOptions.ts",
         "sourcePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+        "toPath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+        "toPath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts",
+        "toPath": "src/features/projects/ports/ProjectRepository.ts",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
       },
       {
         "fromPath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
@@ -9422,6 +9528,18 @@
       },
       {
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "resolveExpoRuntimePlan",
+        "callExpression": "resolveExpoRuntimePlan",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "callExpression": "resolveExpoRuntimeGeneratedAppScaffold",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
         "toSymbol": "realpath",
         "callExpression": "realpath",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
@@ -9448,12 +9566,6 @@
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
         "toSymbol": "resolveExpoRuntimeGeneratedAppSources",
         "callExpression": "resolveExpoRuntimeGeneratedAppSources",
-        "sourcePath": "test/expoProjectMaterializer.test.ts"
-      },
-      {
-        "fromSymbol": "test/expoProjectMaterializer.test.ts",
-        "toSymbol": "resolveExpoRuntimePlan",
-        "callExpression": "resolveExpoRuntimePlan",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
       },
       {
@@ -9551,6 +9663,114 @@
         "toSymbol": "tmpdir",
         "callExpression": "tmpdir",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "createLegacyDirectoryAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "createLegacyDirectoryAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "createLegacyDirectoryAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "createLegacyDirectoryAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "createLegacyDirectoryAsync",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "createLegacyDirectoryAsync",
+        "callExpression": "createLegacyDirectoryAsync",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "createProjectRepositoryLocalAsync",
+        "callExpression": "createProjectRepositoryLocalAsync",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "read",
+        "callExpression": "projects.read",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
+      },
+      {
+        "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
+        "toSymbol": "symlink",
+        "callExpression": "symlink",
+        "sourcePath": "test/migrateProjectFilesToDb.test.ts"
       },
       {
         "fromSymbol": "manifest",
@@ -9686,8 +9906,8 @@
       },
       {
         "fromSymbol": "test/projects.test.ts",
-        "toSymbol": "createProjectRepositoryFileSystemAsync",
-        "callExpression": "createProjectRepositoryFileSystemAsync",
+        "toSymbol": "createProjectRepositoryLocalAsync",
+        "callExpression": "createProjectRepositoryLocalAsync",
         "sourcePath": "test/projects.test.ts"
       },
       {
@@ -9724,6 +9944,12 @@
         "fromSymbol": "test/projects.test.ts",
         "toSymbol": "join",
         "callExpression": "join",
+        "sourcePath": "test/projects.test.ts"
+      },
+      {
+        "fromSymbol": "test/projects.test.ts",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
         "sourcePath": "test/projects.test.ts"
       },
       {
@@ -9766,6 +9992,24 @@
         "fromSymbol": "test/projects.test.ts",
         "toSymbol": "createManifest",
         "callExpression": "createManifest",
+        "sourcePath": "test/projects.test.ts"
+      },
+      {
+        "fromSymbol": "test/projects.test.ts",
+        "toSymbol": "createProjectRepositoryDb",
+        "callExpression": "createProjectRepositoryDb",
+        "sourcePath": "test/projects.test.ts"
+      },
+      {
+        "fromSymbol": "test/projects.test.ts",
+        "toSymbol": "createFsDbAdapter",
+        "callExpression": "createFsDbAdapter",
+        "sourcePath": "test/projects.test.ts"
+      },
+      {
+        "fromSymbol": "test/projects.test.ts",
+        "toSymbol": "createAsync",
+        "callExpression": "repository.createAsync",
         "sourcePath": "test/projects.test.ts"
       },
       {
@@ -11281,238 +11525,220 @@
         "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
       },
       {
-        "fromSymbol": "createProjectRepositoryFileSystemAsync",
+        "fromSymbol": "migrateProjectFilesToDbAsync",
         "toSymbol": "join",
         "callExpression": "join",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "createProjectRepositoryFileSystemAsync",
-        "toSymbol": "mkdir",
-        "callExpression": "mkdir",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "migrateProjectFilesToDbAsync",
+        "toSymbol": "readLegacyDirectoryAsync",
+        "callExpression": "readLegacyDirectoryAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "createProjectRepositoryFileSystemAsync",
-        "toSymbol": "assertStorageDirectoryAsync",
-        "callExpression": "assertStorageDirectoryAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "migrateProjectFilesToDbAsync",
+        "toSymbol": "hasMigrationMarkerAsync",
+        "callExpression": "hasMigrationMarkerAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "createProjectRepositoryFileSystemAsync",
-        "toSymbol": "createKeyedAsyncMutex",
-        "callExpression": "createKeyedAsyncMutex",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "migrateProjectFilesToDbAsync",
+        "toSymbol": "readLegacyProjectsAsync",
+        "callExpression": "readLegacyProjectsAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "listAsync",
-        "toSymbol": "readdir",
-        "callExpression": "readdir",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "migrateProjectFilesToDbAsync",
+        "toSymbol": "importProjectAsync",
+        "callExpression": "importProjectAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "toSymbol": "readProjectWithMigrationAsync",
-        "callExpression": "readProjectWithMigrationAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "migrateProjectFilesToDbAsync",
+        "toSymbol": "writeMigrationMarkerAsync",
+        "callExpression": "writeMigrationMarkerAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "readAsync",
-        "toSymbol": "readProjectWithMigrationAsync",
-        "callExpression": "readProjectWithMigrationAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts",
+        "toSymbol": "readLegacyProjectAsync",
+        "callExpression": "readLegacyProjectAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "readAsync",
-        "toSymbol": "projectFileName",
-        "callExpression": "projectFileName",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "toSymbol": "writeProjectAsync",
-        "callExpression": "writeProjectAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "toSymbol": "readProjectAsync",
-        "callExpression": "readProjectAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "toSymbol": "projectFileName",
-        "callExpression": "projectFileName",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "toSymbol": "update",
-        "callExpression": "update",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts",
-        "toSymbol": "deleteProjectAsync",
-        "callExpression": "deleteProjectAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "assertStorageDirectoryAsync",
-        "toSymbol": "open",
-        "callExpression": "open",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "readProjectAsync",
+        "fromSymbol": "hasMigrationMarkerAsync",
         "toSymbol": "join",
         "callExpression": "join",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "readProjectAsync",
+        "fromSymbol": "hasMigrationMarkerAsync",
         "toSymbol": "open",
         "callExpression": "open",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "readProjectAsync",
-        "toSymbol": "isStoredProject",
-        "callExpression": "isStoredProject",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "hasMigrationMarkerAsync",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "readProjectAsync",
-        "toSymbol": "projectFileName",
-        "callExpression": "projectFileName",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "readProjectAsync",
-        "toSymbol": "isStoredProjectW1",
-        "callExpression": "isStoredProjectW1",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "readProjectAsync",
-        "toSymbol": "isMissingFileError",
-        "callExpression": "isMissingFileError",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "readProjectAsync",
+        "fromSymbol": "hasMigrationMarkerAsync",
         "toSymbol": "isSymlinkError",
         "callExpression": "isSymlinkError",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "readProjectWithMigrationAsync",
-        "toSymbol": "readProjectAsync",
-        "callExpression": "readProjectAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "writeProjectAsync",
-        "toSymbol": "projectFileName",
-        "callExpression": "projectFileName",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "writeProjectAsync",
+        "fromSymbol": "writeMigrationMarkerAsync",
         "toSymbol": "join",
         "callExpression": "join",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "writeProjectAsync",
-        "toSymbol": "writeTemporaryProjectAsync",
-        "callExpression": "writeTemporaryProjectAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "writeMigrationMarkerAsync",
+        "toSymbol": "writeCompleteFileAsync",
+        "callExpression": "writeCompleteFileAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "writeProjectAsync",
+        "fromSymbol": "writeMigrationMarkerAsync",
         "toSymbol": "link",
         "callExpression": "link",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "writeProjectAsync",
-        "toSymbol": "rename",
-        "callExpression": "rename",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "writeMigrationMarkerAsync",
+        "toSymbol": "isExistingPathError",
+        "callExpression": "isExistingPathError",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "writeProjectAsync",
+        "fromSymbol": "writeMigrationMarkerAsync",
+        "toSymbol": "hasMigrationMarkerAsync",
+        "callExpression": "hasMigrationMarkerAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "writeMigrationMarkerAsync",
         "toSymbol": "rm",
         "callExpression": "rm",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "writeTemporaryProjectAsync",
+        "fromSymbol": "writeCompleteFileAsync",
         "toSymbol": "open",
         "callExpression": "open",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "deleteProjectAsync",
-        "toSymbol": "projectFileName",
-        "callExpression": "projectFileName",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "readLegacyDirectoryAsync",
+        "toSymbol": "open",
+        "callExpression": "open",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "deleteProjectAsync",
+        "fromSymbol": "readLegacyDirectoryAsync",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "readLegacyDirectoryAsync",
+        "toSymbol": "isMissingPathError",
+        "callExpression": "isMissingPathError",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "readLegacyDirectoryAsync",
+        "toSymbol": "isSymlinkError",
+        "callExpression": "isSymlinkError",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "readLegacyProjectAsync",
+        "toSymbol": "projectIdFromFileName",
+        "callExpression": "projectIdFromFileName",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "readLegacyProjectAsync",
         "toSymbol": "join",
         "callExpression": "join",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "deleteProjectAsync",
-        "toSymbol": "rename",
-        "callExpression": "rename",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "readLegacyProjectAsync",
+        "toSymbol": "open",
+        "callExpression": "open",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "deleteProjectAsync",
-        "toSymbol": "isMissingFileError",
-        "callExpression": "isMissingFileError",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "readLegacyProjectAsync",
+        "toSymbol": "parseStoredProject",
+        "callExpression": "parseStoredProject",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "deleteProjectAsync",
-        "toSymbol": "readProjectAsync",
-        "callExpression": "readProjectAsync",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "readLegacyProjectAsync",
+        "toSymbol": "isSymlinkError",
+        "callExpression": "isSymlinkError",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "deleteProjectAsync",
-        "toSymbol": "rm",
-        "callExpression": "rm",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "isStoredProject",
+        "fromSymbol": "parseStoredProject",
         "toSymbol": "isStoredProjectW1",
         "callExpression": "isStoredProjectW1",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
-        "fromSymbol": "isStoredProject",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "isStoredProject",
-        "toSymbol": "isProject",
-        "callExpression": "isProject",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "fromSymbol": "parseStoredProject",
+        "toSymbol": "isStoredProjectW2",
+        "callExpression": "isStoredProjectW2",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
         "fromSymbol": "isStoredProjectW1",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "isStoredProjectW2",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "isStoredProjectW2",
+        "toSymbol": "isProject",
+        "callExpression": "isProject",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "importProjectAsync",
+        "toSymbol": "readAsync",
+        "callExpression": "repository.readAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "importProjectAsync",
+        "toSymbol": "assertEqualProject",
+        "callExpression": "assertEqualProject",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "importProjectAsync",
+        "toSymbol": "createAsync",
+        "callExpression": "repository.createAsync",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
+      },
+      {
+        "fromSymbol": "assertEqualProject",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"
       },
       {
         "fromSymbol": "list",
@@ -11999,6 +12225,48 @@
         "toSymbol": "assertNoErrors",
         "callExpression": "assertNoErrors",
         "sourcePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryLocalAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryLocalAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryLocalAsync",
+        "toSymbol": "assertStorageDirectoryAsync",
+        "callExpression": "assertStorageDirectoryAsync",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryLocalAsync",
+        "toSymbol": "createProjectRepositoryDb",
+        "callExpression": "createProjectRepositoryDb",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryLocalAsync",
+        "toSymbol": "createFsDbAdapter",
+        "callExpression": "createFsDbAdapter",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryLocalAsync",
+        "toSymbol": "migrateProjectFilesToDbAsync",
+        "callExpression": "migrateProjectFilesToDbAsync",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromSymbol": "assertStorageDirectoryAsync",
+        "toSymbol": "open",
+        "callExpression": "open",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
       },
       {
         "fromSymbol": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
@@ -16026,16 +16294,6 @@
         "sourcePath": "src/features/projects/adapters/createProjectRepositoryDb.ts"
       },
       {
-        "fromSymbol": "createProjectRepositoryFileSystemAsync",
-        "toType": "ProjectRepository",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
-        "fromSymbol": "createProjectRepositoryFileSystemAsync",
-        "toType": "Readonly",
-        "sourcePath": "src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"
-      },
-      {
         "fromSymbol": "transferProjectAsync",
         "toType": "Project",
         "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
@@ -16114,6 +16372,16 @@
         "fromSymbol": "ExpoProjectMaterializer",
         "toType": "Readonly",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryLocalAsync",
+        "toType": "ProjectRepository",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
+      },
+      {
+        "fromSymbol": "createProjectRepositoryLocalAsync",
+        "toType": "Readonly",
+        "sourcePath": "src/features/projects/composition/createProjectRepositoryLocalAsync.ts"
       },
       {
         "fromSymbol": "createProjectsApiHandlerResolver",

@@ -18,15 +18,15 @@ deliberately unsupported and require a database adapter with external coordinati
 
 ### Signatures
 
-- `(directory: string) => Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>`
+- `(directory: string) => Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly ManagedConnection[]>; }>>`
   - directory: `string`
-  - returns: `Promise<Readonly<{ delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; connectionRepository: ConnectionRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; revocationRepository: RevocationRepositoryPort; listConnectionsAsync: (scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; actorId: string; }>) => Promise<readonly ManagedConnection[]>; }>>`
+  - returns: `Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly ManagedConnection[]>; }>>`
 
 ## createExpoProjectMaterializer
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:55:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:56:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -40,7 +40,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:28:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:29:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -78,17 +78,13 @@ delete/recreate successor.
   - options: `Readonly<{ db: DbAdapter; tenantId: string; table?: string; }>`
   - returns: `ProjectRepository`
 
-## createProjectRepositoryFileSystemAsync
+## createProjectRepositoryLocalAsync
 
 Kind: `function`
-Module: `src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts`
-Source: `src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts:31:1`
+Module: `src/features/projects/composition/createProjectRepositoryLocalAsync.ts`
+Source: `src/features/projects/composition/createProjectRepositoryLocalAsync.ts:13:1`
 
-Create a path-isolated filesystem implementation of the project repository port.
-
-The keyed mutex coordinates mutations only through this adapter instance in one Node.js process.
-Assign each storage directory to one writer; coordinating separate adapter instances or processes
-requires external locking and is unsupported by this adapter.
+Create local project persistence over db-fs and safely import any legacy project documents.
 
 ### Signatures
 
@@ -106,8 +102,8 @@ Create the Projects-owned resolver for host-approved server API operations.
 
 ### Signatures
 
-- `(input: Readonly<{ repository: ProjectRepository; materializer?: ProjectMaterializer; allowDelete?: boolean; }>) => ApiHandlerResolver`
-  - input: `Readonly<{ repository: ProjectRepository; materializer?: ProjectMaterializer; allowDelete?: boolean; }>`
+- `(input: Readonly<{ repository: ProjectRepository; allowDelete?: boolean; materializer?: ProjectMaterializer; }>) => ApiHandlerResolver`
+  - input: `Readonly<{ repository: ProjectRepository; allowDelete?: boolean; materializer?: ProjectMaterializer; }>`
   - returns: `ApiHandlerResolver`
 
 ## createSocialManagerCapabilityOperations
@@ -120,10 +116,10 @@ Bind provider capability, content preparation, and analytics reads to immutable 
 
 ### Signatures
 
-- `(input: Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: "create" | "read"; method: "GET" | "POST"; handler: ApiHandler; }>>>`
+- `(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
   - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
-  - input: `Readonly<{ drafts: SocialManagerDraftStore; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; now: () => string; }>`
-  - returns: `Readonly<Record<string, Readonly<{ intent: "create" | "read"; method: "GET" | "POST"; handler: ApiHandler; }>>>`
+  - input: `Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>`
+  - returns: `Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
 
 ## createSocialManagerDraftStoreAsync
 
@@ -152,9 +148,9 @@ Approval lookup derives the exact operation identity from the immutable Flow rev
 
 ### Signatures
 
-- `(directory: string, input: Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>) => Promise<FlowSecurityPort>`
+- `(directory: string, input: Readonly<{ audit: FlowSecurityAuditPort; grants: readonly FlowSecurityGrant[]; rateLimit: FlowRateLimitPort; scope: Readonly<{ environmentId: string; projectId: string; tenantId: string; }>; secretStore: SecretStoreAdapter; store: FlowRuntimeStorePort; }>) => Promise<FlowSecurityPort>`
   - directory: `string`
-  - input: `Readonly<{ scope: Readonly<{ tenantId: string; projectId: string; environmentId: string; }>; store: FlowRuntimeStorePort; grants: readonly FlowSecurityGrant[]; audit: FlowSecurityAuditPort; rateLimit: FlowRateLimitPort; secretStore: SecretStoreAdapter; }>`
+  - input: `Readonly<{ audit: FlowSecurityAuditPort; grants: readonly FlowSecurityGrant[]; rateLimit: FlowRateLimitPort; scope: Readonly<{ environmentId: string; projectId: string; tenantId: string; }>; secretStore: SecretStoreAdapter; store: FlowRuntimeStorePort; }>`
   - returns: `Promise<FlowSecurityPort>`
 
 ## CreateSocialManagerFlowSecurityInput
@@ -167,7 +163,7 @@ Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerFl
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:37:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:38:1`
 
 Compose deterministic local protocol boundaries for explicitly selected development fixtures.
 This factory never receives credentials or network endpoints; production hosts must inject their
@@ -175,9 +171,9 @@ own provider boundaries instead.
 
 ### Signatures
 
-- `(input: Readonly<{ operations: SocialOperationStores; now: () => string; }>) => Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialProviderPort>>; analytics: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialAnalyticsAdapter>>; }>`
+- `(input: Readonly<{ operations: SocialOperationStores; now: () => string; }>) => Readonly<{ analytics: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialAnalyticsAdapter>>; authorization: TrustedDelegatedAuthorizationAdapter; providers: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialProviderPort>>; revocation: Readonly<{ credentials: TrustedCredentialRemovalPort; provider: TrustedProviderRevocationPort; }>; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; }>`
   - input: `Readonly<{ operations: SocialOperationStores; now: () => string; }>`
-  - returns: `Readonly<{ authorization: TrustedDelegatedAuthorizationAdapter; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; revocation: Readonly<{ provider: TrustedProviderRevocationPort; credentials: TrustedCredentialRemovalPort; }>; providers: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialProviderPort>>; analytics: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialAnalyticsAdapter>>; }>`
+  - returns: `Readonly<{ analytics: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialAnalyticsAdapter>>; authorization: TrustedDelegatedAuthorizationAdapter; providers: Readonly<Record<"facebook" | "instagram" | "linkedin" | "pinterest", SocialProviderPort>>; revocation: Readonly<{ credentials: TrustedCredentialRemovalPort; provider: TrustedProviderRevocationPort; }>; healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>; }>`
 
 ## createSocialManagerMediaOperations
 
@@ -189,10 +185,10 @@ Bind immutable caller-owned media operations to authenticated HTTP delivery.
 
 ### Signatures
 
-- `(input: Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ intent: "create" | "delete" | "read"; method: "DELETE" | "GET" | "POST"; handler: ApiHandler; }>>>`
+- `(input: Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "delete" | "read"; method: "DELETE" | "GET" | "POST"; }>>>`
   - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
   - input: `Readonly<{ store: SocialManagerMediaStore; isReferencedAsync: (caller: SocialManagerCaller, mediaId: string) => Promise<boolean>; }>`
-  - returns: `Readonly<Record<string, Readonly<{ intent: "create" | "delete" | "read"; method: "DELETE" | "GET" | "POST"; handler: ApiHandler; }>>>`
+  - returns: `Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "delete" | "read"; method: "DELETE" | "GET" | "POST"; }>>>`
 
 ## createSocialManagerMediaPreflight
 
@@ -204,8 +200,8 @@ Build provider-capability media validation from immutable host-owned media metad
 
 ### Signatures
 
-- `(media: SocialManagerMediaStore, getCapabilityAsync: (command: SocialActionCommand) => Promise<SocialProviderCapability | null>) => SocialMediaPreflightPort`
-  - getCapabilityAsync: `(command: SocialActionCommand) => Promise<SocialProviderCapability | null>`
+- `(media: SocialManagerMediaStore, getCapabilityAsync: (command: SocialActionCommand) => Promise<null | SocialProviderCapability>) => SocialMediaPreflightPort`
+  - getCapabilityAsync: `(command: SocialActionCommand) => Promise<null | SocialProviderCapability>`
   - media: `SocialManagerMediaStore`
   - returns: `SocialMediaPreflightPort`
 
@@ -235,23 +231,23 @@ Construct a provider bound to one trusted authorization, never from browser-supp
 
 ### Signatures
 
-- `(configuration: SocialManagerProviderConfiguration) => { readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }`
+- `(configuration: SocialManagerProviderConfiguration) => { readonly analytics: SocialAnalyticsAdapter; readonly provider: SocialProviderPort; }`
   - configuration: `SocialManagerProviderConfiguration`
-  - returns: `{ readonly provider: SocialProviderPort; readonly analytics: SocialAnalyticsAdapter; }`
+  - returns: `{ readonly analytics: SocialAnalyticsAdapter; readonly provider: SocialProviderPort; }`
 
 ## createSocialManagerPublicationRuntime
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts`
-Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:27:1`
+Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:28:1`
 
 Compose the released Flow engine with one protected Social operation and immutable draft references.
 
 ### Signatures
 
-- `(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; readonly approvalId: string; }>; }`
+- `(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
   - input: `SocialManagerPublicationDependencies`
-  - returns: `{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; readonly approvalId: string; }>; }`
+  - returns: `{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
 
 ## createSocialOperationStoresAsync
 
@@ -280,30 +276,30 @@ Credentials remain behind the injected trusted authorization and provider bounda
 
 ### Signatures
 
-- `(directory: string) => Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>`
+- `(directory: string) => Promise<Readonly<{ connection: ConnectionFileSystemStore; drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; operations: SocialOperationStores; }>>`
   - directory: `string`
-  - returns: `Promise<Readonly<{ drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; connection: ConnectionFileSystemStore; operations: SocialOperationStores; }>>`
+  - returns: `Promise<Readonly<{ connection: ConnectionFileSystemStore; drafts: SocialManagerDraftStore; media: SocialManagerMediaStore; operations: SocialOperationStores; }>>`
 
 ## createTrustedSocialManagerHost
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:92:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:93:1`
 
 Compose the Social Manager draft operations with authenticated, scoped API delivery.
 Unimplemented provider or execution operations are not registered or simulated.
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
-  - input: `Readonly<{ appId: string; scope: SocialManagerScope; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; capabilities?: SocialManagerCapabilityHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ caller: SocialManagerCaller; appId: string; operationId: string; }>) => Promise<boolean>; }>`
+- `(input: Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+  - input: `Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>`
   - returns: `Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
 
 ## createTrustedSocialManagerHostAsync
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:131:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:132:1`
 
 Compose the canonical durable Flow security port and publication runtime before HTTP delivery.
 The embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.
@@ -318,54 +314,54 @@ The embedding host supplies its durable store, audit, grant, rate-limit, and sec
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:60:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:61:1`
 
 ## CreateTrustedSocialManagerHostInput
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:45:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:46:1`
 
 ## createTrustedSocialManagerLocalServerAsync
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:49:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:50:1`
 
 Compose the explicitly enabled loopback-only Social Manager development server.
 It shares one durable Flow runtime between authenticated HTTP operations and the worker.
 
 ### Signatures
 
-- `(input: Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: "127.0.0.1" | "::1"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>) => Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>`
-  - input: `Readonly<{ readonly appId: string; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: "127.0.0.1" | "::1"; readonly token: string; }>; readonly scope: SocialManagerScope; readonly caller: SocialManagerCaller; }>`
+- `(input: Readonly<{ readonly appId: string; readonly caller: SocialManagerCaller; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: "127.0.0.1" | "::1"; readonly token: string; }>; readonly scope: SocialManagerScope; }>) => Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>`
+  - input: `Readonly<{ readonly appId: string; readonly caller: SocialManagerCaller; readonly dataDirectory: string; readonly definition: InternalRestApiDefinition; readonly development: Readonly<{ readonly enabled: true; readonly hostname: "127.0.0.1" | "::1"; readonly token: string; }>; readonly scope: SocialManagerScope; }>`
   - returns: `Promise<Readonly<{ readonly closeAsync: () => Promise<void>; readonly listenAsync: (port: number) => Promise<void>; }>>`
 
 ## CreateTrustedSocialManagerLocalServerAsyncInput
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:10:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:11:1`
 
 ## createTrustedZefixHost
 
 Kind: `function`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:44:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:45:1`
 
 Compose declared Zefix operations into an authenticated, project-scoped trusted host.
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; projectId: string; environment: string; definition: InternalRestApiDefinition; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; }>`
-  - input: `Readonly<{ appId: string; projectId: string; environment: string; definition: InternalRestApiDefinition; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; }>`
+- `(input: Readonly<{ appId: string; definition: InternalRestApiDefinition; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; }>`
+  - input: `Readonly<{ appId: string; definition: InternalRestApiDefinition; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; secretStore: SecretStoreAdapter; fetch?: EndpointTestFetch; authenticateCallerAsync: (request: ApiRequest) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; }>`
   - returns: `Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; }>`
 
 ## CreateTrustedZefixHostInput
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:15:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:16:1`
 
 ## createTrustedZefixWorkerEntry
 
@@ -377,8 +373,8 @@ Compose the deployable Worker entry from injected adapters and server-side bindi
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry`
-  - input: `Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>`
+- `(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry`
+  - input: `Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>`
   - returns: `TrustedZefixWorkerEntry`
 
 ## CreateTrustedZefixWorkerEntryInput
@@ -397,8 +393,8 @@ Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral 
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>) => (request: Request) => Promise<Response>`
-  - input: `Readonly<{ appId: string; projectId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ caller: unknown; appId: string; projectId: string; environment: string; operationId: string; }>) => Promise<boolean>; requestBudget: PersistentExternalRequestBudgetPort; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; fetch?: TrustedZefixWorkerFetch; }>`
+- `(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>`
+  - input: `Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>`
   - returns: `(request: Request) => Promise<Response>`
 
 ## CreateTrustedZefixWorkerHandlerInput
@@ -411,7 +407,7 @@ Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHan
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:37:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:38:1`
 
 The public result of materializing one runnable, self-contained Expo project directory.
 
@@ -428,7 +424,7 @@ The public result of materializing one runnable, self-contained Expo project dir
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:45:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:46:1`
 
 A concrete Projects materializer composed solely from released owner APIs.
 
@@ -442,7 +438,7 @@ A concrete Projects materializer composed solely from released owner APIs.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:33:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:34:1`
 
 Find the manifest-declared internal API that binds one or more Social Manager capabilities.
 
@@ -512,7 +508,7 @@ Source: `src/types/projects.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/projectTransfer.ts`
-Source: `src/types/projectTransfer.ts:8:1`
+Source: `src/types/projectTransfer.ts:9:1`
 
 Stable, provider-neutral identity of one app-owned asset referenced by a project.
 
@@ -520,7 +516,7 @@ Stable, provider-neutral identity of one app-owned asset referenced by a project
 
 Kind: `unknown`
 Module: `src/types/projectTransfer.ts`
-Source: `src/types/projectTransfer.ts:29:1`
+Source: `src/types/projectTransfer.ts:30:1`
 
 ## ProjectManifest
 
@@ -569,10 +565,10 @@ Source: `src/features/projects/ports/ProjectRepository.ts:9:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | createAsync | method | `(project: Project) => Promise<void>` | yes |  |
-| deleteAsync | method | `(id: string) => Promise<Project \| null>` | yes |  |
+| deleteAsync | method | `(id: string) => Promise<null \| Project>` | yes |  |
 | listAsync | method | `() => Promise<readonly Project[]>` | yes |  |
-| readAsync | method | `(id: string) => Promise<Project \| null>` | yes |  |
-| updateAsync | method | `(id: string, update: (project: Project) => Project) => Promise<Project \| null>` | yes |  |
+| readAsync | method | `(id: string) => Promise<null \| Project>` | yes |  |
+| updateAsync | method | `(id: string, update: (project: Project) => Project) => Promise<null \| Project>` | yes |  |
 
 ## projects
 
@@ -586,7 +582,7 @@ Expose the project repository actions through an explicit port.
 
 Kind: `unknown`
 Module: `src/types/projectTransfer.ts`
-Source: `src/types/projectTransfer.ts:23:1`
+Source: `src/types/projectTransfer.ts:24:1`
 
 Which side of a transfer a trusted host is asked to authorize.
 
@@ -594,7 +590,7 @@ Which side of a transfer a trusted host is asked to authorize.
 
 Kind: `unknown`
 Module: `src/types/projectTransfer.ts`
-Source: `src/types/projectTransfer.ts:17:1`
+Source: `src/types/projectTransfer.ts:18:1`
 
 The trusted destination of a transfer: project persistence plus verified asset writes.
 
@@ -602,13 +598,13 @@ The trusted destination of a transfer: project persistence plus verified asset w
 
 Kind: `unknown`
 Module: `src/types/projectTransfer.ts`
-Source: `src/types/projectTransfer.ts:45:1`
+Source: `src/types/projectTransfer.ts:46:1`
 
 ## ProjectTransferSource
 
 Kind: `unknown`
 Module: `src/types/projectTransfer.ts`
-Source: `src/types/projectTransfer.ts:11:1`
+Source: `src/types/projectTransfer.ts:12:1`
 
 The trusted source of a transfer: project persistence plus caller-scoped asset reads.
 
@@ -729,7 +725,7 @@ Source: `src/types/socialManager.ts:35:1`
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:17:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:18:1`
 
 ## SocialManagerMedia
 
@@ -769,10 +765,10 @@ Durable caller-scoped media persistence with immutable content references.
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | listAsync | property | `(caller: SocialManagerCaller) => Promise<readonly SocialManagerMedia[]>` | yes |  |
-| loadAsync | property | `(caller: SocialManagerCaller, mediaId: string) => Promise<Readonly<{ media: SocialManagerMedia; bytes: Uint8Array; }> \| undefined>` | yes |  |
+| loadAsync | property | `(caller: SocialManagerCaller, mediaId: string) => Promise<Readonly<{ bytes: Uint8Array; media: SocialManagerMedia; }> \| undefined>` | yes |  |
 | readAsync | property | `(caller: SocialManagerCaller, mediaId: string) => Promise<SocialManagerMedia \| undefined>` | yes |  |
-| readForPublicationAsync | property | `(input: Readonly<{ tenantId: string; actorId: string; mediaId: string; }>) => Promise<SocialManagerMedia \| undefined>` | yes |  |
-| removeAsync | property | `(caller: SocialManagerCaller, mediaId: string, isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>) => Promise<"removed" \| "not-found" \| "referenced">` | yes |  |
+| readForPublicationAsync | property | `(input: Readonly<{ actorId: string; mediaId: string; tenantId: string; }>) => Promise<SocialManagerMedia \| undefined>` | yes |  |
+| removeAsync | property | `(caller: SocialManagerCaller, mediaId: string, isReferencedAsync: (media: SocialManagerMedia) => Promise<boolean>) => Promise<"not-found" \| "referenced" \| "removed">` | yes |  |
 | uploadAsync | property | `(caller: SocialManagerCaller, upload: SocialManagerMediaUpload) => Promise<SocialManagerMedia>` | yes |  |
 
 ## SocialManagerMediaUpload
@@ -882,15 +878,15 @@ complete mutable state is proven to be an ancestor of the source.
 
 ### Signatures
 
-- `(input: Readonly<{ id: string; source: import("../../../types/projectTransfer.js").ProjectTransferSource; destination: import("../../../types/projectTransfer.js").ProjectTransferDestination; authorizeAsync: (request: import("../../../types/projectTransfer.js").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import("../../../types/projectTransfer.js").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ project: Project; outcome: "created" | "fast-forwarded" | "unchanged"; assets: readonly ProjectAssetReference[]; }>>`
-  - input: `Readonly<{ id: string; source: import("../../../types/projectTransfer.js").ProjectTransferSource; destination: import("../../../types/projectTransfer.js").ProjectTransferDestination; authorizeAsync: (request: import("../../../types/projectTransfer.js").ProjectTransferAuthorizationRequest) => Promise<boolean>; authorizeAssetAsync: (request: import("../../../types/projectTransfer.js").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; }>`
-  - returns: `Promise<Readonly<{ project: Project; outcome: "created" | "fast-forwarded" | "unchanged"; assets: readonly ProjectAssetReference[]; }>>`
+- `(input: Readonly<{ destination: import("../../../types/projectTransfer.js").ProjectTransferDestination; id: string; source: import("../../../types/projectTransfer.js").ProjectTransferSource; authorizeAssetAsync: (request: import("../../../types/projectTransfer.js").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; authorizeAsync: (request: import("../../../types/projectTransfer.js").ProjectTransferAuthorizationRequest) => Promise<boolean>; }>) => Promise<Readonly<{ assets: readonly ProjectAssetReference[]; outcome: "created" | "fast-forwarded" | "unchanged"; project: Project; }>>`
+  - input: `Readonly<{ destination: import("../../../types/projectTransfer.js").ProjectTransferDestination; id: string; source: import("../../../types/projectTransfer.js").ProjectTransferSource; authorizeAssetAsync: (request: import("../../../types/projectTransfer.js").ProjectAssetTransferAuthorizationRequest) => Promise<boolean>; authorizeAsync: (request: import("../../../types/projectTransfer.js").ProjectTransferAuthorizationRequest) => Promise<boolean>; }>`
+  - returns: `Promise<Readonly<{ assets: readonly ProjectAssetReference[]; outcome: "created" | "fast-forwarded" | "unchanged"; project: Project; }>>`
 
 ## TransferProjectInput
 
 Kind: `unknown`
 Module: `src/types/projectTransfer.ts`
-Source: `src/types/projectTransfer.ts:35:1`
+Source: `src/types/projectTransfer.ts:36:1`
 
 ## TrustedSocialManagerFileSystemPersistence
 
@@ -902,13 +898,13 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:23:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:24:1`
 
 ## TrustedZefixHost
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:35:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:36:1`
 
 ## TrustedZefixWorkerCallerAuthentication
 

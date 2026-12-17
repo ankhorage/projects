@@ -2,7 +2,7 @@ graph LR
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_capabilities_socialManagerMediaAnalytics_ts["src/capabilities/socialManagerMediaAnalytics.ts"]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts["src/features/projects/adapters/createProjectRepositoryDb.ts"]
-  module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts["src/features/projects/adapters/createProjectRepositoryFileSystemAsync.ts"]
+  module_src_features_projects_adapters_migrateProjectFilesToDbAsync_ts["src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"]
   module_src_features_projects_application_projects_ts["src/features/projects/application/projects.ts"]
   module_src_features_projects_application_transferProjectAsync_ts["src/features/projects/application/transferProjectAsync.ts"]
   module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts["src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts"]
@@ -10,6 +10,7 @@ graph LR
   module_src_features_projects_composition_createManifestSource_ts["src/features/projects/composition/createManifestSource.ts"]
   module_src_features_projects_composition_createMaterializationFileSystem_ts["src/features/projects/composition/createMaterializationFileSystem.ts"]
   module_src_features_projects_composition_createNavigatorMaterializationFiles_ts["src/features/projects/composition/createNavigatorMaterializationFiles.ts"]
+  module_src_features_projects_composition_createProjectRepositoryLocalAsync_ts["src/features/projects/composition/createProjectRepositoryLocalAsync.ts"]
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts["src/features/projects/composition/createProjectsApiHandlerResolver.ts"]
   module_src_features_projects_composition_createRootNavigatorGenerationOptions_ts["src/features/projects/composition/createRootNavigatorGenerationOptions.ts"]
   module_src_features_projects_composition_createSocialManagerServerFiles_ts["src/features/projects/composition/createSocialManagerServerFiles.ts"]
@@ -64,6 +65,7 @@ graph LR
   module_test_composeGeneratedRuntimeMaterialization_test_ts["test/composeGeneratedRuntimeMaterialization.test.ts"]
   module_test_connectionFileSystemStore_test_ts["test/connectionFileSystemStore.test.ts"]
   module_test_expoProjectMaterializer_test_ts["test/expoProjectMaterializer.test.ts"]
+  module_test_migrateProjectFilesToDb_test_ts["test/migrateProjectFilesToDb.test.ts"]
   module_test_projectRepositoryDb_test_ts["test/projectRepositoryDb.test.ts"]
   module_test_projects_test_ts["test/projects.test.ts"]
   module_test_socialManagerCapabilityOperations_test_ts["test/socialManagerCapabilityOperations.test.ts"]
@@ -97,9 +99,9 @@ graph LR
   export_createProjectRepositoryDb["createProjectRepositoryDb"]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --> export_createProjectRepositoryDb
   export_createProjectRepositoryDb -.-> export_ProjectRepository
-  export_createProjectRepositoryFileSystemAsync["createProjectRepositoryFileSystemAsync"]
-  module_src_features_projects_adapters_createProjectRepositoryFileSystemAsync_ts --> export_createProjectRepositoryFileSystemAsync
-  export_createProjectRepositoryFileSystemAsync -.-> export_ProjectRepository
+  export_createProjectRepositoryLocalAsync["createProjectRepositoryLocalAsync"]
+  module_src_features_projects_composition_createProjectRepositoryLocalAsync_ts --> export_createProjectRepositoryLocalAsync
+  export_createProjectRepositoryLocalAsync -.-> export_ProjectRepository
   export_createProjectsApiHandlerResolver["createProjectsApiHandlerResolver"]
   module_src_features_projects_composition_createProjectsApiHandlerResolver_ts --> export_createProjectsApiHandlerResolver
   export_createProjectsApiHandlerResolver -.-> export_ProjectMaterializer
