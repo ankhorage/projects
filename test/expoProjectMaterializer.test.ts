@@ -348,6 +348,7 @@ describe('createExpoProjectMaterializer', () => {
     expect(entry).toContain("createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker'");
     expect(entry).toContain("environment: 'production'");
     expect(entry).toContain("    'company.search': 'company.search',");
+    expect(entry).toContain("    'legal-form.list': 'legal-form.list',");
     expect(entry).not.toContain('ZEFIX_CREDENTIALS: ');
     const packageJson = JSON.parse(
       await readFile(join(targetDirectory, 'package.json'), 'utf8'),
@@ -558,7 +559,7 @@ describe('createExpoProjectMaterializer', () => {
     const packageJson = JSON.parse(
       await readFile(join(targetDirectory, 'package.json'), 'utf8'),
     ) as { dependencies: Record<string, string>; scripts: Record<string, string> };
-    expect(packageJson.dependencies['@ankhorage/projects']).toBe('^0.11.0');
+    expect(packageJson.dependencies['@ankhorage/projects']).toBe('^1.0.0');
     expect(packageJson.scripts['social-manager:server']).toBe('bun src/server/socialManager.ts');
     expect(await readFile(join(targetDirectory, 'src/server/socialManager.ts'), 'utf8')).toContain(
       "hostname: '127.0.0.1'",

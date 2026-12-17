@@ -211,6 +211,21 @@
         "description": "Read curated Zefix company data through a trusted project host."
       },
       {
+        "id": "projects.zefix.legal-forms.list",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "List Zefix legal forms",
+        "description": "List curated Zefix legal-form data through a trusted project host."
+      },
+      {
         "id": "projects.social.drafts.create",
         "owner": "@ankhorage/projects",
         "access": [
@@ -757,7 +772,7 @@
     "@ankhorage/api-fastify": "^0.4.0",
     "@ankhorage/connection": "^0.3.0",
     "@ankhorage/contracts": "^29.2.0",
-    "@ankhorage/data-sources": "^2.4.0",
+    "@ankhorage/data-sources": "^2.5.0",
     "@ankhorage/db-fs": "^0.2.1",
     "@ankhorage/expo-runtime": "^9.0.0",
     "@ankhorage/flow": "^0.12.0",

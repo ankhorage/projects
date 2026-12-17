@@ -25,7 +25,7 @@ const WORKER_DEPENDENCIES = {
   '@ankhorage/auth': '^0.3.0',
   '@ankhorage/auth-neon': '^0.2.0',
   '@ankhorage/db-postgres': '^0.2.0',
-  '@ankhorage/projects': '^0.11.0',
+  '@ankhorage/projects': '^1.0.0',
 } as const;
 
 const WORKER_SCRIPTS = {
@@ -34,7 +34,7 @@ const WORKER_SCRIPTS = {
   build: 'bun run build:web && bun run build:worker',
 } as const;
 
-const ZEFIX_OPERATIONS = ['company.search', 'company.get-by-uid'] as const;
+const ZEFIX_OPERATIONS = ['company.search', 'company.get-by-uid', 'legal-form.list'] as const;
 
 /*** Add the Worker entry and build scripts to a generated package when the target environment runs on Workers. */
 export function applyWorkerMaterialization(

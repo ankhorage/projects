@@ -1,10 +1,16 @@
-import { mapZefixCompanyResult, type ZefixCompanyShort } from '@ankhorage/data-sources';
+import {
+  mapZefixCompanyResult,
+  mapZefixLegalFormResult,
+  type ZefixCompanyShort,
+  type ZefixDFIEString,
+  type ZefixLegalForm,
+} from '@ankhorage/data-sources';
 import type { createRuntimeApiCapabilityExecutor } from '@ankhorage/runtime/api-capabilities';
 import { isRecord } from '@ankhorage/utility/object';
 
-export type TrustedZefixOperation = 'company.get-by-uid' | 'company.search';
+export type TrustedZefixOperation = 'company.get-by-uid' | 'company.search' | 'legal-form.list';
 
-/*** Execute only an approved Zefix operation and return the curated company projection. */
+/*** Execute only an approved Zefix operation and return its matching curated projection. */
 export async function executeZefixOperationAsync(
   executor: ReturnType<typeof createRuntimeApiCapabilityExecutor>,
   operation: TrustedZefixOperation,
@@ -16,19 +22,35 @@ export async function executeZefixOperationAsync(
     ...(values === undefined ? {} : { input: values }),
   });
   if (!result.ok) return zefixUnavailableResponse();
-  const companies = curateZefixResult(result.data);
-  return companies === undefined ? zefixUnavailableResponse() : { body: companies };
+  const curated = curateZefixResult(operation, result.data);
+  return curated === undefined ? zefixUnavailableResponse() : { body: curated };
 }
 
 /*** Strip provider wire payloads before any Zefix result crosses the trusted host boundary. */
-function curateZefixResult(value: unknown) {
+function curateZefixResult(operation: TrustedZefixOperation, value: unknown) {
   if (!Array.isArray(value)) return undefined;
+  return operation === 'legal-form.list' ? curateLegalForms(value) : curateCompanies(value);
+}
+
+/*** Project a company operation into only its documented company result. */
+function curateCompanies(value: readonly unknown[]) {
   const mapped = value.map((candidate) => {
     const company = asZefixCompany(candidate);
     return company ? mapZefixCompanyResult(company) : undefined;
   });
   return mapped.every((result) => result !== undefined)
     ? mapped.map((result) => result.company)
+    : undefined;
+}
+
+/*** Project a legal-form operation into only its documented legal-form result. */
+function curateLegalForms(value: readonly unknown[]) {
+  const mapped = value.map((candidate) => {
+    const legalForm = asZefixLegalForm(candidate);
+    return legalForm ? mapZefixLegalFormResult(legalForm) : undefined;
+  });
+  return mapped.every((result) => result !== undefined)
+    ? mapped.map((result) => result.legalForm)
     : undefined;
 }
 
@@ -48,9 +70,52 @@ function asZefixCompany(value: unknown): undefined | ZefixCompanyShort {
     : undefined;
 }
 
+/*** Narrow Zefix legal-form wire data before it can be mapped across the trusted boundary. */
+function asZefixLegalForm(value: unknown): undefined | ZefixLegalForm {
+  if (!isRecord(value) || !optionalNumber(value.id) || !optionalString(value.uid)) return undefined;
+  const name = asZefixTranslation(value.name);
+  const shortName = asZefixTranslation(value.shortName);
+  if (
+    (value.name !== undefined && name === undefined) ||
+    (value.shortName !== undefined && shortName === undefined)
+  )
+    return undefined;
+  return {
+    ...(typeof value.id === 'number' ? { id: value.id } : {}),
+    ...(typeof value.uid === 'string' ? { uid: value.uid } : {}),
+    ...(name === undefined ? {} : { name }),
+    ...(shortName === undefined ? {} : { shortName }),
+  };
+}
+
 /*** Accept missing or string wire fields while rejecting non-serializable provider data. */
 function optionalString(value: unknown): boolean {
   return value === undefined || typeof value === 'string';
+}
+
+/*** Accept a missing or numeric provider identifier while rejecting malformed legal-form records. */
+function optionalNumber(value: unknown): boolean {
+  return value === undefined || typeof value === 'number';
+}
+
+/*** Copy only documented localized labels from a legal-form provider record. */
+function asZefixTranslation(value: unknown): undefined | ZefixDFIEString {
+  if (value === undefined) return undefined;
+  if (
+    !isRecord(value) ||
+    !Object.entries(value).every(
+      ([language, label]) =>
+        (language === 'de' || language === 'en' || language === 'fr' || language === 'it') &&
+        typeof label === 'string',
+    )
+  )
+    return undefined;
+  return {
+    ...(typeof value.de === 'string' ? { de: value.de } : {}),
+    ...(typeof value.en === 'string' ? { en: value.en } : {}),
+    ...(typeof value.fr === 'string' ? { fr: value.fr } : {}),
+    ...(typeof value.it === 'string' ? { it: value.it } : {}),
+  };
 }
 
 type HostBindingValue =

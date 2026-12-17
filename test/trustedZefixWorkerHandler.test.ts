@@ -124,6 +124,35 @@ describe('createTrustedZefixWorkerHandler', () => {
     expect(counters).toMatchObject({ fetch: 0, reserve: 0 });
   });
 
+  test('executes allowlisted legal-form requests through their canonical endpoint only', async () => {
+    const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
+    const handler = createHandler(counters, {
+      operations: { 'zefix.legal-forms': 'legal-form.list' },
+      fetch: () => {
+        counters.fetch += 1;
+        return Promise.resolve({
+          status: 200,
+          text: () =>
+            Promise.resolve(
+              '[{"id":2,"uid":"0101","name":{"de":"Aktiengesellschaft"},"wire":"never"}]',
+            ),
+        });
+      },
+    });
+    const response = await handler(
+      new Request('https://app.example/api/runtime/external/zefix/legal-forms/zefix.legal-forms', {
+        method: 'POST',
+        body: JSON.stringify({ input: {} }),
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual([
+      { id: 2, uid: '0101', name: { de: 'Aktiengesellschaft' } },
+    ]);
+    expect(counters).toMatchObject({ fetch: 1, reserve: 1, release: 1 });
+  });
+
   test('fails closed with 429 once the durable budget is exhausted', async () => {
     const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
     const response = await createHandler(counters, {}, false)(search());
