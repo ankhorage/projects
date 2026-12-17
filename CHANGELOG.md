@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+### Minor Changes
+
+- 017e0da: Publish `deriveProjectIdentity` so trusted hosts derive the canonical project identity from the owner implementation.
+
 ## 1.1.0
 
 ### Minor Changes

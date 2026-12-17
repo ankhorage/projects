@@ -1120,6 +1120,42 @@
     "structuredRows": []
   },
   {
+    "name": "deriveProjectIdentity",
+    "title": null,
+    "description": "Derive the canonical path-safe project identity from a project name.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/projects/domain/deriveProjectIdentity.ts",
+    "sourceLocation": {
+      "filePath": "src/features/projects/domain/deriveProjectIdentity.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(name: string) => string",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "string",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "ExpoProjectMaterializationResult",
     "title": null,
     "description": "The public result of materializing one runnable, self-contained Expo project directory.",

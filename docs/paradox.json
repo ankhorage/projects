@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v1.1.0",
+      "value": "v1.2.0",
       "color": "cb3837"
     },
     {
@@ -796,6 +796,7 @@
         "CreateTrustedZefixWorkerEntryInput",
         "createTrustedZefixWorkerHandler",
         "CreateTrustedZefixWorkerHandlerInput",
+        "deriveProjectIdentity",
         "ExpoProjectMaterializationResult",
         "ExpoProjectMaterializer",
         "findTrustedSocialManagerApiDefinition",
@@ -942,6 +943,14 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/deriveProjectIdentity.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
       ],
       "exports": []
     },
@@ -2233,6 +2242,42 @@
       ],
       "relatedSymbols": [],
       "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "deriveProjectIdentity",
+      "title": null,
+      "description": "Derive the canonical path-safe project identity from a project name.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/projects/domain/deriveProjectIdentity.ts",
+      "sourceLocation": {
+        "filePath": "src/features/projects/domain/deriveProjectIdentity.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "(name: string) => string",
+          "parameters": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "string",
+          "returnDescription": null
+        }
+      ],
       "members": [],
       "structuredRows": []
     },
@@ -8508,6 +8553,14 @@
     },
     {
       "kind": "export",
+      "name": "deriveProjectIdentity",
+      "sourcePath": "src/features/projects/domain/deriveProjectIdentity.ts",
+      "symbolName": "deriveProjectIdentity",
+      "description": "Derive the canonical path-safe project identity from a project name.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "findTrustedSocialManagerApiDefinition",
       "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "symbolName": "findTrustedSocialManagerApiDefinition",
@@ -8566,6 +8619,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/projects/domain/deriveProjectIdentity.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -8687,6 +8745,11 @@
         "fromPath": "test/connectionFileSystemStore.test.ts",
         "toPath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
         "sourcePath": "test/connectionFileSystemStore.test.ts"
+      },
+      {
+        "fromPath": "test/deriveProjectIdentity.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/deriveProjectIdentity.test.ts"
       },
       {
         "fromPath": "test/expoProjectMaterializer.test.ts",
@@ -9527,6 +9590,24 @@
         "toSymbol": "targetReference",
         "callExpression": "targetReference",
         "sourcePath": "test/connectionFileSystemStore.test.ts"
+      },
+      {
+        "fromSymbol": "test/deriveProjectIdentity.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/deriveProjectIdentity.test.ts"
+      },
+      {
+        "fromSymbol": "test/deriveProjectIdentity.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/deriveProjectIdentity.test.ts"
+      },
+      {
+        "fromSymbol": "test/deriveProjectIdentity.test.ts",
+        "toSymbol": "deriveProjectIdentity",
+        "callExpression": "deriveProjectIdentity",
+        "sourcePath": "test/deriveProjectIdentity.test.ts"
       },
       {
         "fromSymbol": "test/expoProjectMaterializer.test.ts",

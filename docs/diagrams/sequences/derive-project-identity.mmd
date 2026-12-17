@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_deriveProjectIdentity as deriveProjectIdentity
+  participant participant_slugifyAscii as slugifyAscii
+  participant_deriveProjectIdentity->>participant_slugifyAscii: slugifyAscii()
+  participant_slugifyAscii-->>participant_deriveProjectIdentity: return

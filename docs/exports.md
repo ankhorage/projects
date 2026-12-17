@@ -403,6 +403,20 @@ Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
 Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:28:1`
 
+## deriveProjectIdentity
+
+Kind: `function`
+Module: `src/features/projects/domain/deriveProjectIdentity.ts`
+Source: `src/features/projects/domain/deriveProjectIdentity.ts:4:1`
+
+Derive the canonical path-safe project identity from a project name.
+
+### Signatures
+
+- `(name: string) => string`
+  - name: `string`
+  - returns: `string`
+
 ## ExpoProjectMaterializationResult
 
 Kind: `type`
