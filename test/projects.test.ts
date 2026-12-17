@@ -129,6 +129,23 @@ describe('projects', () => {
     expect(await readFile(target, 'utf8')).toBe('{"secret":true}');
   });
 
+  test('rejects a symlinked database table file for reads and writes', async () => {
+    const directory = await createDirectoryAsync();
+    const repository = await createProjectRepositoryLocalAsync({ directory });
+    const table = join(directory, 'projects.json');
+    const target = join(directory, 'outside.json');
+    await projects.create(repository, { name: 'First project' });
+    await writeFile(target, '[]');
+    await rm(table);
+    await symlink(target, table);
+
+    await expect(projects.list(repository)).rejects.toThrow('symbolic links are not allowed');
+    await expect(projects.create(repository, { name: 'Second project' })).rejects.toThrow(
+      'symbolic links are not allowed',
+    );
+    expect(await readFile(target, 'utf8')).toBe('[]');
+  });
+
   test('retains the legacy source without recreating a deleted database project', async () => {
     const directory = await createDirectoryAsync();
     await mkdir(join(directory, 'projects'));

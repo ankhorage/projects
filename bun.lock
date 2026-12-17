@@ -10,7 +10,7 @@
         "@ankhorage/connection": "^0.3.0",
         "@ankhorage/contracts": "^29.2.0",
         "@ankhorage/data-sources": "^2.4.0",
-        "@ankhorage/db-fs": "^0.2.0",
+        "@ankhorage/db-fs": "^0.2.1",
         "@ankhorage/expo-runtime": "^9.0.0",
         "@ankhorage/flow": "^0.12.0",
         "@ankhorage/navigator": "^3.9.11",
@@ -51,7 +51,7 @@
 
     "@ankhorage/data-sources": ["@ankhorage/data-sources@2.4.4", "", { "dependencies": { "@ankhorage/contracts": "^29.2.0" } }, "sha512-LmAXMNlIGEALycgAoVaenn1/wS+/PEOHny72C1lkjOrnizVQxZSRS9qmpNPrNjJHW+i78o/Z0+z1hEb7+JBGaw=="],
 
-    "@ankhorage/db-fs": ["@ankhorage/db-fs@0.2.0", "", { "dependencies": { "@ankhorage/contracts": "^28.7.1", "@ankhorage/utility": "^1.14.0" } }, "sha512-r5aY5kbSvti3K0AehxXbg5BKtSCsC04WJ5nAI44iha0s3EQhin819e6EVqZgyzGeZHkTrfWKs3s5Nfl7BIJgHw=="],
+    "@ankhorage/db-fs": ["@ankhorage/db-fs@0.2.1", "", { "dependencies": { "@ankhorage/contracts": "^28.7.1", "@ankhorage/utility": "^1.14.0" } }, "sha512-vu1r7wLbWHBINXkDjA1i9lrJ/HPcelo0f3QvU53fwslfWeTy1DmXmZuqgisIlTAsMC209Nicx5XCnwCay6P7vw=="],
 
     "@ankhorage/devtools": ["@ankhorage/devtools@2.20.1", "", { "dependencies": { "@ankhorage/apm": "^0.8.16", "@ankhorage/capability": "^0.2.3", "@ankhorage/contracts": "^28.7.1", "@ankhorage/infra": "^7.8.1", "@ankhorage/project-detector": "^0.3.6", "@ankhorage/projects": "^0.11.5", "@ankhorage/repository": "^0.14.11", "@ankhorage/rules-repository": "^0.7.0", "@ankhorage/templates": "13.2.11", "@ankhorage/utility": "^0.5.5", "@changesets/cli": "^3.2.0", "@eslint/compat": "^2.1.1", "@eslint/js": "^10.0.1", "@next/eslint-plugin-next": "^16.5.1", "eslint": "^10.17.0", "eslint-config-prettier": "^10.2.0", "eslint-plugin-import": "^2.32.0", "eslint-plugin-jsonc": "^3.4.2", "eslint-plugin-perfectionist": "^5.14.0", "eslint-plugin-prettier": "^5.5.7", "eslint-plugin-react": "^7.37.5", "eslint-plugin-react-hooks": "^7.1.1", "eslint-plugin-react-native": "^5.0.0", "eslint-plugin-security": "^4.2.1", "eslint-plugin-unused-imports": "^4.4.1", "jsonc-eslint-parser": "^3.3.2", "knip": "^6.55.0", "prettier": "^3.10.2", "prompts": "^2.4.2", "typescript": "~6.0.3", "typescript-eslint": "^8.75.0", "yaml": "^2.9.1" }, "bin": { "ankhorage-knip": "dist/cli/bin/knip.js", "ankhorage-eslint": "dist/cli/bin/eslint.js", "ankhorage-prettier": "dist/cli/bin/prettier.js", "ankhorage-changeset": "dist/cli/bin/changeset.js", "ankhorage-ci-impact": "dist/cli/bin/ci-impact.js", "ankhorage-structure": "dist/cli/bin/structure.js", "ankhorage-repository": "dist/cli/bin/repository.js", "ankhorage-apm-release": "dist/cli/bin/apm-release.js" } }, "sha512-ysJUfaUpYzIXg62TTbm+pO5xOFJsDyHeBhB3HOj7n+1LX6ZMETmHiG/gUy/Ei7OEz+SnFRudLfpLMa7Pccw9ew=="],
 
