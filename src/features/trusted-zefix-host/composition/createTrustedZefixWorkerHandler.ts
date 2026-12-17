@@ -109,7 +109,11 @@ function resolveOperation(
 
 /*** Bind each Zefix operation to its one canonical endpoint id. */
 function canonicalEndpointId(operation: TrustedZefixOperation): string {
-  return operation === 'company.search' ? 'company-search' : 'company-uid';
+  return operation === 'company.search'
+    ? 'company-search'
+    : operation === 'company.get-by-uid'
+      ? 'company-uid'
+      : 'legal-forms';
 }
 
 /*** Execute one admitted operation with abort-aware transport and server-side Basic credentials. */

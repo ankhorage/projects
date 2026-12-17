@@ -91,6 +91,37 @@ describe('createTrustedZefixHost', () => {
     expect(response.body).toEqual([{ uid: 'CHE-123.456.789', name: 'Acme' }]);
   });
 
+  test('returns curated legal forms without projecting them as companies', async () => {
+    const calls = { secret: 0, fetch: 0 };
+    const host = createTrustedZefixHost({
+      ...createHostInput(calls),
+      definition: createLegalFormsDefinition(),
+      operations: { 'zefix.legal-forms': 'legal-form.list' },
+      fetch: async (_url, init) => {
+        calls.fetch += 1;
+        expect(init.headers.authorization).toBe(`Basic ${btoa('user:password')}`);
+        return {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+          text: async () =>
+            '[{"id":2,"uid":"0101","name":{"de":"Aktiengesellschaft"},"wire":"never-client"}]',
+        };
+      },
+    });
+    const response = await composeAuthorizedApiRuntime(host.composition).dispatchAsync({
+      operationId: 'zefix.legal-forms',
+      method: 'GET',
+      params: {},
+      query: {},
+      headers: {},
+    });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual([{ id: 2, uid: '0101', name: { de: 'Aktiengesellschaft' } }]);
+    expect(JSON.stringify(response.body)).not.toContain('wire');
+    expect(calls).toEqual({ secret: 1, fetch: 1 });
+  });
+
   test('redacts malformed and transport responses without exposing provider details', async () => {
     const calls = { secret: 0, fetch: 0 };
     const host = createTrustedZefixHost({
@@ -273,6 +304,33 @@ function createUidDefinition(): InternalRestApiDefinition {
     },
     handlers: {
       'zefix.uid': { operationId: 'zefix.uid', capability: 'projects.zefix.get-by-uid' },
+    },
+  };
+}
+
+/*** Declare the distinct legal-form listing operation and its exact host capability. */
+function createLegalFormsDefinition(): InternalRestApiDefinition {
+  return {
+    ...createDefinition(),
+    endpoints: {
+      zefix: {
+        id: 'zefix',
+        kind: 'http',
+        operations: {
+          'zefix.legal-forms': {
+            id: 'zefix.legal-forms',
+            protocol: 'http',
+            intent: 'read',
+            method: 'GET',
+          },
+        },
+      },
+    },
+    handlers: {
+      'zefix.legal-forms': {
+        operationId: 'zefix.legal-forms',
+        capability: 'projects.zefix.legal-forms.list',
+      },
     },
   };
 }

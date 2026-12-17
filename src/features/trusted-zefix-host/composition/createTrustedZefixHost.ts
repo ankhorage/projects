@@ -54,36 +54,7 @@ export function createTrustedZefixHost(input: CreateTrustedZefixHostInput): Trus
     context: { appId: input.appId, projectId: input.projectId },
     authorizeAsync: async ({ binding, request }) =>
       authorizeRequestAsync(input, binding.operationId, request),
-    resolveHandler: ({ binding, declaration, context }) => {
-      const operation = input.operations[binding.operationId];
-      const capability = resolveCapability(operation);
-      const { method } = binding.operation;
-      if (
-        !operation ||
-        declaration.capability !== capability?.id ||
-        binding.operation.intent !== 'read' ||
-        method === undefined ||
-        !isCanonicalOperationMethod(operation, method)
-      )
-        return undefined;
-      return {
-        capability,
-        approval: {
-          operationId: binding.operationId,
-          intent: binding.operation.intent,
-          method,
-          capabilityId: capability.id,
-          owner: capability.owner,
-          scope: context,
-        },
-        handler: async (request) =>
-          executeZefixOperationAsync(
-            executor,
-            operation,
-            operation === 'company.search' ? request.body : { id: request.params.id },
-          ),
-      };
-    },
+    resolveHandler: createZefixHandlerResolver(input, executor),
   };
   return {
     composition,
@@ -92,11 +63,57 @@ export function createTrustedZefixHost(input: CreateTrustedZefixHostInput): Trus
   };
 }
 
+/*** Resolve only declared, read-only Zefix handlers with their matching capability and method. */
+function createZefixHandlerResolver(
+  input: CreateTrustedZefixHostInput,
+  executor: ReturnType<typeof createRuntimeApiCapabilityExecutor>,
+) {
+  return ({
+    binding,
+    declaration,
+    context,
+  }: Parameters<NonNullable<ComposeAuthorizedApiRuntimeOptions['resolveHandler']>>[0]) => {
+    const operation = input.operations[binding.operationId];
+    const capability = resolveCapability(operation);
+    const { method } = binding.operation;
+    if (
+      !operation ||
+      declaration.capability !== capability?.id ||
+      binding.operation.intent !== 'read' ||
+      method === undefined ||
+      !isCanonicalOperationMethod(operation, method)
+    )
+      return undefined;
+    return {
+      capability,
+      approval: {
+        operationId: binding.operationId,
+        intent: binding.operation.intent,
+        method,
+        capabilityId: capability.id,
+        owner: capability.owner,
+        scope: context,
+      },
+      handler: async (request: ApiRequest) =>
+        executeZefixOperationAsync(
+          executor,
+          operation,
+          operation === 'company.search'
+            ? request.body
+            : operation === 'company.get-by-uid'
+              ? { id: request.params.id }
+              : undefined,
+        ),
+    };
+  };
+}
+
 /*** Bind each exposed host declaration to the one canonical Zefix HTTP method. */
 function isCanonicalOperationMethod(operation: TrustedZefixOperation, method: string): boolean {
   return (
     (operation === 'company.search' && method === 'POST') ||
-    (operation === 'company.get-by-uid' && method === 'GET')
+    (operation === 'company.get-by-uid' && method === 'GET') ||
+    (operation === 'legal-form.list' && method === 'GET')
   );
 }
 
@@ -145,7 +162,9 @@ function resolveCapability(operation: TrustedZefixOperation | undefined) {
       ? 'projects.zefix.search'
       : operation === 'company.get-by-uid'
         ? 'projects.zefix.get-by-uid'
-        : undefined;
+        : operation === 'legal-form.list'
+          ? 'projects.zefix.legal-forms.list'
+          : undefined;
   return CAPABILITIES.find((candidate) => candidate.id === id);
 }
 

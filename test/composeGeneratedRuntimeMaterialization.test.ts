@@ -48,7 +48,7 @@ describe('composeGeneratedRuntimeMaterialization', () => {
     });
 
     expect(JSON.parse(result.packageSource)).toMatchObject({
-      dependencies: { '@ankhorage/projects': '^0.11.0' },
+      dependencies: { '@ankhorage/projects': '^1.0.0' },
     });
   });
 });

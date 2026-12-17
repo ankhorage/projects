@@ -42,6 +42,7 @@ describe('projects', () => {
       'projects.delete',
       'projects.zefix.search',
       'projects.zefix.get-by-uid',
+      'projects.zefix.legal-forms.list',
       'projects.social.drafts.create',
       'projects.social.drafts.list',
       'projects.social.drafts.read',

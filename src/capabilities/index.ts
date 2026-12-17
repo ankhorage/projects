@@ -1,6 +1,7 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
 import { SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES } from './socialManagerMediaAnalytics.js';
+import { ZEFIX_CAPABILITIES } from './zefix.js';
 
 /*** Publish the canonical descriptors for project repository operations. */
 export const CAPABILITIES = [
@@ -77,22 +78,7 @@ export const CAPABILITIES = [
     label: 'Delete project',
     description: 'Delete one persisted project by identity.',
   },
-  {
-    id: 'projects.zefix.search',
-    owner: '@ankhorage/projects',
-    access: ['read'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Search Zefix companies',
-    description: 'Search curated Zefix company data through a trusted project host.',
-  },
-  {
-    id: 'projects.zefix.get-by-uid',
-    owner: '@ankhorage/projects',
-    access: ['read'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Read a Zefix company by UID',
-    description: 'Read curated Zefix company data through a trusted project host.',
-  },
+  ...ZEFIX_CAPABILITIES,
   {
     id: 'projects.social.drafts.create',
     owner: '@ankhorage/projects',
