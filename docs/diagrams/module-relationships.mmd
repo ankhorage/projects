@@ -1,6 +1,7 @@
 graph LR
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_capabilities_socialManagerMediaAnalytics_ts["src/capabilities/socialManagerMediaAnalytics.ts"]
+  module_src_capabilities_zefix_ts["src/capabilities/zefix.ts"]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts["src/features/projects/adapters/createProjectRepositoryDb.ts"]
   module_src_features_projects_adapters_migrateProjectFilesToDbAsync_ts["src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"]
   module_src_features_projects_application_projects_ts["src/features/projects/application/projects.ts"]
@@ -85,6 +86,7 @@ graph LR
   module_test_trustedZefixWorkerEntry_test_ts["test/trustedZefixWorkerEntry.test.ts"]
   module_test_trustedZefixWorkerHandler_test_ts["test/trustedZefixWorkerHandler.test.ts"]
   module_src_capabilities_index_ts --> module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_index_ts --> module_src_capabilities_zefix_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_types_projects_ts

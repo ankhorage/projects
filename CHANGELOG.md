@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+### Minor Changes
+
+- f386e8d: Compose the published Zefix legal-form descriptor through the trusted host and Worker materialization, and write current Projects dependencies into generated applications.
+
 ## 1.0.0
 
 ### Major Changes

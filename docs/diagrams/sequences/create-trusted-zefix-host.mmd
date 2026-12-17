@@ -3,6 +3,7 @@ sequenceDiagram
   participant participant_createRuntimeApiCapabilityExecutor as createRuntimeApiCapabilityExecutor
   participant participant_createTrustedZefixHost as createTrustedZefixHost
   participant participant_createZefixCredentialResolver as createZefixCredentialResolver
+  participant participant_createZefixHandlerResolver as createZefixHandlerResolver
   participant participant_createZefixPublicRestApi as createZefixPublicRestApi
   participant_createTrustedZefixHost->>participant_assertHostIdentity: assertHostIdentity()
   participant_assertHostIdentity-->>participant_createTrustedZefixHost: return
@@ -12,3 +13,5 @@ sequenceDiagram
   participant_createZefixPublicRestApi-->>participant_createTrustedZefixHost: return
   participant_createTrustedZefixHost->>participant_createZefixCredentialResolver: createZefixCredentialResolver()
   participant_createZefixCredentialResolver-->>participant_createTrustedZefixHost: return
+  participant_createTrustedZefixHost->>participant_createZefixHandlerResolver: createZefixHandlerResolver()
+  participant_createZefixHandlerResolver-->>participant_createTrustedZefixHost: return

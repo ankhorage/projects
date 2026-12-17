@@ -5,8 +5,11 @@ graph TD
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   package__ankhorage_projects -.-> module_src_capabilities_index_ts
   module_src_capabilities_index_ts --> module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_index_ts --> module_src_capabilities_zefix_ts
   module_src_capabilities_socialManagerMediaAnalytics_ts["src/capabilities/socialManagerMediaAnalytics.ts"]
   package__ankhorage_projects -.-> module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_zefix_ts["src/capabilities/zefix.ts"]
+  package__ankhorage_projects -.-> module_src_capabilities_zefix_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts["src/features/projects/adapters/createProjectRepositoryDb.ts"]
   package__ankhorage_projects -.-> module_src_features_projects_adapters_createProjectRepositoryDb_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --> module_src_features_projects_domain_isProject_ts

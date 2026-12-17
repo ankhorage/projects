@@ -360,7 +360,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts">
       src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts
-      <small>6 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts">
@@ -375,7 +375,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/zefixOperations.ts">
       src/features/trusted-zefix-host/composition/zefixOperations.ts
-      <small>7 functions</small>
+      <small>12 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/composeWorkerMaterialization.ts">
@@ -399,7 +399,7 @@
       <div class="summary">
         <div><strong>84</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>85</strong><span class="muted">modules</span></div>
+        <div><strong>86</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -412,16 +412,21 @@
     <section class="panel"><h2>Policy</h2><p>No documentation findings.</p></section>
     <section class="panel">
       <h2>Modules</h2>
-      <article class="item" data-search="src/capabilities/index.ts src/capabilities/socialManagerMediaAnalytics.ts CAPABILITIES">
+      <article class="item" data-search="src/capabilities/index.ts src/capabilities/socialManagerMediaAnalytics.ts src/capabilities/zefix.ts CAPABILITIES">
     <h3>src/capabilities/index.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/capabilities/socialManagerMediaAnalytics.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/capabilities/socialManagerMediaAnalytics.ts</code>, <code>src/capabilities/zefix.ts</code></p>
     <p><strong>Exports:</strong> <code>CAPABILITIES</code></p>
   </article><article class="item" data-search="src/capabilities/socialManagerMediaAnalytics.ts SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES">
     <h3>src/capabilities/socialManagerMediaAnalytics.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES</code></p>
+  </article><article class="item" data-search="src/capabilities/zefix.ts ZEFIX_CAPABILITIES">
+    <h3>src/capabilities/zefix.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>ZEFIX_CAPABILITIES</code></p>
   </article><article class="item" data-search="src/features/projects/adapters/createProjectRepositoryDb.ts src/features/projects/domain/isProject.ts src/features/projects/ports/ProjectRepository.ts src/types/projects.ts createProjectRepositoryDb">
     <h3>src/features/projects/adapters/createProjectRepositoryDb.ts</h3>
     <p class="muted">Referenced module</p>
@@ -2831,8 +2836,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_index_ts
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_index_ts --&gt; module_src_capabilities_zefix_ts
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_capabilities_zefix_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_adapters_createProjectRepositoryDb_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_domain_isProject_ts
@@ -3152,8 +3160,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_index_ts
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_index_ts --&gt; module_src_capabilities_zefix_ts
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_capabilities_zefix_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_projects_adapters_createProjectRepositoryDb_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_domain_isProject_ts
@@ -3471,6 +3482,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <div class="mermaid">graph LR
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
+  module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   module_src_features_projects_adapters_migrateProjectFilesToDbAsync_ts[&quot;src/features/projects/adapters/migrateProjectFilesToDbAsync.ts&quot;]
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
@@ -3555,6 +3567,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_index_ts --&gt; module_src_capabilities_zefix_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_types_projects_ts
@@ -3705,6 +3718,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <pre>graph LR
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
+  module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   module_src_features_projects_adapters_migrateProjectFilesToDbAsync_ts[&quot;src/features/projects/adapters/migrateProjectFilesToDbAsync.ts&quot;]
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
@@ -3789,6 +3803,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
+  module_src_capabilities_index_ts --&gt; module_src_capabilities_zefix_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_domain_isProject_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_features_projects_adapters_createProjectRepositoryDb_ts --&gt; module_src_types_projects_ts
@@ -3941,6 +3956,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <div class="mermaid">graph LR
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
+  module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   module_src_features_projects_adapters_migrateProjectFilesToDbAsync_ts[&quot;src/features/projects/adapters/migrateProjectFilesToDbAsync.ts&quot;]
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
@@ -4265,6 +4281,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <pre>graph LR
   module_src_capabilities_index_ts[&quot;src/capabilities/index.ts&quot;]
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
+  module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts[&quot;src/features/projects/adapters/createProjectRepositoryDb.ts&quot;]
   module_src_features_projects_adapters_migrateProjectFilesToDbAsync_ts[&quot;src/features/projects/adapters/migrateProjectFilesToDbAsync.ts&quot;]
   module_src_features_projects_application_projects_ts[&quot;src/features/projects/application/projects.ts&quot;]
@@ -4863,6 +4880,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   participant participant_createRuntimeApiCapabilityExecutor as createRuntimeApiCapabilityExecutor
   participant participant_createTrustedZefixHost as createTrustedZefixHost
   participant participant_createZefixCredentialResolver as createZefixCredentialResolver
+  participant participant_createZefixHandlerResolver as createZefixHandlerResolver
   participant participant_createZefixPublicRestApi as createZefixPublicRestApi
   participant_createTrustedZefixHost-&gt;&gt;participant_assertHostIdentity: assertHostIdentity()
   participant_assertHostIdentity--&gt;&gt;participant_createTrustedZefixHost: return
@@ -4872,6 +4890,8 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   participant_createZefixPublicRestApi--&gt;&gt;participant_createTrustedZefixHost: return
   participant_createTrustedZefixHost-&gt;&gt;participant_createZefixCredentialResolver: createZefixCredentialResolver()
   participant_createZefixCredentialResolver--&gt;&gt;participant_createTrustedZefixHost: return
+  participant_createTrustedZefixHost-&gt;&gt;participant_createZefixHandlerResolver: createZefixHandlerResolver()
+  participant_createZefixHandlerResolver--&gt;&gt;participant_createTrustedZefixHost: return
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -4880,6 +4900,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   participant participant_createRuntimeApiCapabilityExecutor as createRuntimeApiCapabilityExecutor
   participant participant_createTrustedZefixHost as createTrustedZefixHost
   participant participant_createZefixCredentialResolver as createZefixCredentialResolver
+  participant participant_createZefixHandlerResolver as createZefixHandlerResolver
   participant participant_createZefixPublicRestApi as createZefixPublicRestApi
   participant_createTrustedZefixHost-&gt;&gt;participant_assertHostIdentity: assertHostIdentity()
   participant_assertHostIdentity--&gt;&gt;participant_createTrustedZefixHost: return
@@ -4889,6 +4910,8 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   participant_createZefixPublicRestApi--&gt;&gt;participant_createTrustedZefixHost: return
   participant_createTrustedZefixHost-&gt;&gt;participant_createZefixCredentialResolver: createZefixCredentialResolver()
   participant_createZefixCredentialResolver--&gt;&gt;participant_createTrustedZefixHost: return
+  participant_createTrustedZefixHost-&gt;&gt;participant_createZefixHandlerResolver: createZefixHandlerResolver()
+  participant_createZefixHandlerResolver--&gt;&gt;participant_createTrustedZefixHost: return
 </pre>
     </details>
   </article><article class="item" data-search="createTrustedZefixWorkerHandler sequence diagrams/sequences/create-trusted-zefix-worker-handler.mmd">
@@ -6566,25 +6589,29 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <h3>createTrustedZefixHost</h3>
     <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:45:1</code></p>
     <p>Compose declared Zefix operations into an authenticated, project-scoped trusted host.</p>
+</article><article class="item" data-search="createZefixHandlerResolver src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts Resolve only declared, read-only Zefix handlers with their matching capability and method.">
+    <h3>createZefixHandlerResolver</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:67:1</code></p>
+    <p>Resolve only declared, read-only Zefix handlers with their matching capability and method.</p>
 </article><article class="item" data-search="isCanonicalOperationMethod src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts Bind each exposed host declaration to the one canonical Zefix HTTP method.">
     <h3>isCanonicalOperationMethod</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:96:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:112:1</code></p>
     <p>Bind each exposed host declaration to the one canonical Zefix HTTP method.</p>
 </article><article class="item" data-search="authorizeRequestAsync src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts Deny before the operation handler can resolve a Vault secret or contact Zefix.">
     <h3>authorizeRequestAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:104:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:121:1</code></p>
     <p>Deny before the operation handler can resolve a Vault secret or contact Zefix.</p>
 </article><article class="item" data-search="createZefixCredentialResolver src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts Resolve Basic credentials only for the canonical Zefix reference and immutable server scope.">
     <h3>createZefixCredentialResolver</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:126:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:143:1</code></p>
     <p>Resolve Basic credentials only for the canonical Zefix reference and immutable server scope.</p>
 </article><article class="item" data-search="resolveCapability src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts Resolve the one Projects-owned capability permitted for each declared Zefix operation.">
     <h3>resolveCapability</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:142:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:159:1</code></p>
     <p>Resolve the one Projects-owned capability permitted for each declared Zefix operation.</p>
 </article><article class="item" data-search="assertHostIdentity src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts Reject incomplete immutable host configuration before Fastify routes are registered.">
     <h3>assertHostIdentity</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:153:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:172:1</code></p>
     <p>Reject incomplete immutable host configuration before Fastify routes are registered.</p>
 </article>
     </section>
@@ -6650,48 +6677,68 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <p>Bind each Zefix operation to its one canonical endpoint id.</p>
 </article><article class="item" data-search="executeBrokerOperationAsync src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Execute one admitted operation with abort-aware transport and server-side Basic credentials.">
     <h3>executeBrokerOperationAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:116:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:120:1</code></p>
     <p>Execute one admitted operation with abort-aware transport and server-side Basic credentials.</p>
 </article><article class="item" data-search="createSingleRequestFetch src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Allow exactly one upstream request per reservation: no second call, redirect or retry.">
     <h3>createSingleRequestFetch</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:150:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:154:1</code></p>
     <p>Allow exactly one upstream request per reservation: no second call, redirect or retry.</p>
 </article><article class="item" data-search="defaultFetchAsync src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Use the platform fetch and expose only the response surface the runtime executor reads.">
     <h3>defaultFetchAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:167:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:171:1</code></p>
     <p>Use the platform fetch and expose only the response surface the runtime executor reads.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-zefix-host-composition-zefixoperations-ts" class="view" data-view="src/features/trusted-zefix-host/composition/zefixOperations.ts" hidden>
     <section class="panel">
       <h2>src/features/trusted-zefix-host/composition/zefixOperations.ts</h2>
-      <article class="item" data-search="executeZefixOperationAsync src/features/trusted-zefix-host/composition/zefixOperations.ts Execute only an approved Zefix operation and return the curated company projection.">
+      <article class="item" data-search="executeZefixOperationAsync src/features/trusted-zefix-host/composition/zefixOperations.ts Execute only an approved Zefix operation and return its matching curated projection.">
     <h3>executeZefixOperationAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:8:1</code></p>
-    <p>Execute only an approved Zefix operation and return the curated company projection.</p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:14:1</code></p>
+    <p>Execute only an approved Zefix operation and return its matching curated projection.</p>
 </article><article class="item" data-search="curateZefixResult src/features/trusted-zefix-host/composition/zefixOperations.ts Strip provider wire payloads before any Zefix result crosses the trusted host boundary.">
     <h3>curateZefixResult</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:24:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:30:1</code></p>
     <p>Strip provider wire payloads before any Zefix result crosses the trusted host boundary.</p>
+</article><article class="item" data-search="curateCompanies src/features/trusted-zefix-host/composition/zefixOperations.ts Project a company operation into only its documented company result.">
+    <h3>curateCompanies</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:36:1</code></p>
+    <p>Project a company operation into only its documented company result.</p>
+</article><article class="item" data-search="curateLegalForms src/features/trusted-zefix-host/composition/zefixOperations.ts Project a legal-form operation into only its documented legal-form result.">
+    <h3>curateLegalForms</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:47:1</code></p>
+    <p>Project a legal-form operation into only its documented legal-form result.</p>
 </article><article class="item" data-search="zefixUnavailableResponse src/features/trusted-zefix-host/composition/zefixOperations.ts Return the one credential-safe failure representation for Vault or provider failures.">
     <h3>zefixUnavailableResponse</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:36:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:58:1</code></p>
     <p>Return the one credential-safe failure representation for Vault or provider failures.</p>
 </article><article class="item" data-search="asZefixCompany src/features/trusted-zefix-host/composition/zefixOperations.ts Narrow unknown endpoint data to the optional-field Zefix short-company DTO.">
     <h3>asZefixCompany</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:41:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:63:1</code></p>
     <p>Narrow unknown endpoint data to the optional-field Zefix short-company DTO.</p>
+</article><article class="item" data-search="asZefixLegalForm src/features/trusted-zefix-host/composition/zefixOperations.ts Narrow Zefix legal-form wire data before it can be mapped across the trusted boundary.">
+    <h3>asZefixLegalForm</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:74:1</code></p>
+    <p>Narrow Zefix legal-form wire data before it can be mapped across the trusted boundary.</p>
 </article><article class="item" data-search="optionalString src/features/trusted-zefix-host/composition/zefixOperations.ts Accept missing or string wire fields while rejecting non-serializable provider data.">
     <h3>optionalString</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:52:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:92:1</code></p>
     <p>Accept missing or string wire fields while rejecting non-serializable provider data.</p>
+</article><article class="item" data-search="optionalNumber src/features/trusted-zefix-host/composition/zefixOperations.ts Accept a missing or numeric provider identifier while rejecting malformed legal-form records.">
+    <h3>optionalNumber</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:97:1</code></p>
+    <p>Accept a missing or numeric provider identifier while rejecting malformed legal-form records.</p>
+</article><article class="item" data-search="asZefixTranslation src/features/trusted-zefix-host/composition/zefixOperations.ts Copy only documented localized labels from a legal-form provider record.">
+    <h3>asZefixTranslation</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:102:1</code></p>
+    <p>Copy only documented localized labels from a legal-form provider record.</p>
 </article><article class="item" data-search="isHostBindingRecord src/features/trusted-zefix-host/composition/zefixOperations.ts Admit only serializable operation input before passing it to Runtime&#39;s binding executor.">
     <h3>isHostBindingRecord</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:64:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:129:1</code></p>
     <p>Admit only serializable operation input before passing it to Runtime&#39;s binding executor.</p>
 </article><article class="item" data-search="isHostBindingValue src/features/trusted-zefix-host/composition/zefixOperations.ts Recursively reject host objects and functions from untrusted request input.">
     <h3>isHostBindingValue</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:69:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:134:1</code></p>
     <p>Recursively reject host objects and functions from untrusted request input.</p>
 </article>
     </section>

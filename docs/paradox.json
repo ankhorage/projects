@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v1.0.0",
+      "value": "v1.1.0",
       "color": "cb3837"
     },
     {
@@ -80,7 +80,8 @@
       "path": "src/capabilities/index.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/capabilities/socialManagerMediaAnalytics.ts"
+        "src/capabilities/socialManagerMediaAnalytics.ts",
+        "src/capabilities/zefix.ts"
       ],
       "exports": [
         "CAPABILITIES"
@@ -92,6 +93,14 @@
       "dependencies": [],
       "exports": [
         "SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES"
+      ]
+    },
+    {
+      "path": "src/capabilities/zefix.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ZEFIX_CAPABILITIES"
       ]
     },
     {
@@ -7825,13 +7834,24 @@
       }
     },
     {
+      "name": "createZefixHandlerResolver",
+      "description": "Resolve only declared, read-only Zefix handlers with their matching capability and method.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
       "name": "isCanonicalOperationMethod",
       "description": "Bind each exposed host declaration to the one canonical Zefix HTTP method.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 96,
+        "line": 112,
         "column": 1
       }
     },
@@ -7842,7 +7862,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 104,
+        "line": 121,
         "column": 1
       }
     },
@@ -7853,7 +7873,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 126,
+        "line": 143,
         "column": 1
       }
     },
@@ -7864,7 +7884,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 142,
+        "line": 159,
         "column": 1
       }
     },
@@ -7875,7 +7895,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
-        "line": 153,
+        "line": 172,
         "column": 1
       }
     },
@@ -8029,7 +8049,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-        "line": 116,
+        "line": 120,
         "column": 1
       }
     },
@@ -8040,7 +8060,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-        "line": 150,
+        "line": 154,
         "column": 1
       }
     },
@@ -8051,18 +8071,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-        "line": 167,
+        "line": 171,
         "column": 1
       }
     },
     {
       "name": "executeZefixOperationAsync",
-      "description": "Execute only an approved Zefix operation and return the curated company projection.",
+      "description": "Execute only an approved Zefix operation and return its matching curated projection.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
-        "line": 8,
+        "line": 14,
         "column": 1
       }
     },
@@ -8073,7 +8093,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
-        "line": 24,
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "curateCompanies",
+      "description": "Project a company operation into only its documented company result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "curateLegalForms",
+      "description": "Project a legal-form operation into only its documented legal-form result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 47,
         "column": 1
       }
     },
@@ -8084,7 +8126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
-        "line": 36,
+        "line": 58,
         "column": 1
       }
     },
@@ -8095,7 +8137,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
-        "line": 41,
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "asZefixLegalForm",
+      "description": "Narrow Zefix legal-form wire data before it can be mapped across the trusted boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 74,
         "column": 1
       }
     },
@@ -8106,7 +8159,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
-        "line": 52,
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "optionalNumber",
+      "description": "Accept a missing or numeric provider identifier while rejecting malformed legal-form records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "asZefixTranslation",
+      "description": "Copy only documented localized labels from a legal-form provider record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "line": 102,
         "column": 1
       }
     },
@@ -8117,7 +8192,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
-        "line": 64,
+        "line": 129,
         "column": 1
       }
     },
@@ -8128,7 +8203,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
-        "line": 69,
+        "line": 134,
         "column": 1
       }
     },
@@ -8751,6 +8826,11 @@
       {
         "fromPath": "src/capabilities/index.ts",
         "toPath": "src/capabilities/socialManagerMediaAnalytics.ts",
+        "sourcePath": "src/capabilities/index.ts"
+      },
+      {
+        "fromPath": "src/capabilities/index.ts",
+        "toPath": "src/capabilities/zefix.ts",
         "sourcePath": "src/capabilities/index.ts"
       },
       {
@@ -11052,6 +11132,18 @@
       },
       {
         "fromSymbol": "test/trustedZefixHost.test.ts",
+        "toSymbol": "createLegalFormsDefinition",
+        "callExpression": "createLegalFormsDefinition",
+        "sourcePath": "test/trustedZefixHost.test.ts"
+      },
+      {
+        "fromSymbol": "fetch",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedZefixHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixHost.test.ts",
         "toSymbol": "createDefinition",
         "callExpression": "createDefinition",
         "sourcePath": "test/trustedZefixHost.test.ts"
@@ -11093,13 +11185,13 @@
         "sourcePath": "test/trustedZefixHost.test.ts"
       },
       {
-        "fromSymbol": "fetch",
-        "toSymbol": "expect",
-        "callExpression": "expect",
+        "fromSymbol": "createUidDefinition",
+        "toSymbol": "createDefinition",
+        "callExpression": "createDefinition",
         "sourcePath": "test/trustedZefixHost.test.ts"
       },
       {
-        "fromSymbol": "createUidDefinition",
+        "fromSymbol": "createLegalFormsDefinition",
         "toSymbol": "createDefinition",
         "callExpression": "createDefinition",
         "sourcePath": "test/trustedZefixHost.test.ts"
@@ -15941,13 +16033,25 @@
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
       },
       {
-        "fromSymbol": "resolveHandler",
+        "fromSymbol": "createTrustedZefixHost",
+        "toSymbol": "createZefixHandlerResolver",
+        "callExpression": "createZefixHandlerResolver",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+      },
+      {
+        "fromSymbol": "registerFastifyAsync",
+        "toSymbol": "registerAuthorizedFastifyApiAsync",
+        "callExpression": "registerAuthorizedFastifyApiAsync",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
         "toSymbol": "resolveCapability",
         "callExpression": "resolveCapability",
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
       },
       {
-        "fromSymbol": "resolveHandler",
+        "fromSymbol": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
         "toSymbol": "isCanonicalOperationMethod",
         "callExpression": "isCanonicalOperationMethod",
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
@@ -15956,12 +16060,6 @@
         "fromSymbol": "handler",
         "toSymbol": "executeZefixOperationAsync",
         "callExpression": "executeZefixOperationAsync",
-        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
-      },
-      {
-        "fromSymbol": "registerFastifyAsync",
-        "toSymbol": "registerAuthorizedFastifyApiAsync",
-        "callExpression": "registerAuthorizedFastifyApiAsync",
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
       },
       {
@@ -16169,6 +16267,18 @@
         "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
+        "fromSymbol": "curateZefixResult",
+        "toSymbol": "curateLegalForms",
+        "callExpression": "curateLegalForms",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
+        "fromSymbol": "curateZefixResult",
+        "toSymbol": "curateCompanies",
+        "callExpression": "curateCompanies",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
         "fromSymbol": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
         "toSymbol": "asZefixCompany",
         "callExpression": "asZefixCompany",
@@ -16181,6 +16291,18 @@
         "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
+        "fromSymbol": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "toSymbol": "asZefixLegalForm",
+        "callExpression": "asZefixLegalForm",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-zefix-host/composition/zefixOperations.ts",
+        "toSymbol": "mapZefixLegalFormResult",
+        "callExpression": "mapZefixLegalFormResult",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
         "fromSymbol": "asZefixCompany",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -16190,6 +16312,36 @@
         "fromSymbol": "asZefixCompany",
         "toSymbol": "optionalString",
         "callExpression": "optionalString",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
+        "fromSymbol": "asZefixLegalForm",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
+        "fromSymbol": "asZefixLegalForm",
+        "toSymbol": "optionalNumber",
+        "callExpression": "optionalNumber",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
+        "fromSymbol": "asZefixLegalForm",
+        "toSymbol": "optionalString",
+        "callExpression": "optionalString",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
+        "fromSymbol": "asZefixLegalForm",
+        "toSymbol": "asZefixTranslation",
+        "callExpression": "asZefixTranslation",
+        "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
+      },
+      {
+        "fromSymbol": "asZefixTranslation",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
         "sourcePath": "src/features/trusted-zefix-host/composition/zefixOperations.ts"
       },
       {
