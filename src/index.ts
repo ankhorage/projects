@@ -14,6 +14,7 @@ export {
   type MaterializePlainExpoAppInput,
   type PlainExpoAppMaterializationResult,
 } from './features/projects/composition/materializePlainExpoAppAsync.js';
+export { deriveProjectIdentity } from './features/projects/domain/deriveProjectIdentity.js';
 export type {
   ProjectMaterializer,
   ProjectRepository,
