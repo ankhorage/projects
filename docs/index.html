@@ -365,11 +365,21 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts">
       src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts
-      <small>10 functions</small>
+      <small>11 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts">
       src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts
+      <small>6 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts">
+      src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts">
+      src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts
       <small>6 functions</small>
     </button>
   </li><li>
@@ -385,7 +395,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts">
       src/features/worker-materialization/composition/createWorkerMaterializationFile.ts
-      <small>4 functions</small>
+      <small>5 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts">
+      src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts
+      <small>9 functions</small>
     </button>
   </li>
           </ul>
@@ -399,7 +414,7 @@
       <div class="summary">
         <div><strong>85</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>87</strong><span class="muted">modules</span></div>
+        <div><strong>95</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -672,31 +687,46 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/capabilities/index.ts</code>, <code>src/features/trusted-zefix-host/composition/zefixOperations.ts</code></p>
     <p><strong>Exports:</strong> <code>createTrustedZefixHost</code>, <code>CreateTrustedZefixHostInput</code>, <code>TrustedZefixHost</code></p>
-  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts src/features/trusted-zefix-host/composition/zefixOperations.ts createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget">
+  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts src/features/trusted-zefix-host/composition/zefixOperations.ts src/types/trustedWorkerDatabase.ts createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerDatabase TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget">
     <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</code>, <code>src/features/trusted-zefix-host/composition/zefixOperations.ts</code></p>
-    <p><strong>Exports:</strong> <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerRequestBudget</code></p>
-  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts src/features/trusted-zefix-host/composition/zefixOperations.ts createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput TrustedZefixWorkerCredentials TrustedZefixWorkerFetch">
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</code>, <code>src/features/trusted-zefix-host/composition/zefixOperations.ts</code>, <code>src/types/trustedWorkerDatabase.ts</code></p>
+    <p><strong>Exports:</strong> <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerDatabase</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerRequestBudget</code></p>
+  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts src/features/trusted-zefix-host/composition/zefixOperations.ts src/types/trustedWorkerDatabase.ts createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput TrustedZefixWorkerCredentials TrustedZefixWorkerFetch">
     <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/zefixOperations.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts</code>, <code>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts</code>, <code>src/features/trusted-zefix-host/composition/zefixOperations.ts</code>, <code>src/types/trustedWorkerDatabase.ts</code></p>
     <p><strong>Exports:</strong> <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerFetch</code></p>
+  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts src/types/trustedWorkerDatabase.ts createWorkerDatabaseOperations WorkerDatabaseOperation WorkerDatabaseOperations">
+    <h3>src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/trustedWorkerDatabase.ts</code></p>
+    <p><strong>Exports:</strong> <code>createWorkerDatabaseOperations</code>, <code>WorkerDatabaseOperation</code>, <code>WorkerDatabaseOperations</code></p>
+  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts executeWorkerDatabaseOperationAsync">
+    <h3>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts</code></p>
+    <p><strong>Exports:</strong> <code>executeWorkerDatabaseOperationAsync</code></p>
   </article><article class="item" data-search="src/features/trusted-zefix-host/composition/zefixOperations.ts executeZefixOperationAsync isHostBindingRecord TrustedZefixOperation">
     <h3>src/features/trusted-zefix-host/composition/zefixOperations.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>executeZefixOperationAsync</code>, <code>isHostBindingRecord</code>, <code>TrustedZefixOperation</code></p>
-  </article><article class="item" data-search="src/features/worker-materialization/composition/composeWorkerMaterialization.ts src/features/worker-materialization/composition/createWorkerMaterializationFile.ts src/features/worker-materialization/constants/worker.ts applyWorkerMaterialization">
+  </article><article class="item" data-search="src/features/worker-materialization/composition/composeWorkerMaterialization.ts src/features/worker-materialization/composition/createWorkerMaterializationFile.ts src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts src/features/worker-materialization/constants/worker.ts applyWorkerMaterialization">
     <h3>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts</code>, <code>src/features/worker-materialization/constants/worker.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts</code>, <code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</code>, <code>src/features/worker-materialization/constants/worker.ts</code></p>
     <p><strong>Exports:</strong> <code>applyWorkerMaterialization</code></p>
-  </article><article class="item" data-search="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts src/features/worker-materialization/constants/worker.ts createWorkerMaterializationFile">
+  </article><article class="item" data-search="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts src/features/worker-materialization/constants/worker.ts src/types/trustedWorkerDatabase.ts createWorkerMaterializationFile">
     <h3>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/constants/worker.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/constants/worker.ts</code>, <code>src/types/trustedWorkerDatabase.ts</code></p>
     <p><strong>Exports:</strong> <code>createWorkerMaterializationFile</code></p>
+  </article><article class="item" data-search="src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts src/types/trustedWorkerDatabase.ts resolveWorkerDatabaseApis">
+    <h3>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/trustedWorkerDatabase.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveWorkerDatabaseApis</code></p>
   </article><article class="item" data-search="src/features/worker-materialization/constants/worker.ts WORKER_BUILT_ENTRY WORKER_ENTRY_SOURCE_PATH WORKER_WEB_DIRECTORY">
     <h3>src/features/worker-materialization/constants/worker.ts</h3>
     <p class="muted">Referenced module</p>
@@ -727,15 +757,25 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/socialManager.ts</code></p>
     <p><strong>Exports:</strong> <code>SocialManagerPublicationBinding</code>, <code>SocialManagerPublicationDependencies</code>, <code>SocialManagerPublicationRequest</code></p>
-  </article><article class="item" data-search="src/worker/index.ts createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget">
+  </article><article class="item" data-search="src/types/trustedWorkerDatabase.ts TrustedWorkerDatabaseAdapter TrustedWorkerDatabaseComposition WorkerDatabaseApis">
+    <h3>src/types/trustedWorkerDatabase.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>TrustedWorkerDatabaseAdapter</code>, <code>TrustedWorkerDatabaseComposition</code>, <code>WorkerDatabaseApis</code></p>
+  </article><article class="item" data-search="src/worker/index.ts createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput TrustedWorkerDatabaseAdapter TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerDatabase TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget">
     <h3>src/worker/index.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerFetch</code>, <code>TrustedZefixWorkerRequestBudget</code></p>
+    <p><strong>Exports:</strong> <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>TrustedWorkerDatabaseAdapter</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerDatabase</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerFetch</code>, <code>TrustedZefixWorkerRequestBudget</code></p>
   </article><article class="item" data-search="test/composeGeneratedRuntimeMaterialization.test.ts src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts">
     <h3>test/composeGeneratedRuntimeMaterialization.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/composeWorkerMaterialization.test.ts src/features/worker-materialization/composition/composeWorkerMaterialization.ts test/support/createDatabaseApiManifest.ts">
+    <h3>test/composeWorkerMaterialization.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</code>, <code>test/support/createDatabaseApiManifest.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/connectionFileSystemStore.test.ts src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts">
     <h3>test/connectionFileSystemStore.test.ts</h3>
@@ -767,6 +807,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/capabilities/index.ts</code>, <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/resolveWorkerDatabaseApis.test.ts src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts test/support/createDatabaseApiManifest.ts test/support/createManifest.ts">
+    <h3>test/resolveWorkerDatabaseApis.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</code>, <code>test/support/createDatabaseApiManifest.ts</code>, <code>test/support/createManifest.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/socialManagerCapabilityOperations.test.ts src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts src/types/socialManager.ts src/types/socialManagerPublication.ts">
     <h3>test/socialManagerCapabilityOperations.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -797,6 +842,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/support/createDatabaseApiManifest.ts test/support/createManifest.ts createDatabaseApi createDatabaseApiManifest createDatabaseDataSource">
+    <h3>test/support/createDatabaseApiManifest.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>test/support/createManifest.ts</code></p>
+    <p><strong>Exports:</strong> <code>createDatabaseApi</code>, <code>createDatabaseApiManifest</code>, <code>createDatabaseDataSource</code></p>
   </article><article class="item" data-search="test/support/createManifest.ts createManifest">
     <h3>test/support/createManifest.ts</h3>
     <p class="muted">Referenced module</p>
@@ -831,6 +881,11 @@
     <h3>test/trustedSocialManagerLocalServerRouterOptions.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/trustedWorkerDatabase.test.ts src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts src/worker/index.ts test/support/createDatabaseApiManifest.ts test/support/createMemoryDbAdapter.ts">
+    <h3>test/trustedWorkerDatabase.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</code>, <code>src/worker/index.ts</code>, <code>test/support/createDatabaseApiManifest.ts</code>, <code>test/support/createMemoryDbAdapter.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/trustedZefixHost.test.ts src/index.ts">
     <h3>test/trustedZefixHost.test.ts</h3>
@@ -1964,23 +2019,23 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
             </section>
             <section>
               <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts</h3>
-              <article class="item" id="symbol-createtrustedzefixworkerentry" data-search="createTrustedZefixWorkerEntry  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings. TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry">
+              <article class="item" id="symbol-createtrustedzefixworkerentry" data-search="createTrustedZefixWorkerEntry  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings. TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry">
     <h4>createTrustedZefixWorkerEntry</h4>
     
-    <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:47:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:60:1</code></p>
     <p>Compose the deployable Worker entry from injected adapters and server-side bindings.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">TrustedZefixWorkerCallerAuthentication</li><li class="chip">TrustedZefixWorkerEntry</li><li class="chip">TrustedZefixWorkerEnvironment</li><li class="chip">TrustedZefixWorkerRequestBudget</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry</pre>
+        <pre>(input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>input</code></td>
-                        <td><code>Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;</code></td>
+                        <td><code>Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -1992,7 +2047,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-createtrustedzefixworkerentryinput" data-search="CreateTrustedZefixWorkerEntryInput  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts ">
     <h4>CreateTrustedZefixWorkerEntryInput</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:28:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:39:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2002,7 +2057,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-trustedzefixworkercallerauthentication" data-search="TrustedZefixWorkerCallerAuthentication  type src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Provider-neutral caller verification port, structurally compatible with `@ankhorage/auth`.">
     <h4>TrustedZefixWorkerCallerAuthentication</h4>
     
-    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:16:1</code></p>
+    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:19:1</code></p>
     <p>Provider-neutral caller verification port, structurally compatible with `@ankhorage/auth`.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2023,7 +2078,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-trustedzefixworkerentry" data-search="TrustedZefixWorkerEntry  type src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts A Cloudflare Worker module whose fetch handler resolves every binding server-side. TrustedZefixWorkerEnvironment">
     <h4>TrustedZefixWorkerEntry</h4>
     
-    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:42:1</code></p>
+    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:55:1</code></p>
     <p>A Cloudflare Worker module whose fetch handler resolves every binding server-side.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2044,7 +2099,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-trustedzefixworkerenvironment" data-search="TrustedZefixWorkerEnvironment  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Worker bindings; every value is resolved server-side and never reaches the client bundle.">
     <h4>TrustedZefixWorkerEnvironment</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:13:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:16:1</code></p>
     <p>Worker bindings; every value is resolved server-side and never reaches the client bundle.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2054,7 +2109,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-trustedzefixworkerrequestbudget" data-search="TrustedZefixWorkerRequestBudget  type src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Durable request budget with its explicit schema and connection lifecycle.">
     <h4>TrustedZefixWorkerRequestBudget</h4>
     
-    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:23:1</code></p>
+    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:26:1</code></p>
     <p>Durable request budget with its explicit schema and connection lifecycle.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2078,7 +2133,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
           </tr><tr>
             <td><code>reserveAsync</code></td>
             <td>method</td>
-            <td><code>(input: { readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; readonly operation: TrustedExternalApiOperation; }) =&gt; Promise&lt;PersistentExternalRequestReservation | undefined&gt;</code></td>
+            <td><code>(input: { readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[&quot;scope&quot;]; }) =&gt; Promise&lt;PersistentExternalRequestReservation | undefined&gt;</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -2088,23 +2143,23 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
             </section>
             <section>
               <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</h3>
-              <article class="item" id="symbol-createtrustedzefixworkerhandler" data-search="createTrustedZefixWorkerHandler  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports. TrustedZefixWorkerCredentials TrustedZefixWorkerFetch (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;">
+              <article class="item" id="symbol-createtrustedzefixworkerhandler" data-search="createTrustedZefixWorkerHandler  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports. TrustedZefixWorkerCredentials TrustedZefixWorkerFetch (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;">
     <h4>createTrustedZefixWorkerHandler</h4>
     
-    <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:55:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:67:1</code></p>
     <p>Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">TrustedZefixWorkerCredentials</li><li class="chip">TrustedZefixWorkerFetch</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;</pre>
+        <pre>(input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>input</code></td>
-                        <td><code>Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;</code></td>
+                        <td><code>Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -2116,7 +2171,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-createtrustedzefixworkerhandlerinput" data-search="CreateTrustedZefixWorkerHandlerInput  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts ">
     <h4>CreateTrustedZefixWorkerHandlerInput</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:28:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:37:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2126,7 +2181,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-trustedzefixworkercredentials" data-search="TrustedZefixWorkerCredentials  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Basic credentials resolved by the trusted host, for example from a Worker secret binding.">
     <h4>TrustedZefixWorkerCredentials</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:20:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:29:1</code></p>
     <p>Basic credentials resolved by the trusted host, for example from a Worker secret binding.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2136,7 +2191,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-trustedzefixworkerfetch" data-search="TrustedZefixWorkerFetch  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Outbound transport that receives the reservation&#39;s abort signal and must not follow redirects.">
     <h4>TrustedZefixWorkerFetch</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:23:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:32:1</code></p>
     <p>Outbound transport that receives the reservation&#39;s abort signal and must not follow redirects.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3083,18 +3138,33 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts[&quot;src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts[&quot;src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
   module_src_features_trusted_zefix_host_composition_zefixOperations_ts[&quot;src/features/trusted-zefix-host/composition/zefixOperations.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts[&quot;src/features/worker-materialization/composition/composeWorkerMaterialization.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
+  module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts[&quot;src/features/worker-materialization/composition/createWorkerMaterializationFile.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
+  module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts[&quot;src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_worker_materialization_constants_worker_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -3109,11 +3179,17 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_types_socialManagerPublication_ts
   module_src_types_socialManagerPublication_ts --&gt; module_src_types_socialManager_ts
+  module_src_types_trustedWorkerDatabase_ts[&quot;src/types/trustedWorkerDatabase.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_worker_index_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_composeGeneratedRuntimeMaterialization_test_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
+  module_test_composeWorkerMaterialization_test_ts[&quot;test/composeWorkerMaterialization.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_composeWorkerMaterialization_test_ts
+  module_test_composeWorkerMaterialization_test_ts --&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
+  module_test_composeWorkerMaterialization_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_connectionFileSystemStore_test_ts
   module_test_connectionFileSystemStore_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
@@ -3135,6 +3211,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   package__ankhorage_projects -.-&gt; module_test_projects_test_ts
   module_test_projects_test_ts --&gt; module_src_capabilities_index_ts
   module_test_projects_test_ts --&gt; module_src_index_ts
+  module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_resolveWorkerDatabaseApis_test_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_test_support_createManifest_ts
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialManagerCapabilityOperations_test_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
@@ -3156,6 +3237,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialOperationStores_test_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_test_support_createDatabaseApiManifest_ts[&quot;test/support/createDatabaseApiManifest.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_support_createDatabaseApiManifest_ts --&gt; module_test_support_createManifest_ts
   module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_support_createManifest_ts
   module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
@@ -3178,6 +3262,12 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedSocialManagerLocalServerRouterOptions_test_ts
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
+  module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_trustedWorkerDatabase_test_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_src_worker_index_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedZefixHost_test_ts
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
@@ -3410,18 +3500,33 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts[&quot;src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts[&quot;src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
   module_src_features_trusted_zefix_host_composition_zefixOperations_ts[&quot;src/features/trusted-zefix-host/composition/zefixOperations.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts[&quot;src/features/worker-materialization/composition/composeWorkerMaterialization.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
+  module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts[&quot;src/features/worker-materialization/composition/createWorkerMaterializationFile.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
+  module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts[&quot;src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_worker_materialization_constants_worker_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -3436,11 +3541,17 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_types_socialManagerPublication_ts
   module_src_types_socialManagerPublication_ts --&gt; module_src_types_socialManager_ts
+  module_src_types_trustedWorkerDatabase_ts[&quot;src/types/trustedWorkerDatabase.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_worker_index_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_composeGeneratedRuntimeMaterialization_test_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
+  module_test_composeWorkerMaterialization_test_ts[&quot;test/composeWorkerMaterialization.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_composeWorkerMaterialization_test_ts
+  module_test_composeWorkerMaterialization_test_ts --&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
+  module_test_composeWorkerMaterialization_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_connectionFileSystemStore_test_ts
   module_test_connectionFileSystemStore_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
@@ -3462,6 +3573,11 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   package__ankhorage_projects -.-&gt; module_test_projects_test_ts
   module_test_projects_test_ts --&gt; module_src_capabilities_index_ts
   module_test_projects_test_ts --&gt; module_src_index_ts
+  module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_resolveWorkerDatabaseApis_test_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_test_support_createManifest_ts
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialManagerCapabilityOperations_test_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
@@ -3483,6 +3599,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialOperationStores_test_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_test_support_createDatabaseApiManifest_ts[&quot;test/support/createDatabaseApiManifest.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_support_createDatabaseApiManifest_ts --&gt; module_test_support_createManifest_ts
   module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_support_createManifest_ts
   module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
@@ -3505,6 +3624,12 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedSocialManagerLocalServerRouterOptions_test_ts
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
+  module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_trustedWorkerDatabase_test_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_src_worker_index_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedZefixHost_test_ts
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
@@ -3574,29 +3699,36 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts&quot;]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts&quot;]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts&quot;]
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts[&quot;src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts&quot;]
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts[&quot;src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts&quot;]
   module_src_features_trusted_zefix_host_composition_zefixOperations_ts[&quot;src/features/trusted-zefix-host/composition/zefixOperations.ts&quot;]
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts[&quot;src/features/worker-materialization/composition/composeWorkerMaterialization.ts&quot;]
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts[&quot;src/features/worker-materialization/composition/createWorkerMaterializationFile.ts&quot;]
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts[&quot;src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts&quot;]
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
   module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
+  module_src_types_trustedWorkerDatabase_ts[&quot;src/types/trustedWorkerDatabase.ts&quot;]
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
+  module_test_composeWorkerMaterialization_test_ts[&quot;test/composeWorkerMaterialization.test.ts&quot;]
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   module_test_deriveProjectIdentity_test_ts[&quot;test/deriveProjectIdentity.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
   module_test_migrateProjectFilesToDb_test_ts[&quot;test/migrateProjectFilesToDb.test.ts&quot;]
   module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
+  module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
+  module_test_support_createDatabaseApiManifest_ts[&quot;test/support/createDatabaseApiManifest.ts&quot;]
   module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
   module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
@@ -3604,6 +3736,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
+  module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
@@ -3717,14 +3850,25 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
+  module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
+  module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_types_projectTransfer_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_types_projectTransfer_ts --&gt; module_src_types_projects_ts
   module_src_types_socialManagerPublication_ts --&gt; module_src_types_socialManager_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
+  module_test_composeWorkerMaterialization_test_ts --&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
+  module_test_composeWorkerMaterialization_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
   module_test_connectionFileSystemStore_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_test_deriveProjectIdentity_test_ts --&gt; module_src_index_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
@@ -3734,6 +3878,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_projects_test_ts --&gt; module_src_capabilities_index_ts
   module_test_projects_test_ts --&gt; module_src_index_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_test_support_createManifest_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManager_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManagerPublication_ts
@@ -3743,6 +3890,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerMediaStore_test_ts --&gt; module_src_index_ts
   module_test_socialManagerPublication_test_ts --&gt; module_src_index_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_test_support_createDatabaseApiManifest_ts --&gt; module_test_support_createManifest_ts
   module_test_targetForConnection_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
   module_test_transferProject_test_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
   module_test_transferProject_test_ts --&gt; module_src_index_ts
@@ -3751,6 +3899,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerHost_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServer_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_src_worker_index_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
@@ -3812,29 +3964,36 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts&quot;]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts&quot;]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts&quot;]
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts[&quot;src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts&quot;]
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts[&quot;src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts&quot;]
   module_src_features_trusted_zefix_host_composition_zefixOperations_ts[&quot;src/features/trusted-zefix-host/composition/zefixOperations.ts&quot;]
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts[&quot;src/features/worker-materialization/composition/composeWorkerMaterialization.ts&quot;]
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts[&quot;src/features/worker-materialization/composition/createWorkerMaterializationFile.ts&quot;]
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts[&quot;src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts&quot;]
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
   module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
+  module_src_types_trustedWorkerDatabase_ts[&quot;src/types/trustedWorkerDatabase.ts&quot;]
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
+  module_test_composeWorkerMaterialization_test_ts[&quot;test/composeWorkerMaterialization.test.ts&quot;]
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   module_test_deriveProjectIdentity_test_ts[&quot;test/deriveProjectIdentity.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
   module_test_migrateProjectFilesToDb_test_ts[&quot;test/migrateProjectFilesToDb.test.ts&quot;]
   module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
+  module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
+  module_test_support_createDatabaseApiManifest_ts[&quot;test/support/createDatabaseApiManifest.ts&quot;]
   module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
   module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
@@ -3842,6 +4001,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
+  module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
@@ -3955,14 +4115,25 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts
+  module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_features_worker_materialization_constants_worker_ts
+  module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts --&gt; module_src_types_trustedWorkerDatabase_ts
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_types_projectTransfer_ts --&gt; module_src_features_projects_ports_ProjectRepository_ts
   module_src_types_projectTransfer_ts --&gt; module_src_types_projects_ts
   module_src_types_socialManagerPublication_ts --&gt; module_src_types_socialManager_ts
   module_test_composeGeneratedRuntimeMaterialization_test_ts --&gt; module_src_features_projects_composition_composeGeneratedRuntimeMaterialization_ts
+  module_test_composeWorkerMaterialization_test_ts --&gt; module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts
+  module_test_composeWorkerMaterialization_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
   module_test_connectionFileSystemStore_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_test_deriveProjectIdentity_test_ts --&gt; module_src_index_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
@@ -3972,6 +4143,9 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_projectRepositoryDb_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_projects_test_ts --&gt; module_src_capabilities_index_ts
   module_test_projects_test_ts --&gt; module_src_index_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_resolveWorkerDatabaseApis_test_ts --&gt; module_test_support_createManifest_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManager_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManagerPublication_ts
@@ -3981,6 +4155,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_socialManagerMediaStore_test_ts --&gt; module_src_index_ts
   module_test_socialManagerPublication_test_ts --&gt; module_src_index_ts
   module_test_socialOperationStores_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_test_support_createDatabaseApiManifest_ts --&gt; module_test_support_createManifest_ts
   module_test_targetForConnection_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
   module_test_transferProject_test_ts --&gt; module_src_features_projects_domain_collectProjectAssetReferences_ts
   module_test_transferProject_test_ts --&gt; module_src_index_ts
@@ -3989,6 +4164,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerHost_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServer_test_ts --&gt; module_src_index_ts
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_src_worker_index_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_trustedWorkerDatabase_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
@@ -4052,29 +4231,36 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts&quot;]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts&quot;]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts&quot;]
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts[&quot;src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts&quot;]
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts[&quot;src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts&quot;]
   module_src_features_trusted_zefix_host_composition_zefixOperations_ts[&quot;src/features/trusted-zefix-host/composition/zefixOperations.ts&quot;]
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts[&quot;src/features/worker-materialization/composition/composeWorkerMaterialization.ts&quot;]
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts[&quot;src/features/worker-materialization/composition/createWorkerMaterializationFile.ts&quot;]
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts[&quot;src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts&quot;]
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
   module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
+  module_src_types_trustedWorkerDatabase_ts[&quot;src/types/trustedWorkerDatabase.ts&quot;]
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
+  module_test_composeWorkerMaterialization_test_ts[&quot;test/composeWorkerMaterialization.test.ts&quot;]
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   module_test_deriveProjectIdentity_test_ts[&quot;test/deriveProjectIdentity.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
   module_test_migrateProjectFilesToDb_test_ts[&quot;test/migrateProjectFilesToDb.test.ts&quot;]
   module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
+  module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
+  module_test_support_createDatabaseApiManifest_ts[&quot;test/support/createDatabaseApiManifest.ts&quot;]
   module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
   module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
@@ -4082,6 +4268,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
+  module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
@@ -4380,29 +4567,36 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts&quot;]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts&quot;]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts&quot;]
+  module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts[&quot;src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts&quot;]
+  module_src_features_trusted_zefix_host_composition_executeWorkerDatabaseOperationAsync_ts[&quot;src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts&quot;]
   module_src_features_trusted_zefix_host_composition_zefixOperations_ts[&quot;src/features/trusted-zefix-host/composition/zefixOperations.ts&quot;]
   module_src_features_worker_materialization_composition_composeWorkerMaterialization_ts[&quot;src/features/worker-materialization/composition/composeWorkerMaterialization.ts&quot;]
   module_src_features_worker_materialization_composition_createWorkerMaterializationFile_ts[&quot;src/features/worker-materialization/composition/createWorkerMaterializationFile.ts&quot;]
+  module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts[&quot;src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts&quot;]
   module_src_features_worker_materialization_constants_worker_ts[&quot;src/features/worker-materialization/constants/worker.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_types_projects_ts[&quot;src/types/projects.ts&quot;]
   module_src_types_projectTransfer_ts[&quot;src/types/projectTransfer.ts&quot;]
   module_src_types_socialManager_ts[&quot;src/types/socialManager.ts&quot;]
   module_src_types_socialManagerPublication_ts[&quot;src/types/socialManagerPublication.ts&quot;]
+  module_src_types_trustedWorkerDatabase_ts[&quot;src/types/trustedWorkerDatabase.ts&quot;]
   module_src_worker_index_ts[&quot;src/worker/index.ts&quot;]
   module_test_composeGeneratedRuntimeMaterialization_test_ts[&quot;test/composeGeneratedRuntimeMaterialization.test.ts&quot;]
+  module_test_composeWorkerMaterialization_test_ts[&quot;test/composeWorkerMaterialization.test.ts&quot;]
   module_test_connectionFileSystemStore_test_ts[&quot;test/connectionFileSystemStore.test.ts&quot;]
   module_test_deriveProjectIdentity_test_ts[&quot;test/deriveProjectIdentity.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
   module_test_migrateProjectFilesToDb_test_ts[&quot;test/migrateProjectFilesToDb.test.ts&quot;]
   module_test_projectRepositoryDb_test_ts[&quot;test/projectRepositoryDb.test.ts&quot;]
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
+  module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
   module_test_socialManagerMediaStore_test_ts[&quot;test/socialManagerMediaStore.test.ts&quot;]
   module_test_socialManagerPublication_test_ts[&quot;test/socialManagerPublication.test.ts&quot;]
   module_test_socialOperationStores_test_ts[&quot;test/socialOperationStores.test.ts&quot;]
+  module_test_support_createDatabaseApiManifest_ts[&quot;test/support/createDatabaseApiManifest.ts&quot;]
   module_test_support_createManifest_ts[&quot;test/support/createManifest.ts&quot;]
   module_test_support_createMemoryDbAdapter_ts[&quot;test/support/createMemoryDbAdapter.ts&quot;]
   module_test_targetForConnection_test_ts[&quot;test/targetForConnection.test.ts&quot;]
@@ -4410,6 +4604,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   module_test_trustedSocialManagerHost_test_ts[&quot;test/trustedSocialManagerHost.test.ts&quot;]
   module_test_trustedSocialManagerLocalServer_test_ts[&quot;test/trustedSocialManagerLocalServer.test.ts&quot;]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts[&quot;test/trustedSocialManagerLocalServerRouterOptions.test.ts&quot;]
+  module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
@@ -4969,7 +5164,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <p class="muted"><code>diagrams/sequences/create-trusted-zefix-worker-handler.mmd</code></p>
     <div class="mermaid">sequenceDiagram
   participant participant_createTrustedZefixWorkerHandler as createTrustedZefixWorkerHandler
+  participant participant_createWorkerDatabaseOperations as createWorkerDatabaseOperations
   participant participant_createWorkerTrustedApiHandler as createWorkerTrustedApiHandler
+  participant_createTrustedZefixWorkerHandler-&gt;&gt;participant_createWorkerDatabaseOperations: createWorkerDatabaseOperations()
+  participant_createWorkerDatabaseOperations--&gt;&gt;participant_createTrustedZefixWorkerHandler: return
   participant_createTrustedZefixWorkerHandler-&gt;&gt;participant_createWorkerTrustedApiHandler: createWorkerTrustedApiHandler()
   participant_createWorkerTrustedApiHandler--&gt;&gt;participant_createTrustedZefixWorkerHandler: return
 </div>
@@ -4977,7 +5175,10 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <summary>View Mermaid source</summary>
       <pre>sequenceDiagram
   participant participant_createTrustedZefixWorkerHandler as createTrustedZefixWorkerHandler
+  participant participant_createWorkerDatabaseOperations as createWorkerDatabaseOperations
   participant participant_createWorkerTrustedApiHandler as createWorkerTrustedApiHandler
+  participant_createTrustedZefixWorkerHandler-&gt;&gt;participant_createWorkerDatabaseOperations: createWorkerDatabaseOperations()
+  participant_createWorkerDatabaseOperations--&gt;&gt;participant_createTrustedZefixWorkerHandler: return
   participant_createTrustedZefixWorkerHandler-&gt;&gt;participant_createWorkerTrustedApiHandler: createWorkerTrustedApiHandler()
   participant_createWorkerTrustedApiHandler--&gt;&gt;participant_createTrustedZefixWorkerHandler: return
 </pre>
@@ -6688,43 +6889,47 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts</h2>
       <article class="item" data-search="createTrustedZefixWorkerEntry src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings.">
     <h3>createTrustedZefixWorkerEntry</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:47:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:60:1</code></p>
     <p>Compose the deployable Worker entry from injected adapters and server-side bindings.</p>
 </article><article class="item" data-search="createBudget src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Create the budget, treating any construction failure as an unavailable host.">
     <h3>createBudget</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:72:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:95:1</code></p>
     <p>Create the budget, treating any construction failure as an unavailable host.</p>
+</article><article class="item" data-search="createDatabaseAdapter src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Create the request-scoped database adapter: undefined without declared operations, null when it cannot be built.">
+    <h3>createDatabaseAdapter</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:107:1</code></p>
+    <p>Create the request-scoped database adapter: undefined without declared operations, null when it cannot be built.</p>
 </article><article class="item" data-search="createRequestHandler src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Bind the shared trusted handler to this request&#39;s verified, allow-listed caller and secrets.">
     <h3>createRequestHandler</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:84:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:120:1</code></p>
     <p>Bind the shared trusted handler to this request&#39;s verified, allow-listed caller and secrets.</p>
 </article><article class="item" data-search="readBearerCredential src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Read the bearer credential from the Authorization header only.">
     <h3>readBearerCredential</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:111:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:160:1</code></p>
     <p>Read the bearer credential from the Authorization header only.</p>
 </article><article class="item" data-search="withCredential src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Keep the optional credential property absent rather than undefined.">
     <h3>withCredential</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:117:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:166:1</code></p>
     <p>Keep the optional credential property absent rather than undefined.</p>
 </article><article class="item" data-search="parseAllowedSubjects src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Parse the server-side subject allow-list: exactly two distinct subject IDs, otherwise nobody is allowed.">
     <h3>parseAllowedSubjects</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:122:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:171:1</code></p>
     <p>Parse the server-side subject allow-list: exactly two distinct subject IDs, otherwise nobody is allowed.</p>
 </article><article class="item" data-search="parseCredentials src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Parse the server-side Zefix Basic credentials; malformed values count as unavailable.">
     <h3>parseCredentials</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:134:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:183:1</code></p>
     <p>Parse the server-side Zefix Basic credentials; malformed values count as unavailable.</p>
 </article><article class="item" data-search="isCredentialRecord src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Narrow parsed JSON to non-empty Basic credentials.">
     <h3>isCredentialRecord</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:144:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:193:1</code></p>
     <p>Narrow parsed JSON to non-empty Basic credentials.</p>
 </article><article class="item" data-search="isCallerWithId src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Narrow the verified caller to an identity-bearing record.">
     <h3>isCallerWithId</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:158:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:207:1</code></p>
     <p>Narrow the verified caller to an identity-bearing record.</p>
 </article><article class="item" data-search="unavailable src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Return the one caller-safe response for any host failure.">
     <h3>unavailable</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:165:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:214:1</code></p>
     <p>Return the one caller-safe response for any host failure.</p>
 </article>
     </section>
@@ -6733,28 +6938,70 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</h2>
       <article class="item" data-search="createTrustedZefixWorkerHandler src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.">
     <h3>createTrustedZefixWorkerHandler</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:55:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:67:1</code></p>
     <p>Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.</p>
-</article><article class="item" data-search="resolveOperation src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Admit only allowlisted operation ids bound to their one canonical Zefix endpoint.">
+</article><article class="item" data-search="resolveOperation src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Admit allowlisted Zefix operations or declared database operations bound to their own canonical ids.">
     <h3>resolveOperation</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:92:1</code></p>
-    <p>Admit only allowlisted operation ids bound to their one canonical Zefix endpoint.</p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:109:1</code></p>
+    <p>Admit allowlisted Zefix operations or declared database operations bound to their own canonical ids.</p>
 </article><article class="item" data-search="canonicalEndpointId src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Bind each Zefix operation to its one canonical endpoint id.">
     <h3>canonicalEndpointId</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:111:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:146:1</code></p>
     <p>Bind each Zefix operation to its one canonical endpoint id.</p>
 </article><article class="item" data-search="executeBrokerOperationAsync src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Execute one admitted operation with abort-aware transport and server-side Basic credentials.">
     <h3>executeBrokerOperationAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:120:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:155:1</code></p>
     <p>Execute one admitted operation with abort-aware transport and server-side Basic credentials.</p>
 </article><article class="item" data-search="createSingleRequestFetch src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Allow exactly one upstream request per reservation: no second call, redirect or retry.">
     <h3>createSingleRequestFetch</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:154:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:193:1</code></p>
     <p>Allow exactly one upstream request per reservation: no second call, redirect or retry.</p>
 </article><article class="item" data-search="defaultFetchAsync src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Use the platform fetch and expose only the response surface the runtime executor reads.">
     <h3>defaultFetchAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:171:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:210:1</code></p>
     <p>Use the platform fetch and expose only the response surface the runtime executor reads.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-trusted-zefix-host-composition-createworkerdatabaseoperations-ts" class="view" data-view="src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts</h2>
+      <article class="item" data-search="createWorkerDatabaseOperations src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts Compose the published authorized API runtime for every declared database-only API.">
+    <h3>createWorkerDatabaseOperations</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts:23:1</code></p>
+    <p>Compose the published authorized API runtime for every declared database-only API.</p>
+</article><article class="item" data-search="runtimeOwnsBinding src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts Admit only bindings that belong to the trusted API definition.">
+    <h3>runtimeOwnsBinding</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts:65:1</code></p>
+    <p>Admit only bindings that belong to the trusted API definition.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-trusted-zefix-host-composition-executeworkerdatabaseoperationasync-ts" class="view" data-view="src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts</h2>
+      <article class="item" data-search="executeWorkerDatabaseOperationAsync src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts Dispatch one admitted database operation through its authorized API runtime.">
+    <h3>executeWorkerDatabaseOperationAsync</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts:9:1</code></p>
+    <p>Dispatch one admitted database operation through its authorized API runtime.</p>
+</article><article class="item" data-search="toApiRequest src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts Map the bounded Worker input onto the API request without accepting any other request part.">
+    <h3>toApiRequest</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts:20:1</code></p>
+    <p>Map the bounded Worker input onto the API request without accepting any other request part.</p>
+</article><article class="item" data-search="isInputKey src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts Recognize the only caller-controlled request parts of a database operation.">
+    <h3>isInputKey</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts:37:1</code></p>
+    <p>Recognize the only caller-controlled request parts of a database operation.</p>
+</article><article class="item" data-search="isStringMap src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts Narrow route parameters to string values.">
+    <h3>isStringMap</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts:42:1</code></p>
+    <p>Narrow route parameters to string values.</p>
+</article><article class="item" data-search="isQueryMap src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts Narrow query parameters to string or string-list values.">
+    <h3>isQueryMap</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts:47:1</code></p>
+    <p>Narrow query parameters to string or string-list values.</p>
+</article><article class="item" data-search="invalidInput src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts Return the one caller-safe response for malformed database operation input.">
+    <h3>invalidInput</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts:59:1</code></p>
+    <p>Return the one caller-safe response for malformed database operation input.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-zefix-host-composition-zefixoperations-ts" class="view" data-view="src/features/trusted-zefix-host/composition/zefixOperations.ts" hidden>
@@ -6815,31 +7062,31 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</h2>
       <article class="item" data-search="applyWorkerMaterialization src/features/worker-materialization/composition/composeWorkerMaterialization.ts Add the Worker entry and build scripts to a generated package when the target environment runs on Workers.">
     <h3>applyWorkerMaterialization</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:40:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:44:1</code></p>
     <p>Add the Worker entry and build scripts to a generated package when the target environment runs on Workers.</p>
 </article><article class="item" data-search="composeWorkerMaterialization src/features/worker-materialization/composition/composeWorkerMaterialization.ts Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers.">
     <h3>composeWorkerMaterialization</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:53:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:57:1</code></p>
     <p>Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers.</p>
 </article><article class="item" data-search="resolveTargetEnvironment src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
     <h3>resolveTargetEnvironment</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:85:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:91:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isAppEnvironmentId src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
     <h3>isAppEnvironmentId</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:99:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:105:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createWorkerScripts src/features/worker-materialization/composition/composeWorkerMaterialization.ts Map the selected Neon Auth public output into Expo&#39;s public build environment only for Neon Auth builds.">
     <h3>createWorkerScripts</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:104:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:110:1</code></p>
     <p>Map the selected Neon Auth public output into Expo&#39;s public build environment only for Neon Auth builds.</p>
 </article><article class="item" data-search="composeWorkerPackageSource src/features/worker-materialization/composition/composeWorkerMaterialization.ts Add the Worker dependencies and build scripts to the generated application&#39;s package.json.">
     <h3>composeWorkerPackageSource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:114:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:120:1</code></p>
     <p>Add the Worker dependencies and build scripts to the generated application&#39;s package.json.</p>
 </article><article class="item" data-search="resolveZefixOperations src/features/worker-materialization/composition/composeWorkerMaterialization.ts Collect the declared Zefix operations the trusted host can execute.">
     <h3>resolveZefixOperations</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:131:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:137:1</code></p>
     <p>Collect the declared Zefix operations the trusted host can execute.</p>
 </article>
     </section>
@@ -6848,20 +7095,69 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts</h2>
       <article class="item" data-search="createWorkerMaterializationFile src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the generated Worker entry for either trusted API operations or a static-only application.">
     <h3>createWorkerMaterializationFile</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:21:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:23:1</code></p>
     <p>Render the generated Worker entry for either trusted API operations or a static-only application.</p>
 </article><article class="item" data-search="createWorkerEntrySource src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the Worker module that delegates trusted API operations to the published host boundary.">
     <h3>createWorkerEntrySource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:31:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:33:1</code></p>
     <p>Render the Worker module that delegates trusted API operations to the published host boundary.</p>
 </article><article class="item" data-search="renderWorkerOperations src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the declared Worker operation map in the generated application&#39;s canonical source format.">
     <h3>renderWorkerOperations</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:61:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:63:1</code></p>
     <p>Render the declared Worker operation map in the generated application&#39;s canonical source format.</p>
+</article><article class="item" data-search="renderWorkerDatabase src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the declared database operations with the provider boundary that binds their adapter.">
+    <h3>renderWorkerDatabase</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:73:1</code></p>
+    <p>Render the declared database operations with the provider boundary that binds their adapter.</p>
 </article><article class="item" data-search="createStaticWorkerEntrySource src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the Worker module for an application without server APIs: every Worker-routed request is unknown.">
     <h3>createStaticWorkerEntrySource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:71:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:85:1</code></p>
     <p>Render the Worker module for an application without server APIs: every Worker-routed request is unknown.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-worker-materialization-composition-resolveworkerdatabaseapis-ts" class="view" data-view="src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts" hidden>
+    <section class="panel">
+      <h2>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</h2>
+      <article class="item" data-search="resolveWorkerDatabaseApis src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Resolve the declared database operations, their data sources and collections from the manifest.&#10;&#10;The Worker holds exactly one Neon PostgreSQL connection (`DATABASE_URL`) for its target&#10;environment, so only a single data source that declares exactly that provider composition is&#10;accepted; anything else is rejected instead of being mapped to the same adapter instance.">
+    <h3>resolveWorkerDatabaseApis</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:27:1</code></p>
+    <p>Resolve the declared database operations, their data sources and collections from the manifest.
+
+The Worker holds exactly one Neon PostgreSQL connection (`DATABASE_URL`) for its target
+environment, so only a single data source that declares exactly that provider composition is
+accepted; anything else is rejected instead of being mapped to the same adapter instance.</p>
+</article><article class="item" data-search="isInternalRestApi src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Recognize the executable internal REST definitions.">
+    <h3>isInternalRestApi</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:57:1</code></p>
+    <p>Recognize the executable internal REST definitions.</p>
+</article><article class="item" data-search="pruneToDatabaseOperations src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Keep only operations the generic database executor serves; owner handlers are never composed in a Worker.">
+    <h3>pruneToDatabaseOperations</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:64:1</code></p>
+    <p>Keep only operations the generic database executor serves; owner handlers are never composed in a Worker.</p>
+</article><article class="item" data-search="assertNoDatabaseHandlerDeclarations src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Reject an owner-handler declaration for a database operation, as the published API contract does.">
+    <h3>assertNoDatabaseHandlerDeclarations</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:76:1</code></p>
+    <p>Reject an owner-handler declaration for a database operation, as the published API contract does.</p>
+</article><article class="item" data-search="isDeclaredDatabaseOperation src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Identify an operation the generic database executor serves, with or without a target.">
+    <h3>isDeclaredDatabaseOperation</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:95:1</code></p>
+    <p>Identify an operation the generic database executor serves, with or without a target.</p>
+</article><article class="item" data-search="pruneEndpoint src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Keep one endpoint&#39;s database operations and reject a database operation without a declared target.">
+    <h3>pruneEndpoint</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:100:1</code></p>
+    <p>Keep one endpoint&#39;s database operations and reject a database operation without a declared target.</p>
+</article><article class="item" data-search="isDatabaseOperation src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Identify a database operation and fail early when it declares no collection target.">
+    <h3>isDatabaseOperation</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:110:1</code></p>
+    <p>Identify a database operation and fail early when it declares no collection target.</p>
+</article><article class="item" data-search="collectDataSourceIds src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Collect the data source ids targeted by one endpoint&#39;s database operations.">
+    <h3>collectDataSourceIds</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:121:1</code></p>
+    <p>Collect the data source ids targeted by one endpoint&#39;s database operations.</p>
+</article><article class="item" data-search="requireDataSource src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts Require a declared database data source whose adapter the Worker&#39;s provider boundary can bind.">
+    <h3>requireDataSource</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts:128:1</code></p>
+    <p>Require a declared database data source whose adapter the Worker&#39;s provider boundary can bind.</p>
 </article>
     </section>
   </section>

@@ -1006,7 +1006,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 47,
+      "line": 60,
       "column": 1
     },
     "exportPaths": [
@@ -1020,11 +1020,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry",
+        "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>",
+            "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>",
             "required": true,
             "description": null
           }
@@ -1047,7 +1047,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 28,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -1069,7 +1069,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-      "line": 55,
+      "line": 67,
       "column": 1
     },
     "exportPaths": [
@@ -1081,11 +1081,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>",
+        "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>",
+            "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>",
             "required": true,
             "description": null
           }
@@ -1108,7 +1108,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-      "line": 28,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -2760,7 +2760,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 16,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -2790,7 +2790,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-      "line": 20,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -2812,7 +2812,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 42,
+      "line": 55,
       "column": 1
     },
     "exportPaths": [
@@ -2844,7 +2844,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 13,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -2866,7 +2866,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-      "line": 23,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -2888,7 +2888,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 23,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -2914,7 +2914,7 @@
       {
         "name": "reserveAsync",
         "kind": "method",
-        "type": "(input: { readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; readonly operation: TrustedExternalApiOperation; }) => Promise<PersistentExternalRequestReservation | undefined>",
+        "type": "(input: { readonly operation: TrustedExternalApiOperation; readonly scope: TrustedExternalApiBrokerContext[\"scope\"]; }) => Promise<PersistentExternalRequestReservation | undefined>",
         "required": true,
         "description": null
       }

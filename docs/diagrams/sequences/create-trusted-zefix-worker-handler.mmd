@@ -1,5 +1,8 @@
 sequenceDiagram
   participant participant_createTrustedZefixWorkerHandler as createTrustedZefixWorkerHandler
+  participant participant_createWorkerDatabaseOperations as createWorkerDatabaseOperations
   participant participant_createWorkerTrustedApiHandler as createWorkerTrustedApiHandler
+  participant_createTrustedZefixWorkerHandler->>participant_createWorkerDatabaseOperations: createWorkerDatabaseOperations()
+  participant_createWorkerDatabaseOperations-->>participant_createTrustedZefixWorkerHandler: return
   participant_createTrustedZefixWorkerHandler->>participant_createWorkerTrustedApiHandler: createWorkerTrustedApiHandler()
   participant_createWorkerTrustedApiHandler-->>participant_createTrustedZefixWorkerHandler: return
