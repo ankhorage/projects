@@ -3,6 +3,7 @@ export {
   createTrustedZefixWorkerEntry,
   type CreateTrustedZefixWorkerEntryInput,
   type TrustedZefixWorkerCallerAuthentication,
+  type TrustedZefixWorkerDatabase,
   type TrustedZefixWorkerEntry,
   type TrustedZefixWorkerEnvironment,
   type TrustedZefixWorkerRequestBudget,
@@ -13,3 +14,4 @@ export {
   type TrustedZefixWorkerCredentials,
   type TrustedZefixWorkerFetch,
 } from '../features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.js';
+export type { TrustedWorkerDatabaseAdapter } from '../types/trustedWorkerDatabase.js';

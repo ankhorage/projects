@@ -1,0 +1,72 @@
+import { describe, expect, test } from 'bun:test';
+
+import { applyWorkerMaterialization } from '../src/features/worker-materialization/composition/composeWorkerMaterialization.js';
+
+import { createDatabaseApiManifest } from './support/createDatabaseApiManifest.js';
+import type { AppManifest } from '@ankhorage/contracts';
+
+/*** Declare a Workers production environment on a manifest. */
+function onWorkers(manifest: AppManifest): AppManifest {
+  return {
+    ...manifest,
+    infra: {
+      ...manifest.infra,
+      environments: {
+        ...manifest.infra.environments,
+        production: {
+          deployment: {
+            runtime: {
+              provider: 'workers',
+              credentials: { source: 'control-plane', name: 'cloudflare' },
+              compatibilityDate: '2026-11-01',
+              assets: { directory: 'dist/web' },
+              apiRoutes: ['/api/*'],
+            },
+          },
+        },
+      },
+    },
+  };
+}
+
+describe('applyWorkerMaterialization with declared database operations', () => {
+  test('composes declared database operations through the configured Postgres provider boundary', () => {
+    const result = applyWorkerMaterialization(
+      onWorkers(createDatabaseApiManifest()),
+      'project-1',
+      '{"dependencies":{}}',
+      'production',
+    );
+
+    const source = result.files[0]?.source ?? '';
+    expect(source).toContain(
+      "import { createNeonPostgresAdapter, createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';",
+    );
+    expect(source).toContain('database: {');
+    expect(source).toContain('"notes.create"');
+    expect(source).not.toContain('notes.custom');
+    expect(source).toContain('"collections"');
+    expect(source).toContain(
+      "createAdapter: (env) => createNeonPostgresAdapter({ connectionString: env.DATABASE_URL ?? '' })",
+    );
+    expect(source).toContain('createNeonServerCallerAuthenticationPort');
+    expect(source).toContain("createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker'");
+    const packageJson = JSON.parse(result.packageSource) as {
+      dependencies: Record<string, string>;
+    };
+    expect(packageJson.dependencies['@ankhorage/db-postgres']).toBeDefined();
+    expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^1\.\d+\.\d+$/u);
+  });
+
+  test('keeps the static-only Worker when no operation is declared', () => {
+    const manifest = createDatabaseApiManifest();
+    const result = applyWorkerMaterialization(
+      onWorkers({ ...manifest, infra: { ...manifest.infra, apis: {} } }),
+      'project-1',
+      '{"dependencies":{}}',
+      'production',
+    );
+    expect(result.files[0]?.source).not.toContain('database');
+    expect(result.files[0]?.source).toContain('not_found');
+  });
+});

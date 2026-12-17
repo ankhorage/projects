@@ -1,5 +1,6 @@
 import { quoteJavaScriptString } from '@ankhorage/utility/string';
 
+import type { WorkerDatabaseApis } from '../../../types/trustedWorkerDatabase.js';
 import { WORKER_ENTRY_SOURCE_PATH, WORKER_WEB_DIRECTORY } from '../constants/worker.js';
 
 /** Maximum requests per budget key admitted by the generated Worker. */
@@ -15,6 +16,7 @@ interface WorkerEntryInput {
   readonly environment: string;
   readonly operations: readonly string[];
   readonly projectId: string;
+  readonly database?: WorkerDatabaseApis;
 }
 
 /*** Render the generated Worker entry for either trusted API operations or a static-only application. */
@@ -30,7 +32,7 @@ export function createWorkerMaterializationFile(
 /*** Render the Worker module that delegates trusted API operations to the published host boundary. */
 function createWorkerEntrySource(input: WorkerEntryInput): string {
   return `import { createNeonServerCallerAuthenticationPort } from '@ankhorage/auth-neon';
-import { createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';
+import { ${input.database === undefined ? '' : 'createNeonPostgresAdapter, '}createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';
 import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';
 
 // Server-only: bundled to dist/worker/index.js, never into the public ${WORKER_WEB_DIRECTORY} assets.
@@ -42,7 +44,7 @@ export default createTrustedZefixWorkerEntry({
   environment: ${quoteJavaScriptString(input.environment)},
   operations: {
 ${renderWorkerOperations(input.operations)}
-  },
+  },${renderWorkerDatabase(input.database)}
   createCallerAuthentication: (env) =>
     createNeonServerCallerAuthenticationPort({
       authUrl: env.NEON_AUTH_BASE_URL ?? '',
@@ -65,6 +67,18 @@ function renderWorkerOperations(operations: readonly string[]): string {
         `    ${quoteJavaScriptString(operation)}: ${quoteJavaScriptString(operation)},`,
     )
     .join('\n');
+}
+
+/*** Render the declared database operations with the provider boundary that binds their adapter. */
+function renderWorkerDatabase(database: undefined | WorkerDatabaseApis): string {
+  return database === undefined
+    ? ''
+    : `
+  database: {
+    apis: ${JSON.stringify(database.apis, null, 2)},
+    dataSources: ${JSON.stringify(database.dataSources, null, 2)},
+    createAdapter: (env) => createNeonPostgresAdapter({ connectionString: env.DATABASE_URL ?? '' }),
+  },`;
 }
 
 /*** Render the Worker module for an application without server APIs: every Worker-routed request is unknown. */

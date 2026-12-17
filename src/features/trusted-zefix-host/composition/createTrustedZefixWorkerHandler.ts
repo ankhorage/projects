@@ -1,7 +1,9 @@
 import {
   createWorkerTrustedApiHandler,
   type PersistentExternalRequestBudgetPort,
+  type TrustedExternalApiExecutionResult,
   type TrustedExternalApiOperation,
+  type TrustedExternalApiResolvedOperation,
 } from '@ankhorage/api';
 import {
   createZefixPublicRestApi,
@@ -10,6 +12,13 @@ import {
 } from '@ankhorage/data-sources';
 import { createRuntimeApiCapabilityExecutor } from '@ankhorage/runtime/api-capabilities';
 
+import type { TrustedWorkerDatabaseComposition } from '../../../types/trustedWorkerDatabase.js';
+
+import {
+  createWorkerDatabaseOperations,
+  type WorkerDatabaseOperation,
+} from './createWorkerDatabaseOperations.js';
+import { executeWorkerDatabaseOperationAsync } from './executeWorkerDatabaseOperationAsync.js';
 import {
   executeZefixOperationAsync,
   isHostBindingRecord,
@@ -33,6 +42,8 @@ export type CreateTrustedZefixWorkerHandlerInput = Readonly<{
   projectId: string;
   /** Durable atomic admission, for example the PostgreSQL request budget. */
   requestBudget: PersistentExternalRequestBudgetPort;
+  /** Declared database operations executed generically through the configured `DbAdapter`. */
+  database?: TrustedWorkerDatabaseComposition;
   fetch?: TrustedZefixWorkerFetch;
   /** Verify the caller session, for example with Neon Auth; never trust caller-supplied identity. */
   authenticateCallerAsync: (request: Request) => Promise<unknown>;
@@ -48,8 +59,9 @@ export type CreateTrustedZefixWorkerHandlerInput = Readonly<{
   resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>;
 }>;
 
-type ZefixBrokerOperation = TrustedExternalApiOperation &
-  Readonly<{ zefix: TrustedZefixOperation }>;
+type WorkerExecutionContext =
+  | Readonly<{ kind: 'database'; operation: WorkerDatabaseOperation }>
+  | Readonly<{ kind: 'zefix'; operation: TrustedZefixOperation }>;
 
 /*** Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports. */
 export function createTrustedZefixWorkerHandler(
@@ -61,7 +73,12 @@ export function createTrustedZefixWorkerHandler(
     );
   const operations = new Map(Object.entries(input.operations));
   const fetchImpl: TrustedZefixWorkerFetch = input.fetch ?? defaultFetchAsync;
-  return createWorkerTrustedApiHandler<ZefixBrokerOperation>({
+  const database = createWorkerDatabaseOperations({
+    appId: input.appId,
+    projectId: input.projectId,
+    database: input.database,
+  });
+  return createWorkerTrustedApiHandler<WorkerExecutionContext>({
     scope: { appId: input.appId, projectId: input.projectId, environment: input.environment },
     authenticateCallerAsync: input.authenticateCallerAsync,
     broker: {
@@ -74,7 +91,7 @@ export function createTrustedZefixWorkerHandler(
             operationId: request.operationId,
           })
           .catch(() => false),
-      resolveOperationAsync: ({ request }) => resolveOperation(operations, request),
+      resolveOperationAsync: ({ request }) => resolveOperation(operations, database, request),
       validateInputAsync: ({ input: value }) => {
         if (!isHostBindingRecord(value)) throw new TypeError('Invalid operation input.');
         return value;
@@ -88,23 +105,37 @@ export function createTrustedZefixWorkerHandler(
   });
 }
 
-/*** Admit only allowlisted operation ids bound to their one canonical Zefix endpoint. */
+/*** Admit allowlisted Zefix operations or declared database operations bound to their own canonical ids. */
 function resolveOperation(
   operations: ReadonlyMap<string, TrustedZefixOperation>,
+  database: ReturnType<typeof createWorkerDatabaseOperations>,
   request: Readonly<{ apiId: string; endpointId: string; operationId: string }>,
-): undefined | ZefixBrokerOperation {
+): TrustedExternalApiResolvedOperation<WorkerExecutionContext> | undefined {
   const zefix = operations.get(request.operationId);
-  return zefix !== undefined &&
-    request.apiId === 'zefix' &&
-    request.endpointId === canonicalEndpointId(zefix)
-    ? {
-        apiId: 'zefix',
-        endpointId: request.endpointId,
-        operationId: request.operationId,
-        credentialsRequired: true,
-        zefix,
-      }
-    : undefined;
+  if (zefix !== undefined) {
+    return request.apiId === 'zefix' && request.endpointId === canonicalEndpointId(zefix)
+      ? {
+          executionContext: { kind: 'zefix', operation: zefix },
+          operation: {
+            apiId: 'zefix',
+            endpointId: request.endpointId,
+            operationId: request.operationId,
+            credentialsRequired: true,
+          },
+        }
+      : undefined;
+  }
+  const declared = database.resolve(request);
+  return declared === undefined
+    ? undefined
+    : {
+        executionContext: { kind: 'database', operation: declared },
+        operation: {
+          apiId: request.apiId,
+          endpointId: request.endpointId,
+          operationId: request.operationId,
+        },
+      };
 }
 
 /*** Bind each Zefix operation to its one canonical endpoint id. */
@@ -120,13 +151,17 @@ function canonicalEndpointId(operation: TrustedZefixOperation): string {
 async function executeBrokerOperationAsync(
   fetchImpl: TrustedZefixWorkerFetch,
   execution: Readonly<{
+    executionContext: WorkerExecutionContext;
     input: unknown;
-    operation: ZefixBrokerOperation;
+    operation: TrustedExternalApiOperation;
     credentials?: Readonly<{ values: Readonly<Record<string, string>> }>;
     signal?: AbortSignal;
   }>,
-): Promise<{ publicBody: unknown; status: number }> {
-  const { credentials, signal } = execution;
+): Promise<TrustedExternalApiExecutionResult> {
+  const { credentials, executionContext, signal } = execution;
+  if (executionContext.kind === 'database') {
+    return executeWorkerDatabaseOperationAsync(executionContext.operation, execution.input);
+  }
   const executor = createRuntimeApiCapabilityExecutor({
     apis: { zefix: createZefixPublicRestApi() },
     credentialResolver: () =>
@@ -144,7 +179,7 @@ async function executeBrokerOperationAsync(
   });
   const result = await executeZefixOperationAsync(
     executor,
-    execution.operation.zefix,
+    executionContext.operation,
     execution.input,
   );
   return { status: 'status' in result ? result.status : 200, publicBody: result.body };
