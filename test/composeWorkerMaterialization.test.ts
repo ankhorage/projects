@@ -23,6 +23,14 @@ function onWorkers(manifest: AppManifest): AppManifest {
               apiRoutes: ['/api/*'],
             },
           },
+          database: {
+            provider: 'neon',
+            project: {
+              credentials: { source: 'control-plane', name: 'neon' },
+              name: 'notes',
+              regionId: 'aws-eu-central-1',
+            },
+          },
         },
       },
     },
@@ -56,6 +64,28 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     };
     expect(packageJson.dependencies['@ankhorage/db-postgres']).toBeDefined();
     expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^1\.\d+\.\d+$/u);
+  });
+
+  test('rejects database operations when the target environment declares another database provider', () => {
+    const manifest = onWorkers(createDatabaseApiManifest());
+    const production = manifest.infra.environments.production!;
+    expect(() =>
+      applyWorkerMaterialization(
+        {
+          ...manifest,
+          infra: {
+            ...manifest.infra,
+            environments: {
+              ...manifest.infra.environments,
+              production: { ...production, database: { provider: 'supabase', tier: 'prod' } },
+            },
+          },
+        },
+        'project-1',
+        '{"dependencies":{}}',
+        'production',
+      ),
+    ).toThrow('"supabase"');
   });
 
   test('keeps the static-only Worker when no operation is declared', () => {

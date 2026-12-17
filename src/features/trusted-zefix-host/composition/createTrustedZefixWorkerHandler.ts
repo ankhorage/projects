@@ -112,18 +112,22 @@ function resolveOperation(
   request: Readonly<{ apiId: string; endpointId: string; operationId: string }>,
 ): TrustedExternalApiResolvedOperation<WorkerExecutionContext> | undefined {
   const zefix = operations.get(request.operationId);
-  if (zefix !== undefined) {
-    return request.apiId === 'zefix' && request.endpointId === canonicalEndpointId(zefix)
-      ? {
-          executionContext: { kind: 'zefix', operation: zefix },
-          operation: {
-            apiId: 'zefix',
-            endpointId: request.endpointId,
-            operationId: request.operationId,
-            credentialsRequired: true,
-          },
-        }
-      : undefined;
+  // A Zefix id claims only the exact zefix API and its canonical endpoint; every other
+  // api/endpoint/operation identity falls through to the declared database operations.
+  if (
+    zefix !== undefined &&
+    request.apiId === 'zefix' &&
+    request.endpointId === canonicalEndpointId(zefix)
+  ) {
+    return {
+      executionContext: { kind: 'zefix', operation: zefix },
+      operation: {
+        apiId: 'zefix',
+        endpointId: request.endpointId,
+        operationId: request.operationId,
+        credentialsRequired: true,
+      },
+    };
   }
   const declared = database.resolve(request);
   return declared === undefined

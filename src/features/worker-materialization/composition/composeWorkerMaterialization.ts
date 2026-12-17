@@ -65,7 +65,7 @@ function composeWorkerMaterialization(
   const scripts = createWorkerScripts(target.auth?.provider);
   // The trusted handler is composed only for declared Zefix operations or declared database operations.
   const operations = resolveZefixOperations(manifest);
-  const database = resolveWorkerDatabaseApis(manifest);
+  const database = resolveWorkerDatabaseApis(manifest, target.database?.provider);
   if (operations.length === 0 && database === undefined) {
     return { files: [createWorkerMaterializationFile()], dependencies: {}, scripts };
   }

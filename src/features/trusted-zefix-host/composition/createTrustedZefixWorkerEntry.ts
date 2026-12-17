@@ -60,6 +60,10 @@ export interface TrustedZefixWorkerEntry {
 export function createTrustedZefixWorkerEntry(
   input: CreateTrustedZefixWorkerEntryInput,
 ): TrustedZefixWorkerEntry {
+  // One request-scoped adapter serves exactly one declared data source; never share it across several.
+  if (input.database !== undefined && Object.keys(input.database.dataSources).length > 1) {
+    throw new Error('The Worker database composition supports exactly one data source.');
+  }
   // The budget table is created at most once per isolate; a failure is retried, never skipped.
   const schema = { ready: false };
   return {
@@ -133,7 +137,10 @@ function createRequestHandler(
           database: {
             apis: input.database.apis,
             dataSources: input.database.dataSources,
-            resolveAdapter: () => adapter,
+            resolveAdapter: ({ dataSource }) =>
+              Object.keys(input.database?.dataSources ?? {}).includes(dataSource.id)
+                ? adapter
+                : undefined,
           },
         }),
     authenticateCallerAsync: async (request) => {

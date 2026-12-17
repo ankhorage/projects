@@ -8,11 +8,14 @@ import {
 
 import { resolveWorkerDatabaseApis } from '../src/features/worker-materialization/composition/resolveWorkerDatabaseApis.js';
 
-import { createDatabaseApiManifest } from './support/createDatabaseApiManifest.js';
+import {
+  createDatabaseApi,
+  createDatabaseApiManifest,
+} from './support/createDatabaseApiManifest.js';
 import { createMemoryDbAdapter } from './support/createMemoryDbAdapter.js';
 
 // The Worker composes exactly what materialization resolves from the manifest.
-const resolved = resolveWorkerDatabaseApis(createDatabaseApiManifest());
+const resolved = resolveWorkerDatabaseApis(createDatabaseApiManifest(), 'neon');
 
 const ENV: TrustedZefixWorkerEnvironment = { ANKH_AUTH_ALLOWED_SUBJECTS: 'user-a, user-b' };
 
@@ -30,16 +33,25 @@ const call = (operationId: string, input: unknown = {}, token: null | string = '
   });
 
 /*** Build a Worker entry whose database adapter and budget are observable and in-memory. */
-function createEntry(probe: Probe, options: { failAdapter?: boolean; subject?: string } = {}) {
+function createEntry(
+  probe: Probe,
+  options: {
+    failAdapter?: boolean;
+    operations?: Record<string, 'company.search'>;
+    resolved?: typeof resolved;
+    subject?: string;
+  } = {},
+) {
+  const database = options.resolved ?? resolved;
   const adapter = createMemoryDbAdapter();
   return createTrustedZefixWorkerEntry({
     appId: 'notes-app',
     projectId: 'notes-project',
     environment: 'production',
-    operations: {},
+    operations: options.operations ?? {},
     database: {
-      apis: resolved?.apis ?? [],
-      dataSources: resolved?.dataSources ?? {},
+      apis: database?.apis ?? [],
+      dataSources: database?.dataSources ?? {},
       createAdapter: (): TrustedWorkerDatabaseAdapter => {
         if (options.failAdapter === true) throw new Error('no database binding');
         probe.adapters += 1;
@@ -136,5 +148,63 @@ describe('Worker database operations', () => {
     const response = await createEntry(probe, { failAdapter: true }).fetch(call('notes.list'), ENV);
     expect(response.status).toBe(503);
     expect(probe.reserved).toBe(0);
+  });
+
+  test('does not let a same-named Zefix operation block a database operation of another API', async () => {
+    const api = createDatabaseApi();
+    const notes = api.endpoints.notes!;
+    const sameName = resolveWorkerDatabaseApis(
+      createDatabaseApiManifest({
+        api: {
+          ...api,
+          endpoints: {
+            notes: {
+              ...notes,
+              operations: {
+                ...notes.operations,
+                'company.search': {
+                  id: 'company.search',
+                  intent: 'read',
+                  protocol: 'database',
+                  method: 'GET',
+                  database: { dataSourceId: 'main', collection: 'notes', operations: ['select'] },
+                },
+              },
+            },
+          },
+        },
+      }),
+      'neon',
+    );
+    const probe: Probe = { adapters: 0, closed: 0, reserved: 0 };
+    const entry = createEntry(probe, {
+      operations: { 'company.search': 'company.search' },
+      resolved: sameName,
+    });
+
+    expect((await entry.fetch(call('company.search'), ENV)).status).toBe(200);
+    expect(probe.reserved).toBe(1);
+    const zefixIdentity = new Request(
+      'https://app.example/api/runtime/external/other/company-search/company.search',
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer valid' },
+        body: JSON.stringify({ input: {} }),
+      },
+    );
+    expect((await entry.fetch(zefixIdentity, ENV)).status).toBe(404);
+  });
+
+  test('rejects a database composition with several data sources', () => {
+    const probe: Probe = { adapters: 0, closed: 0, reserved: 0 };
+    const main = resolved?.dataSources.main;
+    expect(() =>
+      createEntry(probe, {
+        resolved: {
+          apis: resolved?.apis ?? [],
+          dataSources: { main: main!, archive: { ...main!, id: 'archive' } },
+        },
+      }),
+    ).toThrow('exactly one data source');
   });
 });

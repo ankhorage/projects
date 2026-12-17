@@ -48,7 +48,11 @@ export function createDatabaseApi(): InternalRestApiDefinition {
 
 /*** Declare the database data source and its collections for the internal API. */
 export function createDatabaseDataSource(
-  adapter: DatabaseDataSourceConfig['adapter'] = { id: 'postgres', kind: 'database' },
+  adapter: DatabaseDataSourceConfig['adapter'] = {
+    id: 'postgres',
+    kind: 'database',
+    packageName: '@ankhorage/db-postgres',
+  },
 ): DatabaseDataSourceConfig {
   return {
     id: 'main',
