@@ -1,5 +1,4 @@
 export { createProjectRepositoryDb } from './features/projects/adapters/createProjectRepositoryDb.js';
-export { createProjectRepositoryFileSystemAsync } from './features/projects/adapters/createProjectRepositoryFileSystemAsync.js';
 export { projects } from './features/projects/application/projects.js';
 export { transferProjectAsync } from './features/projects/application/transferProjectAsync.js';
 export {
@@ -8,6 +7,7 @@ export {
   type ExpoProjectMaterializationResult,
   type ExpoProjectMaterializer,
 } from './features/projects/composition/createExpoProjectMaterializer.js';
+export { createProjectRepositoryLocalAsync } from './features/projects/composition/createProjectRepositoryLocalAsync.js';
 export { createProjectsApiHandlerResolver } from './features/projects/composition/createProjectsApiHandlerResolver.js';
 export {
   materializePlainExpoAppAsync,
