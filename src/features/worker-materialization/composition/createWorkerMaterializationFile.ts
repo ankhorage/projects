@@ -87,7 +87,10 @@ function createStaticWorkerEntrySource(): string {
 // This application declares no server API, so the Worker serves none.
 export default {
   fetch: (): Response =>
-    Response.json({ error: { code: 'not_found' } }, { status: 404, headers: { 'cache-control': 'no-store' } }),
+    Response.json(
+      { error: { code: 'not_found' } },
+      { status: 404, headers: { 'cache-control': 'no-store' } },
+    ),
 };
 `;
 }

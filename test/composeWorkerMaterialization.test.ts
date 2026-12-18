@@ -62,7 +62,7 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     const packageJson = JSON.parse(result.packageSource) as {
       dependencies: Record<string, string>;
     };
-    expect(packageJson.dependencies['@ankhorage/db-postgres']).toBeDefined();
+    expect(packageJson.dependencies['@ankhorage/db-postgres']).toMatch(/^\^0\.3\.\d+$/u);
     expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^1\.\d+\.\d+$/u);
   });
 
@@ -98,5 +98,8 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     );
     expect(result.files[0]?.source).not.toContain('database');
     expect(result.files[0]?.source).toContain('not_found');
+    expect(result.files[0]?.source).toContain(
+      "      { status: 404, headers: { 'cache-control': 'no-store' } },",
+    );
   });
 });

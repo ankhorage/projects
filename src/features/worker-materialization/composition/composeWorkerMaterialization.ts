@@ -25,8 +25,8 @@ interface WorkerMaterialization {
 const WORKER_DEPENDENCIES = {
   '@ankhorage/auth': '^0.3.0',
   '@ankhorage/auth-neon': '^0.2.0',
-  '@ankhorage/db-postgres': '^0.2.0',
-  '@ankhorage/projects': '^1.0.0',
+  '@ankhorage/db-postgres': '^0.3.1',
+  '@ankhorage/projects': '^1.3.1',
 } as const;
 
 const WORKER_SCRIPTS = {
@@ -34,9 +34,6 @@ const WORKER_SCRIPTS = {
   'build:worker': `bun build ${WORKER_ENTRY_SOURCE_PATH} --outfile ${WORKER_BUILT_ENTRY} --target browser --format esm`,
   build: 'bun run build:web && bun run build:worker',
 } as const;
-
-/** First Projects release whose Worker entry composes declared database operations. */
-const WORKER_DATABASE_PROJECTS_RANGE = '^1.3.0';
 
 const ZEFIX_OPERATIONS = ['company.search', 'company.get-by-uid', 'legal-form.list'] as const;
 
@@ -79,10 +76,7 @@ function composeWorkerMaterialization(
         ...(database === undefined ? {} : { database }),
       }),
     ],
-    dependencies:
-      database === undefined
-        ? WORKER_DEPENDENCIES
-        : { ...WORKER_DEPENDENCIES, '@ankhorage/projects': WORKER_DATABASE_PROJECTS_RANGE },
+    dependencies: WORKER_DEPENDENCIES,
     scripts,
   };
 }
