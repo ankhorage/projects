@@ -13,7 +13,10 @@ import { materializeTemplateRevision } from '@ankhorage/templates';
 import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 
-import { composeGeneratedRuntimeMaterialization } from './composeGeneratedRuntimeMaterialization.js';
+import {
+  addNavigatorDependencies,
+  composeGeneratedRuntimeMaterialization,
+} from './composeGeneratedRuntimeMaterialization.js';
 import { createManifestSource } from './createManifestSource.js';
 import {
   createMaterializationFileSystem,
@@ -125,16 +128,20 @@ function createGeneratedFiles(
   const socialManagerFiles = createSocialManagerServerFiles(manifest);
   const packageSource = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
-    packageSource:
-      scaffold.files.find(({ relativePath }) => relativePath === 'package.json')?.source ?? '',
+    packageSource: findPackageSource(scaffold.files),
     runtimeBindings: runtime.navigatorBindings,
     runtimeDependencies: runtime.dependencies,
     socialManager: socialManagerFiles.length > 0,
   });
+  const navigator = createNavigatorMaterializationFiles(
+    manifest,
+    navigatorInput,
+    packageSource.navigatorBindings,
+  );
   const app = applyWorkerMaterialization(
     manifest,
     projectId,
-    packageSource.packageSource,
+    addNavigatorDependencies(packageSource.packageSource, navigator.dependencies),
     targetEnvironment,
   );
   const files = [
@@ -148,15 +155,18 @@ function createGeneratedFiles(
       source: createManifestSource(manifest),
     },
     ...app.files,
-    ...createNavigatorMaterializationFiles(
-      manifest,
-      navigatorInput,
-      packageSource.navigatorBindings,
-    ),
+    ...navigator.files,
     ...socialManagerFiles,
   ];
   assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
   return files;
+}
+
+/*** Read the scaffold's package manifest source, or an empty source when the scaffold has none. */
+function findPackageSource(
+  files: readonly Readonly<{ relativePath: string; source: string }>[],
+): string {
+  return files.find(({ relativePath }) => relativePath === 'package.json')?.source ?? '';
 }
 
 /*** Replace only the scaffold package manifest with the fully composed generated application manifest. */
