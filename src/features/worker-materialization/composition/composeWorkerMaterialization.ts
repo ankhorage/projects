@@ -36,6 +36,9 @@ const WORKER_SCRIPTS = {
 } as const;
 
 const ZEFIX_OPERATIONS = ['company.search', 'company.get-by-uid', 'legal-form.list'] as const;
+const LINDAS_ZEFIX_API_ID = 'lindas-zefix';
+const LINDAS_ZEFIX_DISCOVERY_ENDPOINT_ID = 'company-discovery';
+const LINDAS_ZEFIX_DISCOVERY_OPERATION_ID = 'company.discover';
 
 /*** Add the Worker entry and build scripts to a generated package when the target environment runs on Workers. */
 export function applyWorkerMaterialization(
@@ -61,9 +64,9 @@ function composeWorkerMaterialization(
   if (target.deployment.runtime.provider !== 'workers') return undefined;
   const scripts = createWorkerScripts(target.auth?.provider);
   // The trusted handler is composed only for declared Zefix operations or declared database operations.
-  const operations = resolveZefixOperations(manifest);
+  const operations = resolveExternalOperations(manifest);
   const database = resolveWorkerDatabaseApis(manifest, target.database?.provider);
-  if (operations.length === 0 && database === undefined) {
+  if (Object.keys(operations).length === 0 && database === undefined) {
     return { files: [createWorkerMaterializationFile()], dependencies: {}, scripts };
   }
   return {
@@ -128,6 +131,16 @@ function composeWorkerPackageSource(packageSource: string, worker: WorkerMateria
 }
 
 /*** Collect the declared Zefix operations the trusted host can execute. */
+function resolveExternalOperations(manifest: AppManifest): Readonly<Record<string, string>> {
+  return {
+    ...Object.fromEntries(
+      resolveZefixOperations(manifest).map((operation) => [operation, operation]),
+    ),
+    ...resolveLindasZefixOperations(manifest),
+  };
+}
+
+/** Collect the declared Zefix operations the trusted host can execute with server-side credentials. */
 function resolveZefixOperations(manifest: AppManifest): readonly string[] {
   const declared = new Set(
     Object.values(manifest.infra.apis?.zefix?.endpoints ?? {}).flatMap((endpoint) =>
@@ -135,6 +148,27 @@ function resolveZefixOperations(manifest: AppManifest): readonly string[] {
     ),
   );
   return ZEFIX_OPERATIONS.filter((operation) => declared.has(operation));
+}
+
+/** Collect the one declared, public LINDAS discovery operation with its explicit external identity. */
+function resolveLindasZefixOperations(manifest: AppManifest): Readonly<Record<string, string>> {
+  const api = Object.entries(manifest.infra.apis ?? {}).find(
+    ([id]) => id === LINDAS_ZEFIX_API_ID,
+  )?.[1];
+  const endpoint = Object.entries(api?.endpoints ?? {}).find(
+    ([id]) => id === LINDAS_ZEFIX_DISCOVERY_ENDPOINT_ID,
+  )?.[1];
+  const operation = Object.entries(endpoint?.operations ?? {}).find(
+    ([id]) => id === LINDAS_ZEFIX_DISCOVERY_OPERATION_ID,
+  )?.[1];
+  return operation?.intent === 'read' && operation.method === 'POST'
+    ? Object.fromEntries([
+        [
+          LINDAS_ZEFIX_DISCOVERY_OPERATION_ID,
+          `${LINDAS_ZEFIX_API_ID}.${LINDAS_ZEFIX_DISCOVERY_OPERATION_ID}`,
+        ],
+      ])
+    : {};
 }
 
 /*** Render the thin Worker module: bindings are resolved server-side by the shared host. */
