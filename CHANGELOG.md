@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+### Minor Changes
+
+- 560ee93: Add credential-free, bounded LINDAS Zefix company discovery to the trusted Worker composition.
+
 ## 1.3.2
 
 ### Patch Changes

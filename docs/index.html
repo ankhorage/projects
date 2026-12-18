@@ -370,7 +370,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts">
       src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts
-      <small>6 functions</small>
+      <small>11 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts">
@@ -390,12 +390,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/composeWorkerMaterialization.ts">
       src/features/worker-materialization/composition/composeWorkerMaterialization.ts
-      <small>7 functions</small>
+      <small>9 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts">
       src/features/worker-materialization/composition/createWorkerMaterializationFile.ts
-      <small>5 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts">
@@ -707,11 +707,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts</code></p>
     <p><strong>Exports:</strong> <code>executeWorkerDatabaseOperationAsync</code></p>
-  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/zefixOperations.ts executeZefixOperationAsync isHostBindingRecord TrustedZefixOperation">
+  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/zefixOperations.ts executeZefixOperationAsync isHostBindingRecord TrustedLindasZefixOperation TrustedWorkerExternalOperation TrustedZefixOperation">
     <h3>src/features/trusted-zefix-host/composition/zefixOperations.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>executeZefixOperationAsync</code>, <code>isHostBindingRecord</code>, <code>TrustedZefixOperation</code></p>
+    <p><strong>Exports:</strong> <code>executeZefixOperationAsync</code>, <code>isHostBindingRecord</code>, <code>TrustedLindasZefixOperation</code>, <code>TrustedWorkerExternalOperation</code>, <code>TrustedZefixOperation</code></p>
   </article><article class="item" data-search="src/features/worker-materialization/composition/composeWorkerMaterialization.ts src/features/worker-materialization/composition/createWorkerMaterializationFile.ts src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts src/features/worker-materialization/constants/worker.ts applyWorkerMaterialization">
     <h3>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</h3>
     <p class="muted">Referenced module</p>
@@ -2019,7 +2019,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
             </section>
             <section>
               <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts</h3>
-              <article class="item" id="symbol-createtrustedzefixworkerentry" data-search="createTrustedZefixWorkerEntry  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings. TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry">
+              <article class="item" id="symbol-createtrustedzefixworkerentry" data-search="createTrustedZefixWorkerEntry  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings. TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedWorkerExternalOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry">
     <h4>createTrustedZefixWorkerEntry</h4>
     
     <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:60:1</code></p>
@@ -2029,13 +2029,13 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">TrustedZefixWorkerCallerAuthentication</li><li class="chip">TrustedZefixWorkerEntry</li><li class="chip">TrustedZefixWorkerEnvironment</li><li class="chip">TrustedZefixWorkerRequestBudget</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry</pre>
+        <pre>(input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedWorkerExternalOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>input</code></td>
-                        <td><code>Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;</code></td>
+                        <td><code>Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedWorkerExternalOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -2143,23 +2143,23 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
             </section>
             <section>
               <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</h3>
-              <article class="item" id="symbol-createtrustedzefixworkerhandler" data-search="createTrustedZefixWorkerHandler  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports. TrustedZefixWorkerCredentials TrustedZefixWorkerFetch (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;">
+              <article class="item" id="symbol-createtrustedzefixworkerhandler" data-search="createTrustedZefixWorkerHandler  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports. TrustedZefixWorkerCredentials TrustedZefixWorkerFetch (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedWorkerExternalOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;">
     <h4>createTrustedZefixWorkerHandler</h4>
     
-    <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:67:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:75:1</code></p>
     <p>Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">TrustedZefixWorkerCredentials</li><li class="chip">TrustedZefixWorkerFetch</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;</pre>
+        <pre>(input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedWorkerExternalOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;) =&gt; (request: Request) =&gt; Promise&lt;Response&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>input</code></td>
-                        <td><code>Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedZefixOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;</code></td>
+                        <td><code>Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedWorkerExternalOperation&gt;&gt;; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) =&gt; Promise&lt;unknown&gt;; authorizeCallerAsync: (input: Readonly&lt;{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }&gt;) =&gt; Promise&lt;boolean&gt;; resolveCredentialsAsync: () =&gt; Promise&lt;TrustedZefixWorkerCredentials | undefined&gt;; }&gt;</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -2171,7 +2171,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-createtrustedzefixworkerhandlerinput" data-search="CreateTrustedZefixWorkerHandlerInput  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts ">
     <h4>CreateTrustedZefixWorkerHandlerInput</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:37:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:41:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2181,7 +2181,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-trustedzefixworkercredentials" data-search="TrustedZefixWorkerCredentials  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Basic credentials resolved by the trusted host, for example from a Worker secret binding.">
     <h4>TrustedZefixWorkerCredentials</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:29:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:33:1</code></p>
     <p>Basic credentials resolved by the trusted host, for example from a Worker secret binding.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2191,7 +2191,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-trustedzefixworkerfetch" data-search="TrustedZefixWorkerFetch  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Outbound transport that receives the reservation&#39;s abort signal and must not follow redirects.">
     <h4>TrustedZefixWorkerFetch</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:32:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:36:1</code></p>
     <p>Outbound transport that receives the reservation&#39;s abort signal and must not follow redirects.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -6946,27 +6946,47 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</h2>
       <article class="item" data-search="createTrustedZefixWorkerHandler src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.">
     <h3>createTrustedZefixWorkerHandler</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:67:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:75:1</code></p>
     <p>Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.</p>
 </article><article class="item" data-search="resolveOperation src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Admit allowlisted Zefix operations or declared database operations bound to their own canonical ids.">
     <h3>resolveOperation</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:109:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:117:1</code></p>
     <p>Admit allowlisted Zefix operations or declared database operations bound to their own canonical ids.</p>
 </article><article class="item" data-search="canonicalEndpointId src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Bind each Zefix operation to its one canonical endpoint id.">
     <h3>canonicalEndpointId</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:146:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:156:1</code></p>
     <p>Bind each Zefix operation to its one canonical endpoint id.</p>
+</article><article class="item" data-search="canonicalApiId src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts ">
+    <h3>canonicalApiId</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:166:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="isLindasZefixOperation src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts ">
+    <h3>isLindasZefixOperation</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:171:1</code></p>
+    <p class="empty">No description available.</p>
 </article><article class="item" data-search="executeBrokerOperationAsync src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Execute one admitted operation with abort-aware transport and server-side Basic credentials.">
     <h3>executeBrokerOperationAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:155:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:178:1</code></p>
     <p>Execute one admitted operation with abort-aware transport and server-side Basic credentials.</p>
+</article><article class="item" data-search="executeLindasZefixOperationAsync src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts ">
+    <h3>executeLindasZefixOperationAsync</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:219:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="readLindasZefixDiscoveryInput src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts ">
+    <h3>readLindasZefixDiscoveryInput</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:243:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="lindasZefixUnavailableResponse src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts ">
+    <h3>lindasZefixUnavailableResponse</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:270:1</code></p>
+    <p class="empty">No description available.</p>
 </article><article class="item" data-search="createSingleRequestFetch src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Allow exactly one upstream request per reservation: no second call, redirect or retry.">
     <h3>createSingleRequestFetch</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:193:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:275:1</code></p>
     <p>Allow exactly one upstream request per reservation: no second call, redirect or retry.</p>
 </article><article class="item" data-search="defaultFetchAsync src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts Use the platform fetch and expose only the response surface the runtime executor reads.">
     <h3>defaultFetchAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:210:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:292:1</code></p>
     <p>Use the platform fetch and expose only the response surface the runtime executor reads.</p>
 </article>
     </section>
@@ -7017,51 +7037,51 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/trusted-zefix-host/composition/zefixOperations.ts</h2>
       <article class="item" data-search="executeZefixOperationAsync src/features/trusted-zefix-host/composition/zefixOperations.ts Execute only an approved Zefix operation and return its matching curated projection.">
     <h3>executeZefixOperationAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:14:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:20:1</code></p>
     <p>Execute only an approved Zefix operation and return its matching curated projection.</p>
 </article><article class="item" data-search="curateZefixResult src/features/trusted-zefix-host/composition/zefixOperations.ts Strip provider wire payloads before any Zefix result crosses the trusted host boundary.">
     <h3>curateZefixResult</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:30:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:36:1</code></p>
     <p>Strip provider wire payloads before any Zefix result crosses the trusted host boundary.</p>
 </article><article class="item" data-search="curateCompanies src/features/trusted-zefix-host/composition/zefixOperations.ts Project a company operation into only its documented company result.">
     <h3>curateCompanies</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:36:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:42:1</code></p>
     <p>Project a company operation into only its documented company result.</p>
 </article><article class="item" data-search="curateLegalForms src/features/trusted-zefix-host/composition/zefixOperations.ts Project a legal-form operation into only its documented legal-form result.">
     <h3>curateLegalForms</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:47:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:53:1</code></p>
     <p>Project a legal-form operation into only its documented legal-form result.</p>
 </article><article class="item" data-search="zefixUnavailableResponse src/features/trusted-zefix-host/composition/zefixOperations.ts Return the one credential-safe failure representation for Vault or provider failures.">
     <h3>zefixUnavailableResponse</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:58:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:64:1</code></p>
     <p>Return the one credential-safe failure representation for Vault or provider failures.</p>
 </article><article class="item" data-search="asZefixCompany src/features/trusted-zefix-host/composition/zefixOperations.ts Narrow unknown endpoint data to the optional-field Zefix short-company DTO.">
     <h3>asZefixCompany</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:63:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:69:1</code></p>
     <p>Narrow unknown endpoint data to the optional-field Zefix short-company DTO.</p>
 </article><article class="item" data-search="asZefixLegalForm src/features/trusted-zefix-host/composition/zefixOperations.ts Narrow Zefix legal-form wire data before it can be mapped across the trusted boundary.">
     <h3>asZefixLegalForm</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:74:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:80:1</code></p>
     <p>Narrow Zefix legal-form wire data before it can be mapped across the trusted boundary.</p>
 </article><article class="item" data-search="optionalString src/features/trusted-zefix-host/composition/zefixOperations.ts Accept missing or string wire fields while rejecting non-serializable provider data.">
     <h3>optionalString</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:92:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:98:1</code></p>
     <p>Accept missing or string wire fields while rejecting non-serializable provider data.</p>
 </article><article class="item" data-search="optionalNumber src/features/trusted-zefix-host/composition/zefixOperations.ts Accept a missing or numeric provider identifier while rejecting malformed legal-form records.">
     <h3>optionalNumber</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:97:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:103:1</code></p>
     <p>Accept a missing or numeric provider identifier while rejecting malformed legal-form records.</p>
 </article><article class="item" data-search="asZefixTranslation src/features/trusted-zefix-host/composition/zefixOperations.ts Copy only documented localized labels from a legal-form provider record.">
     <h3>asZefixTranslation</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:102:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:108:1</code></p>
     <p>Copy only documented localized labels from a legal-form provider record.</p>
 </article><article class="item" data-search="isHostBindingRecord src/features/trusted-zefix-host/composition/zefixOperations.ts Admit only serializable operation input before passing it to Runtime&#39;s binding executor.">
     <h3>isHostBindingRecord</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:129:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:135:1</code></p>
     <p>Admit only serializable operation input before passing it to Runtime&#39;s binding executor.</p>
 </article><article class="item" data-search="isHostBindingValue src/features/trusted-zefix-host/composition/zefixOperations.ts Recursively reject host objects and functions from untrusted request input.">
     <h3>isHostBindingValue</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:134:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/zefixOperations.ts:140:1</code></p>
     <p>Recursively reject host objects and functions from untrusted request input.</p>
 </article>
     </section>
@@ -7070,32 +7090,40 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</h2>
       <article class="item" data-search="applyWorkerMaterialization src/features/worker-materialization/composition/composeWorkerMaterialization.ts Add the Worker entry and build scripts to a generated package when the target environment runs on Workers.">
     <h3>applyWorkerMaterialization</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:41:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:44:1</code></p>
     <p>Add the Worker entry and build scripts to a generated package when the target environment runs on Workers.</p>
 </article><article class="item" data-search="composeWorkerMaterialization src/features/worker-materialization/composition/composeWorkerMaterialization.ts Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers.">
     <h3>composeWorkerMaterialization</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:54:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:57:1</code></p>
     <p>Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers.</p>
 </article><article class="item" data-search="resolveTargetEnvironment src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
     <h3>resolveTargetEnvironment</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:85:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:88:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isAppEnvironmentId src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
     <h3>isAppEnvironmentId</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:99:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:102:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createWorkerScripts src/features/worker-materialization/composition/composeWorkerMaterialization.ts Map the selected Neon Auth public output into Expo&#39;s public build environment only for Neon Auth builds.">
     <h3>createWorkerScripts</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:104:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:107:1</code></p>
     <p>Map the selected Neon Auth public output into Expo&#39;s public build environment only for Neon Auth builds.</p>
 </article><article class="item" data-search="composeWorkerPackageSource src/features/worker-materialization/composition/composeWorkerMaterialization.ts Add the Worker dependencies and build scripts to the generated application&#39;s package.json.">
     <h3>composeWorkerPackageSource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:114:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:117:1</code></p>
     <p>Add the Worker dependencies and build scripts to the generated application&#39;s package.json.</p>
-</article><article class="item" data-search="resolveZefixOperations src/features/worker-materialization/composition/composeWorkerMaterialization.ts Collect the declared Zefix operations the trusted host can execute.">
-    <h3>resolveZefixOperations</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:131:1</code></p>
+</article><article class="item" data-search="resolveExternalOperations src/features/worker-materialization/composition/composeWorkerMaterialization.ts Collect the declared Zefix operations the trusted host can execute.">
+    <h3>resolveExternalOperations</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:134:1</code></p>
     <p>Collect the declared Zefix operations the trusted host can execute.</p>
+</article><article class="item" data-search="resolveZefixOperations src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
+    <h3>resolveZefixOperations</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:144:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="resolveLindasZefixOperations src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
+    <h3>resolveLindasZefixOperations</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:154:1</code></p>
+    <p class="empty">No description available.</p>
 </article>
     </section>
   </section><section id="view-src-features-worker-materialization-composition-createworkermaterializationfile-ts" class="view" data-view="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts" hidden>
@@ -7109,17 +7137,25 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <h3>createWorkerEntrySource</h3>
     <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:33:1</code></p>
     <p>Render the Worker module that delegates trusted API operations to the published host boundary.</p>
+</article><article class="item" data-search="renderZefixCredentialsBinding src/features/worker-materialization/composition/createWorkerMaterializationFile.ts ">
+    <h3>renderZefixCredentialsBinding</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:61:1</code></p>
+    <p class="empty">No description available.</p>
 </article><article class="item" data-search="renderWorkerOperations src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the declared Worker operation map in the generated application&#39;s canonical source format.">
     <h3>renderWorkerOperations</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:63:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:68:1</code></p>
     <p>Render the declared Worker operation map in the generated application&#39;s canonical source format.</p>
 </article><article class="item" data-search="renderWorkerDatabase src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the declared database operations with the provider boundary that binds their adapter.">
     <h3>renderWorkerDatabase</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:73:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:78:1</code></p>
     <p>Render the declared database operations with the provider boundary that binds their adapter.</p>
+</article><article class="item" data-search="indentGeneratedJson src/features/worker-materialization/composition/createWorkerMaterializationFile.ts ">
+    <h3>indentGeneratedJson</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:90:1</code></p>
+    <p class="empty">No description available.</p>
 </article><article class="item" data-search="createStaticWorkerEntrySource src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the Worker module for an application without server APIs: every Worker-routed request is unknown.">
     <h3>createStaticWorkerEntrySource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:85:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:95:1</code></p>
     <p>Render the Worker module for an application without server APIs: every Worker-routed request is unknown.</p>
 </article>
     </section>

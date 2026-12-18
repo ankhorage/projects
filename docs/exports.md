@@ -373,8 +373,8 @@ Compose the deployable Worker entry from injected adapters and server-side bindi
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry`
-  - input: `Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>`
+- `(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedWorkerExternalOperation>>; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>) => TrustedZefixWorkerEntry`
+  - input: `Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedWorkerExternalOperation>>; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget; }>`
   - returns: `TrustedZefixWorkerEntry`
 
 ## CreateTrustedZefixWorkerEntryInput
@@ -387,21 +387,21 @@ Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEnt
 
 Kind: `function`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:67:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:75:1`
 
 Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>`
-  - input: `Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedZefixOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>`
+- `(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedWorkerExternalOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>`
+  - input: `Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedWorkerExternalOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>`
   - returns: `(request: Request) => Promise<Response>`
 
 ## CreateTrustedZefixWorkerHandlerInput
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:37:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:41:1`
 
 ## deriveProjectIdentity
 
@@ -938,7 +938,7 @@ Provider-neutral caller verification port, structurally compatible with `@ankhor
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:29:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:33:1`
 
 Basic credentials resolved by the trusted host, for example from a Worker secret binding.
 
@@ -968,7 +968,7 @@ Worker bindings; every value is resolved server-side and never reaches the clien
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:32:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:36:1`
 
 Outbound transport that receives the reservation's abort signal and must not follow redirects.
 
