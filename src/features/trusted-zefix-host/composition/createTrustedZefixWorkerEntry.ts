@@ -7,7 +7,7 @@ import {
   createTrustedZefixWorkerHandler,
   type TrustedZefixWorkerCredentials,
 } from './createTrustedZefixWorkerHandler.js';
-import type { TrustedZefixOperation } from './zefixOperations.js';
+import type { TrustedWorkerExternalOperation } from './zefixOperations.js';
 
 /** Acquisition authorizes exactly two configured subjects; any other configuration denies access. */
 const REQUIRED_SUBJECT_COUNT = 2;
@@ -39,7 +39,7 @@ export type TrustedZefixWorkerDatabase = Readonly<{
 export type CreateTrustedZefixWorkerEntryInput = Readonly<{
   appId: string;
   environment: string;
-  operations: Readonly<Record<string, TrustedZefixOperation>>;
+  operations: Readonly<Record<string, TrustedWorkerExternalOperation>>;
   projectId: string;
   /** Declared database operations; the adapter is created and closed with each request. */
   database?: TrustedZefixWorkerDatabase;

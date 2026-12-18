@@ -10,6 +10,12 @@ import { isRecord } from '@ankhorage/utility/object';
 
 export type TrustedZefixOperation = 'company.get-by-uid' | 'company.search' | 'legal-form.list';
 
+/** The one credential-free LINDAS Zefix discovery operation this trusted host can execute. */
+export type TrustedLindasZefixOperation = 'lindas-zefix.company.discover';
+
+/** An external operation admitted by the trusted Worker composition. */
+export type TrustedWorkerExternalOperation = TrustedLindasZefixOperation | TrustedZefixOperation;
+
 /*** Execute only an approved Zefix operation and return its matching curated projection. */
 export async function executeZefixOperationAsync(
   executor: ReturnType<typeof createRuntimeApiCapabilityExecutor>,

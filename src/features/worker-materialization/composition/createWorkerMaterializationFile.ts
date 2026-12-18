@@ -14,7 +14,7 @@ interface WorkerMaterializationFile {
 interface WorkerEntryInput {
   readonly appId: string;
   readonly environment: string;
-  readonly operations: readonly string[];
+  readonly operations: Readonly<Record<string, string>>;
   readonly projectId: string;
   readonly database?: WorkerDatabaseApis;
 }
@@ -36,15 +36,13 @@ import { ${input.database === undefined ? '' : 'createNeonPostgresAdapter, '}cre
 import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';
 
 // Server-only: bundled to dist/worker/index.js, never into the public ${WORKER_WEB_DIRECTORY} assets.
-// DATABASE_URL, ZEFIX_CREDENTIALS and ANKH_AUTH_ALLOWED_SUBJECTS are Worker secret bindings;
+// DATABASE_URL and ANKH_AUTH_ALLOWED_SUBJECTS are Worker secret bindings;${renderZefixCredentialsBinding(input.operations)}
 // NEON_AUTH_BASE_URL and NEON_AUTH_JWKS_URL are bound from the provisioned Neon Auth outputs.
 export default createTrustedZefixWorkerEntry({
   appId: ${quoteJavaScriptString(input.appId)},
   projectId: ${quoteJavaScriptString(input.projectId)},
   environment: ${quoteJavaScriptString(input.environment)},
-  operations: {
-${renderWorkerOperations(input.operations)}
-  },${renderWorkerDatabase(input.database)}
+  operations: ${renderWorkerOperations(input.operations)},${renderWorkerDatabase(input.database)}
   createCallerAuthentication: (env) =>
     createNeonServerCallerAuthenticationPort({
       authUrl: env.NEON_AUTH_BASE_URL ?? '',
@@ -59,14 +57,21 @@ ${renderWorkerOperations(input.operations)}
 `;
 }
 
+/** Include the Zefix credential binding only when a declared operation can actually use it. */
+function renderZefixCredentialsBinding(operations: Readonly<Record<string, string>>): string {
+  return Object.values(operations).some((operation) => !operation.startsWith('lindas-zefix.'))
+    ? '\n// ZEFIX_CREDENTIALS is a Worker secret binding for the declared Zefix operations.'
+    : '';
+}
+
 /*** Render the declared Worker operation map in the generated application's canonical source format. */
-function renderWorkerOperations(operations: readonly string[]): string {
-  return operations
-    .map(
-      (operation) =>
-        `    ${quoteJavaScriptString(operation)}: ${quoteJavaScriptString(operation)},`,
-    )
+function renderWorkerOperations(operations: Readonly<Record<string, string>>): string {
+  const rendered = Object.entries(operations)
+    .map(([operationId, operation]) => {
+      return `    ${quoteJavaScriptString(operationId)}: ${quoteJavaScriptString(operation)},`;
+    })
     .join('\n');
+  return rendered === '' ? '{}' : `{\n${rendered}\n  }`;
 }
 
 /*** Render the declared database operations with the provider boundary that binds their adapter. */
@@ -75,10 +80,15 @@ function renderWorkerDatabase(database: undefined | WorkerDatabaseApis): string 
     ? ''
     : `
   database: {
-    apis: ${JSON.stringify(database.apis, null, 2)},
-    dataSources: ${JSON.stringify(database.dataSources, null, 2)},
+    apis: ${indentGeneratedJson(database.apis)},
+    dataSources: ${indentGeneratedJson(database.dataSources)},
     createAdapter: (env) => createNeonPostgresAdapter({ connectionString: env.DATABASE_URL ?? '' }),
   },`;
+}
+
+/** Indent generated JSON relative to its Worker property so the emitted module is formatter-clean. */
+function indentGeneratedJson(value: unknown): string {
+  return JSON.stringify(value, null, 2).replaceAll('\n', '\n    ');
 }
 
 /*** Render the Worker module for an application without server APIs: every Worker-routed request is unknown. */

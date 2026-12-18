@@ -153,6 +153,65 @@ describe('createTrustedZefixWorkerHandler', () => {
     expect(counters).toMatchObject({ fetch: 1, reserve: 1, release: 1 });
   });
 
+  test('executes declared LINDAS discovery with bounded geographic input and no Zefix credentials', async () => {
+    const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
+    let credentials = 0;
+    const handler = createHandler(counters, {
+      operations: { 'company.discover': 'lindas-zefix.company.discover' },
+      resolveCredentialsAsync: () => {
+        credentials += 1;
+        return Promise.resolve(undefined);
+      },
+      fetch: (url, init) => {
+        counters.fetch += 1;
+        expect(url).toBe('https://register.ld.admin.ch/query/');
+        expect(init.headers.authorization).toBeUndefined();
+        expect(init.headers['content-type']).toContain('application/x-www-form-urlencoded');
+        expect(String(init.body)).toContain('LIMIT+25');
+        expect(String(init.body)).not.toContain('untrusted');
+        return Promise.resolve({
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+          text: () => Promise.resolve('{"results":{"bindings":[]}}'),
+        });
+      },
+    });
+    const response = await handler(
+      new Request(
+        'https://app.example/api/runtime/external/lindas-zefix/company-discovery/company.discover',
+        {
+          method: 'POST',
+          body: JSON.stringify({ input: { cantonId: 2, limit: 25, municipalityId: 351 } }),
+        },
+      ),
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ results: { bindings: [] } });
+    expect(credentials).toBe(0);
+    expect(counters).toMatchObject({ fetch: 1, reserve: 1, release: 1 });
+  });
+
+  test('rejects arbitrary SPARQL and oversized LINDAS discovery before transport execution', async () => {
+    const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
+    const handler = createHandler(counters, {
+      operations: { 'company.discover': 'lindas-zefix.company.discover' },
+    });
+    for (const input of [
+      { cantonId: 2, limit: 101 },
+      { cantonId: 2, limit: 1, query: 'SELECT * WHERE { ?s ?p ?o }' },
+    ]) {
+      const response = await handler(
+        new Request(
+          'https://app.example/api/runtime/external/lindas-zefix/company-discovery/company.discover',
+          { method: 'POST', body: JSON.stringify({ input }) },
+        ),
+      );
+      expect(response.status).toBe(502);
+    }
+    expect(counters).toMatchObject({ fetch: 0, reserve: 2, release: 2 });
+  });
+
   test('fails closed with 429 once the durable budget is exhausted', async () => {
     const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
     const response = await createHandler(counters, {}, false)(search());
