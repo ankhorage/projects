@@ -469,6 +469,58 @@ describe('projects', () => {
     );
   });
 
+  test('does not restore a predecessor revision into a replacement project', async () => {
+    const manifest = createManifest();
+    const predecessor: Project = {
+      id: 'first-project',
+      name: 'First project',
+      createdAt: '2026-11-14T10:00:00.000Z',
+      updatedAt: '2026-11-14T10:30:00.000Z',
+      manifest: {
+        draft: {
+          revisionId: 'revision-1',
+          manifest,
+          savedAt: '2026-11-14T10:30:00.000Z',
+        },
+        revisions: [
+          {
+            id: 'revision-1',
+            manifest,
+            savedAt: '2026-11-14T10:30:00.000Z',
+          },
+        ],
+      },
+    };
+    const replacement: Project = {
+      ...predecessor,
+      createdAt: '2026-11-14T11:00:00.000Z',
+      updatedAt: '2026-11-14T11:00:00.000Z',
+      manifest: { draft: null, revisions: [] },
+    };
+    const updated: Project[] = [];
+    const repository: ProjectRepository = {
+      listAsync: async () => [],
+      readAsync: async () => predecessor,
+      createAsync: async () => undefined,
+      updateAsync: async (id, update) => {
+        if (id !== replacement.id) return null;
+        const result = update(replacement);
+        if (result !== null) updated.push(result);
+        return result;
+      },
+      deleteAsync: async () => null,
+    };
+
+    await expect(
+      projects.restore(repository, {
+        id: replacement.id,
+        revisionId: 'revision-1',
+        expectedRevisionId: null,
+      }),
+    ).resolves.toBeNull();
+    expect(updated).toEqual([]);
+  });
+
   test('does not restore a missing manifest revision', async () => {
     const directory = await createDirectoryAsync();
     const repository = await createProjectRepositoryLocalAsync({ directory });

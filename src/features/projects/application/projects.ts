@@ -49,12 +49,15 @@ export const projects = {
     repository: ProjectRepository,
     input: RestoreProjectManifestRevisionInput,
     now = new Date(),
-  ): Promise<null | Project> => {
-    const revision = await projects.revision(repository, input);
-    return revision
-      ? projects.save(repository, { ...input, manifest: revision.manifest }, now)
-      : null;
-  },
+  ): Promise<null | Project> =>
+    repository.updateAsync(input.id, (project) => {
+      const revision = project.manifest.revisions.find(
+        (candidate) => candidate.id === input.revisionId,
+      );
+      return revision === undefined
+        ? null
+        : saveProjectManifest(project, { ...input, manifest: revision.manifest }, now);
+    }),
   reload: async (
     repository: ProjectRepository,
     input: ReloadProjectManifestInput,

@@ -172,7 +172,11 @@ describe('transferProjectAsync', () => {
 
   test('refuses diverged or unrelated destinations without overwriting', async () => {
     const { local, cloud, transfer } = createFixture();
-    const { id } = await projects.create(local, { name: 'Alpha' });
+    const { id } = await projects.create(
+      local,
+      { name: 'Alpha' },
+      new Date('2026-11-14T10:00:00.000Z'),
+    );
     await transfer(local, cloud, id);
     await projects.save(local, {
       id,
@@ -190,7 +194,7 @@ describe('transferProjectAsync', () => {
     expect(await cloud.readAsync(id)).toEqual(before);
 
     const other = createProjectRepositoryDb({ db: createMemoryDbAdapter(), tenantId: 'acme' });
-    await projects.create(other, { name: 'Alpha' });
+    await projects.create(other, { name: 'Alpha' }, new Date('2026-11-14T11:00:00.000Z'));
     await expect(transfer(local, other, id)).rejects.toThrow('conflict');
   });
 

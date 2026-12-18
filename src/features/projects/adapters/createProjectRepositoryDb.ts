@@ -112,7 +112,7 @@ async function createRecordAsync(context: Context, project: Project): Promise<vo
 async function updateRecordAsync(
   context: Context,
   id: string,
-  update: (project: Project) => Project,
+  update: (project: Project) => null | Project,
   attempt: number,
   expectedIncarnation: null | string,
 ): Promise<null | Project> {
@@ -122,6 +122,7 @@ async function updateRecordAsync(
     throw new Error(`Project identity '${id}' was recreated during update.`);
   }
   const updated = update(current.project);
+  if (updated === null) return null;
   if (updated.id !== id) throw new Error('Project update cannot change identity.');
   assertValidProject(updated);
   const written = unwrap(
