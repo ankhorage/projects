@@ -1,5 +1,6 @@
 import type { AppManifest } from '@ankhorage/contracts';
 import type {
+  NavigatorDependencyRequirement,
   NavigatorGenerationBindings,
   NavigatorRuntimePlatform,
 } from '@ankhorage/contracts/navigator';
@@ -18,12 +19,18 @@ interface MaterializedFile {
   readonly source: string;
 }
 
-/*** Generate Navigator's route files from the composed Runtime and caller bindings. */
+/*** Generated route files together with the packages Navigator requires them to resolve. */
+export interface NavigatorMaterialization {
+  readonly dependencies: readonly NavigatorDependencyRequirement[];
+  readonly files: readonly MaterializedFile[];
+}
+
+/*** Generate Navigator's route files and dependency requirements from the composed Runtime and caller bindings. */
 export function createNavigatorMaterializationFiles(
   manifest: AppManifest,
   navigatorInput: NavigatorMaterializationInput,
   bindings: NavigatorGenerationBindings,
-): readonly MaterializedFile[] {
+): NavigatorMaterialization {
   const navigatorPlan = createNavigatorPlan(manifest.navigator, {
     platform: navigatorInput.platform,
     expoRouterVersion: navigatorInput.expoRouterVersion,
@@ -34,7 +41,10 @@ export function createNavigatorMaterializationFiles(
     createRootNavigatorGenerationOptions(manifest),
   );
   assertNoErrors(navigator.diagnostics);
-  return navigator.files.map((file) => ({ relativePath: file.path, source: file.contents }));
+  return {
+    dependencies: navigator.dependencies,
+    files: navigator.files.map((file) => ({ relativePath: file.path, source: file.contents })),
+  };
 }
 
 /*** Reject Navigator diagnostics that make a generated application invalid before filesystem side effects. */

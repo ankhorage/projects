@@ -1,6 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
-import { composeGeneratedRuntimeMaterialization } from '../src/features/projects/composition/composeGeneratedRuntimeMaterialization.js';
+import {
+  addNavigatorDependencies,
+  composeGeneratedRuntimeMaterialization,
+} from '../src/features/projects/composition/composeGeneratedRuntimeMaterialization.js';
 
 describe('composeGeneratedRuntimeMaterialization', () => {
   test('retains caller-owned Navigator bindings alongside Runtime-owned screen bindings', () => {
@@ -50,5 +53,30 @@ describe('composeGeneratedRuntimeMaterialization', () => {
     expect(JSON.parse(result.packageSource)).toMatchObject({
       dependencies: { '@ankhorage/projects': '^1.0.0' },
     });
+  });
+});
+
+describe('addNavigatorDependencies', () => {
+  const requirements = [
+    { kind: 'dependency', packageName: '@ankhorage/navigator', versionRange: '^1.0.0' },
+    { kind: 'peerDependency', packageName: 'expo-router', versionRange: '^2.0.0' },
+  ] as const;
+
+  test('adds missing Navigator requirements and keeps every declared range', () => {
+    const result = addNavigatorDependencies(
+      '{"name":"app","dependencies":{"expo-router":"~9.0.0"}}',
+      requirements,
+    );
+
+    expect(JSON.parse(result)).toEqual({
+      name: 'app',
+      dependencies: { '@ankhorage/navigator': '^1.0.0', 'expo-router': '~9.0.0' },
+    });
+  });
+
+  test('leaves the manifest untouched when nothing is missing', () => {
+    const source = '{"dependencies":{"@ankhorage/navigator":"^5.0.0","expo-router":"~9.0.0"}}';
+
+    expect(addNavigatorDependencies(source, requirements)).toBe(source);
   });
 });

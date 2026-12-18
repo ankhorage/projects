@@ -1,4 +1,7 @@
-import type { NavigatorGenerationBindings } from '@ankhorage/contracts/navigator';
+import type {
+  NavigatorDependencyRequirement,
+  NavigatorGenerationBindings,
+} from '@ankhorage/contracts/navigator';
 
 const generatedDevelopmentDependencies = {
   '@ankhorage/ankh': '^0.13.7',
@@ -56,6 +59,30 @@ export function composeGeneratedRuntimeMaterialization(
       2,
     )}\n`,
   };
+}
+
+/*** Add Navigator-required packages to a composed package manifest without replacing any declared range. */
+export function addNavigatorDependencies(
+  packageSource: string,
+  requirements: readonly NavigatorDependencyRequirement[],
+): string {
+  const packageJson = JSON.parse(packageSource) as Readonly<{
+    dependencies?: Readonly<Record<string, string>>;
+  }>;
+  const declared = new Set(Object.keys(packageJson.dependencies ?? {}));
+  const missing = requirements.filter(({ packageName }) => !declared.has(packageName));
+  if (missing.length === 0) return packageSource;
+  return `${JSON.stringify(
+    {
+      ...packageJson,
+      dependencies: {
+        ...Object.fromEntries(missing.map((entry) => [entry.packageName, entry.versionRange])),
+        ...packageJson.dependencies,
+      },
+    },
+    null,
+    2,
+  )}\n`;
 }
 
 /*** Reject a caller attempt to replace an immutable Runtime-owned manifest screen binding. */
