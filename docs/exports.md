@@ -26,7 +26,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:56:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:59:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -40,7 +40,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:29:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:32:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -421,7 +421,7 @@ Derive the canonical path-safe project identity from a project name.
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:38:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:41:1`
 
 The public result of materializing one runnable, self-contained Expo project directory.
 
@@ -438,7 +438,7 @@ The public result of materializing one runnable, self-contained Expo project dir
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:46:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:49:1`
 
 A concrete Projects materializer composed solely from released owner APIs.
 

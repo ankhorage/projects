@@ -145,12 +145,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts">
       src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts
-      <small>2 functions</small>
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/composition/createExpoProjectMaterializer.ts">
       src/features/projects/composition/createExpoProjectMaterializer.ts
-      <small>11 functions</small>
+      <small>12 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/projects/composition/createManifestSource.ts">
@@ -462,11 +462,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/projects/domain/collectProjectAssetReferences.ts</code>, <code>src/features/projects/domain/isProject.ts</code>, <code>src/types/projects.ts</code>, <code>src/types/projectTransfer.ts</code></p>
     <p><strong>Exports:</strong> <code>transferProjectAsync</code></p>
-  </article><article class="item" data-search="src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts composeGeneratedRuntimeMaterialization">
+  </article><article class="item" data-search="src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts addNavigatorDependencies composeGeneratedRuntimeMaterialization">
     <h3>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>composeGeneratedRuntimeMaterialization</code></p>
+    <p><strong>Exports:</strong> <code>addNavigatorDependencies</code>, <code>composeGeneratedRuntimeMaterialization</code></p>
   </article><article class="item" data-search="src/features/projects/composition/createExpoProjectMaterializer.ts src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts src/features/projects/composition/createManifestSource.ts src/features/projects/composition/createMaterializationFileSystem.ts src/features/projects/composition/createNavigatorMaterializationFiles.ts src/features/projects/composition/createSocialManagerServerFiles.ts src/features/worker-materialization/composition/composeWorkerMaterialization.ts src/types/projects.ts createExpoProjectMaterializer CreateExpoProjectMaterializerInput ExpoProjectMaterializationResult ExpoProjectMaterializer">
     <h3>src/features/projects/composition/createExpoProjectMaterializer.ts</h3>
     <p class="muted">Referenced module</p>
@@ -482,11 +482,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createMaterializationFileSystem</code>, <code>MaterializationFile</code>, <code>MaterializationFileSystem</code></p>
-  </article><article class="item" data-search="src/features/projects/composition/createNavigatorMaterializationFiles.ts src/features/projects/composition/createRootNavigatorGenerationOptions.ts createNavigatorMaterializationFiles NavigatorMaterializationInput">
+  </article><article class="item" data-search="src/features/projects/composition/createNavigatorMaterializationFiles.ts src/features/projects/composition/createRootNavigatorGenerationOptions.ts createNavigatorMaterializationFiles NavigatorMaterialization NavigatorMaterializationInput">
     <h3>src/features/projects/composition/createNavigatorMaterializationFiles.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/projects/composition/createRootNavigatorGenerationOptions.ts</code></p>
-    <p><strong>Exports:</strong> <code>createNavigatorMaterializationFiles</code>, <code>NavigatorMaterializationInput</code></p>
+    <p><strong>Exports:</strong> <code>createNavigatorMaterializationFiles</code>, <code>NavigatorMaterialization</code>, <code>NavigatorMaterializationInput</code></p>
   </article><article class="item" data-search="src/features/projects/composition/createProjectRepositoryLocalAsync.ts src/features/projects/adapters/createProjectRepositoryDb.ts src/features/projects/adapters/migrateProjectFilesToDbAsync.ts src/features/projects/ports/ProjectRepository.ts createProjectRepositoryLocalAsync">
     <h3>src/features/projects/composition/createProjectRepositoryLocalAsync.ts</h3>
     <p class="muted">Referenced module</p>
@@ -994,7 +994,7 @@ complete mutable state is proven to be an ancestor of the source.</p>
               <article class="item" id="symbol-createexpoprojectmaterializer" data-search="createExpoProjectMaterializer  function src/features/projects/composition/createExpoProjectMaterializer.ts Create the public, caller-targeted Expo materializer for stored immutable project revisions. CreateExpoProjectMaterializerInput ExpoProjectMaterializer (input: CreateExpoProjectMaterializerInput) =&gt; ExpoProjectMaterializer">
     <h4>createExpoProjectMaterializer</h4>
     
-    <p class="muted">function • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:56:1</code></p>
+    <p class="muted">function • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:59:1</code></p>
     <p>Create the public, caller-targeted Expo materializer for stored immutable project revisions.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1019,7 +1019,7 @@ complete mutable state is proven to be an ancestor of the source.</p>
   </article><article class="item" id="symbol-createexpoprojectmaterializerinput" data-search="CreateExpoProjectMaterializerInput  type src/features/projects/composition/createExpoProjectMaterializer.ts Inputs fixed by the host before materializing one immutable Projects revision.">
     <h4>CreateExpoProjectMaterializerInput</h4>
     
-    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:29:1</code></p>
+    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:32:1</code></p>
     <p>Inputs fixed by the host before materializing one immutable Projects revision.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1058,7 +1058,7 @@ complete mutable state is proven to be an ancestor of the source.</p>
   </article><article class="item" id="symbol-expoprojectmaterializationresult" data-search="ExpoProjectMaterializationResult  type src/features/projects/composition/createExpoProjectMaterializer.ts The public result of materializing one runnable, self-contained Expo project directory.">
     <h4>ExpoProjectMaterializationResult</h4>
     
-    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:38:1</code></p>
+    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:41:1</code></p>
     <p>The public result of materializing one runnable, self-contained Expo project directory.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1097,7 +1097,7 @@ complete mutable state is proven to be an ancestor of the source.</p>
   </article><article class="item" id="symbol-expoprojectmaterializer" data-search="ExpoProjectMaterializer  type src/features/projects/composition/createExpoProjectMaterializer.ts A concrete Projects materializer composed solely from released owner APIs. ExpoProjectMaterializationResult Project ProjectManifestRevision">
     <h4>ExpoProjectMaterializer</h4>
     
-    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:46:1</code></p>
+    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:49:1</code></p>
     <p>A concrete Projects materializer composed solely from released owner APIs.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -5390,11 +5390,15 @@ complete mutable state is proven to be an ancestor of the source.</p>
       <h2>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts</h2>
       <article class="item" data-search="composeGeneratedRuntimeMaterialization src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts Compose generated Runtime dependencies and bindings with caller-owned Navigator extensions.">
     <h3>composeGeneratedRuntimeMaterialization</h3>
-    <p class="muted"><code>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts:13:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts:16:1</code></p>
     <p>Compose generated Runtime dependencies and bindings with caller-owned Navigator extensions.</p>
+</article><article class="item" data-search="addNavigatorDependencies src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts Add Navigator-required packages to a composed package manifest without replacing any declared range.">
+    <h3>addNavigatorDependencies</h3>
+    <p class="muted"><code>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts:65:1</code></p>
+    <p>Add Navigator-required packages to a composed package manifest without replacing any declared range.</p>
 </article><article class="item" data-search="assertNoConflictingRuntimeBindings src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts Reject a caller attempt to replace an immutable Runtime-owned manifest screen binding.">
     <h3>assertNoConflictingRuntimeBindings</h3>
-    <p class="muted"><code>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts:62:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts:89:1</code></p>
     <p>Reject a caller attempt to replace an immutable Runtime-owned manifest screen binding.</p>
 </article>
     </section>
@@ -5403,47 +5407,51 @@ complete mutable state is proven to be an ancestor of the source.</p>
       <h2>src/features/projects/composition/createExpoProjectMaterializer.ts</h2>
       <article class="item" data-search="createExpoProjectMaterializer src/features/projects/composition/createExpoProjectMaterializer.ts Create the public, caller-targeted Expo materializer for stored immutable project revisions.">
     <h3>createExpoProjectMaterializer</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:56:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:59:1</code></p>
     <p>Create the public, caller-targeted Expo materializer for stored immutable project revisions.</p>
 </article><article class="item" data-search="materializeExpoProjectAsync src/features/projects/composition/createExpoProjectMaterializer.ts Coordinate owner plans and Template output into one prevalidated caller-owned Expo target.">
     <h3>materializeExpoProjectAsync</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:66:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:69:1</code></p>
     <p>Coordinate owner plans and Template output into one prevalidated caller-owned Expo target.</p>
 </article><article class="item" data-search="createGeneratedFiles src/features/projects/composition/createExpoProjectMaterializer.ts Produce every Runtime- and Navigator-owned file before Template or target filesystem writes.">
     <h3>createGeneratedFiles</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:111:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:114:1</code></p>
     <p>Produce every Runtime- and Navigator-owned file before Template or target filesystem writes.</p>
+</article><article class="item" data-search="findPackageSource src/features/projects/composition/createExpoProjectMaterializer.ts Read the scaffold&#39;s package manifest source, or an empty source when the scaffold has none.">
+    <h3>findPackageSource</h3>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:166:1</code></p>
+    <p>Read the scaffold&#39;s package manifest source, or an empty source when the scaffold has none.</p>
 </article><article class="item" data-search="createScaffoldMaterializationFiles src/features/projects/composition/createExpoProjectMaterializer.ts Replace only the scaffold package manifest with the fully composed generated application manifest.">
     <h3>createScaffoldMaterializationFiles</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:163:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:173:1</code></p>
     <p>Replace only the scaffold package manifest with the fully composed generated application manifest.</p>
 </article><article class="item" data-search="createRuntimeSources src/features/projects/composition/createExpoProjectMaterializer.ts Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files.">
     <h3>createRuntimeSources</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:174:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:184:1</code></p>
     <p>Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files.</p>
 </article><article class="item" data-search="createMaterializationResult src/features/projects/composition/createExpoProjectMaterializer.ts Return the stable public materialization identity and complete sorted generated-file inventory.">
     <h3>createMaterializationResult</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:187:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:197:1</code></p>
     <p>Return the stable public materialization identity and complete sorted generated-file inventory.</p>
 </article><article class="item" data-search="assertReleasedOwnerApis src/features/projects/composition/createExpoProjectMaterializer.ts Reject unavailable owner emitters rather than reproducing their source in Projects.">
     <h3>assertReleasedOwnerApis</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:229:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:239:1</code></p>
     <p>Reject unavailable owner emitters rather than reproducing their source in Projects.</p>
 </article><article class="item" data-search="assertNoErrors src/features/projects/composition/createExpoProjectMaterializer.ts Reject owner diagnostics that make a generated application invalid before filesystem side effects.">
     <h3>assertNoErrors</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:241:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:251:1</code></p>
     <p>Reject owner diagnostics that make a generated application invalid before filesystem side effects.</p>
 </article><article class="item" data-search="readTemplateFilesAsync src/features/projects/composition/createExpoProjectMaterializer.ts Read exactly the files reported by Templates while keeping every path inside its staging project.">
     <h3>readTemplateFilesAsync</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:254:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:264:1</code></p>
     <p>Read exactly the files reported by Templates while keeping every path inside its staging project.</p>
 </article><article class="item" data-search="assertUniqueRelativePaths src/features/projects/composition/createExpoProjectMaterializer.ts Reject duplicate paths emitted by one owner before any write can begin.">
     <h3>assertUniqueRelativePaths</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:267:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:277:1</code></p>
     <p>Reject duplicate paths emitted by one owner before any write can begin.</p>
 </article><article class="item" data-search="assertNoPathCollisions src/features/projects/composition/createExpoProjectMaterializer.ts Reject a collision across owner outputs instead of silently selecting one producer.">
     <h3>assertNoPathCollisions</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:274:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:284:1</code></p>
     <p>Reject a collision across owner outputs instead of silently selecting one producer.</p>
 </article>
     </section>
@@ -5480,13 +5488,13 @@ complete mutable state is proven to be an ancestor of the source.</p>
   </section><section id="view-src-features-projects-composition-createnavigatormaterializationfiles-ts" class="view" data-view="src/features/projects/composition/createNavigatorMaterializationFiles.ts" hidden>
     <section class="panel">
       <h2>src/features/projects/composition/createNavigatorMaterializationFiles.ts</h2>
-      <article class="item" data-search="createNavigatorMaterializationFiles src/features/projects/composition/createNavigatorMaterializationFiles.ts Generate Navigator&#39;s route files from the composed Runtime and caller bindings.">
+      <article class="item" data-search="createNavigatorMaterializationFiles src/features/projects/composition/createNavigatorMaterializationFiles.ts Generate Navigator&#39;s route files and dependency requirements from the composed Runtime and caller bindings.">
     <h3>createNavigatorMaterializationFiles</h3>
-    <p class="muted"><code>src/features/projects/composition/createNavigatorMaterializationFiles.ts:22:1</code></p>
-    <p>Generate Navigator&#39;s route files from the composed Runtime and caller bindings.</p>
+    <p class="muted"><code>src/features/projects/composition/createNavigatorMaterializationFiles.ts:29:1</code></p>
+    <p>Generate Navigator&#39;s route files and dependency requirements from the composed Runtime and caller bindings.</p>
 </article><article class="item" data-search="assertNoErrors src/features/projects/composition/createNavigatorMaterializationFiles.ts Reject Navigator diagnostics that make a generated application invalid before filesystem side effects.">
     <h3>assertNoErrors</h3>
-    <p class="muted"><code>src/features/projects/composition/createNavigatorMaterializationFiles.ts:41:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createNavigatorMaterializationFiles.ts:51:1</code></p>
     <p>Reject Navigator diagnostics that make a generated application invalid before filesystem side effects.</p>
 </article>
     </section>

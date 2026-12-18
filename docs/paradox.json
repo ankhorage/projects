@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v1.3.0",
+      "value": "v1.3.1",
       "color": "cb3837"
     },
     {
@@ -159,6 +159,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "addNavigatorDependencies",
         "composeGeneratedRuntimeMaterialization"
       ]
     },
@@ -207,6 +208,7 @@
       ],
       "exports": [
         "createNavigatorMaterializationFiles",
+        "NavigatorMaterialization",
         "NavigatorMaterializationInput"
       ]
     },
@@ -1287,7 +1289,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 56,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -1326,7 +1328,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 29,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -2385,7 +2387,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 38,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -2436,7 +2438,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 46,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -4568,7 +4570,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 13,
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "addNavigatorDependencies",
+      "description": "Add Navigator-required packages to a composed package manifest without replacing any declared range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
+        "line": 65,
         "column": 1
       }
     },
@@ -4579,7 +4592,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 62,
+        "line": 89,
         "column": 1
       }
     },
@@ -4590,7 +4603,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 56,
+        "line": 59,
         "column": 1
       }
     },
@@ -4601,7 +4614,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 66,
+        "line": 69,
         "column": 1
       }
     },
@@ -4612,7 +4625,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 111,
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "findPackageSource",
+      "description": "Read the scaffold's package manifest source, or an empty source when the scaffold has none.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "line": 166,
         "column": 1
       }
     },
@@ -4623,7 +4647,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 163,
+        "line": 173,
         "column": 1
       }
     },
@@ -4634,7 +4658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 174,
+        "line": 184,
         "column": 1
       }
     },
@@ -4645,7 +4669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 187,
+        "line": 197,
         "column": 1
       }
     },
@@ -4656,7 +4680,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 229,
+        "line": 239,
         "column": 1
       }
     },
@@ -4667,7 +4691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 241,
+        "line": 251,
         "column": 1
       }
     },
@@ -4678,7 +4702,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 254,
+        "line": 264,
         "column": 1
       }
     },
@@ -4689,7 +4713,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 267,
+        "line": 277,
         "column": 1
       }
     },
@@ -4700,7 +4724,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 274,
+        "line": 284,
         "column": 1
       }
     },
@@ -4761,12 +4785,12 @@
     },
     {
       "name": "createNavigatorMaterializationFiles",
-      "description": "Generate Navigator's route files from the composed Runtime and caller bindings.",
+      "description": "Generate Navigator's route files and dependency requirements from the composed Runtime and caller bindings.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
-        "line": 22,
+        "line": 29,
         "column": 1
       }
     },
@@ -4777,7 +4801,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
-        "line": 41,
+        "line": 51,
         "column": 1
       }
     },
@@ -9910,6 +9934,12 @@
         "sourcePath": "test/composeGeneratedRuntimeMaterialization.test.ts"
       },
       {
+        "fromSymbol": "test/composeGeneratedRuntimeMaterialization.test.ts",
+        "toSymbol": "addNavigatorDependencies",
+        "callExpression": "addNavigatorDependencies",
+        "sourcePath": "test/composeGeneratedRuntimeMaterialization.test.ts"
+      },
+      {
         "fromSymbol": "test/composeWorkerMaterialization.test.ts",
         "toSymbol": "describe",
         "callExpression": "describe",
@@ -12827,8 +12857,26 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
+        "toSymbol": "findPackageSource",
+        "callExpression": "findPackageSource",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedFiles",
+        "toSymbol": "createNavigatorMaterializationFiles",
+        "callExpression": "createNavigatorMaterializationFiles",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedFiles",
         "toSymbol": "applyWorkerMaterialization",
         "callExpression": "applyWorkerMaterialization",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedFiles",
+        "toSymbol": "addNavigatorDependencies",
+        "callExpression": "addNavigatorDependencies",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -12841,12 +12889,6 @@
         "fromSymbol": "createGeneratedFiles",
         "toSymbol": "createManifestSource",
         "callExpression": "createManifestSource",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "createNavigatorMaterializationFiles",
-        "callExpression": "createNavigatorMaterializationFiles",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {

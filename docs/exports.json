@@ -68,7 +68,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 56,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -107,7 +107,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 29,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -1166,7 +1166,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 38,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -1217,7 +1217,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 46,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
