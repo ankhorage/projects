@@ -5,6 +5,7 @@ import type {
   ProjectManifest,
   ProjectManifestRevision,
   ReloadProjectManifestInput,
+  RestoreProjectManifestRevisionInput,
   SaveProjectManifestInput,
   UpdateProjectInput,
 } from '../../../types/projects.js';
@@ -44,6 +45,16 @@ export const projects = {
     now = new Date(),
   ): Promise<null | Project> =>
     repository.updateAsync(input.id, (project) => saveProjectManifest(project, input, now)),
+  restore: async (
+    repository: ProjectRepository,
+    input: RestoreProjectManifestRevisionInput,
+    now = new Date(),
+  ): Promise<null | Project> => {
+    const revision = await projects.revision(repository, input);
+    return revision
+      ? projects.save(repository, { ...input, manifest: revision.manifest }, now)
+      : null;
+  },
   reload: async (
     repository: ProjectRepository,
     input: ReloadProjectManifestInput,

@@ -36,6 +36,7 @@ describe('projects', () => {
       'projects.create',
       'projects.update',
       'projects.save',
+      'projects.restore',
       'projects.reload',
       'projects.revision',
       'projects.materialize',
@@ -399,6 +400,125 @@ describe('projects', () => {
     );
   });
 
+  test('restores a historical manifest revision as the next immutable revision', async () => {
+    const directory = await createDirectoryAsync();
+    const repository = await createProjectRepositoryLocalAsync({ directory });
+    const project = await projects.create(repository, { name: 'First project' });
+    const originalManifest = createManifest();
+    const revisedManifest = {
+      ...createManifest(),
+      metadata: { ...createManifest().metadata, name: 'Revised' },
+    };
+    await projects.save(
+      repository,
+      { id: project.id, manifest: originalManifest, expectedRevisionId: null },
+      new Date('2026-11-14T11:00:00.000Z'),
+    );
+    await projects.save(
+      repository,
+      { id: project.id, manifest: revisedManifest, expectedRevisionId: 'revision-1' },
+      new Date('2026-11-14T12:00:00.000Z'),
+    );
+
+    const restored = await projects.restore(
+      repository,
+      { id: project.id, revisionId: 'revision-1', expectedRevisionId: 'revision-2' },
+      new Date('2026-11-14T13:00:00.000Z'),
+    );
+
+    expect(restored?.manifest.draft).toMatchObject({
+      revisionId: 'revision-3',
+      manifest: originalManifest,
+      savedAt: '2026-11-14T13:00:00.000Z',
+    });
+    expect(restored?.manifest.revisions.map((revision) => revision.id)).toEqual([
+      'revision-1',
+      'revision-2',
+      'revision-3',
+    ]);
+  });
+
+  test('preserves historical manifest revisions when restoring one revision', async () => {
+    const directory = await createDirectoryAsync();
+    const repository = await createProjectRepositoryLocalAsync({ directory });
+    const project = await projects.create(repository, { name: 'First project' });
+    const originalManifest = createManifest();
+    await projects.save(repository, {
+      id: project.id,
+      manifest: originalManifest,
+      expectedRevisionId: null,
+    });
+    await projects.save(repository, {
+      id: project.id,
+      manifest: {
+        ...createManifest(),
+        metadata: { ...createManifest().metadata, name: 'Revised' },
+      },
+      expectedRevisionId: 'revision-1',
+    });
+    const history = (await projects.reload(repository, { id: project.id }))?.revisions;
+
+    await projects.restore(repository, {
+      id: project.id,
+      revisionId: 'revision-1',
+      expectedRevisionId: 'revision-2',
+    });
+
+    expect(history).toEqual(
+      (await projects.reload(repository, { id: project.id }))?.revisions.slice(0, 2),
+    );
+  });
+
+  test('does not restore a missing manifest revision', async () => {
+    const directory = await createDirectoryAsync();
+    const repository = await createProjectRepositoryLocalAsync({ directory });
+    const project = await projects.create(repository, { name: 'First project' });
+    await projects.save(repository, {
+      id: project.id,
+      manifest: createManifest(),
+      expectedRevisionId: null,
+    });
+    const history = (await projects.reload(repository, { id: project.id }))?.revisions;
+
+    await expect(
+      projects.restore(repository, {
+        id: project.id,
+        revisionId: 'revision-missing',
+        expectedRevisionId: 'revision-1',
+      }),
+    ).resolves.toBeNull();
+    expect((await projects.reload(repository, { id: project.id }))?.revisions).toEqual(history);
+  });
+
+  test('rejects a stale manifest revision restore without changing history', async () => {
+    const directory = await createDirectoryAsync();
+    const repository = await createProjectRepositoryLocalAsync({ directory });
+    const project = await projects.create(repository, { name: 'First project' });
+    await projects.save(repository, {
+      id: project.id,
+      manifest: createManifest(),
+      expectedRevisionId: null,
+    });
+    await projects.save(repository, {
+      id: project.id,
+      manifest: {
+        ...createManifest(),
+        metadata: { ...createManifest().metadata, name: 'Revised' },
+      },
+      expectedRevisionId: 'revision-1',
+    });
+    const history = (await projects.reload(repository, { id: project.id }))?.revisions;
+
+    await expect(
+      projects.restore(repository, {
+        id: project.id,
+        revisionId: 'revision-1',
+        expectedRevisionId: 'revision-1',
+      }),
+    ).rejects.toThrow("expected 'revision-1', found 'revision-2'");
+    expect((await projects.reload(repository, { id: project.id }))?.revisions).toEqual(history);
+  });
+
   test('persists a revision snapshot independently from later caller mutations', async () => {
     const directory = await createDirectoryAsync();
     const repository = await createProjectRepositoryLocalAsync({ directory });
@@ -666,6 +786,7 @@ function projectOperationDefinition(
     'projects.create': { intent: 'create', method: 'POST' },
     'projects.update': { intent: 'update', method: 'PATCH' },
     'projects.save': { intent: 'update', method: 'PUT' },
+    'projects.restore': { intent: 'update', method: 'PUT' },
     'projects.reload': { intent: 'read', method: 'GET' },
     'projects.revision': { intent: 'read', method: 'GET' },
     'projects.materialize': { intent: 'action', method: 'POST' },
