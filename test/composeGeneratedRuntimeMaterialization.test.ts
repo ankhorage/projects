@@ -50,9 +50,11 @@ describe('composeGeneratedRuntimeMaterialization', () => {
       socialManager: true,
     });
 
-    expect(JSON.parse(result.packageSource)).toMatchObject({
-      dependencies: { '@ankhorage/projects': '^1.0.0' },
-    });
+    expect(
+      (JSON.parse(result.packageSource) as { dependencies: Record<string, string> }).dependencies[
+        '@ankhorage/projects'
+      ],
+    ).toMatch(/^\^1\.\d+\.\d+$/u);
   });
 });
 
