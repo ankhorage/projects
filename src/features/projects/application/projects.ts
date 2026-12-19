@@ -5,6 +5,7 @@ import type {
   ProjectManifest,
   ProjectManifestRevision,
   ReloadProjectManifestInput,
+  RestoreProjectManifestRevisionInput,
   SaveProjectManifestInput,
   UpdateProjectInput,
 } from '../../../types/projects.js';
@@ -44,6 +45,24 @@ export const projects = {
     now = new Date(),
   ): Promise<null | Project> =>
     repository.updateAsync(input.id, (project) => saveProjectManifest(project, input, now)),
+  restore: async (
+    repository: ProjectRepository,
+    input: RestoreProjectManifestRevisionInput,
+    now = new Date(),
+  ): Promise<null | Project> => {
+    try {
+      return await repository.updateAsync(input.id, (project) => {
+        const revision = project.manifest.revisions.find(
+          (candidate) => candidate.id === input.revisionId,
+        );
+        if (revision === undefined) throw new MissingProjectManifestRevisionError();
+        return saveProjectManifest(project, { ...input, manifest: revision.manifest }, now);
+      });
+    } catch (error) {
+      if (error instanceof MissingProjectManifestRevisionError) return null;
+      throw error;
+    }
+  },
   reload: async (
     repository: ProjectRepository,
     input: ReloadProjectManifestInput,
@@ -73,3 +92,6 @@ export const projects = {
   delete: async (repository: ProjectRepository, id: string): Promise<null | Project> =>
     repository.deleteAsync(id),
 };
+
+/** Signal a missing revision from the atomic repository update without changing its callback type. */
+class MissingProjectManifestRevisionError extends Error {}

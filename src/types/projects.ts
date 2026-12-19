@@ -38,6 +38,13 @@ export type SaveProjectManifestInput = Readonly<{
   manifest: AppManifest;
 }>;
 
+/*** Restore one project-local immutable revision by saving its manifest as the next revision. */
+export type RestoreProjectManifestRevisionInput = Readonly<{
+  expectedRevisionId: null | string;
+  id: string;
+  revisionId: string;
+}>;
+
 export type ReloadProjectManifestInput = Readonly<{ id: string }>;
 
 export type MaterializeProjectRevisionInput = Readonly<{

@@ -86,6 +86,7 @@ function createProjectsApiOperations(
     'projects.create': createCreateOperation(input.repository),
     'projects.update': createUpdateOperation(input.repository),
     'projects.save': createSaveOperation(input.repository),
+    'projects.restore': createRestoreOperation(input.repository),
     'projects.reload': createReloadOperation(input.repository),
     'projects.revision': createRevisionOperation(input.repository),
     'projects.materialize': createMaterializeOperation(input.repository, input.materializer),
@@ -154,6 +155,25 @@ function createSaveOperation(repository: ProjectRepository): ProjectsApiOperatio
         return invalidResponse('Manifest save requires a scoped projectId and valid body.');
       try {
         return missingResponse(await projects.save(repository, { id, ...body }));
+      } catch (error) {
+        return projectActionFailureResponse(error);
+      }
+    },
+  };
+}
+
+/*** Restore one scoped historical revision through the canonical manifest-save operation. */
+function createRestoreOperation(repository: ProjectRepository): ProjectsApiOperation {
+  return {
+    intent: 'update',
+    method: 'PUT',
+    handler: async (request, context) => {
+      const id = readScopedProjectId(request, context.composition?.projectId);
+      const body = readManifestRestoreBody(request.body);
+      if (!id || !body)
+        return invalidResponse('Manifest restore requires a scoped projectId and valid body.');
+      try {
+        return missingResponse(await projects.restore(repository, { id, ...body }));
       } catch (error) {
         return projectActionFailureResponse(error);
       }
@@ -289,4 +309,12 @@ function readManifestSaveBody(value: unknown) {
   if (value.expectedRevisionId !== null && typeof value.expectedRevisionId !== 'string')
     return undefined;
   return { manifest: value.manifest, expectedRevisionId: value.expectedRevisionId };
+}
+
+/*** Validate the one revision-restore body shape accepted by the Projects API handler. */
+function readManifestRestoreBody(value: unknown) {
+  if (!isRecord(value) || typeof value.revisionId !== 'string') return undefined;
+  if (value.expectedRevisionId !== null && typeof value.expectedRevisionId !== 'string')
+    return undefined;
+  return { revisionId: value.revisionId, expectedRevisionId: value.expectedRevisionId };
 }

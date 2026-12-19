@@ -94,6 +94,7 @@ export type {
   ProjectManifestDraft,
   ProjectManifestRevision,
   ReloadProjectManifestInput,
+  RestoreProjectManifestRevisionInput,
   SaveProjectManifestInput,
   UpdateProjectInput,
 } from './types/projects.js';
