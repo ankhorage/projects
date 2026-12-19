@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v1.5.0",
+      "value": "v1.5.1",
       "color": "cb3837"
     },
     {
@@ -779,6 +779,7 @@
         "src/types/trustedWorkerDatabase.ts"
       ],
       "exports": [
+        "createWorkerDatabaseMaterializationFile",
         "createWorkerMaterializationFile"
       ]
     },
@@ -798,6 +799,7 @@
       "dependencies": [],
       "exports": [
         "WORKER_BUILT_ENTRY",
+        "WORKER_DATABASE_SOURCE_PATH",
         "WORKER_ENTRY_SOURCE_PATH",
         "WORKER_WEB_DIRECTORY"
       ]
@@ -8578,7 +8580,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 44,
+        "line": 47,
         "column": 1
       }
     },
@@ -8589,7 +8591,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 57,
+        "line": 60,
         "column": 1
       }
     },
@@ -8600,7 +8602,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 88,
+        "line": 92,
         "column": 1
       }
     },
@@ -8611,7 +8613,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 102,
+        "line": 106,
         "column": 1
       }
     },
@@ -8622,7 +8624,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 107,
+        "line": 111,
         "column": 1
       }
     },
@@ -8633,7 +8635,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 117,
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "sortPackageJson",
+      "description": "Order final generated package fields and dependency maps by the managed package-manifest contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 176,
+        "column": 1
+      }
+    },
+    {
+      "name": "sortPackageMap",
+      "description": "Sort one generated package map with the managed natural ascending key order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 188,
         "column": 1
       }
     },
@@ -8644,7 +8668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 134,
+        "line": 199,
         "column": 1
       }
     },
@@ -8655,7 +8679,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 144,
+        "line": 209,
         "column": 1
       }
     },
@@ -8666,7 +8690,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 154,
+        "line": 219,
         "column": 1
       }
     },
@@ -8677,7 +8701,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 23,
+        "line": 27,
         "column": 1
       }
     },
@@ -8688,7 +8712,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 33,
+        "line": 37,
         "column": 1
       }
     },
@@ -8699,7 +8723,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 61,
+        "line": 66,
         "column": 1
       }
     },
@@ -8710,7 +8734,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 68,
+        "line": 73,
         "column": 1
       }
     },
@@ -8721,18 +8745,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 78,
+        "line": 83,
         "column": 1
       }
     },
     {
-      "name": "indentGeneratedJson",
-      "description": null,
+      "name": "createWorkerDatabaseMaterializationFile",
+      "description": "Render the declarative database plan as a bounded parsed literal outside executable Worker code.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 90,
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorkerDatabaseSource",
+      "description": "Render database declarations with the same parser-safe serialization used for generated manifests.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "line": 105,
         "column": 1
       }
     },
@@ -8743,7 +8778,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 95,
+        "line": 119,
         "column": 1
       }
     },
@@ -17467,9 +17502,27 @@
         "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
       },
       {
+        "fromSymbol": "composeWorkerMaterialization",
+        "toSymbol": "createWorkerDatabaseMaterializationFile",
+        "callExpression": "createWorkerDatabaseMaterializationFile",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
         "fromSymbol": "resolveTargetEnvironment",
         "toSymbol": "isAppEnvironmentId",
         "callExpression": "isAppEnvironmentId",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "composeWorkerPackageSource",
+        "toSymbol": "sortPackageJson",
+        "callExpression": "sortPackageJson",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "composeWorkerPackageSource",
+        "toSymbol": "sortPackageMap",
+        "callExpression": "sortPackageMap",
         "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
       },
       {
@@ -17527,9 +17580,9 @@
         "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
       },
       {
-        "fromSymbol": "renderWorkerDatabase",
-        "toSymbol": "indentGeneratedJson",
-        "callExpression": "indentGeneratedJson",
+        "fromSymbol": "createWorkerDatabaseMaterializationFile",
+        "toSymbol": "createWorkerDatabaseSource",
+        "callExpression": "createWorkerDatabaseSource",
         "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
       },
       {

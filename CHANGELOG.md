@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.1
+
+### Patch Changes
+
+- 8909eed: Emit lint-clean generated Worker sources and canonically ordered package manifests.
+
 ## 1.5.0
 
 ### Minor Changes

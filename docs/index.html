@@ -390,12 +390,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/composeWorkerMaterialization.ts">
       src/features/worker-materialization/composition/composeWorkerMaterialization.ts
-      <small>9 functions</small>
+      <small>11 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts">
       src/features/worker-materialization/composition/createWorkerMaterializationFile.ts
-      <small>7 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts">
@@ -717,21 +717,21 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts</code>, <code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</code>, <code>src/features/worker-materialization/constants/worker.ts</code></p>
     <p><strong>Exports:</strong> <code>applyWorkerMaterialization</code></p>
-  </article><article class="item" data-search="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts src/features/worker-materialization/constants/worker.ts src/types/trustedWorkerDatabase.ts createWorkerMaterializationFile">
+  </article><article class="item" data-search="src/features/worker-materialization/composition/createWorkerMaterializationFile.ts src/features/worker-materialization/constants/worker.ts src/types/trustedWorkerDatabase.ts createWorkerDatabaseMaterializationFile createWorkerMaterializationFile">
     <h3>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/constants/worker.ts</code>, <code>src/types/trustedWorkerDatabase.ts</code></p>
-    <p><strong>Exports:</strong> <code>createWorkerMaterializationFile</code></p>
+    <p><strong>Exports:</strong> <code>createWorkerDatabaseMaterializationFile</code>, <code>createWorkerMaterializationFile</code></p>
   </article><article class="item" data-search="src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts src/types/trustedWorkerDatabase.ts resolveWorkerDatabaseApis">
     <h3>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/trustedWorkerDatabase.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveWorkerDatabaseApis</code></p>
-  </article><article class="item" data-search="src/features/worker-materialization/constants/worker.ts WORKER_BUILT_ENTRY WORKER_ENTRY_SOURCE_PATH WORKER_WEB_DIRECTORY">
+  </article><article class="item" data-search="src/features/worker-materialization/constants/worker.ts WORKER_BUILT_ENTRY WORKER_DATABASE_SOURCE_PATH WORKER_ENTRY_SOURCE_PATH WORKER_WEB_DIRECTORY">
     <h3>src/features/worker-materialization/constants/worker.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>WORKER_BUILT_ENTRY</code>, <code>WORKER_ENTRY_SOURCE_PATH</code>, <code>WORKER_WEB_DIRECTORY</code></p>
+    <p><strong>Exports:</strong> <code>WORKER_BUILT_ENTRY</code>, <code>WORKER_DATABASE_SOURCE_PATH</code>, <code>WORKER_ENTRY_SOURCE_PATH</code>, <code>WORKER_WEB_DIRECTORY</code></p>
   </article><article class="item" data-search="src/index.ts ConnectionFileSystemStore createConnectionFileSystemStoreAsync createExpoProjectMaterializer CreateExpoProjectMaterializerInput CreateProjectInput createProjectRepositoryDb createProjectRepositoryLocalAsync createProjectsApiHandlerResolver createSocialManagerCapabilityOperations createSocialManagerDraftStoreAsync createSocialManagerFlowSecurityAsync CreateSocialManagerFlowSecurityInput createSocialManagerLocalProviderFixtures createSocialManagerMediaOperations createSocialManagerMediaPreflight createSocialManagerMediaStoreAsync createSocialManagerProvider createSocialManagerPublicationRuntime createSocialOperationStoresAsync createTrustedSocialManagerFileSystemPersistenceAsync createTrustedSocialManagerHost createTrustedSocialManagerHostAsync CreateTrustedSocialManagerHostAsyncInput CreateTrustedSocialManagerHostInput createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput createTrustedZefixHost CreateTrustedZefixHostInput createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput deriveProjectIdentity ExpoProjectMaterializationResult ExpoProjectMaterializer findTrustedSocialManagerApiDefinition materializePlainExpoAppAsync MaterializePlainExpoAppInput MaterializeProjectRevisionInput PlainExpoAppMaterializationResult Project ProjectAssetReference ProjectAssetTransferAuthorizationRequest ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectMaterializer ProjectRepository projects ProjectTransferAuthorizationRequest ProjectTransferDestination ProjectTransferResult ProjectTransferSource ReloadProjectManifestInput RestoreProjectManifestRevisionInput SaveProjectManifestInput SocialManagerCaller SocialManagerCapabilityHostDependencies SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerLocalProviderFixtures SocialManagerMedia SocialManagerMediaHostDependencies SocialManagerMediaStore SocialManagerMediaUpload SocialManagerProviderConfiguration SocialManagerPublicationBinding SocialManagerPublicationDependencies SocialManagerPublicationRequest SocialManagerScope SocialOperationStores transferProjectAsync TransferProjectInput TrustedSocialManagerFileSystemPersistence TrustedSocialManagerLocalServer TrustedZefixHost TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget UpdateProjectInput">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
@@ -7112,39 +7112,47 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</h2>
       <article class="item" data-search="applyWorkerMaterialization src/features/worker-materialization/composition/composeWorkerMaterialization.ts Add the Worker entry and build scripts to a generated package when the target environment runs on Workers.">
     <h3>applyWorkerMaterialization</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:44:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:47:1</code></p>
     <p>Add the Worker entry and build scripts to a generated package when the target environment runs on Workers.</p>
 </article><article class="item" data-search="composeWorkerMaterialization src/features/worker-materialization/composition/composeWorkerMaterialization.ts Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers.">
     <h3>composeWorkerMaterialization</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:57:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:60:1</code></p>
     <p>Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers.</p>
 </article><article class="item" data-search="resolveTargetEnvironment src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
     <h3>resolveTargetEnvironment</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:88:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:92:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isAppEnvironmentId src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
     <h3>isAppEnvironmentId</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:102:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:106:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createWorkerScripts src/features/worker-materialization/composition/composeWorkerMaterialization.ts Map the selected Neon Auth public output into Expo&#39;s public build environment only for Neon Auth builds.">
     <h3>createWorkerScripts</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:107:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:111:1</code></p>
     <p>Map the selected Neon Auth public output into Expo&#39;s public build environment only for Neon Auth builds.</p>
 </article><article class="item" data-search="composeWorkerPackageSource src/features/worker-materialization/composition/composeWorkerMaterialization.ts Add the Worker dependencies and build scripts to the generated application&#39;s package.json.">
     <h3>composeWorkerPackageSource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:117:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:121:1</code></p>
     <p>Add the Worker dependencies and build scripts to the generated application&#39;s package.json.</p>
+</article><article class="item" data-search="sortPackageJson src/features/worker-materialization/composition/composeWorkerMaterialization.ts Order final generated package fields and dependency maps by the managed package-manifest contract.">
+    <h3>sortPackageJson</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:176:1</code></p>
+    <p>Order final generated package fields and dependency maps by the managed package-manifest contract.</p>
+</article><article class="item" data-search="sortPackageMap src/features/worker-materialization/composition/composeWorkerMaterialization.ts Sort one generated package map with the managed natural ascending key order.">
+    <h3>sortPackageMap</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:188:1</code></p>
+    <p>Sort one generated package map with the managed natural ascending key order.</p>
 </article><article class="item" data-search="resolveExternalOperations src/features/worker-materialization/composition/composeWorkerMaterialization.ts Collect the declared Zefix operations the trusted host can execute.">
     <h3>resolveExternalOperations</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:134:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:199:1</code></p>
     <p>Collect the declared Zefix operations the trusted host can execute.</p>
 </article><article class="item" data-search="resolveZefixOperations src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
     <h3>resolveZefixOperations</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:144:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:209:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveLindasZefixOperations src/features/worker-materialization/composition/composeWorkerMaterialization.ts ">
     <h3>resolveLindasZefixOperations</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:154:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts:219:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -7153,31 +7161,35 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
       <h2>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts</h2>
       <article class="item" data-search="createWorkerMaterializationFile src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the generated Worker entry for either trusted API operations or a static-only application.">
     <h3>createWorkerMaterializationFile</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:23:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:27:1</code></p>
     <p>Render the generated Worker entry for either trusted API operations or a static-only application.</p>
 </article><article class="item" data-search="createWorkerEntrySource src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the Worker module that delegates trusted API operations to the published host boundary.">
     <h3>createWorkerEntrySource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:33:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:37:1</code></p>
     <p>Render the Worker module that delegates trusted API operations to the published host boundary.</p>
 </article><article class="item" data-search="renderZefixCredentialsBinding src/features/worker-materialization/composition/createWorkerMaterializationFile.ts ">
     <h3>renderZefixCredentialsBinding</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:61:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:66:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="renderWorkerOperations src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the declared Worker operation map in the generated application&#39;s canonical source format.">
     <h3>renderWorkerOperations</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:68:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:73:1</code></p>
     <p>Render the declared Worker operation map in the generated application&#39;s canonical source format.</p>
 </article><article class="item" data-search="renderWorkerDatabase src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the declared database operations with the provider boundary that binds their adapter.">
     <h3>renderWorkerDatabase</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:78:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:83:1</code></p>
     <p>Render the declared database operations with the provider boundary that binds their adapter.</p>
-</article><article class="item" data-search="indentGeneratedJson src/features/worker-materialization/composition/createWorkerMaterializationFile.ts ">
-    <h3>indentGeneratedJson</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:90:1</code></p>
-    <p class="empty">No description available.</p>
+</article><article class="item" data-search="createWorkerDatabaseMaterializationFile src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the declarative database plan as a bounded parsed literal outside executable Worker code.">
+    <h3>createWorkerDatabaseMaterializationFile</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:95:1</code></p>
+    <p>Render the declarative database plan as a bounded parsed literal outside executable Worker code.</p>
+</article><article class="item" data-search="createWorkerDatabaseSource src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render database declarations with the same parser-safe serialization used for generated manifests.">
+    <h3>createWorkerDatabaseSource</h3>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:105:1</code></p>
+    <p>Render database declarations with the same parser-safe serialization used for generated manifests.</p>
 </article><article class="item" data-search="createStaticWorkerEntrySource src/features/worker-materialization/composition/createWorkerMaterializationFile.ts Render the Worker module for an application without server APIs: every Worker-routed request is unknown.">
     <h3>createStaticWorkerEntrySource</h3>
-    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:95:1</code></p>
+    <p class="muted"><code>src/features/worker-materialization/composition/createWorkerMaterializationFile.ts:119:1</code></p>
     <p>Render the Worker module for an application without server APIs: every Worker-routed request is unknown.</p>
 </article>
     </section>
