@@ -505,7 +505,7 @@ describe('projects', () => {
       updateAsync: async (id, update) => {
         if (id !== replacement.id) return null;
         const result = update(replacement);
-        if (result !== null) updated.push(result);
+        updated.push(result);
         return result;
       },
       deleteAsync: async () => null,
