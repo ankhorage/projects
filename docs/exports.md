@@ -495,7 +495,7 @@ Inputs for materializing the released minimal universal Expo application scaffol
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:43:1`
+Source: `src/types/projects.ts:50:1`
 
 ## PlainExpoAppMaterializationResult
 
@@ -588,7 +588,7 @@ Source: `src/features/projects/ports/ProjectRepository.ts:9:1`
 
 Kind: `value`
 Module: `src/features/projects/application/projects.ts`
-Source: `src/features/projects/application/projects.ts:17:14`
+Source: `src/features/projects/application/projects.ts:18:14`
 
 Expose the project repository actions through an explicit port.
 
@@ -626,7 +626,15 @@ The trusted source of a transfer: project persistence plus caller-scoped asset r
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:41:1`
+Source: `src/types/projects.ts:48:1`
+
+## RestoreProjectManifestRevisionInput
+
+Kind: `unknown`
+Module: `src/types/projects.ts`
+Source: `src/types/projects.ts:42:1`
+
+Restore one project-local immutable revision by saving its manifest as the next revision.
 
 ## SaveProjectManifestInput
 

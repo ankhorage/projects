@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+### Minor Changes
+
+- 6e3d1cc: Add the `projects.restore` operation to restore a project-local AppManifest revision as a new immutable revision with optimistic concurrency protection.
+
 ## 1.4.0
 
 ### Minor Changes

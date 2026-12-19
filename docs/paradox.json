@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v1.4.0",
+      "value": "v1.5.0",
       "color": "cb3837"
     },
     {
@@ -861,6 +861,7 @@
         "ProjectTransferResult",
         "ProjectTransferSource",
         "ReloadProjectManifestInput",
+        "RestoreProjectManifestRevisionInput",
         "SaveProjectManifestInput",
         "SocialManagerCaller",
         "SocialManagerCapabilityHostDependencies",
@@ -906,6 +907,7 @@
         "ProjectManifestDraft",
         "ProjectManifestRevision",
         "ReloadProjectManifestInput",
+        "RestoreProjectManifestRevisionInput",
         "SaveProjectManifestInput",
         "UpdateProjectInput"
       ]
@@ -2586,7 +2588,7 @@
       "modulePath": "src/types/projects.ts",
       "sourceLocation": {
         "filePath": "src/types/projects.ts",
-        "line": 43,
+        "line": 50,
         "column": 1
       },
       "exportPaths": [
@@ -2870,7 +2872,7 @@
       "modulePath": "src/features/projects/application/projects.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/application/projects.ts",
-        "line": 17,
+        "line": 18,
         "column": 14
       },
       "exportPaths": [
@@ -2980,7 +2982,29 @@
       "modulePath": "src/types/projects.ts",
       "sourceLocation": {
         "filePath": "src/types/projects.ts",
-        "line": 41,
+        "line": 48,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "RestoreProjectManifestRevisionInput",
+      "title": null,
+      "description": "Restore one project-local immutable revision by saving its manifest as the next revision.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/projects.ts",
+      "sourceLocation": {
+        "filePath": "src/types/projects.ts",
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -4869,7 +4893,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 97,
+        "line": 98,
         "column": 1
       }
     },
@@ -4880,7 +4904,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 107,
+        "line": 108,
         "column": 1
       }
     },
@@ -4891,7 +4915,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 127,
+        "line": 128,
         "column": 1
       }
     },
@@ -4902,7 +4926,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 146,
+        "line": 147,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRestoreOperation",
+      "description": "Restore one scoped historical revision through the canonical manifest-save operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
+        "line": 166,
         "column": 1
       }
     },
@@ -4913,7 +4948,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 165,
+        "line": 185,
         "column": 1
       }
     },
@@ -4924,7 +4959,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 179,
+        "line": 199,
         "column": 1
       }
     },
@@ -4935,7 +4970,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 194,
+        "line": 214,
         "column": 1
       }
     },
@@ -4946,7 +4981,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 215,
+        "line": 235,
         "column": 1
       }
     },
@@ -4957,7 +4992,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 229,
+        "line": 249,
         "column": 1
       }
     },
@@ -4968,7 +5003,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 241,
+        "line": 261,
         "column": 1
       }
     },
@@ -4979,7 +5014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 248,
+        "line": 268,
         "column": 1
       }
     },
@@ -4990,7 +5025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 253,
+        "line": 273,
         "column": 1
       }
     },
@@ -5001,7 +5036,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 258,
+        "line": 278,
         "column": 1
       }
     },
@@ -5012,7 +5047,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 273,
+        "line": 293,
         "column": 1
       }
     },
@@ -5023,7 +5058,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 282,
+        "line": 302,
         "column": 1
       }
     },
@@ -5034,7 +5069,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
-        "line": 287,
+        "line": 307,
+        "column": 1
+      }
+    },
+    {
+      "name": "readManifestRestoreBody",
+      "description": "Validate the one revision-restore body shape accepted by the Projects API handler.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
+        "line": 315,
         "column": 1
       }
     },
@@ -10774,6 +10820,12 @@
       },
       {
         "fromSymbol": "test/projects.test.ts",
+        "toSymbol": "restore",
+        "callExpression": "projects.restore",
+        "sourcePath": "test/projects.test.ts"
+      },
+      {
+        "fromSymbol": "test/projects.test.ts",
         "toSymbol": "composeProjectsApiRuntime",
         "callExpression": "composeProjectsApiRuntime",
         "sourcePath": "test/projects.test.ts"
@@ -12693,6 +12745,12 @@
         "sourcePath": "src/features/projects/application/projects.ts"
       },
       {
+        "fromSymbol": "restore",
+        "toSymbol": "updateAsync",
+        "callExpression": "repository.updateAsync",
+        "sourcePath": "src/features/projects/application/projects.ts"
+      },
+      {
         "fromSymbol": "reload",
         "toSymbol": "readAsync",
         "callExpression": "repository.readAsync",
@@ -13222,6 +13280,12 @@
       },
       {
         "fromSymbol": "createProjectsApiOperations",
+        "toSymbol": "createRestoreOperation",
+        "callExpression": "createRestoreOperation",
+        "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
+      },
+      {
+        "fromSymbol": "createProjectsApiOperations",
         "toSymbol": "createReloadOperation",
         "callExpression": "createReloadOperation",
         "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
@@ -13312,6 +13376,18 @@
       },
       {
         "fromSymbol": "handler",
+        "toSymbol": "readManifestRestoreBody",
+        "callExpression": "readManifestRestoreBody",
+        "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "restore",
+        "callExpression": "projects.restore",
+        "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
+      },
+      {
+        "fromSymbol": "handler",
         "toSymbol": "reload",
         "callExpression": "projects.reload",
         "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
@@ -13386,6 +13462,12 @@
         "fromSymbol": "readManifestSaveBody",
         "toSymbol": "isAppManifest",
         "callExpression": "isAppManifest",
+        "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
+      },
+      {
+        "fromSymbol": "readManifestRestoreBody",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
         "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
       },
       {
