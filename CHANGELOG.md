@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.2
+
+### Patch Changes
+
+- 4a5868b: Emit Worker imports and operation-map keys in canonical lint order.
+
 ## 1.5.1
 
 ### Patch Changes
