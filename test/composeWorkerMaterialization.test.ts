@@ -43,7 +43,16 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     const result = applyWorkerMaterialization(
       onWorkers(createDatabaseApiManifest()),
       'project-1',
-      '{"dependencies":{}}',
+      JSON.stringify({
+        dependencies: {},
+        devDependencies: { typescript: '~6.0.3', '@types/bun': '^1.4.5' },
+        main: 'expo-router/entry',
+        name: 'example',
+        packageManager: 'bun@1.4.5',
+        scripts: { lint: 'ankhorage-eslint .', format: 'ankhorage-prettier --write .' },
+        type: 'module',
+        version: '1.0.0',
+      }),
       'production',
     );
 
@@ -51,22 +60,56 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     expect(source).toContain(
       "import { createNeonPostgresAdapter, createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';",
     );
+    expect(source).toContain("import database from './database.js';");
     expect(source).toContain('database: {');
-    expect(source).toContain('    apis: [\n      {');
-    expect(source).toContain('    dataSources: {\n      "main": {');
-    expect(source).toContain('"notes.create"');
-    expect(source).not.toContain('notes.custom');
-    expect(source).toContain('"collections"');
+    expect(source).toContain('    apis: database.apis,');
+    expect(source).toContain('    dataSources: database.dataSources,');
     expect(source).toContain(
       "createAdapter: (env) => createNeonPostgresAdapter({ connectionString: env.DATABASE_URL ?? '' })",
     );
     expect(source).toContain('createNeonServerCallerAuthenticationPort');
     expect(source).toContain("createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker'");
+    expect(source.split('\n').length).toBeLessThanOrEqual(300);
+    const databaseSource = result.files.find(
+      ({ relativePath }) => relativePath === 'src/worker/database.ts',
+    )?.source;
+    expect(databaseSource).toContain('export default JSON.parse(');
+    expect(databaseSource).toContain(
+      "as Pick<TrustedZefixWorkerDatabase, 'apis' | 'dataSources'>;",
+    );
+    expect(databaseSource).toContain('"notes.create"');
+    expect(databaseSource).not.toContain('notes.custom');
+    expect(databaseSource).toContain('"collections"');
     const packageJson = JSON.parse(result.packageSource) as {
       dependencies: Record<string, string>;
+      devDependencies: Record<string, string>;
+      scripts: Record<string, string>;
     };
     expect(packageJson.dependencies['@ankhorage/db-postgres']).toMatch(/^\^0\.3\.\d+$/u);
     expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^1\.\d+\.\d+$/u);
+    expect(Object.keys(packageJson.dependencies)).toEqual(
+      [...Object.keys(packageJson.dependencies)].sort((left, right) =>
+        left.localeCompare(right, undefined, { numeric: true }),
+      ),
+    );
+    expect(Object.keys(packageJson.devDependencies)).toEqual(['@types/bun', 'typescript']);
+    expect(Object.keys(packageJson.scripts)).toEqual([
+      'build',
+      'build:web',
+      'build:worker',
+      'format',
+      'lint',
+    ]);
+    expect(Object.keys(packageJson)).toEqual([
+      'name',
+      'version',
+      'type',
+      'packageManager',
+      'main',
+      'scripts',
+      'dependencies',
+      'devDependencies',
+    ]);
   });
 
   test('rejects database operations when the target environment declares another database provider', () => {

@@ -6,7 +6,10 @@ import {
   WORKER_WEB_DIRECTORY,
 } from '../constants/worker.js';
 
-import { createWorkerMaterializationFile } from './createWorkerMaterializationFile.js';
+import {
+  createWorkerDatabaseMaterializationFile,
+  createWorkerMaterializationFile,
+} from './createWorkerMaterializationFile.js';
 import { resolveWorkerDatabaseApis } from './resolveWorkerDatabaseApis.js';
 
 /*** One generated file emitted by the Worker generator. */
@@ -26,7 +29,7 @@ const WORKER_DEPENDENCIES = {
   '@ankhorage/auth': '^0.3.0',
   '@ankhorage/auth-neon': '^0.2.0',
   '@ankhorage/db-postgres': '^0.3.1',
-  '@ankhorage/projects': '^1.3.1',
+  '@ankhorage/projects': '^1.5.0',
 } as const;
 
 const WORKER_SCRIPTS = {
@@ -78,6 +81,7 @@ function composeWorkerMaterialization(
         operations,
         ...(database === undefined ? {} : { database }),
       }),
+      ...(database === undefined ? [] : [createWorkerDatabaseMaterializationFile(database)]),
     ],
     dependencies: WORKER_DEPENDENCIES,
     scripts,
@@ -117,17 +121,78 @@ function createWorkerScripts(authProvider: string | undefined): WorkerMaterializ
 function composeWorkerPackageSource(packageSource: string, worker: WorkerMaterialization): string {
   const packageJson = JSON.parse(packageSource) as Readonly<{
     dependencies?: Readonly<Record<string, string>>;
+    devDependencies?: Readonly<Record<string, string>>;
     scripts?: Readonly<Record<string, string>>;
   }>;
   return `${JSON.stringify(
-    {
+    sortPackageJson({
       ...packageJson,
-      dependencies: { ...packageJson.dependencies, ...worker.dependencies },
-      scripts: { ...packageJson.scripts, ...worker.scripts },
-    },
+      dependencies: sortPackageMap({ ...packageJson.dependencies, ...worker.dependencies }),
+      ...(packageJson.devDependencies === undefined
+        ? {}
+        : { devDependencies: sortPackageMap(packageJson.devDependencies) }),
+      scripts: sortPackageMap({ ...packageJson.scripts, ...worker.scripts }),
+    }),
     null,
     2,
   )}\n`;
+}
+
+const PACKAGE_ROOT_KEY_ORDER = [
+  'name',
+  'version',
+  'description',
+  'keywords',
+  'license',
+  'author',
+  'homepage',
+  'repository',
+  'bugs',
+  'private',
+  'type',
+  'engines',
+  'packageManager',
+  'publishConfig',
+  'sideEffects',
+  'main',
+  'module',
+  'types',
+  'exports',
+  'imports',
+  'bin',
+  'files',
+  'ankh',
+  'scripts',
+  'dependencies',
+  'peerDependencies',
+  'peerDependenciesMeta',
+  'optionalDependencies',
+  'devDependencies',
+  'overrides',
+  'resolutions',
+] as const;
+
+/*** Order final generated package fields and dependency maps by the managed package-manifest contract. */
+function sortPackageJson(
+  packageJson: Readonly<Record<string, unknown>>,
+): Readonly<Record<string, unknown>> {
+  const knownKeys = new Set<string>(PACKAGE_ROOT_KEY_ORDER);
+  const entries = Object.entries(packageJson);
+  return Object.fromEntries([
+    ...PACKAGE_ROOT_KEY_ORDER.flatMap((key) => entries.filter(([candidate]) => candidate === key)),
+    ...entries.filter(([key]) => !knownKeys.has(key)),
+  ]);
+}
+
+/*** Sort one generated package map with the managed natural ascending key order. */
+function sortPackageMap(
+  values: Readonly<Record<string, string>>,
+): Readonly<Record<string, string>> {
+  return Object.fromEntries(
+    Object.entries(values).sort(([left], [right]) =>
+      left.localeCompare(right, undefined, { numeric: true }),
+    ),
+  );
 }
 
 /*** Collect the declared Zefix operations the trusted host can execute. */

@@ -1,7 +1,11 @@
 import { quoteJavaScriptString } from '@ankhorage/utility/string';
 
 import type { WorkerDatabaseApis } from '../../../types/trustedWorkerDatabase.js';
-import { WORKER_ENTRY_SOURCE_PATH, WORKER_WEB_DIRECTORY } from '../constants/worker.js';
+import {
+  WORKER_DATABASE_SOURCE_PATH,
+  WORKER_ENTRY_SOURCE_PATH,
+  WORKER_WEB_DIRECTORY,
+} from '../constants/worker.js';
 
 /** Maximum requests per budget key admitted by the generated Worker. */
 const WORKER_REQUEST_LIMIT = 10;
@@ -34,6 +38,7 @@ function createWorkerEntrySource(input: WorkerEntryInput): string {
   return `import { createNeonServerCallerAuthenticationPort } from '@ankhorage/auth-neon';
 import { ${input.database === undefined ? '' : 'createNeonPostgresAdapter, '}createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';
 import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';
+${input.database === undefined ? '' : "import database from './database.js';"}
 
 // Server-only: bundled to dist/worker/index.js, never into the public ${WORKER_WEB_DIRECTORY} assets.
 // DATABASE_URL and ANKH_AUTH_ALLOWED_SUBJECTS are Worker secret bindings;${renderZefixCredentialsBinding(input.operations)}
@@ -80,15 +85,34 @@ function renderWorkerDatabase(database: undefined | WorkerDatabaseApis): string 
     ? ''
     : `
   database: {
-    apis: ${indentGeneratedJson(database.apis)},
-    dataSources: ${indentGeneratedJson(database.dataSources)},
+    apis: database.apis,
+    dataSources: database.dataSources,
     createAdapter: (env) => createNeonPostgresAdapter({ connectionString: env.DATABASE_URL ?? '' }),
   },`;
 }
 
-/** Indent generated JSON relative to its Worker property so the emitted module is formatter-clean. */
-function indentGeneratedJson(value: unknown): string {
-  return JSON.stringify(value, null, 2).replaceAll('\n', '\n    ');
+/*** Render the declarative database plan as a bounded parsed literal outside executable Worker code. */
+export function createWorkerDatabaseMaterializationFile(
+  database: WorkerDatabaseApis,
+): WorkerMaterializationFile {
+  return {
+    relativePath: WORKER_DATABASE_SOURCE_PATH,
+    source: createWorkerDatabaseSource(database),
+  };
+}
+
+/*** Render database declarations with the same parser-safe serialization used for generated manifests. */
+function createWorkerDatabaseSource(database: WorkerDatabaseApis): string {
+  const serializedDatabase = JSON.stringify(database)
+    .replaceAll('\u2028', '\\u2028')
+    .replaceAll('\u2029', '\\u2029');
+  const sourceLiteral = `'${serializedDatabase.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
+  return `import type { TrustedZefixWorkerDatabase } from '@ankhorage/projects/worker';
+
+export default JSON.parse(
+  ${sourceLiteral},
+) as Pick<TrustedZefixWorkerDatabase, 'apis' | 'dataSources'>;
+`;
 }
 
 /*** Render the Worker module for an application without server APIs: every Worker-routed request is unknown. */
