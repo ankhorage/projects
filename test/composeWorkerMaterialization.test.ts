@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { createLindasZefixOpenDataApi } from '@ankhorage/data-sources';
+import { createLindasZefixOpenDataApi, createZefixPublicRestApi } from '@ankhorage/data-sources';
 import { applyWorkerMaterialization } from '../src/features/worker-materialization/composition/composeWorkerMaterialization.js';
 
 import { createDatabaseApiManifest } from './support/createDatabaseApiManifest.js';
@@ -61,6 +61,9 @@ describe('applyWorkerMaterialization with declared database operations', () => {
       "import { createNeonPostgresAdapter, createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';",
     );
     expect(source).toContain("import database from './database.js';");
+    expect(source).toContain(
+      "import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';\n\nimport database from './database.js';",
+    );
     expect(source).toContain('database: {');
     expect(source).toContain('    apis: database.apis,');
     expect(source).toContain('    dataSources: database.dataSources,');
@@ -168,5 +171,30 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     const source = result.files[0]?.source ?? '';
     expect(source).toContain("'company.discover': 'lindas-zefix.company.discover',");
     expect(source).not.toContain('ZEFIX_CREDENTIALS is a Worker secret binding');
+  });
+
+  test('orders generated operation keys naturally regardless of declaration order', () => {
+    const manifest = onWorkers(createDatabaseApiManifest());
+    const lindasZefix = createLindasZefixOpenDataApi();
+    const zefix = createZefixPublicRestApi();
+    const result = applyWorkerMaterialization(
+      {
+        ...manifest,
+        infra: {
+          ...manifest.infra,
+          apis: { [zefix.id]: zefix, [lindasZefix.id]: lindasZefix },
+        },
+      },
+      'project-1',
+      '{"dependencies":{}}',
+      'production',
+    );
+
+    expect(result.files[0]?.source).toContain(`operations: {
+    'company.discover': 'lindas-zefix.company.discover',
+    'company.get-by-uid': 'company.get-by-uid',
+    'company.search': 'company.search',
+    'legal-form.list': 'legal-form.list',
+  },`);
   });
 });

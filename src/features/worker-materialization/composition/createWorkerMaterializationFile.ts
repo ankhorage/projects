@@ -38,7 +38,7 @@ function createWorkerEntrySource(input: WorkerEntryInput): string {
   return `import { createNeonServerCallerAuthenticationPort } from '@ankhorage/auth-neon';
 import { ${input.database === undefined ? '' : 'createNeonPostgresAdapter, '}createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';
 import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';
-${input.database === undefined ? '' : "import database from './database.js';"}
+${input.database === undefined ? '' : "\nimport database from './database.js';"}
 
 // Server-only: bundled to dist/worker/index.js, never into the public ${WORKER_WEB_DIRECTORY} assets.
 // DATABASE_URL and ANKH_AUTH_ALLOWED_SUBJECTS are Worker secret bindings;${renderZefixCredentialsBinding(input.operations)}
@@ -72,6 +72,7 @@ function renderZefixCredentialsBinding(operations: Readonly<Record<string, strin
 /*** Render the declared Worker operation map in the generated application's canonical source format. */
 function renderWorkerOperations(operations: Readonly<Record<string, string>>): string {
   const rendered = Object.entries(operations)
+    .sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true }))
     .map(([operationId, operation]) => {
       return `    ${quoteJavaScriptString(operationId)}: ${quoteJavaScriptString(operation)},`;
     })
