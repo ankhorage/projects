@@ -93,6 +93,8 @@ export type {
   ProjectManifest,
   ProjectManifestDraft,
   ProjectManifestRevision,
+  ProjectTemplateSelection,
+  ProjectTemplateSelector,
   ReloadProjectManifestInput,
   RestoreProjectManifestRevisionInput,
   SaveProjectManifestInput,

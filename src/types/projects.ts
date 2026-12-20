@@ -1,4 +1,4 @@
-import type { AppManifest } from '@ankhorage/contracts';
+import type { AppCategory, AppManifest } from '@ankhorage/contracts';
 
 export type Project = Readonly<{
   createdAt: string;
@@ -6,9 +6,21 @@ export type Project = Readonly<{
   manifest: ProjectManifest;
   name: string;
   updatedAt: string;
+  /** Verified Templates selector retained from template-based project creation. */
+  template?: ProjectTemplateSelector;
 }>;
 
-export type CreateProjectInput = Readonly<{ name: string }>;
+/** The category and slug submitted when creating a Project from a published Template. */
+export type ProjectTemplateSelection = Readonly<{ category: AppCategory; slug: string }>;
+
+/** Canonical, verified Templates selector persisted as Project-owned provenance. */
+export type ProjectTemplateSelector = Readonly<{
+  category: AppCategory;
+  selector: string;
+  slug: string;
+}>;
+
+export type CreateProjectInput = Readonly<{ name: string; template?: ProjectTemplateSelection }>;
 
 export type UpdateProjectInput = Readonly<{ id: string; name: string }>;
 
