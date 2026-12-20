@@ -72,6 +72,11 @@ function composeWorkerMaterialization(
   if (Object.keys(operations).length === 0 && database === undefined) {
     return { files: [createWorkerMaterializationFile()], dependencies: {}, scripts };
   }
+  if (target.auth?.provider === 'cognito') {
+    throw new Error(
+      'Trusted Worker materialization does not support the "cognito" authentication provider.',
+    );
+  }
   return {
     files: [
       createWorkerMaterializationFile({

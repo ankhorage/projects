@@ -38,6 +38,29 @@ function onWorkers(manifest: AppManifest): AppManifest {
   };
 }
 
+/** Select an existing Cognito User Pool without adding a server authentication implementation. */
+function withCognito(manifest: AppManifest): AppManifest {
+  const production = manifest.infra.environments.production!;
+  return {
+    ...manifest,
+    infra: {
+      ...manifest.infra,
+      environments: {
+        ...manifest.infra.environments,
+        production: {
+          ...production,
+          auth: {
+            provider: 'cognito',
+            clientId: 'public-client-id',
+            region: 'eu-central-1',
+            userPoolId: 'eu-central-1_example',
+          },
+        },
+      },
+    },
+  };
+}
+
 describe('applyWorkerMaterialization with declared database operations', () => {
   test('composes declared database operations through the configured Postgres provider boundary', () => {
     const result = applyWorkerMaterialization(
@@ -137,10 +160,23 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     ).toThrow('"supabase"');
   });
 
+  test('rejects Cognito authentication when trusted Worker operations require server composition', () => {
+    expect(() =>
+      applyWorkerMaterialization(
+        withCognito(onWorkers(createDatabaseApiManifest())),
+        'project-1',
+        '{"dependencies":{}}',
+        'production',
+      ),
+    ).toThrow(
+      'Trusted Worker materialization does not support the "cognito" authentication provider.',
+    );
+  });
+
   test('keeps the static-only Worker when no operation is declared', () => {
     const manifest = createDatabaseApiManifest();
     const result = applyWorkerMaterialization(
-      onWorkers({ ...manifest, infra: { ...manifest.infra, apis: {} } }),
+      withCognito(onWorkers({ ...manifest, infra: { ...manifest.infra, apis: {} } })),
       'project-1',
       '{"dependencies":{}}',
       'production',
