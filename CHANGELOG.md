@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+
+### Minor Changes
+
+- 6e2b20a: Persist verified Templates provenance on template-based Projects and materialize only that selector.
+
 ## 1.5.3
 
 ### Patch Changes

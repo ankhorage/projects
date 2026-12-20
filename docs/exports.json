@@ -68,7 +68,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 59,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -107,7 +107,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 32,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -140,8 +140,8 @@
       {
         "name": "template",
         "kind": "property",
-        "type": "Readonly<{ category: AppCategory; slug: string; }>",
-        "required": true,
+        "type": "Readonly<{ category: import(\"@ankhorage/contracts\").AppCategory; slug: string; }>",
+        "required": false,
         "description": null
       }
     ],
@@ -158,7 +158,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 11,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -1166,7 +1166,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 41,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -1217,7 +1217,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 49,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
@@ -1363,7 +1363,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 50,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -1488,7 +1488,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 16,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -1510,7 +1510,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 22,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -1532,7 +1532,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 29,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -1659,6 +1659,50 @@
     "structuredRows": []
   },
   {
+    "name": "ProjectTemplateSelection",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projects.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projects.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ProjectTemplateSelector",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/projects.ts",
+    "sourceLocation": {
+      "filePath": "src/types/projects.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "ProjectTransferAuthorizationRequest",
     "title": null,
     "description": "Which side of a transfer a trusted host is asked to authorize.",
@@ -1757,7 +1801,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 48,
+      "line": 60,
       "column": 1
     },
     "exportPaths": [
@@ -1779,7 +1823,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 42,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
@@ -1801,7 +1845,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 35,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -2954,7 +2998,7 @@
     "modulePath": "src/types/projects.ts",
     "sourceLocation": {
       "filePath": "src/types/projects.ts",
-      "line": 13,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [

@@ -26,7 +26,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:59:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:64:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -40,7 +40,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:32:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:36:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -51,13 +51,13 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 | navigator | property | `NavigatorMaterializationInput` | yes |  |
 | targetDirectory | property | `string` | yes |  |
 | targetEnvironment | property | `string` | no |  |
-| template | property | `Readonly<{ category: AppCategory; slug: string; }>` | yes |  |
+| template | property | `Readonly<{ category: import("@ankhorage/contracts").AppCategory; slug: string; }>` | no |  |
 
 ## CreateProjectInput
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:11:1`
+Source: `src/types/projects.ts:23:1`
 
 ## createProjectRepositoryDb
 
@@ -421,7 +421,7 @@ Derive the canonical path-safe project identity from a project name.
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:41:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:46:1`
 
 The public result of materializing one runnable, self-contained Expo project directory.
 
@@ -438,7 +438,7 @@ The public result of materializing one runnable, self-contained Expo project dir
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:49:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:54:1`
 
 A concrete Projects materializer composed solely from released owner APIs.
 
@@ -495,7 +495,7 @@ Inputs for materializing the released minimal universal Expo application scaffol
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:50:1`
+Source: `src/types/projects.ts:62:1`
 
 ## PlainExpoAppMaterializationResult
 
@@ -536,7 +536,7 @@ Source: `src/types/projectTransfer.ts:30:1`
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:16:1`
+Source: `src/types/projects.ts:28:1`
 
 Persisted draft pointer and immutable AppManifest revision history for one project.
 
@@ -544,7 +544,7 @@ Persisted draft pointer and immutable AppManifest revision history for one proje
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:22:1`
+Source: `src/types/projects.ts:34:1`
 
 A persisted draft always points at the immutable revision produced by its last save.
 
@@ -552,7 +552,7 @@ A persisted draft always points at the immutable revision produced by its last s
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:29:1`
+Source: `src/types/projects.ts:41:1`
 
 An immutable, project-local AppManifest snapshot.
 
@@ -592,6 +592,18 @@ Source: `src/features/projects/application/projects.ts:18:14`
 
 Expose the project repository actions through an explicit port.
 
+## ProjectTemplateSelection
+
+Kind: `unknown`
+Module: `src/types/projects.ts`
+Source: `src/types/projects.ts:14:1`
+
+## ProjectTemplateSelector
+
+Kind: `unknown`
+Module: `src/types/projects.ts`
+Source: `src/types/projects.ts:17:1`
+
 ## ProjectTransferAuthorizationRequest
 
 Kind: `unknown`
@@ -626,13 +638,13 @@ The trusted source of a transfer: project persistence plus caller-scoped asset r
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:48:1`
+Source: `src/types/projects.ts:60:1`
 
 ## RestoreProjectManifestRevisionInput
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:42:1`
+Source: `src/types/projects.ts:54:1`
 
 Restore one project-local immutable revision by saving its manifest as the next revision.
 
@@ -640,7 +652,7 @@ Restore one project-local immutable revision by saving its manifest as the next 
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:35:1`
+Source: `src/types/projects.ts:47:1`
 
 ## SocialManagerCaller
 
@@ -1000,4 +1012,4 @@ Durable request budget with its explicit schema and connection lifecycle.
 
 Kind: `unknown`
 Module: `src/types/projects.ts`
-Source: `src/types/projects.ts:13:1`
+Source: `src/types/projects.ts:25:1`

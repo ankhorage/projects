@@ -237,6 +237,10 @@ graph LR
   export_ProjectRepository -.-> export_Project
   export_projects["projects"]
   module_src_features_projects_application_projects_ts --> export_projects
+  export_ProjectTemplateSelection["ProjectTemplateSelection"]
+  module_src_types_projects_ts --> export_ProjectTemplateSelection
+  export_ProjectTemplateSelector["ProjectTemplateSelector"]
+  module_src_types_projects_ts --> export_ProjectTemplateSelector
   export_ProjectTransferAuthorizationRequest["ProjectTransferAuthorizationRequest"]
   module_src_types_projectTransfer_ts --> export_ProjectTransferAuthorizationRequest
   export_ProjectTransferDestination["ProjectTransferDestination"]

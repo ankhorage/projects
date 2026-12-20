@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/projects",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "Standalone project identity and repository actions.",
   "keywords": [
     "ankhorage",
