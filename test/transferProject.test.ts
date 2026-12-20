@@ -108,7 +108,10 @@ function createFixture() {
 describe('transferProjectAsync', () => {
   test('collects unique stable asset references across revisions', async () => {
     const { local } = createFixture();
-    const { id } = await projects.create(local, { name: 'Alpha' });
+    const { id } = await projects.create(local, {
+      name: 'Alpha',
+      template: { category: 'books_reading', slug: 'reader' },
+    });
     await projects.save(local, {
       id,
       manifest: manifestWith({ path: 'a.png' }),
@@ -145,7 +148,10 @@ describe('transferProjectAsync', () => {
 
   test('moves a project with its revisions and assets in both directions', async () => {
     const { local, cloud, transfer, uploads } = createFixture();
-    const { id } = await projects.create(local, { name: 'Alpha' });
+    const { id } = await projects.create(local, {
+      name: 'Alpha',
+      template: { category: 'books_reading', slug: 'reader' },
+    });
     await projects.save(local, {
       id,
       manifest: manifestWith({ path: 'a.png' }),

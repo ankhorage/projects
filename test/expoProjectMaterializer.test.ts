@@ -11,7 +11,7 @@ import {
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
 import { createTemplateArtifact } from '@ankhorage/templates';
 import { createExpoProjectMaterializer, materializePlainExpoAppAsync } from '../src/index.js';
-import type { Project, ProjectManifestRevision } from '../src/index.js';
+import type { Project, ProjectManifestRevision, ProjectTemplateSelection } from '../src/index.js';
 
 const directories: string[] = [];
 
@@ -41,7 +41,7 @@ describe('createExpoProjectMaterializer', () => {
     });
 
     const result = await materializer.materializeAsync({
-      project: createProject(),
+      project: createProject({ category: 'utilities_tools', slug: 'minimal-application' }),
       revision: { ...createRevision(), manifest },
     });
 
@@ -70,7 +70,6 @@ describe('createExpoProjectMaterializer', () => {
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
       targetDirectory,
-      template: { category: 'books_reading', slug: 'reader' },
       navigator: {
         bindings: { screens: {}, guards: {} },
         platform: 'web',
@@ -129,6 +128,71 @@ describe('createExpoProjectMaterializer', () => {
     expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toMatch(
       /^import type \{ AppManifest \} from '@ankhorage\/contracts';\n\nexport default JSON\.parse\(\n  '/u,
     );
+  });
+
+  test('materializes a legacy project with its explicitly configured published template selector', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+
+    const result = await materializer.materializeAsync({
+      project: createLegacyProject(),
+      revision: createRevision(),
+    });
+
+    expect(result.files).toContain('ankh.template.json');
+    expect(await readFile(join(targetDirectory, 'ankh.template.json'), 'utf8')).toContain(
+      'books_reading/reader',
+    );
+  });
+
+  test('rejects a legacy project with no explicit template selector', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+
+    await expect(
+      materializer.materializeAsync({ project: createLegacyProject(), revision: createRevision() }),
+    ).rejects.toThrow('has no verified template provenance');
+  });
+
+  test('rejects a configured selector that conflicts with persisted template provenance', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+
+    await expect(
+      materializer.materializeAsync({
+        project: createProject({ category: 'business_productivity', slug: 'acquisition' }),
+        revision: createRevision(),
+      }),
+    ).rejects.toThrow('template provenance conflicts');
   });
 
   test('refuses a nonempty target before an owner materializer can write into it', async () => {
@@ -391,7 +455,7 @@ describe('createExpoProjectMaterializer', () => {
     });
 
     const result = await materializer.materializeAsync({
-      project: createProject(),
+      project: createProject({ category: 'business_productivity', slug: 'acquisition' }),
       revision: { ...createRevision(), manifest },
     });
 
@@ -606,10 +670,31 @@ describe('materializePlainExpoAppAsync', () => {
 });
 
 /*** Create the smallest persisted Project that owns the immutable revision used in this composition test. */
-function createProject(): Project {
+function createProject(
+  selection: ProjectTemplateSelection = {
+    category: 'books_reading',
+    slug: 'reader',
+  },
+): Project {
+  const template = {
+    ...selection,
+    selector: `${selection.category}/${selection.slug}`,
+  };
   return {
     id: 'reader-project',
     name: 'Reader project',
+    createdAt: '2026-11-25T00:00:00.000Z',
+    updatedAt: '2026-11-25T00:00:00.000Z',
+    manifest: { draft: null, revisions: [] },
+    template,
+  };
+}
+
+/*** Create a legacy Project record whose absence of provenance must never select a template. */
+function createLegacyProject(): Project {
+  return {
+    id: 'legacy-project',
+    name: 'Legacy project',
     createdAt: '2026-11-25T00:00:00.000Z',
     updatedAt: '2026-11-25T00:00:00.000Z',
     manifest: { draft: null, revisions: [] },

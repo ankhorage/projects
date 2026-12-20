@@ -113,6 +113,40 @@ describe('projects', () => {
     expect(await projects.read(repository, created.id)).toBeNull();
   });
 
+  test('retains verified template provenance across save and reload without inferring it for legacy projects', async () => {
+    const directory = await createDirectoryAsync();
+    const repository = await createProjectRepositoryLocalAsync({ directory });
+    const created = await projects.create(repository, {
+      name: 'Template project',
+      template: { category: 'books_reading', slug: 'reader' },
+    });
+
+    expect(created.template).toEqual({
+      category: 'books_reading',
+      slug: 'reader',
+      selector: 'books_reading/reader',
+    });
+    const saved = await projects.save(repository, {
+      id: created.id,
+      manifest: createManifest(),
+      expectedRevisionId: null,
+    });
+    expect(saved?.template).toEqual(created.template);
+    const updated = await projects.update(repository, { id: created.id, name: 'Renamed template' });
+    expect(updated?.template).toEqual(created.template);
+    const restored = await projects.restore(repository, {
+      id: created.id,
+      revisionId: saved?.manifest.draft?.revisionId ?? '',
+      expectedRevisionId: saved?.manifest.draft?.revisionId ?? null,
+    });
+    expect(restored?.template).toEqual(created.template);
+    expect((await projects.reload(repository, { id: created.id }))?.draft).not.toBeNull();
+    expect((await projects.read(repository, created.id))?.template).toEqual(created.template);
+
+    const legacy = await projects.create(repository, { name: 'Legacy project' });
+    expect(legacy.template).toBeUndefined();
+  });
+
   test('rejects traversal identities and does not follow a project-file symlink', async () => {
     const directory = await createDirectoryAsync();
     const repository = await createProjectRepositoryLocalAsync({ directory });

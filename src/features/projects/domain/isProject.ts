@@ -1,4 +1,4 @@
-import { isAppManifest } from '@ankhorage/contracts';
+import { APP_CATEGORIES, isAppManifest } from '@ankhorage/contracts';
 import { isDeepEqual, isRecord } from '@ankhorage/utility/object';
 
 import type { Project } from '../../../types/projects.js';
@@ -11,7 +11,25 @@ export function isProject(value: unknown): value is Project {
     typeof value.name === 'string' &&
     typeof value.createdAt === 'string' &&
     typeof value.updatedAt === 'string' &&
+    isProjectTemplateSelector(value.template) &&
     isProjectManifest(value.manifest)
+  );
+}
+
+/** Accept legacy Projects with no provenance while validating every persisted selector that exists. */
+function isProjectTemplateSelector(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (
+    !isRecord(value) ||
+    typeof value.category !== 'string' ||
+    typeof value.slug !== 'string' ||
+    typeof value.selector !== 'string'
+  ) {
+    return false;
+  }
+  return (
+    APP_CATEGORIES.includes(value.category as (typeof APP_CATEGORIES)[number]) &&
+    value.selector === `${value.category}/${value.slug}`
   );
 }
 

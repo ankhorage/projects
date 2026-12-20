@@ -1,4 +1,11 @@
-import type { CreateProjectInput, Project } from '../../../types/projects.js';
+import { resolveTemplate } from '@ankhorage/templates';
+
+import type {
+  CreateProjectInput,
+  Project,
+  ProjectTemplateSelection,
+  ProjectTemplateSelector,
+} from '../../../types/projects.js';
 
 import { deriveProjectIdentity } from './deriveProjectIdentity.js';
 
@@ -13,7 +20,14 @@ export function createProject(input: CreateProjectInput, now: Date): Project {
     createdAt: timestamp,
     updatedAt: timestamp,
     manifest: { draft: null, revisions: [] },
+    ...(input.template === undefined ? {} : { template: resolveProjectTemplate(input.template) }),
   };
+}
+
+/** Resolve creation input through the published Templates catalog before retaining its provenance. */
+function resolveProjectTemplate(input: ProjectTemplateSelection): ProjectTemplateSelector {
+  const template = resolveTemplate(input.category, input.slug);
+  return { category: template.category, slug: template.slug, selector: template.selector };
 }
 
 /*** Normalize a project name at the domain boundary. */

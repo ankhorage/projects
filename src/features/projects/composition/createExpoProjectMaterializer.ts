@@ -1,7 +1,7 @@
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
-import type { AppCategory, AppManifest } from '@ankhorage/contracts';
+import type { AppManifest } from '@ankhorage/contracts';
 import type { NavigatorGenerationBindings } from '@ankhorage/contracts/navigator';
 import {
   resolveExpoRuntimeGeneratedAppScaffold,
@@ -10,7 +10,11 @@ import {
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
 import { materializeTemplateRevision } from '@ankhorage/templates';
 
-import type { Project, ProjectManifestRevision } from '../../../types/projects.js';
+import type {
+  Project,
+  ProjectManifestRevision,
+  ProjectTemplateSelection,
+} from '../../../types/projects.js';
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 
 import {
@@ -32,9 +36,10 @@ import { createSocialManagerServerFiles } from './createSocialManagerServerFiles
 export interface CreateExpoProjectMaterializerInput {
   readonly navigator: NavigatorMaterializationInput;
   readonly targetDirectory: string;
-  readonly template: Readonly<{ category: AppCategory; slug: string }>;
   /** Manifest environment this build targets; Worker hosting is generated only when it runs on Workers. */
   readonly targetEnvironment?: string;
+  /** Retained only to validate legacy callers against the Project-owned selector. */
+  readonly template?: ProjectTemplateSelection;
 }
 
 /*** The public result of materializing one runnable, self-contained Expo project directory. */
@@ -81,12 +86,13 @@ async function materializeExpoProjectAsync(
     input.navigator,
     input.targetEnvironment,
   );
+  const projectTemplate = selectProjectTemplate(project, input.template);
   const stagingDirectory = await mkdtemp(`${dirname(targetDirectory)}/.ankhorage-projects-`);
   try {
     const template = await ownerApis.materializeTemplateRevision({
       cwd: stagingDirectory,
       projectSlug: revision.manifest.metadata.slug,
-      template: input.template,
+      template: projectTemplate,
       manifest: revision.manifest,
     });
     const templateFiles = await readTemplateFilesAsync(template.projectPath, template.createdFiles);
@@ -108,6 +114,27 @@ async function materializeExpoProjectAsync(
   } finally {
     await rm(stagingDirectory, { recursive: true, force: true });
   }
+}
+
+/*** Select persisted provenance when available, otherwise retain the verified legacy selector path. */
+function selectProjectTemplate(
+  project: Project,
+  configuredTemplate: ProjectTemplateSelection | undefined,
+): ProjectTemplateSelection {
+  const { template } = project;
+  if (template === undefined) {
+    if (configuredTemplate === undefined) {
+      throw new Error(`Project '${project.id}' has no verified template provenance.`);
+    }
+    return configuredTemplate;
+  }
+  if (
+    configuredTemplate !== undefined &&
+    (configuredTemplate.category !== template.category || configuredTemplate.slug !== template.slug)
+  ) {
+    throw new Error(`Project '${project.id}' template provenance conflicts with the materializer.`);
+  }
+  return { category: template.category, slug: template.slug };
 }
 
 /*** Produce every Runtime- and Navigator-owned file before Template or target filesystem writes. */
