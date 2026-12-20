@@ -130,7 +130,7 @@ describe('createExpoProjectMaterializer', () => {
     );
   });
 
-  test('rejects missing or conflicting template provenance without selecting a configured template', async () => {
+  test('materializes a legacy project with its explicitly configured published template selector', async () => {
     const parentDirectory = await createDirectoryAsync();
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
@@ -144,9 +144,49 @@ describe('createExpoProjectMaterializer', () => {
       },
     });
 
+    const result = await materializer.materializeAsync({
+      project: createLegacyProject(),
+      revision: createRevision(),
+    });
+
+    expect(result.files).toContain('ankh.template.json');
+    expect(await readFile(join(targetDirectory, 'ankh.template.json'), 'utf8')).toContain(
+      'books_reading/reader',
+    );
+  });
+
+  test('rejects a legacy project with no explicit template selector', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+
     await expect(
       materializer.materializeAsync({ project: createLegacyProject(), revision: createRevision() }),
     ).rejects.toThrow('has no verified template provenance');
+  });
+
+  test('rejects a configured selector that conflicts with persisted template provenance', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      targetDirectory,
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+
     await expect(
       materializer.materializeAsync({
         project: createProject({ category: 'business_productivity', slug: 'acquisition' }),

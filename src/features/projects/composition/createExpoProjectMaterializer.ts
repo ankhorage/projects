@@ -116,14 +116,17 @@ async function materializeExpoProjectAsync(
   }
 }
 
-/** Select only verified project-owned provenance and reject absent or conflicting legacy input. */
+/*** Select persisted provenance when available, otherwise retain the verified legacy selector path. */
 function selectProjectTemplate(
   project: Project,
   configuredTemplate: ProjectTemplateSelection | undefined,
 ): ProjectTemplateSelection {
   const { template } = project;
   if (template === undefined) {
-    throw new Error(`Project '${project.id}' has no verified template provenance.`);
+    if (configuredTemplate === undefined) {
+      throw new Error(`Project '${project.id}' has no verified template provenance.`);
+    }
+    return configuredTemplate;
   }
   if (
     configuredTemplate !== undefined &&
