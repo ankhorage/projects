@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.3
+
+### Patch Changes
+
+- 82d1755: Reject unsupported Cognito authentication when composing trusted Workers.
+
 ## 1.5.2
 
 ### Patch Changes
