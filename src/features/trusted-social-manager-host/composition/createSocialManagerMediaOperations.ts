@@ -4,6 +4,7 @@ import type { ApiHandler } from '@ankhorage/api';
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { SocialManagerCaller, SocialManagerMediaStore } from '../../../types/socialManager.js';
+import { SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY } from '../constants/mediaUpload.js';
 
 type MediaOperation = Readonly<{
   handler: ApiHandler;
@@ -120,6 +121,11 @@ function readUpload(value: unknown) {
     return undefined;
   if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value.base64))
     return undefined;
+  if (
+    decodedBase64ByteLength(value.base64) >
+    SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY.maximumDecodedByteLength
+  )
+    return undefined;
   const bytes = new Uint8Array(Buffer.from(value.base64, 'base64'));
   return bytes.byteLength > 0
     ? {
@@ -128,6 +134,11 @@ function readUpload(value: unknown) {
         ...(typeof value.name === 'string' ? { name: value.name } : {}),
       }
     : undefined;
+}
+
+/*** Determine decoded byte length after canonical base64 validation without allocating the upload. */
+function decodedBase64ByteLength(value: string): number {
+  return (value.length / 4) * 3 - (value.endsWith('==') ? 2 : value.endsWith('=') ? 1 : 0);
 }
 
 /*** Accept a bounded display name without allowing control characters into durable metadata. */

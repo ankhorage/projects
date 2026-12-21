@@ -10,6 +10,7 @@ import {
   MAX_ROUTE_PARAMETER_LENGTH,
   createTrustedSocialManagerLocalServerAsync,
 } from '../src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.js';
+import { SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY } from '../src/features/trusted-social-manager-host/constants/mediaUpload.js';
 
 let spy: Mock<() => unknown> | undefined;
 
@@ -18,7 +19,7 @@ afterEach(() => {
   spy = undefined;
 });
 
-test('createTrustedSocialManagerLocalServerAsync passes routerOptions.maxParamLength to Fastify factory', async () => {
+test('createTrustedSocialManagerLocalServerAsync passes bounded media and router policies to Fastify factory', async () => {
   let capturedFastifyOptions: unknown;
   spy = spyOn(apiFastify, 'createFastifyApiServer').mockImplementation((options: unknown) => {
     capturedFastifyOptions = options;
@@ -46,8 +47,28 @@ test('createTrustedSocialManagerLocalServerAsync passes routerOptions.maxParamLe
   expect(MAX_ROUTE_PARAMETER_LENGTH).toBe(135);
   expect(spy).toHaveBeenCalledTimes(1);
   expect(capturedFastifyOptions).toMatchObject({
+    bodyLimit: SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY.maximumRequestBodyByteLength,
     routerOptions: { maxParamLength: MAX_ROUTE_PARAMETER_LENGTH },
   });
+});
+
+test('Social Manager media body policy includes JSON and base64 overhead while remaining bounded', () => {
+  for (const upload of [
+    { byteLength: 2_400_000, contentType: 'image/jpeg', name: 'editor.jpg' },
+    { byteLength: 3_100_000, contentType: 'image/png', name: 'asset.png' },
+  ]) {
+    const body = JSON.stringify({
+      base64: Buffer.alloc(upload.byteLength).toString('base64'),
+      contentType: upload.contentType,
+      name: upload.name,
+    });
+    expect(Buffer.byteLength(body)).toBeLessThanOrEqual(
+      SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY.maximumRequestBodyByteLength,
+    );
+  }
+  expect(SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY.maximumRequestBodyByteLength).toBeLessThan(
+    6 * 1024 * 1024,
+  );
 });
 
 /*** Declare the minimal Social Manager list route required to satisfy the host composition. */
