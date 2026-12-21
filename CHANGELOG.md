@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1
+
+### Patch Changes
+
+- b42e390: Support bounded multi-megabyte Social Manager media uploads on the local trusted host.
+
 ## 1.6.0
 
 ### Minor Changes

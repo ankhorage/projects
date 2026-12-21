@@ -179,7 +179,7 @@ own provider boundaries instead.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:20:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:21:1`
 
 Bind immutable caller-owned media operations to authenticated HTTP delivery.
 
@@ -326,7 +326,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:50:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:51:1`
 
 Compose the explicitly enabled loopback-only Social Manager development server.
 It shares one durable Flow runtime between authenticated HTTP operations and the worker.
@@ -341,7 +341,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:11:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:12:1`
 
 ## createTrustedZefixHost
 
@@ -452,7 +452,7 @@ A concrete Projects materializer composed solely from released owner APIs.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:34:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:35:1`
 
 Find the manifest-declared internal API that binds one or more Social Manager capabilities.
 
@@ -784,7 +784,7 @@ Immutable metadata for host-owned media selected by a Social Manager draft.
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:14:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts:15:1`
 
 ## SocialManagerMediaStore
 
@@ -932,7 +932,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:24:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:25:1`
 
 ## TrustedZefixHost
 

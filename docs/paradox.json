@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v1.6.0",
+      "value": "v1.6.1",
       "color": "cb3837"
     },
     {
@@ -518,6 +518,7 @@
       "path": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
         "src/types/socialManager.ts"
       ],
       "exports": [
@@ -610,6 +611,7 @@
         "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
         "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts",
         "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
+        "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
         "src/types/socialManager.ts"
       ],
       "exports": [
@@ -626,6 +628,14 @@
       "dependencies": [],
       "exports": [
         "targetForConnection"
+      ]
+    },
+    {
+      "path": "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY"
       ]
     },
     {
@@ -1094,6 +1104,7 @@
       "path": "test/socialManagerMediaOperations.test.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
         "src/index.ts"
       ],
       "exports": []
@@ -1189,7 +1200,8 @@
       "path": "test/trustedSocialManagerLocalServerRouterOptions.test.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
+        "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+        "src/features/trusted-social-manager-host/constants/mediaUpload.ts"
       ],
       "exports": []
     },
@@ -1713,7 +1725,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -2118,7 +2130,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 50,
+        "line": 51,
         "column": 1
       },
       "exportPaths": [
@@ -2157,7 +2169,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -2482,7 +2494,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -3521,7 +3533,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -4013,7 +4025,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -7198,7 +7210,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -7209,7 +7221,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 44,
+        "line": 45,
         "column": 1
       }
     },
@@ -7220,7 +7232,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 59,
+        "line": 60,
         "column": 1
       }
     },
@@ -7231,7 +7243,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -7242,7 +7254,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -7253,7 +7265,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 96,
+        "line": 97,
         "column": 1
       }
     },
@@ -7264,7 +7276,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 113,
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "decodedBase64ByteLength",
+      "description": "Determine decoded byte length after canonical base64 validation without allocating the upload.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+        "line": 140,
         "column": 1
       }
     },
@@ -7275,7 +7298,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 134,
+        "line": 145,
         "column": 1
       }
     },
@@ -7286,7 +7309,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 139,
+        "line": 150,
         "column": 1
       }
     },
@@ -7297,7 +7320,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 144,
+        "line": 155,
         "column": 1
       }
     },
@@ -7308,7 +7331,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 149,
+        "line": 160,
         "column": 1
       }
     },
@@ -7319,7 +7342,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 154,
+        "line": 165,
         "column": 1
       }
     },
@@ -7330,7 +7353,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
-        "line": 159,
+        "line": 170,
         "column": 1
       }
     },
@@ -7847,7 +7870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       }
     },
@@ -7858,7 +7881,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 50,
+        "line": 51,
         "column": 1
       }
     },
@@ -7869,7 +7892,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 57,
+        "line": 58,
         "column": 9
       }
     },
@@ -7880,7 +7903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 99,
+        "line": 101,
         "column": 1
       }
     },
@@ -7891,7 +7914,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
-        "line": 117,
+        "line": 119,
         "column": 1
       }
     },
@@ -9431,6 +9454,11 @@
         "sourcePath": "test/socialManagerMediaOperations.test.ts"
       },
       {
+        "fromPath": "test/socialManagerMediaOperations.test.ts",
+        "toPath": "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
         "fromPath": "test/socialManagerMediaStore.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/socialManagerMediaStore.test.ts"
@@ -9483,6 +9511,11 @@
       {
         "fromPath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts",
         "toPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+        "sourcePath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts"
+      },
+      {
+        "fromPath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts",
+        "toPath": "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
         "sourcePath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts"
       },
       {
@@ -9906,6 +9939,11 @@
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
       },
       {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts",
+        "toPath": "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
+      },
+      {
         "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
         "toPath": "src/types/socialManager.ts",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
@@ -10043,6 +10081,11 @@
       {
         "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
         "toPath": "src/types/socialManager.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+        "toPath": "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
       },
       {
@@ -11262,6 +11305,12 @@
         "fromSymbol": "test/socialManagerMediaOperations.test.ts",
         "toSymbol": "rm",
         "callExpression": "rm",
+        "sourcePath": "test/socialManagerMediaOperations.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerMediaOperations.test.ts",
+        "toSymbol": "handler",
+        "callExpression": "operation(operations, 'projects.social.media.upload').handler",
         "sourcePath": "test/socialManagerMediaOperations.test.ts"
       },
       {
@@ -16308,6 +16357,12 @@
         "fromSymbol": "readUpload",
         "toSymbol": "isMediaName",
         "callExpression": "isMediaName",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
+      },
+      {
+        "fromSymbol": "readUpload",
+        "toSymbol": "decodedBase64ByteLength",
+        "callExpression": "decodedBase64ByteLength",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerMediaOperations.ts"
       },
       {
