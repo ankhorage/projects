@@ -308,7 +308,12 @@ describe('createExpoProjectMaterializer', () => {
     );
     expect(
       await readFile(join(targetDirectory, 'src/generated/runtimeManifestScreens.tsx'), 'utf8'),
-    ).toBe(runtime.files[0]?.source);
+    ).toBe(
+      runtime.files.find(
+        ({ relativePath }: { readonly relativePath: string }) =>
+          relativePath === 'src/generated/runtimeManifestScreens.tsx',
+      )?.source,
+    );
     expect(
       await readFile(join(targetDirectory, 'src/generated/runtimeManifestScreens.tsx'), 'utf8'),
     ).toMatch(/createManifestScreen\(["']home["']\)/);

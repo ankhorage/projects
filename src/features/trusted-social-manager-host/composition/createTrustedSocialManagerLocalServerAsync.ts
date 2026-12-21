@@ -3,6 +3,7 @@ import type { AppManifest } from '@ankhorage/contracts';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 
 import type { SocialManagerCaller, SocialManagerScope } from '../../../types/socialManager.js';
+import { SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY } from '../constants/mediaUpload.js';
 
 import { createSocialManagerLocalProviderFixtures } from './createSocialManagerLocalProviderFixtures.js';
 import { createTrustedSocialManagerFileSystemPersistenceAsync } from './createTrustedSocialManagerFileSystemPersistenceAsync.js';
@@ -68,6 +69,7 @@ export async function createTrustedSocialManagerLocalServerAsync(
   const worker = host.startWorkerAsync?.();
   if (!worker) throw new Error('Social Manager host did not expose its Flow worker lifecycle.');
   const server = createFastifyApiServer({
+    bodyLimit: SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY.maximumRequestBodyByteLength,
     routerOptions: { maxParamLength: MAX_ROUTE_PARAMETER_LENGTH },
   });
   try {
