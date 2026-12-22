@@ -332,6 +332,65 @@
     "structuredRows": []
   },
   {
+    "name": "createSocialManagerContentOperations",
+    "title": null,
+    "description": "Bind the flat authoritative Content Hub projection to the authenticated caller.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerContentOperations.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerContentOperations.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller",
+      "SocialManagerDraftStore",
+      "SocialManagerPublicationRequest",
+      "SocialManagerScope"
+    ],
+    "signatures": [
+      {
+        "label": "(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import(\"@ankhorage/flow\").FlowRuntime; readonly scheduleAsync: (request: import(\"../../../index.js\").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import(\"@ankhorage/flow\").FlowRuntime[\"triggerAsync\"]>>; }>; } | undefined, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"read\"; method: \"GET\"; }>>>",
+        "parameters": [
+          {
+            "name": "callerOf",
+            "type": "(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "drafts",
+            "type": "SocialManagerDraftStore",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "runtime",
+            "type": "{ readonly runtime: import(\"@ankhorage/flow\").FlowRuntime; readonly scheduleAsync: (request: import(\"../../../index.js\").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import(\"@ankhorage/flow\").FlowRuntime[\"triggerAsync\"]>>; }>; } | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "scope",
+            "type": "SocialManagerScope",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"read\"; method: \"GET\"; }>>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createSocialManagerDraftStoreAsync",
     "title": null,
     "description": "Persist immutable draft revisions for one local development host.\nThe configured directory must be private and trusted. Assign it to one writer\nprocess and one adapter instance; this is not a distributed database adapter.",
@@ -763,7 +822,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 94,
+      "line": 95,
       "column": 1
     },
     "exportPaths": [
@@ -805,7 +864,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 135,
+      "line": 133,
       "column": 1
     },
     "exportPaths": [
@@ -843,7 +902,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 62,
+      "line": 63,
       "column": 1
     },
     "exportPaths": [
@@ -865,7 +924,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 47,
+      "line": 48,
       "column": 1
     },
     "exportPaths": [
@@ -1270,6 +1329,66 @@
           }
         ],
         "returnType": "InternalRestApiDefinition | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "listSocialManagerContentRowsAsync",
+    "title": null,
+    "description": "List current drafts and caller-owned publication runs as distinct authoritative Content Hub rows.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SocialManagerCaller",
+      "SocialManagerContentRow",
+      "SocialManagerDraftStore",
+      "SocialManagerPublicationRequest",
+      "SocialManagerScope"
+    ],
+    "signatures": [
+      {
+        "label": "(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import(\"@ankhorage/flow\").FlowRuntime; readonly scheduleAsync: (request: import(\"../../../index.js\").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import(\"@ankhorage/flow\").FlowRuntime[\"triggerAsync\"]>>; }>; } | undefined, caller: SocialManagerCaller | undefined) => Promise<readonly SocialManagerContentRow[]>",
+        "parameters": [
+          {
+            "name": "caller",
+            "type": "SocialManagerCaller | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "drafts",
+            "type": "SocialManagerDraftStore",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "runtime",
+            "type": "{ readonly runtime: import(\"@ankhorage/flow\").FlowRuntime; readonly scheduleAsync: (request: import(\"../../../index.js\").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import(\"@ankhorage/flow\").FlowRuntime[\"triggerAsync\"]>>; }>; } | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "scope",
+            "type": "SocialManagerScope",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<readonly SocialManagerContentRow[]>",
         "returnDescription": null
       }
     ],
@@ -1867,7 +1986,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 61,
+      "line": 96,
       "column": 1
     },
     "exportPaths": [
@@ -1919,6 +2038,235 @@
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
       "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerContentDraftRow",
+    "title": null,
+    "description": "A current draft row in the authoritative flat Content Hub read projection.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 36,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "createdAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "draftId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"draft\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revision",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "updatedAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerContentPublicationRow",
+    "title": null,
+    "description": "A caller-owned publication run row in the authoritative flat Content Hub read projection.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 48,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "channel",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "connectionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "destination",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "destinationIndex",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "draftId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"publication\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "plannedAt",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "receipt",
+        "kind": "property",
+        "type": "Readonly<Record<string, unknown>>",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "revision",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "runId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerContentRow",
+    "title": null,
+    "description": "A Content Hub row retaining the exact identity and available authority of its source record.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 67,
       "column": 1
     },
     "exportPaths": [
@@ -2118,7 +2466,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 40,
+      "line": 75,
       "column": 1
     },
     "exportPaths": [
@@ -2181,7 +2529,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 35,
+      "line": 70,
       "column": 1
     },
     "exportPaths": [
@@ -2225,7 +2573,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 66,
+      "line": 101,
       "column": 1
     },
     "exportPaths": [
@@ -2312,7 +2660,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 83,
+      "line": 118,
       "column": 1
     },
     "exportPaths": [
@@ -2381,7 +2729,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 76,
+      "line": 111,
       "column": 1
     },
     "exportPaths": [

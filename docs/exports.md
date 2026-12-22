@@ -121,6 +121,23 @@ Bind provider capability, content preparation, and analytics reads to immutable 
   - input: `Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>`
   - returns: `Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
 
+## createSocialManagerContentOperations
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createSocialManagerContentOperations.ts`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerContentOperations.ts:19:1`
+
+Bind the flat authoritative Content Hub projection to the authenticated caller.
+
+### Signatures
+
+- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "read"; method: "GET"; }>>>`
+  - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
+  - drafts: `SocialManagerDraftStore`
+  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
+  - scope: `SocialManagerScope`
+  - returns: `Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "read"; method: "GET"; }>>>`
+
 ## createSocialManagerDraftStoreAsync
 
 Kind: `function`
@@ -284,7 +301,7 @@ Credentials remain behind the injected trusted authorization and provider bounda
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:94:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:95:1`
 
 Compose the Social Manager draft operations with authenticated, scoped API delivery.
 Unimplemented provider or execution operations are not registered or simulated.
@@ -299,7 +316,7 @@ Unimplemented provider or execution operations are not registered or simulated.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:135:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:133:1`
 
 Compose the canonical durable Flow security port and publication runtime before HTTP delivery.
 The embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.
@@ -314,13 +331,13 @@ The embedding host supplies its durable store, audit, grant, rate-limit, and sec
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:62:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:63:1`
 
 ## CreateTrustedSocialManagerHostInput
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:47:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:48:1`
 
 ## createTrustedSocialManagerLocalServerAsync
 
@@ -461,6 +478,23 @@ Find the manifest-declared internal API that binds one or more Social Manager ca
 - `(manifest: AppManifest) => InternalRestApiDefinition | undefined`
   - manifest: `AppManifest`
   - returns: `InternalRestApiDefinition | undefined`
+
+## listSocialManagerContentRowsAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts`
+Source: `src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:14:1`
+
+List current drafts and caller-owned publication runs as distinct authoritative Content Hub rows.
+
+### Signatures
+
+- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, caller: SocialManagerCaller | undefined) => Promise<readonly SocialManagerContentRow[]>`
+  - caller: `SocialManagerCaller | undefined`
+  - drafts: `SocialManagerDraftStore`
+  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
+  - scope: `SocialManagerScope`
+  - returns: `Promise<readonly SocialManagerContentRow[]>`
 
 ## materializePlainExpoAppAsync
 
@@ -658,7 +692,7 @@ Source: `src/types/projects.ts:47:1`
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:61:1`
+Source: `src/types/socialManager.ts:96:1`
 
 Identity obtained from a trusted authenticator, not from operation input.
 
@@ -676,6 +710,63 @@ Identity obtained from a trusted authenticator, not from operation input.
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts`
 Source: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:29:1`
+
+## SocialManagerContentDraftRow
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:36:1`
+
+A current draft row in the authoritative flat Content Hub read projection.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| createdAt | property | `string` | yes |  |
+| draftId | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| kind | property | `"draft"` | yes |  |
+| mediaIds | property | `readonly string[]` | yes |  |
+| revision | property | `number` | yes |  |
+| title | property | `string` | yes |  |
+| updatedAt | property | `string` | yes |  |
+
+## SocialManagerContentPublicationRow
+
+Kind: `type`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:48:1`
+
+A caller-owned publication run row in the authoritative flat Content Hub read projection.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| channel | property | `string` | yes |  |
+| connectionId | property | `string` | yes |  |
+| destination | property | `string` | yes |  |
+| destinationIndex | property | `number` | yes |  |
+| draftId | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| kind | property | `"publication"` | yes |  |
+| mediaIds | property | `readonly string[]` | yes |  |
+| plannedAt | property | `string` | yes |  |
+| provider | property | `string` | yes |  |
+| receipt | property | `Readonly<Record<string, unknown>>` | no |  |
+| revision | property | `number` | yes |  |
+| runId | property | `string` | yes |  |
+| status | property | `string` | yes |  |
+| title | property | `string` | yes |  |
+
+## SocialManagerContentRow
+
+Kind: `unknown`
+Module: `src/types/socialManager.ts`
+Source: `src/types/socialManager.ts:67:1`
+
+A Content Hub row retaining the exact identity and available authority of its source record.
 
 ## SocialManagerDestination
 
@@ -735,7 +826,7 @@ Editable content contains opaque destination and media references, never credent
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:40:1`
+Source: `src/types/socialManager.ts:75:1`
 
 Durable host-owned draft persistence; scope is supplied by the trusted server, never the body.
 
@@ -753,7 +844,7 @@ Durable host-owned draft persistence; scope is supplied by the trusted server, n
 
 Kind: `unknown`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:35:1`
+Source: `src/types/socialManager.ts:70:1`
 
 ## SocialManagerLocalProviderFixtures
 
@@ -765,7 +856,7 @@ Source: `src/features/trusted-social-manager-host/composition/createSocialManage
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:66:1`
+Source: `src/types/socialManager.ts:101:1`
 
 Immutable metadata for host-owned media selected by a Social Manager draft.
 
@@ -790,7 +881,7 @@ Source: `src/features/trusted-social-manager-host/composition/createSocialManage
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:83:1`
+Source: `src/types/socialManager.ts:118:1`
 
 Durable caller-scoped media persistence with immutable content references.
 
@@ -809,7 +900,7 @@ Durable caller-scoped media persistence with immutable content references.
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:76:1`
+Source: `src/types/socialManager.ts:111:1`
 
 Raw upload content accepted only at the trusted Social Manager host boundary.
 

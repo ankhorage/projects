@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0
+
+### Minor Changes
+
+- 4535ee0: Add an authoritative flat Social Manager Content Hub read projection for current drafts and publication runs.
+
 ## 1.7.0
 
 ### Minor Changes
