@@ -24,6 +24,7 @@ import {
   type CreateSocialManagerFlowSecurityInput,
 } from '../adapters/createSocialManagerFlowSecurityAsync.js';
 import { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
+import { listSocialManagerContentPublicationsAsync } from '../application/listSocialManagerContentPublicationsAsync.js';
 import { readSocialManagerDraftContent } from '../domain/readSocialManagerDraftContent.js';
 
 import {
@@ -97,7 +98,9 @@ export function createTrustedSocialManagerHost(
   assertHostIdentity(input.appId, scope);
   const callers = new WeakMap<object, SocialManagerCaller>();
   const operations = {
-    ...createDraftOperations(input.drafts, scope),
+    ...createDraftOperations(input.drafts, scope, input.publication, (request) =>
+      callers.get(request),
+    ),
     ...(input.connection === undefined
       ? {}
       : createSocialManagerConnectionOperations(input.connection, (request) =>
@@ -233,6 +236,8 @@ async function authorizeAsync(
 function createDraftOperations(
   drafts: SocialManagerDraftStore,
   scope: SocialManagerScope,
+  publication: SocialManagerPublicationHostDependencies | undefined,
+  callerOf: (request: ApiRequest) => SocialManagerCaller | undefined,
 ): Readonly<Record<string, SocialManagerHostOperation>> {
   return {
     'projects.social.drafts.create': {
@@ -248,7 +253,9 @@ function createDraftOperations(
     'projects.social.drafts.list': {
       intent: 'read',
       method: 'GET',
-      handler: async () => ({ body: await drafts.listAsync(scope) }),
+      handler: async (request) => ({
+        body: await listDraftsAsync(drafts, scope, publication, callerOf(request)),
+      }),
     },
     'projects.social.drafts.read': {
       intent: 'read',
@@ -266,6 +273,26 @@ function createDraftOperations(
       handler: async (request) => updateDraftAsync(drafts, scope, request),
     },
   };
+}
+
+/*** Attach only caller-owned immutable publication records when the host composes Flow support. */
+async function listDraftsAsync(
+  drafts: SocialManagerDraftStore,
+  scope: SocialManagerScope,
+  publication: SocialManagerPublicationHostDependencies | undefined,
+  caller: SocialManagerCaller | undefined,
+) {
+  const current = await drafts.listAsync(scope);
+  if (!publication || !caller) return current;
+  const publications = await listSocialManagerContentPublicationsAsync(
+    publication.runtime,
+    caller,
+    drafts,
+  );
+  return current.map((draft) => ({
+    ...draft,
+    publications: publications.filter((item) => item.draftId === draft.id),
+  }));
 }
 
 /*** Apply an optimistic revision check; edits never mutate already approved content revisions. */
