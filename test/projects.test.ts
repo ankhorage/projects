@@ -46,6 +46,7 @@ describe('projects', () => {
       'projects.zefix.legal-forms.list',
       'projects.social.drafts.create',
       'projects.social.drafts.list',
+      'projects.social.content.list',
       'projects.social.drafts.read',
       'projects.social.drafts.update',
       'projects.social.media.upload',

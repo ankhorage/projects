@@ -105,6 +105,14 @@ export const CAPABILITIES = [
     description: 'List current drafts in an authenticated project scope.',
   },
   {
+    id: 'projects.social.content.list',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'List social content',
+    description: 'List current drafts and caller-owned publication runs as flat content rows.',
+  },
+  {
     id: 'projects.social.drafts.read',
     owner: '@ankhorage/projects',
     access: ['read'],

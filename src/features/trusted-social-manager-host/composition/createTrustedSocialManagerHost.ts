@@ -35,6 +35,7 @@ import {
   createSocialManagerConnectionOperations,
   type SocialManagerConnectionHostDependencies,
 } from './createSocialManagerConnectionOperations.js';
+import { createSocialManagerContentOperations } from './createSocialManagerContentOperations.js';
 import {
   createSocialManagerMediaOperations,
   type SocialManagerMediaHostDependencies,
@@ -97,28 +98,25 @@ export function createTrustedSocialManagerHost(
   const scope = Object.freeze({ ...input.scope });
   assertHostIdentity(input.appId, scope);
   const callers = new WeakMap<object, SocialManagerCaller>();
+  const callerOf = callers.get.bind(callers);
   const operations = {
-    ...createDraftOperations(input.drafts, scope, input.publication, (request) =>
-      callers.get(request),
+    ...createDraftOperations(input.drafts, scope, input.publication, callerOf),
+    ...createSocialManagerContentOperations(
+      input.drafts,
+      scope,
+      input.publication?.runtime,
+      callerOf,
     ),
     ...(input.connection === undefined
       ? {}
-      : createSocialManagerConnectionOperations(input.connection, (request) =>
-          callers.get(request),
-        )),
-    ...(input.media === undefined
-      ? {}
-      : createSocialManagerMediaOperations(input.media, (request) => callers.get(request))),
+      : createSocialManagerConnectionOperations(input.connection, callerOf)),
+    ...(input.media === undefined ? {} : createSocialManagerMediaOperations(input.media, callerOf)),
     ...(input.capabilities === undefined
       ? {}
-      : createSocialManagerCapabilityOperations(input.capabilities, (request) =>
-          callers.get(request),
-        )),
+      : createSocialManagerCapabilityOperations(input.capabilities, callerOf)),
     ...(input.publication === undefined
       ? {}
-      : createSocialManagerPublicationOperations(input.publication, (request) =>
-          callers.get(request),
-        )),
+      : createSocialManagerPublicationOperations(input.publication, callerOf)),
   };
   const composition = createHostComposition(input, scope, operations, callers);
   return {

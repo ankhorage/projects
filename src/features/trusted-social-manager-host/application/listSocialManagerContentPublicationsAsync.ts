@@ -1,28 +1,21 @@
 import type { FlowRunSnapshot } from '@ankhorage/contracts/flow';
 import { isRecord } from '@ankhorage/utility/object';
 
-import type { SocialManagerCaller, SocialManagerDraftStore } from '../../../types/socialManager.js';
+import type {
+  SocialManagerCaller,
+  SocialManagerContentPublicationRow,
+  SocialManagerDraftStore,
+} from '../../../types/socialManager.js';
 import { readPublicationConfig } from '../domain/publicationConfig.js';
 
 import type { createSocialManagerPublicationRuntime } from './createSocialManagerPublicationRuntime.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 
-export type SocialManagerContentPublication = Readonly<{
-  channel: string;
-  connectionId: string;
-  destination: string;
-  destinationIndex: number;
-  draftId: string;
-  mediaIds: readonly string[];
-  plannedAt: string;
-  provider: string;
-  revision: number;
-  runId: string;
-  status: string;
-  title: string;
-  receipt?: Readonly<Record<string, unknown>>;
-}>;
+export type SocialManagerContentPublication = Omit<
+  SocialManagerContentPublicationRow,
+  'id' | 'kind'
+>;
 
 /*** List caller-owned publications with the exact immutable draft revision each run pinned. */
 export async function listSocialManagerContentPublicationsAsync(
