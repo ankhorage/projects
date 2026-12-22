@@ -187,6 +187,7 @@ test('schedules an exact draft revision through Flow, restores the run and publi
       definition: createCalendarDefinition([
         'projects.social.publications.calendar.list',
         'projects.social.drafts.list',
+        'projects.social.content.list',
       ]),
       drafts,
       publication: { runtime: first },
@@ -285,6 +286,49 @@ test('schedules an exact draft revision through Flow, restores the run and publi
       }),
     );
     expect(JSON.stringify(contentHub.body)).not.toContain('opaque-ref');
+    const contentList = await composeAuthorizedApiRuntime(host.composition).dispatchAsync({
+      operationId: 'projects.social.content.list',
+      method: 'GET',
+      params: {},
+      query: {},
+      headers: {},
+    });
+    expect(contentList.status).toBe(200);
+    expect(contentList.body).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: `draft:${draft.id}`,
+          kind: 'draft',
+          draftId: draft.id,
+          revision: 2,
+          title: 'Post revised',
+          mediaIds: [],
+        }),
+        expect.objectContaining({
+          id: `publication:${scheduled.run.id}`,
+          kind: 'publication',
+          runId: scheduled.run.id,
+          draftId: draft.id,
+          revision: 1,
+          destinationIndex: 0,
+          provider: 'facebook',
+          channel: 'page',
+          destination: 'page',
+          plannedAt: request.runAt,
+          status: 'pending',
+        }),
+        expect.objectContaining({
+          id: `publication:${secondDestination.run.id}`,
+          kind: 'publication',
+          runId: secondDestination.run.id,
+          draftId: draft.id,
+          revision: 1,
+          destinationIndex: 1,
+          plannedAt: '2027-01-01T11:30:00.000Z',
+        }),
+      ]),
+    );
+    expect(JSON.stringify(contentList.body)).not.toContain(other.run.id);
     await first.runtime.runWorkerTickAsync();
     expect(fixture.effects).toEqual([]);
     const reopened = createRuntime();
@@ -367,4 +411,6 @@ function createCalendarDefinition(
 }
 
 type SocialManagerReadOperationId =
-  'projects.social.drafts.list' | 'projects.social.publications.calendar.list';
+  | 'projects.social.content.list'
+  | 'projects.social.drafts.list'
+  | 'projects.social.publications.calendar.list';

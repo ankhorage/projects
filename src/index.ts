@@ -35,10 +35,12 @@ export {
   type SocialOperationStores,
 } from './features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.js';
 export { createSocialManagerPublicationRuntime } from './features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.js';
+export { listSocialManagerContentRowsAsync } from './features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.js';
 export {
   createSocialManagerCapabilityOperations,
   type SocialManagerCapabilityHostDependencies,
 } from './features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.js';
+export { createSocialManagerContentOperations } from './features/trusted-social-manager-host/composition/createSocialManagerContentOperations.js';
 export {
   createSocialManagerLocalProviderFixtures,
   type SocialManagerLocalProviderFixtures,
@@ -111,6 +113,9 @@ export type {
 } from './types/projectTransfer.js';
 export type {
   SocialManagerCaller,
+  SocialManagerContentDraftRow,
+  SocialManagerContentPublicationRow,
+  SocialManagerContentRow,
   SocialManagerDestination,
   SocialManagerDraft,
   SocialManagerDraftContent,

@@ -32,6 +32,41 @@ export interface SocialManagerDraft {
   readonly updatedAt: string;
 }
 
+/*** A current draft row in the authoritative flat Content Hub read projection. */
+export interface SocialManagerContentDraftRow {
+  readonly createdAt: string;
+  readonly draftId: string;
+  readonly id: string;
+  readonly kind: 'draft';
+  readonly mediaIds: readonly string[];
+  readonly revision: number;
+  readonly title: string;
+  readonly updatedAt: string;
+}
+
+/*** A caller-owned publication run row in the authoritative flat Content Hub read projection. */
+export interface SocialManagerContentPublicationRow {
+  readonly channel: string;
+  readonly connectionId: string;
+  readonly destination: string;
+  readonly destinationIndex: number;
+  readonly draftId: string;
+  readonly id: string;
+  readonly kind: 'publication';
+  readonly mediaIds: readonly string[];
+  readonly plannedAt: string;
+  readonly provider: string;
+  readonly revision: number;
+  readonly runId: string;
+  readonly status: string;
+  readonly title: string;
+  readonly receipt?: Readonly<Record<string, unknown>>;
+}
+
+/*** A Content Hub row retaining the exact identity and available authority of its source record. */
+export type SocialManagerContentRow =
+  SocialManagerContentDraftRow | SocialManagerContentPublicationRow;
+
 export type SocialManagerDraftUpdate =
   | { readonly draft: SocialManagerDraft; readonly status: 'updated' }
   | { readonly status: 'conflict' | 'not-found' };
