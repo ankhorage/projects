@@ -5,6 +5,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import type { SocialManagerCaller } from '../../../types/socialManager.js';
 import type { SocialManagerPublicationRequest } from '../../../types/socialManagerPublication.js';
 import type { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
+import { normalizeScheduleBody } from '../domain/normalizeScheduleBody.js';
 import { readPublicationConfig } from '../domain/publicationConfig.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
@@ -28,9 +29,12 @@ export function createSocialManagerPublicationOperations(
     'projects.social.publications.publish': createOperation((request) =>
       schedulePublicationAsync(input.runtime, callerOf(request), request.body, false),
     ),
-    'projects.social.publications.schedule': createOperation((request) =>
-      schedulePublicationAsync(input.runtime, callerOf(request), request.body, true),
-    ),
+    'projects.social.publications.schedule': createOperation((request) => {
+      const normalized = normalizeScheduleBody(request.body, input.runtime.resolveLocalRunAt);
+      return 'code' in normalized
+        ? Promise.resolve(invalidResponse(normalized.code))
+        : schedulePublicationAsync(input.runtime, callerOf(request), normalized.body, true);
+    }),
     'projects.social.publications.cancel': deleteOperation((request) =>
       cancelPublicationAsync(input.runtime, callerOf(request), request.params.runId),
     ),
@@ -327,8 +331,8 @@ function deleteOperation(handler: ApiHandler): PublicationOperation {
 }
 
 /*** Return a stable validation error without reflecting untrusted publication input. */
-function invalidResponse() {
-  return { status: 400, body: { error: { code: 'invalid_publication_request' } } };
+function invalidResponse(code = 'invalid_publication_request') {
+  return { status: 400, body: { error: { code } } };
 }
 
 /*** Hide caller ownership and publication existence behind one stable response. */

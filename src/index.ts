@@ -127,7 +127,9 @@ export type {
   SocialManagerScope,
 } from './types/socialManager.js';
 export type {
+  SocialManagerLocalSchedule,
   SocialManagerPublicationBinding,
   SocialManagerPublicationDependencies,
   SocialManagerPublicationRequest,
+  SocialManagerPublicationScheduleBody,
 } from './types/socialManagerPublication.js';

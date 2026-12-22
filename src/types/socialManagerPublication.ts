@@ -38,6 +38,29 @@ export interface SocialManagerPublicationDependencies {
   ) => Promise<readonly SocialMediaRef[]>;
 }
 
+/*** A civil `YYYY-MM-DD` date and `HH:mm` time observed in a named IANA time zone such as `Europe/Zurich`. */
+export interface SocialManagerLocalSchedule {
+  readonly localDate: string;
+  readonly localTime: string;
+  readonly timeZone: string;
+}
+
+/***
+ * JSON request body of `projects.social.publications.schedule`. Send either a canonical UTC `runAt`
+ * or all local schedule fields, never both. The host resolves local fields to `runAt` and rejects them
+ * with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_local_time`,
+ * `ambiguous_local_time`, or `past_local_time`.
+ */
+export type SocialManagerPublicationScheduleBody = Readonly<{
+  destinationIndex: number;
+  draftId: string;
+  revision: number;
+}> &
+  (
+    | Readonly<{ runAt: string; localDate?: never; localTime?: never }>
+    | (SocialManagerLocalSchedule & Readonly<{ runAt?: never }>)
+  );
+
 export interface SocialManagerPublicationRequest {
   readonly caller: SocialManagerCaller;
   readonly destinationIndex: number;
