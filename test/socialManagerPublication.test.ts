@@ -123,7 +123,12 @@ test('schedules an exact draft revision through Flow, restores the run and publi
       text: 'Original',
       mediaIds: [],
     };
-    const content = { title: 'Post', text: 'Original', mediaIds: [], destinations: [destination] };
+    const content = {
+      title: 'Post',
+      text: 'Original',
+      mediaIds: [],
+      destinations: [destination, { ...destination, text: 'Original second destination' }],
+    };
     const draft = await drafts.createAsync(caller, content);
     const fixture = fixtureProvider();
     let now = new Date('2027-01-01T10:00:00.000Z');
@@ -163,6 +168,11 @@ test('schedules an exact draft revision through Flow, restores the run and publi
     now = new Date('2027-01-01T10:00:01.000Z');
     expect((await first.scheduleAsync(immediateRequest)).run.id).toBe(immediate.run.id);
     const scheduled = await first.scheduleAsync(request);
+    const secondDestination = await first.scheduleAsync({
+      ...request,
+      destinationIndex: 1,
+      runAt: '2027-01-01T11:30:00.000Z',
+    });
     const otherCaller = { ...caller, actorId: 'other-actor' };
     const otherDraft = await drafts.createAsync(otherCaller, content);
     const other = await createRuntime(otherCaller).scheduleAsync({
@@ -174,7 +184,10 @@ test('schedules an exact draft revision through Flow, restores the run and publi
     const host = createTrustedSocialManagerHost({
       appId: 'social-manager',
       scope: caller,
-      definition: createCalendarDefinition(),
+      definition: createCalendarDefinition([
+        'projects.social.publications.calendar.list',
+        'projects.social.drafts.list',
+      ]),
       drafts,
       publication: { runtime: first },
       authenticateCallerAsync: async () => caller,
@@ -189,7 +202,7 @@ test('schedules an exact draft revision through Flow, restores the run and publi
     });
     expect(calendar).toMatchObject({
       status: 200,
-      body: [
+      body: expect.arrayContaining([
         {
           id: immediate.run.id,
           title: 'Social publication',
@@ -212,14 +225,66 @@ test('schedules an exact draft revision through Flow, restores the run and publi
             timeZone: 'Etc/UTC',
           },
         },
-      ],
+        {
+          id: secondDestination.run.id,
+          title: 'Social publication',
+          status: 'tentative',
+          range: {
+            allDay: false,
+            start: '2027-01-01T11:30:00.000Z',
+            duration: 'PT1M',
+            timeZone: 'Etc/UTC',
+          },
+        },
+      ]),
     });
     expect(JSON.stringify(calendar.body)).not.toContain(other.run.id);
     expect((await first.scheduleAsync(request)).run.id).toBe(scheduled.run.id);
     await drafts.updateAsync(caller, draft.id, 1, {
       ...content,
+      title: 'Post revised',
       destinations: [{ ...destination, text: 'Edited' }],
     });
+    const contentHub = await composeAuthorizedApiRuntime(host.composition).dispatchAsync({
+      operationId: 'projects.social.drafts.list',
+      method: 'GET',
+      params: {},
+      query: {},
+      headers: {},
+    });
+    expect(contentHub.status).toBe(200);
+    const contentRows = contentHub.body as readonly ContentRow[];
+    const contentRow = contentRows.find((row) => row.id === draft.id);
+    expect(contentRow).toMatchObject({
+      revision: 2,
+      content: { title: 'Post revised' },
+    });
+    expect(contentRow?.publications).toContainEqual(
+      expect.objectContaining({
+        draftId: draft.id,
+        revision: 1,
+        title: 'Post',
+        mediaIds: [],
+        connectionId: 'connection',
+        provider: 'facebook',
+        channel: 'page',
+        destination: 'page',
+        destinationIndex: 0,
+        plannedAt: '2027-01-01T10:00:00.000Z',
+        status: 'pending',
+      }),
+    );
+    expect(contentRow?.publications).toContainEqual(
+      expect.objectContaining({
+        draftId: draft.id,
+        revision: 1,
+        title: 'Post',
+        destinationIndex: 1,
+        plannedAt: '2027-01-01T11:30:00.000Z',
+        status: 'pending',
+      }),
+    );
+    expect(JSON.stringify(contentHub.body)).not.toContain('opaque-ref');
     await first.runtime.runWorkerTickAsync();
     expect(fixture.effects).toEqual([]);
     const reopened = createRuntime();
@@ -240,28 +305,66 @@ test('schedules an exact draft revision through Flow, restores the run and publi
     expect((await reopened.runtime.getRunAsync(caller, scheduled.run.id))?.status).toBe(
       'succeeded',
     );
+    const completedContentHub = await composeAuthorizedApiRuntime(host.composition).dispatchAsync({
+      operationId: 'projects.social.drafts.list',
+      method: 'GET',
+      params: {},
+      query: {},
+      headers: {},
+    });
+    const completedRows = completedContentHub.body as readonly ContentRow[];
+    const completedPublication = completedRows
+      .find((row) => row.id === draft.id)
+      ?.publications.find((publication) => publication.runId === scheduled.run.id);
+    expect(completedPublication).toMatchObject({
+      status: 'succeeded',
+      receipt: { destinationId: 'page', provider: 'facebook' },
+    });
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
 });
 
+type ContentRow = Readonly<{
+  content: Readonly<{ title: string }>;
+  id: string;
+  publications: readonly Record<string, unknown>[];
+  revision: number;
+}>;
+
 /*** Bind the calendar projection through the same capability and API authorization boundary as consumers. */
-function createCalendarDefinition(): InternalRestApiDefinition {
-  const operationId = 'projects.social.publications.calendar.list';
+function createCalendarDefinition(
+  operationIds: readonly SocialManagerReadOperationId[] = [
+    'projects.social.publications.calendar.list',
+  ],
+): InternalRestApiDefinition {
   return {
     id: 'social-manager-publications',
     origin: 'internal',
     protocol: 'rest',
     basePath: '/internal',
-    endpoints: {
-      [operationId]: {
-        id: operationId,
-        kind: 'http',
-        operations: {
-          [operationId]: { id: operationId, protocol: 'http', intent: 'read', method: 'GET' },
+    endpoints: Object.fromEntries(
+      operationIds.map((operationId) => [
+        operationId,
+        {
+          id: operationId,
+          kind: 'http',
+          operations: {
+            [operationId]: {
+              id: operationId,
+              protocol: 'http' as const,
+              intent: 'read' as const,
+              method: 'GET' as const,
+            },
+          },
         },
-      },
-    },
-    handlers: { [operationId]: { operationId, capability: operationId } },
+      ]),
+    ),
+    handlers: Object.fromEntries(
+      operationIds.map((operationId) => [operationId, { operationId, capability: operationId }]),
+    ),
   };
 }
+
+type SocialManagerReadOperationId =
+  'projects.social.drafts.list' | 'projects.social.publications.calendar.list';
