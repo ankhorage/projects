@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0
+
+### Minor Changes
+
+- 7ba8e4a: Expose redacted, exact-revision publication details on Social Manager draft lists for Content Hub reads.
+
 ## 1.6.1
 
 ### Patch Changes

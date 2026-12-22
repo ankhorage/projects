@@ -284,7 +284,7 @@ Credentials remain behind the injected trusted authorization and provider bounda
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:93:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:94:1`
 
 Compose the Social Manager draft operations with authenticated, scoped API delivery.
 Unimplemented provider or execution operations are not registered or simulated.
@@ -299,7 +299,7 @@ Unimplemented provider or execution operations are not registered or simulated.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:132:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:135:1`
 
 Compose the canonical durable Flow security port and publication runtime before HTTP delivery.
 The embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.
@@ -314,13 +314,13 @@ The embedding host supplies its durable store, audit, grant, rate-limit, and sec
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:61:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:62:1`
 
 ## CreateTrustedSocialManagerHostInput
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:46:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:47:1`
 
 ## createTrustedSocialManagerLocalServerAsync
 
