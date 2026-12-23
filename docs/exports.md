@@ -131,10 +131,10 @@ Bind the flat authoritative Content Hub projection to the authenticated caller.
 
 ### Signatures
 
-- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "read"; method: "GET"; }>>>`
+- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "read"; method: "GET"; }>>>`
   - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
   - drafts: `SocialManagerDraftStore`
-  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
+  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
   - scope: `SocialManagerScope`
   - returns: `Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "read"; method: "GET"; }>>>`
 
@@ -256,15 +256,15 @@ Construct a provider bound to one trusted authorization, never from browser-supp
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts`
-Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:28:1`
+Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:30:1`
 
 Compose the released Flow engine with one protected Social operation and immutable draft references.
 
 ### Signatures
 
-- `(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
+- `(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly resolveLocalRunAt: (local: SocialManagerLocalSchedule) => ReturnType<typeof resolveLocalRunAt>; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
   - input: `SocialManagerPublicationDependencies`
-  - returns: `{ readonly runtime: FlowRuntime; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
+  - returns: `{ readonly runtime: FlowRuntime; readonly resolveLocalRunAt: (local: SocialManagerLocalSchedule) => ReturnType<typeof resolveLocalRunAt>; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
 
 ## createSocialOperationStoresAsync
 
@@ -489,10 +489,10 @@ List current drafts and caller-owned publication runs as distinct authoritative 
 
 ### Signatures
 
-- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, caller: SocialManagerCaller | undefined) => Promise<readonly SocialManagerContentRow[]>`
+- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, caller: SocialManagerCaller | undefined) => Promise<readonly SocialManagerContentRow[]>`
   - caller: `SocialManagerCaller | undefined`
   - drafts: `SocialManagerDraftStore`
-  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
+  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
   - scope: `SocialManagerScope`
   - returns: `Promise<readonly SocialManagerContentRow[]>`
 
@@ -852,6 +852,22 @@ Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
 Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:18:1`
 
+## SocialManagerLocalSchedule
+
+Kind: `type`
+Module: `src/types/socialManagerPublication.ts`
+Source: `src/types/socialManagerPublication.ts:42:1`
+
+A civil `YYYY-MM-DD` date and `HH:mm` time observed in a named IANA time zone such as `Europe/Zurich`.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| localDate | property | `string` | yes |  |
+| localTime | property | `string` | yes |  |
+| timeZone | property | `string` | yes |  |
+
 ## SocialManagerMedia
 
 Kind: `type`
@@ -954,7 +970,7 @@ Source: `src/types/socialManagerPublication.ts:23:1`
 
 Kind: `type`
 Module: `src/types/socialManagerPublication.ts`
-Source: `src/types/socialManagerPublication.ts:41:1`
+Source: `src/types/socialManagerPublication.ts:64:1`
 
 ### Members
 
@@ -965,6 +981,17 @@ Source: `src/types/socialManagerPublication.ts:41:1`
 | draftId | property | `string` | yes |  |
 | revision | property | `number` | yes |  |
 | runAt | property | `string` | no |  |
+
+## SocialManagerPublicationScheduleBody
+
+Kind: `unknown`
+Module: `src/types/socialManagerPublication.ts`
+Source: `src/types/socialManagerPublication.ts:54:1`
+
+JSON request body of `projects.social.publications.schedule`. Send either a canonical UTC `runAt`
+or all local schedule fields, never both. The host resolves local fields to `runAt` and rejects them
+with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_local_time`,
+`ambiguous_local_time`, or `past_local_time`.
 
 ## SocialManagerScope
 
