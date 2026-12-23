@@ -13,10 +13,12 @@ import {
 import { createKeyedAsyncMutex } from '@ankhorage/utility/concurrency';
 
 import type {
+  SocialManagerLocalSchedule,
   SocialManagerPublicationDependencies,
   SocialManagerPublicationRequest,
 } from '../../../types/socialManagerPublication.js';
 import { readPublicationConfig, sameTarget } from '../domain/publicationConfig.js';
+import { resolveLocalRunAt } from '../domain/resolveLocalRunAt.js';
 
 import { resolveCommandAsync } from './resolveSocialManagerPublication.js';
 import { scheduleSocialManagerPublicationAsync } from './scheduleSocialManagerPublicationAsync.js';
@@ -29,6 +31,9 @@ export function createSocialManagerPublicationRuntime(
   input: SocialManagerPublicationDependencies,
 ): {
   readonly runtime: FlowRuntime;
+  readonly resolveLocalRunAt: (
+    local: SocialManagerLocalSchedule,
+  ) => ReturnType<typeof resolveLocalRunAt>;
   readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{
     readonly approvalId: string;
     readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
@@ -55,6 +60,8 @@ export function createSocialManagerPublicationRuntime(
   });
   return {
     runtime,
+    resolveLocalRunAt: (local: SocialManagerLocalSchedule) =>
+      resolveLocalRunAt(local, input.flow.clock?.now() ?? new Date()),
     scheduleAsync: (request: SocialManagerPublicationRequest) =>
       scheduleSocialManagerPublicationAsync(input, runtime, mutex, request),
   };

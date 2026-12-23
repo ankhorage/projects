@@ -232,7 +232,8 @@ export const CAPABILITIES = [
     access: ['write'],
     binding: { kind: 'action', bindableAs: ['target'] },
     label: 'Schedule social publication',
-    description: 'Schedule one approved social publication through Flow.',
+    description:
+      'Schedule one approved social publication through Flow at a UTC runAt, or at a localDate, localTime, and IANA timeZone.',
   },
   {
     id: 'projects.social.publications.cancel',
