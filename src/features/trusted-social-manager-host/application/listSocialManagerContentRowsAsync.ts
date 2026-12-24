@@ -1,16 +1,20 @@
 import type {
   SocialManagerCaller,
   SocialManagerContentRow,
+  SocialManagerDraft,
   SocialManagerDraftStore,
   SocialManagerScope,
 } from '../../../types/socialManager.js';
 
 import type { createSocialManagerPublicationRuntime } from './createSocialManagerPublicationRuntime.js';
-import { listSocialManagerContentPublicationsAsync } from './listSocialManagerContentPublicationsAsync.js';
+import {
+  listSocialManagerContentPublicationsAsync,
+  type SocialManagerContentPublication,
+} from './listSocialManagerContentPublicationsAsync.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 
-/*** List current drafts and caller-owned publication runs as distinct authoritative Content Hub rows. */
+/*** List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows. */
 export async function listSocialManagerContentRowsAsync(
   drafts: SocialManagerDraftStore,
   scope: SocialManagerScope,
@@ -30,12 +34,38 @@ export async function listSocialManagerContentRowsAsync(
   }));
   if (!runtime || !caller) return draftRows;
   const publications = await listSocialManagerContentPublicationsAsync(runtime, caller, drafts);
+  const uncoveredIds = new Set(
+    currentDrafts
+      .filter((draft) => !isCoveredByPublications(draft, publications))
+      .map((draft) => draft.id),
+  );
   return [
-    ...draftRows,
+    ...draftRows.filter((draftRow) => uncoveredIds.has(draftRow.draftId)),
     ...publications.map((publicationRow) => ({
       id: `publication:${publicationRow.runId}`,
       kind: 'publication' as const,
       ...publicationRow,
     })),
   ];
+}
+
+/*** Require an in-flight or succeeded run for every destination of the exact current draft revision. */
+function isCoveredByPublications(
+  draft: SocialManagerDraft,
+  publications: readonly SocialManagerContentPublication[],
+): boolean {
+  const coveringStatuses = ['pending', 'running', 'waiting_for_approval', 'succeeded'];
+  const { destinations } = draft.content;
+  return (
+    destinations.length > 0 &&
+    destinations.every((_destination, destinationIndex) =>
+      publications.some(
+        (publication) =>
+          publication.draftId === draft.id &&
+          publication.revision === draft.revision &&
+          publication.destinationIndex === destinationIndex &&
+          coveringStatuses.includes(publication.status),
+      ),
+    )
+  );
 }
