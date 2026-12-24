@@ -206,8 +206,14 @@ test('schedules an exact draft revision through Flow, restores the run and publi
       body: expect.arrayContaining([
         {
           id: immediate.run.id,
-          title: 'Social publication',
+          title: 'Post',
           status: 'tentative',
+          metadata: {
+            provider: 'facebook',
+            channel: 'page',
+            mediaIds: [],
+            publicationStatus: 'pending',
+          },
           range: {
             allDay: false,
             start: '2027-01-01T10:00:00.000Z',
@@ -217,8 +223,14 @@ test('schedules an exact draft revision through Flow, restores the run and publi
         },
         {
           id: scheduled.run.id,
-          title: 'Social publication',
+          title: 'Post',
           status: 'tentative',
+          metadata: {
+            provider: 'facebook',
+            channel: 'page',
+            mediaIds: [],
+            publicationStatus: 'pending',
+          },
           range: {
             allDay: false,
             start: request.runAt,
@@ -228,8 +240,14 @@ test('schedules an exact draft revision through Flow, restores the run and publi
         },
         {
           id: secondDestination.run.id,
-          title: 'Social publication',
+          title: 'Post',
           status: 'tentative',
+          metadata: {
+            provider: 'facebook',
+            channel: 'page',
+            mediaIds: [],
+            publicationStatus: 'pending',
+          },
           range: {
             allDay: false,
             start: '2027-01-01T11:30:00.000Z',

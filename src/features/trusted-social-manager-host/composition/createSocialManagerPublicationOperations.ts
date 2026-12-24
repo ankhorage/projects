@@ -2,9 +2,11 @@ import type { ApiHandler } from '@ankhorage/api';
 import type { FlowRunSnapshot } from '@ankhorage/contracts/flow';
 import { isRecord } from '@ankhorage/utility/object';
 
-import type { SocialManagerCaller } from '../../../types/socialManager.js';
+import type { SocialManagerCaller, SocialManagerDraftStore } from '../../../types/socialManager.js';
 import type { SocialManagerPublicationRequest } from '../../../types/socialManagerPublication.js';
 import type { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
+import { listSocialManagerContentPublicationsAsync } from '../application/listSocialManagerContentPublicationsAsync.js';
+import { readSocialManagerCalendarEventAsync } from '../application/readSocialManagerCalendarEventAsync.js';
 import { normalizeScheduleBody } from '../domain/normalizeScheduleBody.js';
 import { readPublicationConfig } from '../domain/publicationConfig.js';
 
@@ -21,6 +23,7 @@ export type SocialManagerPublicationHostDependencies = Readonly<{ runtime: Publi
 export function createSocialManagerPublicationOperations(
   input: SocialManagerPublicationHostDependencies,
   callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined,
+  drafts: SocialManagerDraftStore,
 ): Readonly<Record<string, PublicationOperation>> {
   return {
     'projects.social.publications.prepare': createOperation((request) =>
@@ -51,7 +54,7 @@ export function createSocialManagerPublicationOperations(
       listPublicationsAsync(input.runtime, callerOf(request), true),
     ),
     'projects.social.publications.calendar.list': readOperation((request) =>
-      listPublicationCalendarEventsAsync(input.runtime, callerOf(request)),
+      listPublicationCalendarEventsAsync(input.runtime, callerOf(request), drafts),
     ),
     'projects.social.publications.history.list': readOperation((request) =>
       listPublicationsAsync(input.runtime, callerOf(request), false),
@@ -157,11 +160,18 @@ async function listPublicationsAsync(
 async function listPublicationCalendarEventsAsync(
   runtime: PublicationRuntime,
   caller: SocialManagerCaller | undefined,
+  drafts: SocialManagerDraftStore,
 ) {
   if (!caller) return { body: [] };
   const runs = await listCallerPublicationRunsAsync(runtime, caller);
+  const publications = await listSocialManagerContentPublicationsAsync(runtime, caller, drafts);
+  const publicationByRunId = new Map(publications.map((item) => [item.runId, item]));
   const events = await Promise.all(
-    runs.filter(isActive).map((run) => calendarEventOf(runtime, caller, run)),
+    runs
+      .filter(isActive)
+      .map((run) =>
+        readSocialManagerCalendarEventAsync(runtime, caller, run, publicationByRunId.get(run.id)),
+      ),
   );
   return { body: events.flat() };
 }
@@ -252,34 +262,6 @@ async function isCallerPublicationRunAsync(
     );
   } catch {
     return false;
-  }
-}
-
-/*** Convert a configured durable publication run into a short UTC Calendar appointment. */
-async function calendarEventOf(
-  runtime: PublicationRuntime,
-  caller: SocialManagerCaller,
-  run: FlowRunSnapshot,
-) {
-  const workflow = await runtime.runtime.getWorkflowAsync(
-    scopeOf(caller),
-    run.flow.id,
-    run.flow.version,
-  );
-  const node = workflow?.definition.nodes.find((candidate) => candidate.id === 'publication');
-  if (!node) return [];
-  try {
-    const { runAt } = readPublicationConfig(node, caller);
-    return [
-      {
-        id: run.id,
-        title: 'Social publication',
-        status: run.status === 'pending' ? 'tentative' : 'confirmed',
-        range: { allDay: false, start: runAt, duration: 'PT1M', timeZone: 'Etc/UTC' },
-      },
-    ];
-  } catch {
-    return [];
   }
 }
 

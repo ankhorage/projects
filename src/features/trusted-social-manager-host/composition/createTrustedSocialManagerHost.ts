@@ -116,7 +116,7 @@ export function createTrustedSocialManagerHost(
       : createSocialManagerCapabilityOperations(input.capabilities, callerOf)),
     ...(input.publication === undefined
       ? {}
-      : createSocialManagerPublicationOperations(input.publication, callerOf)),
+      : createSocialManagerPublicationOperations(input.publication, callerOf, input.drafts)),
   };
   const composition = createHostComposition(input, scope, operations, callers);
   return {
