@@ -1,0 +1,248 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import type { FlowExecutionStatus, FlowRunSnapshot } from '@ankhorage/contracts/flow';
+import { InMemoryFlowPersistenceAdapter, InMemoryFlowRuntimeStore } from '@ankhorage/flow';
+import { expect, test } from 'bun:test';
+
+import {
+  createSocialManagerDraftStoreAsync,
+  createSocialManagerPublicationRuntime,
+  listSocialManagerContentRowsAsync,
+  type SocialManagerCaller,
+  type SocialManagerDraft,
+  type SocialManagerDraftStore,
+} from '../src/index.js';
+
+const caller: SocialManagerCaller = {
+  actorId: 'actor',
+  tenantId: 'tenant',
+  projectId: 'project',
+  environmentId: 'local',
+};
+const destination = {
+  connectionId: 'connection',
+  targetId: 'account',
+  text: 'Test',
+  mediaIds: [],
+};
+const singleDestination = {
+  title: 'Test',
+  text: 'Test',
+  mediaIds: [],
+  destinations: [destination],
+};
+const twoDestinations = {
+  ...singleDestination,
+  destinations: [destination, { ...destination, targetId: 'second' }],
+};
+
+test.each(['pending', 'running', 'waiting_for_approval', 'succeeded'] as const)(
+  'omits the draft row when its exact revision is covered by a %s run',
+  async (status) => {
+    await withDraftsAsync(async (drafts) => {
+      const draft = await drafts.createAsync(caller, singleDestination);
+
+      const rows = await listRowsAsync(drafts, [{ runId: 'run', draft, status }]);
+
+      expect(rows.map((row) => row.id)).toEqual(['publication:run']);
+      expect(await drafts.listAsync(caller)).toEqual([draft]);
+    });
+  },
+);
+
+test.each(['failed', 'cancelled', 'timed_out'] as const)(
+  'keeps the editable draft row beside a %s run',
+  async (status) => {
+    await withDraftsAsync(async (drafts) => {
+      const draft = await drafts.createAsync(caller, singleDestination);
+
+      const rows = await listRowsAsync(drafts, [{ runId: 'run', draft, status }]);
+
+      expect(rows.map((row) => row.id)).toEqual([`draft:${draft.id}`, 'publication:run']);
+    });
+  },
+);
+
+test('omits the draft row once a failed destination has a successful run', async () => {
+  await withDraftsAsync(async (drafts) => {
+    const draft = await drafts.createAsync(caller, singleDestination);
+
+    const rows = await listRowsAsync(drafts, [
+      { runId: 'failed', draft, status: 'failed' },
+      { runId: 'retry', draft, status: 'succeeded' },
+    ]);
+
+    expect(rows.map((row) => row.id)).toEqual(['publication:failed', 'publication:retry']);
+  });
+});
+
+test('keeps a newer revision that only an older run covers', async () => {
+  await withDraftsAsync(async (drafts) => {
+    const draft = await drafts.createAsync(caller, singleDestination);
+    await drafts.updateAsync(caller, draft.id, 1, { ...singleDestination, title: 'Revised' });
+
+    const rows = await listRowsAsync(drafts, [{ runId: 'run', draft, status: 'succeeded' }]);
+
+    expect(rows).toMatchObject([
+      { id: `draft:${draft.id}`, revision: 2, title: 'Revised' },
+      { id: 'publication:run', revision: 1, title: 'Test' },
+    ]);
+  });
+});
+
+test('keeps the draft row until every destination is covered', async () => {
+  await withDraftsAsync(async (drafts) => {
+    const draft = await drafts.createAsync(caller, twoDestinations);
+    const first = { runId: 'first', draft, status: 'pending' as const };
+    const second = { runId: 'second', draft, destinationIndex: 1, status: 'pending' as const };
+
+    const partial = await listRowsAsync(drafts, [first, { ...first, runId: 'repeated' }]);
+    const failed = await listRowsAsync(drafts, [first, { ...second, status: 'failed' }]);
+    const full = await listRowsAsync(drafts, [first, second]);
+
+    expect(partial.map((row) => row.id)).toContain(`draft:${draft.id}`);
+    expect(failed.map((row) => row.id)).toContain(`draft:${draft.id}`);
+    expect(full).toMatchObject([
+      { id: 'publication:first', destinationIndex: 0 },
+      { id: 'publication:second', destinationIndex: 1 },
+    ]);
+    expect(full).toHaveLength(2);
+  });
+});
+
+test("does not let another caller's run cover the draft", async () => {
+  await withDraftsAsync(async (drafts) => {
+    const draft = await drafts.createAsync(caller, singleDestination);
+
+    const rows = await listRowsAsync(drafts, [
+      { runId: 'other', draft, status: 'succeeded', actorId: 'other-actor' },
+    ]);
+
+    expect(rows.map((row) => row.id)).toEqual([`draft:${draft.id}`]);
+  });
+});
+
+/*** Run one scenario against an isolated durable draft store. */
+async function withDraftsAsync(
+  runAsync: (drafts: SocialManagerDraftStore) => Promise<void>,
+): Promise<void> {
+  const directory = await mkdtemp(join(tmpdir(), 'social-content-rows-'));
+  try {
+    await runAsync(await createSocialManagerDraftStoreAsync(directory));
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
+interface PublicationFixture {
+  readonly actorId?: string;
+  readonly destinationIndex?: number;
+  readonly draft: SocialManagerDraft;
+  readonly runId: string;
+  readonly status: FlowExecutionStatus;
+}
+
+/*** List Content Hub rows with the durable Flow reads replaced by exact publication fixtures. */
+async function listRowsAsync(
+  drafts: SocialManagerDraftStore,
+  publications: readonly PublicationFixture[],
+) {
+  const publicationRuntime = createPublicationRuntime(drafts);
+  return listSocialManagerContentRowsAsync(
+    drafts,
+    caller,
+    {
+      ...publicationRuntime,
+      runtime: {
+        ...publicationRuntime.runtime,
+        listRunsAsync: async () => publications.map(runOf),
+        getWorkflowAsync: async (scope, flowId) => {
+          const publication = publications.find(({ runId }) => `social-${runId}` === flowId);
+          return publication && { scope, definition: definitionOf(publication) };
+        },
+      },
+    },
+    caller,
+  );
+}
+
+/*** Compose a publication runtime whose provider boundaries must stay unused by a read projection. */
+function createPublicationRuntime(drafts: SocialManagerDraftStore) {
+  const unusedAsync = () => Promise.reject(new Error('Unexpected publication dependency call.'));
+  return createSocialManagerPublicationRuntime({
+    scope: caller,
+    drafts,
+    flow: {
+      store: InMemoryFlowRuntimeStore(),
+      persistence: InMemoryFlowPersistenceAdapter(),
+      security: {
+        authorizeAsync: unusedAsync,
+        createSecretAsync: unusedAsync,
+        getSecretMetadataAsync: unusedAsync,
+        revokeSecretAsync: unusedAsync,
+      },
+    },
+    discovery: {
+      discoverAuthorizedTargetsAsync: unusedAsync,
+      resolveAuthorizedTargetAsync: unusedAsync,
+    },
+    resolveBindingAsync: unusedAsync,
+    resolveMediaAsync: unusedAsync,
+    mediaPreflight: { preflightAsync: unusedAsync },
+  });
+}
+
+/*** Describe one durable run of a publication fixture. */
+function runOf({ runId, status }: PublicationFixture): FlowRunSnapshot {
+  return {
+    id: runId,
+    flow: { id: `social-${runId}`, version: 1 },
+    trigger: { triggerId: 'publish', kind: 'manual' },
+    status,
+    createdAt: '2027-01-01T10:00:00.000Z',
+    steps: [],
+  };
+}
+
+/*** Pin the fixture's draft revision and destination exactly as scheduling persists them. */
+function definitionOf({ actorId, destinationIndex = 0, draft, runId }: PublicationFixture) {
+  return {
+    id: `social-${runId}`,
+    version: 1,
+    title: 'Social publication',
+    triggers: [],
+    edges: [],
+    nodes: [
+      {
+        id: 'publication',
+        capability: {
+          providerId: '@ankhorage/projects',
+          capabilityId: 'projects.social.publication.execute',
+        },
+        config: {
+          publication: {
+            kind: 'inline' as const,
+            value: {
+              caller: { ...caller, actorId: actorId ?? caller.actorId },
+              draftId: draft.id,
+              revision: draft.revision,
+              destinationIndex,
+              runAt: '2027-01-01T11:00:00.000Z',
+              connectionRevision: '1',
+              target: {
+                provider: 'instagram',
+                accountId: 'account',
+                accountType: 'professional',
+                destinationId: 'account',
+                destinationType: 'account',
+              },
+            },
+          },
+        },
+        ports: [],
+      },
+    ],
+  };
+}
