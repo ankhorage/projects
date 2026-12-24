@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.1
+
+### Patch Changes
+
+- a3957be: Show the pinned draft title in Social Manager calendar events and add `provider`, `channel`, `mediaIds`, and `publicationStatus` as event metadata.
+- a4c92f2: Omit the redundant draft row from `projects.social.content.list` when every destination of the current draft revision has a pending, running, approval-waiting or succeeded publication run.
+
 ## 1.9.0
 
 ### Minor Changes

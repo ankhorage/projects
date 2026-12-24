@@ -483,9 +483,9 @@ Find the manifest-declared internal API that binds one or more Social Manager ca
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts`
-Source: `src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:14:1`
+Source: `src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:18:1`
 
-List current drafts and caller-owned publication runs as distinct authoritative Content Hub rows.
+List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.
 
 ### Signatures
 

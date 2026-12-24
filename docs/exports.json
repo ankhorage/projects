@@ -1340,7 +1340,7 @@
   {
     "name": "listSocialManagerContentRowsAsync",
     "title": null,
-    "description": "List current drafts and caller-owned publication runs as distinct authoritative Content Hub rows.",
+    "description": "List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -1348,7 +1348,7 @@
     "modulePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
-      "line": 14,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
