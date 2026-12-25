@@ -387,6 +387,92 @@ test('schedules an exact draft revision through Flow, restores the run and publi
   }
 });
 
+test('lists one current row through schedule, cancel and publish now while history stays intact', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'social-publication-'));
+  try {
+    const drafts = await createSocialManagerDraftStoreAsync(directory);
+    const draft = await drafts.createAsync(caller, {
+      title: 'Post',
+      text: 'Original',
+      mediaIds: [],
+      destinations: [{ connectionId: 'connection', targetId: 'page', text: 'Text', mediaIds: [] }],
+    });
+    const fixture = fixtureProvider();
+    const store = FileFlowRuntimeStore(join(directory, 'runtime.json'));
+    let now = new Date('2027-01-01T00:30:00.000Z');
+    const publication = createSocialManagerPublicationRuntime({
+      scope: caller,
+      drafts,
+      flow: {
+        store,
+        persistence: FileFlowPersistenceAdapter(join(directory, 'worker.json')),
+        clock: { now: () => now },
+        security: fixtureSecurity(store),
+      },
+      discovery: {
+        discoverAuthorizedTargetsAsync: () => Promise.resolve([descriptor]),
+        resolveAuthorizedTargetAsync: () => Promise.resolve(descriptor),
+      },
+      resolveBindingAsync: () =>
+        Promise.resolve({ connection, target, provider: fixture.provider }),
+      resolveMediaAsync: () => Promise.resolve([]),
+      mediaPreflight: { preflightAsync: () => Promise.resolve({ accepted: true }) },
+    });
+    const operationIds = [
+      'projects.social.content.list',
+      'projects.social.drafts.list',
+      'projects.social.publications.history.list',
+    ] as const;
+    const host = createTrustedSocialManagerHost({
+      appId: 'social-manager',
+      scope: caller,
+      definition: createCalendarDefinition(operationIds),
+      drafts,
+      publication: { runtime: publication },
+      authenticateCallerAsync: async () => caller,
+      authorizeCallerAsync: async () => true,
+    });
+    const readAsync = async (operationId: SocialManagerReadOperationId) =>
+      (
+        await composeAuthorizedApiRuntime(host.composition).dispatchAsync({
+          operationId,
+          method: 'GET',
+          params: {},
+          query: {},
+          headers: {},
+        })
+      ).body;
+    const request = { caller, draftId: draft.id, revision: 1, destinationIndex: 0 };
+
+    const scheduled = await publication.scheduleAsync({
+      ...request,
+      runAt: '2027-01-01T02:00:00.000Z',
+    });
+    await publication.runtime.cancelRunAsync(caller, scheduled.run.id);
+    expect(await readAsync('projects.social.content.list')).toMatchObject([
+      { id: `draft:${draft.id}`, kind: 'draft' },
+    ]);
+
+    now = new Date('2027-01-01T00:59:00.000Z');
+    const immediate = await publication.scheduleAsync(request);
+    await publication.runtime.runWorkerTickAsync();
+
+    const rows = await readAsync('projects.social.content.list');
+    expect(rows).toHaveLength(1);
+    expect(rows).toMatchObject([{ runId: immediate.run.id, status: 'waiting_for_approval' }]);
+    expect(await readAsync('projects.social.publications.history.list')).toMatchObject([
+      { id: scheduled.run.id, status: 'cancelled' },
+    ]);
+    const [current] = (await readAsync('projects.social.drafts.list')) as readonly ContentRow[];
+    expect(current?.publications.map((item) => item.runId).sort()).toEqual(
+      [scheduled.run.id, immediate.run.id].sort(),
+    );
+    expect(fixture.effects).toEqual([]);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 type ContentRow = Readonly<{
   content: Readonly<{ title: string }>;
   id: string;
@@ -431,4 +517,5 @@ function createCalendarDefinition(
 type SocialManagerReadOperationId =
   | 'projects.social.content.list'
   | 'projects.social.drafts.list'
-  | 'projects.social.publications.calendar.list';
+  | 'projects.social.publications.calendar.list'
+  | 'projects.social.publications.history.list';

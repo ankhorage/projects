@@ -52,7 +52,7 @@ test.each(['pending', 'running', 'waiting_for_approval', 'succeeded'] as const)(
   },
 );
 
-test.each(['failed', 'cancelled', 'timed_out'] as const)(
+test.each(['failed', 'timed_out'] as const)(
   'keeps the editable draft row beside a %s run',
   async (status) => {
     await withDraftsAsync(async (drafts) => {
@@ -65,16 +65,70 @@ test.each(['failed', 'cancelled', 'timed_out'] as const)(
   },
 );
 
-test('omits the draft row once a failed destination has a successful run', async () => {
+test('restores only the editable draft after a cancelled run', async () => {
+  await withDraftsAsync(async (drafts) => {
+    const draft = await drafts.createAsync(caller, singleDestination);
+
+    const rows = await listRowsAsync(drafts, [{ runId: 'run', draft, status: 'cancelled' }]);
+
+    expect(rows.map((row) => row.id)).toEqual([`draft:${draft.id}`]);
+  });
+});
+
+test.each(['failed', 'timed_out'] as const)(
+  'lists only the newer attempt after a %s run, ordered by creation',
+  async (status) => {
+    await withDraftsAsync(async (drafts) => {
+      const draft = await drafts.createAsync(caller, singleDestination);
+
+      const rows = await listRowsAsync(drafts, [
+        { runId: 'retry', draft, status: 'succeeded', createdAt: '2027-01-01T10:00:01.000Z' },
+        { runId: 'earlier', draft, status },
+      ]);
+
+      expect(rows.map((row) => row.id)).toEqual(['publication:retry']);
+    });
+  },
+);
+
+test('keeps simultaneous live and succeeded runs of one destination', async () => {
   await withDraftsAsync(async (drafts) => {
     const draft = await drafts.createAsync(caller, singleDestination);
 
     const rows = await listRowsAsync(drafts, [
-      { runId: 'failed', draft, status: 'failed' },
-      { runId: 'retry', draft, status: 'succeeded' },
+      { runId: 'published', draft, status: 'succeeded' },
+      { runId: 'scheduled', draft, status: 'pending' },
+      { runId: 'awaiting', draft, status: 'waiting_for_approval' },
     ]);
 
-    expect(rows.map((row) => row.id)).toEqual(['publication:failed', 'publication:retry']);
+    expect(rows.map((row) => row.id)).toEqual([
+      'publication:published',
+      'publication:scheduled',
+      'publication:awaiting',
+    ]);
+  });
+});
+
+test('does not let an attempt for another destination supersede a failure', async () => {
+  await withDraftsAsync(async (drafts) => {
+    const draft = await drafts.createAsync(caller, twoDestinations);
+
+    const rows = await listRowsAsync(drafts, [
+      { runId: 'failed', draft, status: 'failed' },
+      {
+        runId: 'second',
+        draft,
+        destinationIndex: 1,
+        status: 'succeeded',
+        createdAt: '2027-01-01T10:00:01.000Z',
+      },
+    ]);
+
+    expect(rows.map((row) => row.id)).toEqual([
+      `draft:${draft.id}`,
+      'publication:failed',
+      'publication:second',
+    ]);
   });
 });
 
@@ -138,6 +192,7 @@ async function withDraftsAsync(
 
 interface PublicationFixture {
   readonly actorId?: string;
+  readonly createdAt?: string;
   readonly destinationIndex?: number;
   readonly draft: SocialManagerDraft;
   readonly runId: string;
@@ -195,13 +250,17 @@ function createPublicationRuntime(drafts: SocialManagerDraftStore) {
 }
 
 /*** Describe one durable run of a publication fixture. */
-function runOf({ runId, status }: PublicationFixture): FlowRunSnapshot {
+function runOf({
+  createdAt = '2027-01-01T10:00:00.000Z',
+  runId,
+  status,
+}: PublicationFixture): FlowRunSnapshot {
   return {
     id: runId,
     flow: { id: `social-${runId}`, version: 1 },
     trigger: { triggerId: 'publish', kind: 'manual' },
     status,
-    createdAt: '2027-01-01T10:00:00.000Z',
+    createdAt,
     steps: [],
   };
 }
