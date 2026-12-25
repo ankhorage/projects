@@ -34,11 +34,16 @@ export async function listSocialManagerContentRowsAsync(
   }));
   if (!runtime || !caller) return draftRows;
   const publications = await listSocialManagerContentPublicationsAsync(runtime, caller, drafts);
-  const currentPublications = await selectCurrentPublicationsAsync(runtime, caller, publications);
   const uncoveredIds = new Set(
     currentDrafts
       .filter((draft) => !isCoveredByPublications(draft, publications))
       .map((draft) => draft.id),
+  );
+  const currentPublications = await selectCurrentPublicationsAsync(
+    runtime,
+    caller,
+    publications,
+    uncoveredIds,
   );
   return [
     ...draftRows.filter((draftRow) => uncoveredIds.has(draftRow.draftId)),
@@ -72,13 +77,15 @@ function isCoveredByPublications(
 }
 
 /***
- * Leave historical attempts to publication history: cancelled runs, and failed or timed-out runs
- * followed by a newer attempt for the same draft revision and destination. Live and succeeded runs stay.
+ * Leave historical attempts to publication history: cancelled runs, failed or timed-out runs of a
+ * post whose editable draft is listed, and those followed by a newer attempt for the same draft
+ * revision and destination. Live and succeeded runs stay.
  */
 async function selectCurrentPublicationsAsync(
   runtime: PublicationRuntime,
   caller: SocialManagerCaller,
   publications: readonly SocialManagerContentPublication[],
+  listedDraftIds: ReadonlySet<string>,
 ): Promise<readonly SocialManagerContentPublication[]> {
   const runs = await runtime.runtime.listRunsAsync({
     tenantId: caller.tenantId,
@@ -91,6 +98,7 @@ async function selectCurrentPublicationsAsync(
   return publications.filter((publication) => {
     if (publication.status === 'cancelled') return false;
     if (publication.status !== 'failed' && publication.status !== 'timed_out') return true;
+    if (listedDraftIds.has(publication.draftId)) return false;
     return !publications.some(
       (other) =>
         other.draftId === publication.draftId &&
