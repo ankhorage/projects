@@ -76,6 +76,7 @@ function createConnectionDependencies(
   return {
     store: persistence.connection,
     authorization: fixtures.authorization,
+    authorizationProvenance: 'local-fixture' as const,
     now,
     healthAsync: fixtures.healthAsync,
     revocation: fixtures.revocation,
