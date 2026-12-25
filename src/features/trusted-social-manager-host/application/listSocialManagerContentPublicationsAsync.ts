@@ -9,6 +9,7 @@ import type {
 import { readPublicationConfig } from '../domain/publicationConfig.js';
 
 import type { createSocialManagerPublicationRuntime } from './createSocialManagerPublicationRuntime.js';
+import { readPublicationNodeAsync } from './readPublicationNodeAsync.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 
@@ -41,12 +42,7 @@ async function contentPublicationOfAsync(
   run: FlowRunSnapshot,
 ): Promise<SocialManagerContentPublication | undefined> {
   if (!run.flow.id.startsWith('social-')) return undefined;
-  const workflow = await runtime.runtime.getWorkflowAsync(
-    { tenantId: caller.tenantId, projectId: caller.projectId },
-    run.flow.id,
-    run.flow.version,
-  );
-  const node = workflow?.definition.nodes.find((candidate) => candidate.id === 'publication');
+  const node = await readPublicationNodeAsync(runtime, caller, run);
   if (!node) return undefined;
   try {
     const config = readPublicationConfig(node, caller);
