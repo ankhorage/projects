@@ -14,7 +14,7 @@ import {
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 
-/*** List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows. */
+/*** List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows. */
 export async function listSocialManagerContentRowsAsync(
   drafts: SocialManagerDraftStore,
   scope: SocialManagerScope,
@@ -39,9 +39,15 @@ export async function listSocialManagerContentRowsAsync(
       .filter((draft) => !isCoveredByPublications(draft, publications))
       .map((draft) => draft.id),
   );
+  const currentPublications = await selectCurrentPublicationsAsync(
+    runtime,
+    caller,
+    publications,
+    uncoveredIds,
+  );
   return [
     ...draftRows.filter((draftRow) => uncoveredIds.has(draftRow.draftId)),
-    ...publications.map((publicationRow) => ({
+    ...currentPublications.map((publicationRow) => ({
       id: `publication:${publicationRow.runId}`,
       kind: 'publication' as const,
       ...publicationRow,
@@ -68,4 +74,37 @@ function isCoveredByPublications(
       ),
     )
   );
+}
+
+/***
+ * Leave historical attempts to publication history: cancelled runs, failed or timed-out runs of a
+ * post whose editable draft is listed, and those followed by a newer attempt for the same draft
+ * revision and destination. Live and succeeded runs stay.
+ */
+async function selectCurrentPublicationsAsync(
+  runtime: PublicationRuntime,
+  caller: SocialManagerCaller,
+  publications: readonly SocialManagerContentPublication[],
+  listedDraftIds: ReadonlySet<string>,
+): Promise<readonly SocialManagerContentPublication[]> {
+  const runs = await runtime.runtime.listRunsAsync({
+    tenantId: caller.tenantId,
+    projectId: caller.projectId,
+  });
+  // Creation order, not the planned instant; the run id only breaks exact ties deterministically.
+  const orderById = new Map(runs.map((run) => [run.id, `${run.createdAt} ${run.id}`]));
+  const orderOf = (publication: SocialManagerContentPublication) =>
+    orderById.get(publication.runId) ?? '';
+  return publications.filter((publication) => {
+    if (publication.status === 'cancelled') return false;
+    if (publication.status !== 'failed' && publication.status !== 'timed_out') return true;
+    if (listedDraftIds.has(publication.draftId)) return false;
+    return !publications.some(
+      (other) =>
+        other.draftId === publication.draftId &&
+        other.revision === publication.revision &&
+        other.destinationIndex === publication.destinationIndex &&
+        orderOf(other) > orderOf(publication),
+    );
+  });
 }
