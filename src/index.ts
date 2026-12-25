@@ -114,6 +114,7 @@ export type {
 export type {
   SocialManagerAuthorizationProvenance,
   SocialManagerCaller,
+  SocialManagerConnectionRecord,
   SocialManagerContentDraftRow,
   SocialManagerContentPublicationRow,
   SocialManagerContentRow,

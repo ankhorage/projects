@@ -6,13 +6,14 @@ import type {
   ConnectionTargetDiscoveryPort,
   DelegatedAuthorizationAttempt,
   DelegatedAuthorizationRepositoryPort,
-  ManagedConnection,
   RevocationRecord,
   RevocationRepositoryPort,
 } from '@ankhorage/connection';
 import { createKeyedAsyncMutex } from '@ankhorage/utility/concurrency';
 import { isMissingPathError, writeJsonFileAtomic } from '@ankhorage/utility/node/fs';
 import { isRecord } from '@ankhorage/utility/object';
+
+import type { SocialManagerConnectionRecord } from '../../../types/socialManager.js';
 
 import {
   type ConnectionFileSystemMutationAsync,
@@ -31,12 +32,12 @@ export type ConnectionFileSystemStore = Readonly<{
       projectId: string;
       tenantId: string;
     }>,
-  ) => Promise<readonly ManagedConnection[]>;
+  ) => Promise<readonly SocialManagerConnectionRecord[]>;
 }>;
 
 export type ConnectionFileSystemDocument = Readonly<{
   attempts: readonly DelegatedAuthorizationAttempt[];
-  connections: readonly ManagedConnection[];
+  connections: readonly SocialManagerConnectionRecord[];
   revocations: readonly RevocationRecord[];
   version: 1;
 }>;

@@ -112,7 +112,7 @@ describe('applyWorkerMaterialization with declared database operations', () => {
       scripts: Record<string, string>;
     };
     expect(packageJson.dependencies['@ankhorage/db-postgres']).toMatch(/^\^0\.3\.\d+$/u);
-    expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^1\.\d+\.\d+$/u);
+    expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^2\.\d+\.\d+$/u);
     expect(Object.keys(packageJson.dependencies)).toEqual(
       [...Object.keys(packageJson.dependencies)].sort((left, right) =>
         left.localeCompare(right, undefined, { numeric: true }),

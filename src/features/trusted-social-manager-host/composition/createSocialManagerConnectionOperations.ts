@@ -22,16 +22,19 @@ import type {
   SocialManagerCaller,
 } from '../../../types/socialManager.js';
 import type { ConnectionFileSystemStore } from '../adapters/createConnectionFileSystemStoreAsync.js';
+import { loadCallerConnectionAsync } from '../adapters/loadCallerConnectionAsync.js';
 import {
   socialManagerConnectionForbidden as forbiddenResponse,
   socialManagerConnectionInvalid as invalidResponse,
   isSocialManagerConnectionHealth,
+  socialManagerConnectionProvenanceMismatch as mismatchResponse,
   socialManagerConnectionMissing as missingResponse,
   projectSocialManagerConnection,
   socialManagerConnectionResultSuccess as resultResponse,
   socialManagerConnectionSuccess as successResponse,
   socialManagerConnectionUnavailable as unavailableResponse,
 } from '../adapters/projectSocialManagerConnection.js';
+import { recordSocialManagerConnectionProvenance } from '../adapters/recordSocialManagerConnectionProvenance.js';
 import {
   readSocialManagerConnectionCallback,
   readSocialManagerConnectRequest,
@@ -46,7 +49,7 @@ import {
 
 export type SocialManagerConnectionHostDependencies = Readonly<{
   authorization: DelegatedAuthorizationDependencies['adapter'];
-  /** Must describe the injected `authorization` adapter and the connections held in `store`. */
+  /** Must describe the injected `authorization` adapter; it is recorded with each completion. */
   authorizationProvenance: SocialManagerAuthorizationProvenance;
   now: DelegatedAuthorizationDependencies['now'];
   revocation: Omit<RevocationDependencies, 'repository'>;
@@ -94,8 +97,7 @@ function createConnectionStartOperations(
       const caller = callerOf(request);
       if (!caller) return forbiddenResponse();
       const connections = await input.store.listConnectionsAsync(caller);
-      const project = projectSocialManagerConnection(input.authorizationProvenance);
-      return successResponse(200, connections.map(project));
+      return successResponse(200, connections.map(projectSocialManagerConnection));
     }),
     'projects.social.connections.connect': createOperation(async (request) => {
       const caller = callerOf(request);
@@ -149,7 +151,7 @@ function createConnectionReadOperations(
     ),
     'projects.social.connections.destinations.list': readOperation(async (request) =>
       discoverDestinationsAsync(
-        input.store,
+        input,
         callerOf(request),
         request.params.connectionId,
         request.query,
@@ -199,8 +201,8 @@ async function completeConnectionAsync(
   const attempt = await store.delegatedAuthorizationRepository.loadAttemptAsync(callback.attemptId);
   if (!attempt || !isSocialManagerConnectionOwner(attempt, caller))
     return missingResponse('connection_not_found');
-  const result = await completeConnectAsync(authorization, callback);
-  return resultResponse(result, authorizationProvenance);
+  const recording = recordSocialManagerConnectionProvenance(authorization, authorizationProvenance);
+  return resultResponse(await completeConnectAsync(recording, callback));
 }
 
 /*** Cancel only a pending authorization attempt owned by the authenticated caller. */
@@ -224,7 +226,7 @@ async function reconnectConnectionAsync(
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
 ) {
-  const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(store, caller, connectionId));
   return connection
     ? successResponse(
         201,
@@ -240,10 +242,10 @@ async function refreshCallerConnectionAsync(
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
 ) {
-  const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(store, caller, connectionId));
   if (!connection) return missingResponse('connection_not_found');
-  const result = await refreshConnectionAsync(authorization, connection.connectionId);
-  return resultResponse(result, authorizationProvenance);
+  if (connection.authorizationProvenance !== authorizationProvenance) return mismatchResponse();
+  return resultResponse(await refreshConnectionAsync(authorization, connection.connectionId));
 }
 
 /*** Return health only after the injected provider adapter confirms the same authorization binding. */
@@ -252,8 +254,10 @@ async function readConnectionHealthAsync(
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
 ) {
-  const connection = caller && (await loadConnectionAsync(input.store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(input.store, caller, connectionId));
   if (!connection) return missingResponse('connection_not_found');
+  if (connection.authorizationProvenance !== input.authorizationProvenance)
+    return mismatchResponse();
   const health = await input.healthAsync(connection);
   return isSocialManagerConnectionHealth(connection, health)
     ? successResponse(200, evaluateAuthorizationHealth(health, connection.grantedScopes))
@@ -262,12 +266,14 @@ async function readConnectionHealthAsync(
 
 /*** Discover only targets below the caller's current durable connection. */
 async function discoverDestinationsAsync(
-  store: ConnectionFileSystemStore,
+  { authorizationProvenance, store }: SocialManagerConnectionHostDependencies,
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
   query: Readonly<Record<string, readonly string[] | string>>,
 ) {
-  const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(store, caller, connectionId));
+  if (connection && connection.authorizationProvenance !== authorizationProvenance)
+    return mismatchResponse();
   const requirement = connection && readSocialManagerDiscoveryRequirement(query, connection);
   return connection && requirement
     ? successResponse(200, await discoverAuthorizedTargetsAsync(store.targetDiscovery, requirement))
@@ -286,7 +292,7 @@ async function revokeConnectionAsync(
     operation: ReturnType<typeof socialManagerRevocationOperation>,
   ) => Promise<unknown>,
 ) {
-  const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(store, caller, connectionId));
   const targetId = readSocialManagerTargetId(body);
   const target = connection?.targets.find((candidate) => candidate.targetId === targetId);
   return connection && target && targetId
@@ -321,16 +327,4 @@ function safeHandler(handler: ApiHandler): ApiHandler {
       return unavailableResponse();
     }
   };
-}
-
-/*** Load a connection only when it belongs to the caller selected by authenticated request handling. */
-async function loadConnectionAsync(
-  store: ConnectionFileSystemStore,
-  caller: SocialManagerCaller,
-  connectionId: string | undefined,
-) {
-  if (!connectionId) return undefined;
-  return (await store.listConnectionsAsync(caller)).find(
-    (connection) => connection.connectionId === connectionId,
-  );
 }

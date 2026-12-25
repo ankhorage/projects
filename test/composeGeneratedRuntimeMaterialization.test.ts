@@ -54,7 +54,7 @@ describe('composeGeneratedRuntimeMaterialization', () => {
       (JSON.parse(result.packageSource) as { dependencies: Record<string, string> }).dependencies[
         '@ankhorage/projects'
       ],
-    ).toMatch(/^\^1\.\d+\.\d+$/u);
+    ).toMatch(/^\^2\.\d+\.\d+$/u);
   });
 });
 
