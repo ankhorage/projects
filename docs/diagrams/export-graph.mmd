@@ -30,10 +30,13 @@ graph LR
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaPreflight_ts["src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts"]
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts["src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts"]
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts["src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts"]
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts["src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts"]
   module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts["src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts"]
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts["src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts"]
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts["src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts"]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts["src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts"]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts["src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts"]
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts["src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts"]
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts["src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts"]
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts["src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts"]
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts["src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts"]
@@ -51,6 +54,7 @@ graph LR
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts["src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"]
   module_src_features_trusted_social_manager_host_composition_targetForConnection_ts["src/features/trusted-social-manager-host/composition/targetForConnection.ts"]
   module_src_features_trusted_social_manager_host_constants_mediaUpload_ts["src/features/trusted-social-manager-host/constants/mediaUpload.ts"]
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts["src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts"]
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts["src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts"]
   module_src_features_trusted_social_manager_host_domain_publicationConfig_ts["src/features/trusted-social-manager-host/domain/publicationConfig.ts"]
   module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts["src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts"]
@@ -85,6 +89,7 @@ graph LR
   module_test_projects_test_ts["test/projects.test.ts"]
   module_test_resolveWorkerDatabaseApis_test_ts["test/resolveWorkerDatabaseApis.test.ts"]
   module_test_socialManagerCapabilityOperations_test_ts["test/socialManagerCapabilityOperations.test.ts"]
+  module_test_socialManagerConnectionProvenance_test_ts["test/socialManagerConnectionProvenance.test.ts"]
   module_test_socialManagerLocalProviderFixtures_test_ts["test/socialManagerLocalProviderFixtures.test.ts"]
   module_test_socialManagerLocalSchedule_test_ts["test/socialManagerLocalSchedule.test.ts"]
   module_test_socialManagerMediaOperations_test_ts["test/socialManagerMediaOperations.test.ts"]
@@ -108,6 +113,7 @@ graph LR
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --> export_ConnectionFileSystemStore
   export_createConnectionFileSystemStoreAsync["createConnectionFileSystemStoreAsync"]
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --> export_createConnectionFileSystemStoreAsync
+  export_createConnectionFileSystemStoreAsync -.-> export_SocialManagerConnectionRecord
   export_createExpoProjectMaterializer["createExpoProjectMaterializer"]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --> export_createExpoProjectMaterializer
   export_createExpoProjectMaterializer -.-> export_CreateExpoProjectMaterializerInput
@@ -281,10 +287,14 @@ graph LR
   module_src_types_projects_ts --> export_RestoreProjectManifestRevisionInput
   export_SaveProjectManifestInput["SaveProjectManifestInput"]
   module_src_types_projects_ts --> export_SaveProjectManifestInput
+  export_SocialManagerAuthorizationProvenance["SocialManagerAuthorizationProvenance"]
+  module_src_types_socialManager_ts --> export_SocialManagerAuthorizationProvenance
   export_SocialManagerCaller["SocialManagerCaller"]
   module_src_types_socialManager_ts --> export_SocialManagerCaller
   export_SocialManagerCapabilityHostDependencies["SocialManagerCapabilityHostDependencies"]
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --> export_SocialManagerCapabilityHostDependencies
+  export_SocialManagerConnectionRecord["SocialManagerConnectionRecord"]
+  module_src_types_socialManager_ts --> export_SocialManagerConnectionRecord
   export_SocialManagerContentDraftRow["SocialManagerContentDraftRow"]
   module_src_types_socialManager_ts --> export_SocialManagerContentDraftRow
   export_SocialManagerContentPublicationRow["SocialManagerContentPublicationRow"]

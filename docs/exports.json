@@ -10,7 +10,7 @@
     "modulePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -32,16 +32,18 @@
     "modulePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
-      "line": 49,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "SocialManagerConnectionRecord"
+    ],
     "signatures": [
       {
-        "label": "(directory: string) => Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
+        "label": "(directory: string) => Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly SocialManagerConnectionRecord[]>; }>>",
         "parameters": [
           {
             "name": "directory",
@@ -50,7 +52,7 @@
             "description": null
           }
         ],
-        "returnType": "Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly ManagedConnection[]>; }>>",
+        "returnType": "Promise<Readonly<{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly<{ actorId: string; environmentId: string; projectId: string; tenantId: string; }>) => Promise<readonly SocialManagerConnectionRecord[]>; }>>",
         "returnDescription": null
       }
     ],
@@ -295,7 +297,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
-      "line": 47,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -1979,6 +1981,28 @@
     "structuredRows": []
   },
   {
+    "name": "SocialManagerAuthorizationProvenance",
+    "title": null,
+    "description": "Which authorization boundary the trusted host composes: deterministic local development fixtures,\nor a real provider. The server declares it; a request can never supply it.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 101,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "SocialManagerCaller",
     "title": null,
     "description": "Identity obtained from a trusted authenticator, not from operation input.",
@@ -1989,7 +2013,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 96,
+      "line": 111,
       "column": 1
     },
     "exportPaths": [
@@ -2040,7 +2064,29 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
-      "line": 29,
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerConnectionRecord",
+    "title": null,
+    "description": "Durable connection state owned by this host. The provenance is recorded when an authorization\ncompletes; records without it have unknown provenance and are never treated as provider accounts.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManager.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManager.ts",
+      "line": 107,
       "column": 1
     },
     "exportPaths": [
@@ -2062,7 +2108,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 36,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -2141,7 +2187,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 48,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
@@ -2269,7 +2315,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 67,
+      "line": 69,
       "column": 1
     },
     "exportPaths": [
@@ -2291,7 +2337,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 9,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -2349,7 +2395,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 27,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -2409,7 +2455,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 18,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -2469,7 +2515,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 75,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
@@ -2532,7 +2578,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 70,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -2620,7 +2666,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 101,
+      "line": 116,
       "column": 1
     },
     "exportPaths": [
@@ -2707,7 +2753,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 118,
+      "line": 133,
       "column": 1
     },
     "exportPaths": [
@@ -2776,7 +2822,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 111,
+      "line": 126,
       "column": 1
     },
     "exportPaths": [
@@ -3046,7 +3092,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 2,
+      "line": 4,
       "column": 1
     },
     "exportPaths": [

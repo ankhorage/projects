@@ -255,12 +255,22 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts">
       src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts
-      <small>18 functions</small>
+      <small>19 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts">
+      src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts">
       src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts
-      <small>7 functions</small>
+      <small>10 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts">
+      src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts">
@@ -276,6 +286,11 @@
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts">
       src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts
       <small>4 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts">
+      src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts">
@@ -300,12 +315,12 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts">
       src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts
-      <small>17 functions</small>
+      <small>18 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts">
       src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts
-      <small>18 functions</small>
+      <small>16 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/composition/createSocialManagerContentOperations.ts">
@@ -355,6 +370,11 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/composition/targetForConnection.ts">
       src/features/trusted-social-manager-host/composition/targetForConnection.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts">
+      src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts
       <small>1 function</small>
     </button>
   </li><li>
@@ -442,9 +462,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>95</strong><span class="muted">public exports</span></div>
+        <div><strong>97</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>105</strong><span class="muted">modules</span></div>
+        <div><strong>110</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -582,10 +602,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>ConnectionFileSystemMutationAsync</code>, <code>createConnectionFileSystemRepositories</code></p>
-  </article><article class="item" data-search="src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts src/features/trusted-social-manager-host/adapters/createConnectionFileSystemRepositories.ts ConnectionFileSystemDocument ConnectionFileSystemStore createConnectionFileSystemStoreAsync">
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts src/features/trusted-social-manager-host/adapters/createConnectionFileSystemRepositories.ts src/types/socialManager.ts ConnectionFileSystemDocument ConnectionFileSystemStore createConnectionFileSystemStoreAsync">
     <h3>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemRepositories.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemRepositories.ts</code>, <code>src/types/socialManager.ts</code></p>
     <p><strong>Exports:</strong> <code>ConnectionFileSystemDocument</code>, <code>ConnectionFileSystemStore</code>, <code>createConnectionFileSystemStoreAsync</code></p>
   </article><article class="item" data-search="src/features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.ts src/features/trusted-social-manager-host/domain/readSocialManagerDraftContent.ts src/types/socialManager.ts createSocialManagerDraftStoreAsync">
     <h3>src/features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.ts</h3>
@@ -612,30 +632,45 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createSocialOperationStoresAsync</code>, <code>SocialOperationStores</code></p>
-  </article><article class="item" data-search="src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts isSocialManagerConnectionHealth projectSocialManagerConnection socialManagerConnectionForbidden socialManagerConnectionInvalid socialManagerConnectionMissing socialManagerConnectionSuccess socialManagerConnectionUnavailable">
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts src/types/socialManager.ts loadCallerConnectionAsync">
+    <h3>src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts</code>, <code>src/types/socialManager.ts</code></p>
+    <p><strong>Exports:</strong> <code>loadCallerConnectionAsync</code></p>
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts src/types/socialManager.ts isSocialManagerConnectionHealth projectSocialManagerConnection socialManagerConnectionForbidden socialManagerConnectionInvalid socialManagerConnectionMissing socialManagerConnectionProvenanceMismatch socialManagerConnectionResultSuccess socialManagerConnectionSuccess socialManagerConnectionUnavailable">
     <h3>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>isSocialManagerConnectionHealth</code>, <code>projectSocialManagerConnection</code>, <code>socialManagerConnectionForbidden</code>, <code>socialManagerConnectionInvalid</code>, <code>socialManagerConnectionMissing</code>, <code>socialManagerConnectionSuccess</code>, <code>socialManagerConnectionUnavailable</code></p>
+    <p><strong>Dependencies:</strong> <code>src/types/socialManager.ts</code></p>
+    <p><strong>Exports:</strong> <code>isSocialManagerConnectionHealth</code>, <code>projectSocialManagerConnection</code>, <code>socialManagerConnectionForbidden</code>, <code>socialManagerConnectionInvalid</code>, <code>socialManagerConnectionMissing</code>, <code>socialManagerConnectionProvenanceMismatch</code>, <code>socialManagerConnectionResultSuccess</code>, <code>socialManagerConnectionSuccess</code>, <code>socialManagerConnectionUnavailable</code></p>
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts src/types/socialManager.ts recordSocialManagerConnectionProvenance">
+    <h3>src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/socialManager.ts</code></p>
+    <p><strong>Exports:</strong> <code>recordSocialManagerConnectionProvenance</code></p>
   </article><article class="item" data-search="src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts src/features/trusted-social-manager-host/domain/publicationConfig.ts src/features/trusted-social-manager-host/domain/resolveLocalRunAt.ts src/types/socialManagerPublication.ts createSocialManagerPublicationRuntime">
     <h3>src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts</code>, <code>src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts</code>, <code>src/features/trusted-social-manager-host/domain/publicationConfig.ts</code>, <code>src/features/trusted-social-manager-host/domain/resolveLocalRunAt.ts</code>, <code>src/types/socialManagerPublication.ts</code></p>
     <p><strong>Exports:</strong> <code>createSocialManagerPublicationRuntime</code></p>
-  </article><article class="item" data-search="src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts src/features/trusted-social-manager-host/domain/publicationConfig.ts src/types/socialManager.ts listSocialManagerContentPublicationsAsync SocialManagerContentPublication">
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts src/features/trusted-social-manager-host/domain/publicationConfig.ts src/types/socialManager.ts listSocialManagerContentPublicationsAsync SocialManagerContentPublication">
     <h3>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts</code>, <code>src/features/trusted-social-manager-host/domain/publicationConfig.ts</code>, <code>src/types/socialManager.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts</code>, <code>src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts</code>, <code>src/features/trusted-social-manager-host/domain/publicationConfig.ts</code>, <code>src/types/socialManager.ts</code></p>
     <p><strong>Exports:</strong> <code>listSocialManagerContentPublicationsAsync</code>, <code>SocialManagerContentPublication</code></p>
   </article><article class="item" data-search="src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts src/types/socialManager.ts listSocialManagerContentRowsAsync">
     <h3>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts</code>, <code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts</code>, <code>src/types/socialManager.ts</code></p>
     <p><strong>Exports:</strong> <code>listSocialManagerContentRowsAsync</code></p>
-  </article><article class="item" data-search="src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts src/features/trusted-social-manager-host/domain/publicationConfig.ts src/types/socialManager.ts readSocialManagerCalendarEventAsync">
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts src/types/socialManager.ts readPublicationNodeAsync">
+    <h3>src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts</code>, <code>src/types/socialManager.ts</code></p>
+    <p><strong>Exports:</strong> <code>readPublicationNodeAsync</code></p>
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts src/features/trusted-social-manager-host/domain/publicationConfig.ts src/types/socialManager.ts readSocialManagerCalendarEventAsync">
     <h3>src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts</code>, <code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts</code>, <code>src/features/trusted-social-manager-host/domain/publicationConfig.ts</code>, <code>src/types/socialManager.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts</code>, <code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts</code>, <code>src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts</code>, <code>src/features/trusted-social-manager-host/domain/publicationConfig.ts</code>, <code>src/types/socialManager.ts</code></p>
     <p><strong>Exports:</strong> <code>readSocialManagerCalendarEventAsync</code></p>
   </article><article class="item" data-search="src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts src/features/trusted-social-manager-host/domain/publicationConfig.ts src/types/socialManager.ts src/types/socialManagerPublication.ts readDestinationAsync requireBindingAsync resolveCommandAsync">
     <h3>src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts</h3>
@@ -652,15 +687,15 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/socialManagerPublication.ts</code></p>
     <p><strong>Exports:</strong> <code>socialManagerPublicationIdentity</code></p>
-  </article><article class="item" data-search="src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts src/types/socialManager.ts src/types/socialManagerPublication.ts createSocialManagerCapabilityOperations SocialManagerCapabilityHostDependencies">
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts src/types/socialManager.ts src/types/socialManagerPublication.ts createSocialManagerCapabilityOperations SocialManagerCapabilityHostDependencies">
     <h3>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/socialManager.ts</code>, <code>src/types/socialManagerPublication.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts</code>, <code>src/types/socialManager.ts</code>, <code>src/types/socialManagerPublication.ts</code></p>
     <p><strong>Exports:</strong> <code>createSocialManagerCapabilityOperations</code>, <code>SocialManagerCapabilityHostDependencies</code></p>
-  </article><article class="item" data-search="src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts src/types/socialManager.ts createSocialManagerConnectionOperations SocialManagerConnectionHostDependencies SocialManagerConnectionOperations">
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts src/types/socialManager.ts createSocialManagerConnectionOperations SocialManagerConnectionHostDependencies SocialManagerConnectionOperations">
     <h3>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts</code>, <code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts</code>, <code>src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts</code>, <code>src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts</code>, <code>src/types/socialManager.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts</code>, <code>src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts</code>, <code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts</code>, <code>src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts</code>, <code>src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts</code>, <code>src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts</code>, <code>src/types/socialManager.ts</code></p>
     <p><strong>Exports:</strong> <code>createSocialManagerConnectionOperations</code>, <code>SocialManagerConnectionHostDependencies</code>, <code>SocialManagerConnectionOperations</code></p>
   </article><article class="item" data-search="src/features/trusted-social-manager-host/composition/createSocialManagerContentOperations.ts src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts src/types/socialManager.ts createSocialManagerContentOperations">
     <h3>src/features/trusted-social-manager-host/composition/createSocialManagerContentOperations.ts</h3>
@@ -717,6 +752,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY</code></p>
+  </article><article class="item" data-search="src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts src/types/socialManager.ts createAnalyticsQuery">
+    <h3>src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/socialManager.ts</code></p>
+    <p><strong>Exports:</strong> <code>createAnalyticsQuery</code></p>
   </article><article class="item" data-search="src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts src/features/trusted-social-manager-host/domain/resolveLocalRunAt.ts src/types/socialManagerPublication.ts normalizeScheduleBody">
     <h3>src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts</h3>
     <p class="muted">Referenced module</p>
@@ -797,11 +837,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>WORKER_BUILT_ENTRY</code>, <code>WORKER_DATABASE_SOURCE_PATH</code>, <code>WORKER_ENTRY_SOURCE_PATH</code>, <code>WORKER_WEB_DIRECTORY</code></p>
-  </article><article class="item" data-search="src/index.ts ConnectionFileSystemStore createConnectionFileSystemStoreAsync createExpoProjectMaterializer CreateExpoProjectMaterializerInput CreateProjectInput createProjectRepositoryDb createProjectRepositoryLocalAsync createProjectsApiHandlerResolver createSocialManagerCapabilityOperations createSocialManagerContentOperations createSocialManagerDraftStoreAsync createSocialManagerFlowSecurityAsync CreateSocialManagerFlowSecurityInput createSocialManagerLocalProviderFixtures createSocialManagerMediaOperations createSocialManagerMediaPreflight createSocialManagerMediaStoreAsync createSocialManagerProvider createSocialManagerPublicationRuntime createSocialOperationStoresAsync createTrustedSocialManagerFileSystemPersistenceAsync createTrustedSocialManagerHost createTrustedSocialManagerHostAsync CreateTrustedSocialManagerHostAsyncInput CreateTrustedSocialManagerHostInput createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput createTrustedZefixHost CreateTrustedZefixHostInput createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput deriveProjectIdentity ExpoProjectMaterializationResult ExpoProjectMaterializer findTrustedSocialManagerApiDefinition listSocialManagerContentRowsAsync materializePlainExpoAppAsync MaterializePlainExpoAppInput MaterializeProjectRevisionInput PlainExpoAppMaterializationResult Project ProjectAssetReference ProjectAssetTransferAuthorizationRequest ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectMaterializer ProjectRepository projects ProjectTemplateSelection ProjectTemplateSelector ProjectTransferAuthorizationRequest ProjectTransferDestination ProjectTransferResult ProjectTransferSource ReloadProjectManifestInput RestoreProjectManifestRevisionInput SaveProjectManifestInput SocialManagerCaller SocialManagerCapabilityHostDependencies SocialManagerContentDraftRow SocialManagerContentPublicationRow SocialManagerContentRow SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerLocalProviderFixtures SocialManagerLocalSchedule SocialManagerMedia SocialManagerMediaHostDependencies SocialManagerMediaStore SocialManagerMediaUpload SocialManagerProviderConfiguration SocialManagerPublicationBinding SocialManagerPublicationDependencies SocialManagerPublicationRequest SocialManagerPublicationScheduleBody SocialManagerScope SocialOperationStores transferProjectAsync TransferProjectInput TrustedSocialManagerFileSystemPersistence TrustedSocialManagerLocalServer TrustedZefixHost TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget UpdateProjectInput">
+  </article><article class="item" data-search="src/index.ts ConnectionFileSystemStore createConnectionFileSystemStoreAsync createExpoProjectMaterializer CreateExpoProjectMaterializerInput CreateProjectInput createProjectRepositoryDb createProjectRepositoryLocalAsync createProjectsApiHandlerResolver createSocialManagerCapabilityOperations createSocialManagerContentOperations createSocialManagerDraftStoreAsync createSocialManagerFlowSecurityAsync CreateSocialManagerFlowSecurityInput createSocialManagerLocalProviderFixtures createSocialManagerMediaOperations createSocialManagerMediaPreflight createSocialManagerMediaStoreAsync createSocialManagerProvider createSocialManagerPublicationRuntime createSocialOperationStoresAsync createTrustedSocialManagerFileSystemPersistenceAsync createTrustedSocialManagerHost createTrustedSocialManagerHostAsync CreateTrustedSocialManagerHostAsyncInput CreateTrustedSocialManagerHostInput createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput createTrustedZefixHost CreateTrustedZefixHostInput createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput deriveProjectIdentity ExpoProjectMaterializationResult ExpoProjectMaterializer findTrustedSocialManagerApiDefinition listSocialManagerContentRowsAsync materializePlainExpoAppAsync MaterializePlainExpoAppInput MaterializeProjectRevisionInput PlainExpoAppMaterializationResult Project ProjectAssetReference ProjectAssetTransferAuthorizationRequest ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectMaterializer ProjectRepository projects ProjectTemplateSelection ProjectTemplateSelector ProjectTransferAuthorizationRequest ProjectTransferDestination ProjectTransferResult ProjectTransferSource ReloadProjectManifestInput RestoreProjectManifestRevisionInput SaveProjectManifestInput SocialManagerAuthorizationProvenance SocialManagerCaller SocialManagerCapabilityHostDependencies SocialManagerConnectionRecord SocialManagerContentDraftRow SocialManagerContentPublicationRow SocialManagerContentRow SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerLocalProviderFixtures SocialManagerLocalSchedule SocialManagerMedia SocialManagerMediaHostDependencies SocialManagerMediaStore SocialManagerMediaUpload SocialManagerProviderConfiguration SocialManagerPublicationBinding SocialManagerPublicationDependencies SocialManagerPublicationRequest SocialManagerPublicationScheduleBody SocialManagerScope SocialOperationStores transferProjectAsync TransferProjectInput TrustedSocialManagerFileSystemPersistence TrustedSocialManagerLocalServer TrustedZefixHost TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget UpdateProjectInput">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>ConnectionFileSystemStore</code>, <code>createConnectionFileSystemStoreAsync</code>, <code>createExpoProjectMaterializer</code>, <code>CreateExpoProjectMaterializerInput</code>, <code>CreateProjectInput</code>, <code>createProjectRepositoryDb</code>, <code>createProjectRepositoryLocalAsync</code>, <code>createProjectsApiHandlerResolver</code>, <code>createSocialManagerCapabilityOperations</code>, <code>createSocialManagerContentOperations</code>, <code>createSocialManagerDraftStoreAsync</code>, <code>createSocialManagerFlowSecurityAsync</code>, <code>CreateSocialManagerFlowSecurityInput</code>, <code>createSocialManagerLocalProviderFixtures</code>, <code>createSocialManagerMediaOperations</code>, <code>createSocialManagerMediaPreflight</code>, <code>createSocialManagerMediaStoreAsync</code>, <code>createSocialManagerProvider</code>, <code>createSocialManagerPublicationRuntime</code>, <code>createSocialOperationStoresAsync</code>, <code>createTrustedSocialManagerFileSystemPersistenceAsync</code>, <code>createTrustedSocialManagerHost</code>, <code>createTrustedSocialManagerHostAsync</code>, <code>CreateTrustedSocialManagerHostAsyncInput</code>, <code>CreateTrustedSocialManagerHostInput</code>, <code>createTrustedSocialManagerLocalServerAsync</code>, <code>CreateTrustedSocialManagerLocalServerAsyncInput</code>, <code>createTrustedZefixHost</code>, <code>CreateTrustedZefixHostInput</code>, <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>deriveProjectIdentity</code>, <code>ExpoProjectMaterializationResult</code>, <code>ExpoProjectMaterializer</code>, <code>findTrustedSocialManagerApiDefinition</code>, <code>listSocialManagerContentRowsAsync</code>, <code>materializePlainExpoAppAsync</code>, <code>MaterializePlainExpoAppInput</code>, <code>MaterializeProjectRevisionInput</code>, <code>PlainExpoAppMaterializationResult</code>, <code>Project</code>, <code>ProjectAssetReference</code>, <code>ProjectAssetTransferAuthorizationRequest</code>, <code>ProjectManifest</code>, <code>ProjectManifestDraft</code>, <code>ProjectManifestRevision</code>, <code>ProjectMaterializer</code>, <code>ProjectRepository</code>, <code>projects</code>, <code>ProjectTemplateSelection</code>, <code>ProjectTemplateSelector</code>, <code>ProjectTransferAuthorizationRequest</code>, <code>ProjectTransferDestination</code>, <code>ProjectTransferResult</code>, <code>ProjectTransferSource</code>, <code>ReloadProjectManifestInput</code>, <code>RestoreProjectManifestRevisionInput</code>, <code>SaveProjectManifestInput</code>, <code>SocialManagerCaller</code>, <code>SocialManagerCapabilityHostDependencies</code>, <code>SocialManagerContentDraftRow</code>, <code>SocialManagerContentPublicationRow</code>, <code>SocialManagerContentRow</code>, <code>SocialManagerDestination</code>, <code>SocialManagerDraft</code>, <code>SocialManagerDraftContent</code>, <code>SocialManagerDraftStore</code>, <code>SocialManagerDraftUpdate</code>, <code>SocialManagerLocalProviderFixtures</code>, <code>SocialManagerLocalSchedule</code>, <code>SocialManagerMedia</code>, <code>SocialManagerMediaHostDependencies</code>, <code>SocialManagerMediaStore</code>, <code>SocialManagerMediaUpload</code>, <code>SocialManagerProviderConfiguration</code>, <code>SocialManagerPublicationBinding</code>, <code>SocialManagerPublicationDependencies</code>, <code>SocialManagerPublicationRequest</code>, <code>SocialManagerPublicationScheduleBody</code>, <code>SocialManagerScope</code>, <code>SocialOperationStores</code>, <code>transferProjectAsync</code>, <code>TransferProjectInput</code>, <code>TrustedSocialManagerFileSystemPersistence</code>, <code>TrustedSocialManagerLocalServer</code>, <code>TrustedZefixHost</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerFetch</code>, <code>TrustedZefixWorkerRequestBudget</code>, <code>UpdateProjectInput</code></p>
+    <p><strong>Exports:</strong> <code>ConnectionFileSystemStore</code>, <code>createConnectionFileSystemStoreAsync</code>, <code>createExpoProjectMaterializer</code>, <code>CreateExpoProjectMaterializerInput</code>, <code>CreateProjectInput</code>, <code>createProjectRepositoryDb</code>, <code>createProjectRepositoryLocalAsync</code>, <code>createProjectsApiHandlerResolver</code>, <code>createSocialManagerCapabilityOperations</code>, <code>createSocialManagerContentOperations</code>, <code>createSocialManagerDraftStoreAsync</code>, <code>createSocialManagerFlowSecurityAsync</code>, <code>CreateSocialManagerFlowSecurityInput</code>, <code>createSocialManagerLocalProviderFixtures</code>, <code>createSocialManagerMediaOperations</code>, <code>createSocialManagerMediaPreflight</code>, <code>createSocialManagerMediaStoreAsync</code>, <code>createSocialManagerProvider</code>, <code>createSocialManagerPublicationRuntime</code>, <code>createSocialOperationStoresAsync</code>, <code>createTrustedSocialManagerFileSystemPersistenceAsync</code>, <code>createTrustedSocialManagerHost</code>, <code>createTrustedSocialManagerHostAsync</code>, <code>CreateTrustedSocialManagerHostAsyncInput</code>, <code>CreateTrustedSocialManagerHostInput</code>, <code>createTrustedSocialManagerLocalServerAsync</code>, <code>CreateTrustedSocialManagerLocalServerAsyncInput</code>, <code>createTrustedZefixHost</code>, <code>CreateTrustedZefixHostInput</code>, <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>deriveProjectIdentity</code>, <code>ExpoProjectMaterializationResult</code>, <code>ExpoProjectMaterializer</code>, <code>findTrustedSocialManagerApiDefinition</code>, <code>listSocialManagerContentRowsAsync</code>, <code>materializePlainExpoAppAsync</code>, <code>MaterializePlainExpoAppInput</code>, <code>MaterializeProjectRevisionInput</code>, <code>PlainExpoAppMaterializationResult</code>, <code>Project</code>, <code>ProjectAssetReference</code>, <code>ProjectAssetTransferAuthorizationRequest</code>, <code>ProjectManifest</code>, <code>ProjectManifestDraft</code>, <code>ProjectManifestRevision</code>, <code>ProjectMaterializer</code>, <code>ProjectRepository</code>, <code>projects</code>, <code>ProjectTemplateSelection</code>, <code>ProjectTemplateSelector</code>, <code>ProjectTransferAuthorizationRequest</code>, <code>ProjectTransferDestination</code>, <code>ProjectTransferResult</code>, <code>ProjectTransferSource</code>, <code>ReloadProjectManifestInput</code>, <code>RestoreProjectManifestRevisionInput</code>, <code>SaveProjectManifestInput</code>, <code>SocialManagerAuthorizationProvenance</code>, <code>SocialManagerCaller</code>, <code>SocialManagerCapabilityHostDependencies</code>, <code>SocialManagerConnectionRecord</code>, <code>SocialManagerContentDraftRow</code>, <code>SocialManagerContentPublicationRow</code>, <code>SocialManagerContentRow</code>, <code>SocialManagerDestination</code>, <code>SocialManagerDraft</code>, <code>SocialManagerDraftContent</code>, <code>SocialManagerDraftStore</code>, <code>SocialManagerDraftUpdate</code>, <code>SocialManagerLocalProviderFixtures</code>, <code>SocialManagerLocalSchedule</code>, <code>SocialManagerMedia</code>, <code>SocialManagerMediaHostDependencies</code>, <code>SocialManagerMediaStore</code>, <code>SocialManagerMediaUpload</code>, <code>SocialManagerProviderConfiguration</code>, <code>SocialManagerPublicationBinding</code>, <code>SocialManagerPublicationDependencies</code>, <code>SocialManagerPublicationRequest</code>, <code>SocialManagerPublicationScheduleBody</code>, <code>SocialManagerScope</code>, <code>SocialOperationStores</code>, <code>transferProjectAsync</code>, <code>TransferProjectInput</code>, <code>TrustedSocialManagerFileSystemPersistence</code>, <code>TrustedSocialManagerLocalServer</code>, <code>TrustedZefixHost</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerFetch</code>, <code>TrustedZefixWorkerRequestBudget</code>, <code>UpdateProjectInput</code></p>
   </article><article class="item" data-search="src/types/projects.ts CreateProjectInput MaterializeProjectRevisionInput Project ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectTemplateSelection ProjectTemplateSelector ReloadProjectManifestInput RestoreProjectManifestRevisionInput SaveProjectManifestInput UpdateProjectInput">
     <h3>src/types/projects.ts</h3>
     <p class="muted">Referenced module</p>
@@ -812,11 +852,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/projects/ports/ProjectRepository.ts</code>, <code>src/types/projects.ts</code></p>
     <p><strong>Exports:</strong> <code>ProjectAssetReference</code>, <code>ProjectAssetTransferAuthorizationRequest</code>, <code>ProjectTransferAuthorizationRequest</code>, <code>ProjectTransferDestination</code>, <code>ProjectTransferResult</code>, <code>ProjectTransferSource</code>, <code>TransferProjectInput</code></p>
-  </article><article class="item" data-search="src/types/socialManager.ts SocialManagerCaller SocialManagerContentDraftRow SocialManagerContentPublicationRow SocialManagerContentRow SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerMedia SocialManagerMediaStore SocialManagerMediaUpload SocialManagerScope">
+  </article><article class="item" data-search="src/types/socialManager.ts SocialManagerAuthorizationProvenance SocialManagerCaller SocialManagerConnectionRecord SocialManagerContentDraftRow SocialManagerContentPublicationRow SocialManagerContentRow SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerMedia SocialManagerMediaStore SocialManagerMediaUpload SocialManagerScope">
     <h3>src/types/socialManager.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>SocialManagerCaller</code>, <code>SocialManagerContentDraftRow</code>, <code>SocialManagerContentPublicationRow</code>, <code>SocialManagerContentRow</code>, <code>SocialManagerDestination</code>, <code>SocialManagerDraft</code>, <code>SocialManagerDraftContent</code>, <code>SocialManagerDraftStore</code>, <code>SocialManagerDraftUpdate</code>, <code>SocialManagerMedia</code>, <code>SocialManagerMediaStore</code>, <code>SocialManagerMediaUpload</code>, <code>SocialManagerScope</code></p>
+    <p><strong>Exports:</strong> <code>SocialManagerAuthorizationProvenance</code>, <code>SocialManagerCaller</code>, <code>SocialManagerConnectionRecord</code>, <code>SocialManagerContentDraftRow</code>, <code>SocialManagerContentPublicationRow</code>, <code>SocialManagerContentRow</code>, <code>SocialManagerDestination</code>, <code>SocialManagerDraft</code>, <code>SocialManagerDraftContent</code>, <code>SocialManagerDraftStore</code>, <code>SocialManagerDraftUpdate</code>, <code>SocialManagerMedia</code>, <code>SocialManagerMediaStore</code>, <code>SocialManagerMediaUpload</code>, <code>SocialManagerScope</code></p>
   </article><article class="item" data-search="src/types/socialManagerPublication.ts src/types/socialManager.ts SocialManagerLocalSchedule SocialManagerPublicationBinding SocialManagerPublicationDependencies SocialManagerPublicationRequest SocialManagerPublicationScheduleBody">
     <h3>src/types/socialManagerPublication.ts</h3>
     <p class="muted">Referenced module</p>
@@ -886,6 +926,11 @@
     <h3>test/socialManagerCapabilityOperations.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts</code>, <code>src/types/socialManager.ts</code>, <code>src/types/socialManagerPublication.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/socialManagerConnectionProvenance.test.ts src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts">
+    <h3>test/socialManagerConnectionProvenance.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts</code>, <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts</code>, <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts</code>, <code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/socialManagerLocalProviderFixtures.test.ts src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts">
     <h3>test/socialManagerLocalProviderFixtures.test.ts</h3>
@@ -1442,26 +1487,26 @@ complete mutable state is proven to be an ancestor of the source.</p>
               <article class="item" id="symbol-connectionfilesystemstore" data-search="ConnectionFileSystemStore  unknown src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts ">
     <h4>ConnectionFileSystemStore</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:22:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:23:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-createconnectionfilesystemstoreasync" data-search="createConnectionFileSystemStoreAsync  function src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts Create private single-writer filesystem persistence for Connection&#39;s credential-free ports.&#10;The directory is assigned to one process and one adapter instance; cross-process writers are&#10;deliberately unsupported and require a database adapter with external coordination. (directory: string) =&gt; Promise&lt;Readonly&lt;{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly&lt;{ actorId: string; environmentId: string; projectId: string; tenantId: string; }&gt;) =&gt; Promise&lt;readonly ManagedConnection[]&gt;; }&gt;&gt;">
+  </article><article class="item" id="symbol-createconnectionfilesystemstoreasync" data-search="createConnectionFileSystemStoreAsync  function src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts Create private single-writer filesystem persistence for Connection&#39;s credential-free ports.&#10;The directory is assigned to one process and one adapter instance; cross-process writers are&#10;deliberately unsupported and require a database adapter with external coordination. SocialManagerConnectionRecord (directory: string) =&gt; Promise&lt;Readonly&lt;{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly&lt;{ actorId: string; environmentId: string; projectId: string; tenantId: string; }&gt;) =&gt; Promise&lt;readonly SocialManagerConnectionRecord[]&gt;; }&gt;&gt;">
     <h4>createConnectionFileSystemStoreAsync</h4>
     
-    <p class="muted">function • <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:49:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:50:1</code></p>
     <p>Create private single-writer filesystem persistence for Connection&#39;s credential-free ports.
 The directory is assigned to one process and one adapter instance; cross-process writers are
 deliberately unsupported and require a database adapter with external coordination.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SocialManagerConnectionRecord</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(directory: string) =&gt; Promise&lt;Readonly&lt;{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly&lt;{ actorId: string; environmentId: string; projectId: string; tenantId: string; }&gt;) =&gt; Promise&lt;readonly ManagedConnection[]&gt;; }&gt;&gt;</pre>
+        <pre>(directory: string) =&gt; Promise&lt;Readonly&lt;{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly&lt;{ actorId: string; environmentId: string; projectId: string; tenantId: string; }&gt;) =&gt; Promise&lt;readonly SocialManagerConnectionRecord[]&gt;; }&gt;&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -1473,7 +1518,7 @@ deliberately unsupported and require a database adapter with external coordinati
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>Promise&lt;Readonly&lt;{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly&lt;{ actorId: string; environmentId: string; projectId: string; tenantId: string; }&gt;) =&gt; Promise&lt;readonly ManagedConnection[]&gt;; }&gt;&gt;</code></p>
+        <p><strong>Returns:</strong> <code>Promise&lt;Readonly&lt;{ connectionRepository: ConnectionRepositoryPort; delegatedAuthorizationRepository: DelegatedAuthorizationRepositoryPort; revocationRepository: RevocationRepositoryPort; targetDiscovery: ConnectionTargetDiscoveryPort; listConnectionsAsync: (scope: Readonly&lt;{ actorId: string; environmentId: string; projectId: string; tenantId: string; }&gt;) =&gt; Promise&lt;readonly SocialManagerConnectionRecord[]&gt;; }&gt;&gt;</code></p>
       </div>
     
   </article>
@@ -1738,7 +1783,7 @@ adapter instance, while multiple processes require an external lock.</p>
               <article class="item" id="symbol-createsocialmanagercapabilityoperations" data-search="createSocialManagerCapabilityOperations  function src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts. SocialManagerCaller SocialManagerDestination SocialManagerDraftStore SocialManagerPublicationBinding (input: Readonly&lt;{ drafts: SocialManagerDraftStore; now: () =&gt; string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) =&gt; Promise&lt;AnalyticsBinding | undefined&gt;; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) =&gt; Promise&lt;SocialManagerPublicationBinding | undefined&gt;; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) =&gt; Promise&lt;readonly SocialMediaRef[]&gt;; }&gt;, callerOf: (request: Parameters&lt;ApiHandler&gt;[0]) =&gt; SocialManagerCaller | undefined) =&gt; Readonly&lt;Record&lt;string, Readonly&lt;{ handler: ApiHandler; intent: &quot;create&quot; | &quot;read&quot;; method: &quot;GET&quot; | &quot;POST&quot;; }&gt;&gt;&gt;">
     <h4>createSocialManagerCapabilityOperations</h4>
     
-    <p class="muted">function • <code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:47:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:46:1</code></p>
     <p>Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1768,7 +1813,7 @@ adapter instance, while multiple processes require an external lock.</p>
   </article><article class="item" id="symbol-socialmanagercapabilityhostdependencies" data-search="SocialManagerCapabilityHostDependencies  unknown src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts ">
     <h4>SocialManagerCapabilityHostDependencies</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:29:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:28:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2568,10 +2613,21 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
             </section>
             <section>
               <h3>src/types/socialManager.ts</h3>
-              <article class="item" id="symbol-socialmanagercaller" data-search="SocialManagerCaller  type src/types/socialManager.ts Identity obtained from a trusted authenticator, not from operation input.">
+              <article class="item" id="symbol-socialmanagerauthorizationprovenance" data-search="SocialManagerAuthorizationProvenance  unknown src/types/socialManager.ts Which authorization boundary the trusted host composes: deterministic local development fixtures,&#10;or a real provider. The server declares it; a request can never supply it.">
+    <h4>SocialManagerAuthorizationProvenance</h4>
+    
+    <p class="muted">unknown • <code>src/types/socialManager.ts:101:1</code></p>
+    <p>Which authorization boundary the trusted host composes: deterministic local development fixtures,
+or a real provider. The server declares it; a request can never supply it.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-socialmanagercaller" data-search="SocialManagerCaller  type src/types/socialManager.ts Identity obtained from a trusted authenticator, not from operation input.">
     <h4>SocialManagerCaller</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:96:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:111:1</code></p>
     <p>Identity obtained from a trusted authenticator, not from operation input.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2607,10 +2663,21 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
           </tr>
     </tbody>
   </table>
+  </article><article class="item" id="symbol-socialmanagerconnectionrecord" data-search="SocialManagerConnectionRecord  unknown src/types/socialManager.ts Durable connection state owned by this host. The provenance is recorded when an authorization&#10;completes; records without it have unknown provenance and are never treated as provider accounts.">
+    <h4>SocialManagerConnectionRecord</h4>
+    
+    <p class="muted">unknown • <code>src/types/socialManager.ts:107:1</code></p>
+    <p>Durable connection state owned by this host. The provenance is recorded when an authorization
+completes; records without it have unknown provenance and are never treated as provider accounts.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
   </article><article class="item" id="symbol-socialmanagercontentdraftrow" data-search="SocialManagerContentDraftRow  type src/types/socialManager.ts A current draft row in the authoritative flat Content Hub read projection.">
     <h4>SocialManagerContentDraftRow</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:36:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:38:1</code></p>
     <p>A current draft row in the authoritative flat Content Hub read projection.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2673,7 +2740,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagercontentpublicationrow" data-search="SocialManagerContentPublicationRow  type src/types/socialManager.ts A caller-owned publication run row in the authoritative flat Content Hub read projection.">
     <h4>SocialManagerContentPublicationRow</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:48:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:50:1</code></p>
     <p>A caller-owned publication run row in the authoritative flat Content Hub read projection.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2778,7 +2845,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagercontentrow" data-search="SocialManagerContentRow  unknown src/types/socialManager.ts A Content Hub row retaining the exact identity and available authority of its source record.">
     <h4>SocialManagerContentRow</h4>
     
-    <p class="muted">unknown • <code>src/types/socialManager.ts:67:1</code></p>
+    <p class="muted">unknown • <code>src/types/socialManager.ts:69:1</code></p>
     <p>A Content Hub row retaining the exact identity and available authority of its source record.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2788,7 +2855,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagerdestination" data-search="SocialManagerDestination  type src/types/socialManager.ts An untrusted selection, not an authorization grant. Resolve it before provider execution.">
     <h4>SocialManagerDestination</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:9:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:11:1</code></p>
     <p>An untrusted selection, not an authorization grant. Resolve it before provider execution.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2833,7 +2900,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagerdraft" data-search="SocialManagerDraft  type src/types/socialManager.ts An immutable draft revision suitable for binding subsequent approval to exact content. SocialManagerDraftContent">
     <h4>SocialManagerDraft</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:27:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:29:1</code></p>
     <p>An immutable draft revision suitable for binding subsequent approval to exact content.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2878,7 +2945,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagerdraftcontent" data-search="SocialManagerDraftContent  type src/types/socialManager.ts Editable content contains opaque destination and media references, never credentials. SocialManagerDestination">
     <h4>SocialManagerDraftContent</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:18:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:20:1</code></p>
     <p>Editable content contains opaque destination and media references, never credentials.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2923,7 +2990,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagerdraftstore" data-search="SocialManagerDraftStore  type src/types/socialManager.ts Durable host-owned draft persistence; scope is supplied by the trusted server, never the body. SocialManagerDraft SocialManagerDraftContent SocialManagerDraftUpdate SocialManagerScope">
     <h4>SocialManagerDraftStore</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:75:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:77:1</code></p>
     <p>Durable host-owned draft persistence; scope is supplied by the trusted server, never the body.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2968,7 +3035,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagerdraftupdate" data-search="SocialManagerDraftUpdate  unknown src/types/socialManager.ts ">
     <h4>SocialManagerDraftUpdate</h4>
     
-    <p class="muted">unknown • <code>src/types/socialManager.ts:70:1</code></p>
+    <p class="muted">unknown • <code>src/types/socialManager.ts:72:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2978,7 +3045,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagermedia" data-search="SocialManagerMedia  type src/types/socialManager.ts Immutable metadata for host-owned media selected by a Social Manager draft.">
     <h4>SocialManagerMedia</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:101:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:116:1</code></p>
     <p>Immutable metadata for host-owned media selected by a Social Manager draft.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3029,7 +3096,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagermediastore" data-search="SocialManagerMediaStore  type src/types/socialManager.ts Durable caller-scoped media persistence with immutable content references. SocialManagerCaller SocialManagerMedia SocialManagerMediaUpload">
     <h4>SocialManagerMediaStore</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:118:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:133:1</code></p>
     <p>Durable caller-scoped media persistence with immutable content references.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3080,7 +3147,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagermediaupload" data-search="SocialManagerMediaUpload  type src/types/socialManager.ts Raw upload content accepted only at the trusted Social Manager host boundary.">
     <h4>SocialManagerMediaUpload</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:111:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:126:1</code></p>
     <p>Raw upload content accepted only at the trusted Social Manager host boundary.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3113,7 +3180,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
   </article><article class="item" id="symbol-socialmanagerscope" data-search="SocialManagerScope  type src/types/socialManager.ts The server-resolved boundary within which collaborators may access drafts.">
     <h4>SocialManagerScope</h4>
     
-    <p class="muted">type • <code>src/types/socialManager.ts:2:1</code></p>
+    <p class="muted">type • <code>src/types/socialManager.ts:4:1</code></p>
     <p>The server-resolved boundary within which collaborators may access drafts.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3439,6 +3506,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemRepositories_ts
+  module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_readSocialManagerDraftContent_ts
@@ -3454,8 +3522,16 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts[&quot;src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts
+  module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts[&quot;src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts[&quot;src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts
@@ -3466,6 +3542,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
+  module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts&quot;]
@@ -3473,10 +3550,15 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts[&quot;src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts[&quot;src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
+  module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts[&quot;src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts&quot;]
@@ -3495,12 +3577,15 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_application_socialManagerPublicationIdentity_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts[&quot;src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts[&quot;src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_socialManagerConnectionIdentity_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_types_socialManager_ts
@@ -3570,6 +3655,9 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
   module_src_features_trusted_social_manager_host_constants_mediaUpload_ts[&quot;src/features/trusted-social-manager-host/constants/mediaUpload.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_constants_mediaUpload_ts
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts[&quot;src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts[&quot;src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts --&gt; module_src_features_trusted_social_manager_host_domain_resolveLocalRunAt_ts
@@ -3684,6 +3772,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManager_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManagerPublication_ts
+  module_test_socialManagerConnectionProvenance_test_ts[&quot;test/socialManagerConnectionProvenance.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_socialManagerConnectionProvenance_test_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerFileSystemPersistenceAsync_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerHost_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalHostAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialManagerLocalProviderFixtures_test_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
@@ -3850,6 +3944,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemRepositories_ts
+  module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerDraftStoreAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_readSocialManagerDraftContent_ts
@@ -3865,8 +3960,16 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts[&quot;src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts
+  module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts[&quot;src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts[&quot;src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts
@@ -3877,6 +3980,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
+  module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts&quot;]
@@ -3884,10 +3988,15 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts[&quot;src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts[&quot;src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
+  module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts[&quot;src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts&quot;]
@@ -3906,12 +4015,15 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_application_socialManagerPublicationIdentity_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts[&quot;src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts[&quot;src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_socialManagerConnectionIdentity_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_types_socialManager_ts
@@ -3981,6 +4093,9 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_composition_targetForConnection_ts
   module_src_features_trusted_social_manager_host_constants_mediaUpload_ts[&quot;src/features/trusted-social-manager-host/constants/mediaUpload.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_constants_mediaUpload_ts
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts[&quot;src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts[&quot;src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts --&gt; module_src_features_trusted_social_manager_host_domain_resolveLocalRunAt_ts
@@ -4095,6 +4210,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManager_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManagerPublication_ts
+  module_test_socialManagerConnectionProvenance_test_ts[&quot;test/socialManagerConnectionProvenance.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_socialManagerConnectionProvenance_test_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerFileSystemPersistenceAsync_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerHost_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalHostAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_socialManagerLocalProviderFixtures_test_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
@@ -4196,10 +4317,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaPreflight_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts&quot;]
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts[&quot;src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts&quot;]
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts[&quot;src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts&quot;]
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts[&quot;src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts&quot;]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts&quot;]
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts[&quot;src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts[&quot;src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts[&quot;src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts&quot;]
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts[&quot;src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts&quot;]
@@ -4217,6 +4341,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts[&quot;src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_composition_targetForConnection_ts[&quot;src/features/trusted-social-manager-host/composition/targetForConnection.ts&quot;]
   module_src_features_trusted_social_manager_host_constants_mediaUpload_ts[&quot;src/features/trusted-social-manager-host/constants/mediaUpload.ts&quot;]
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts[&quot;src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts[&quot;src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_publicationConfig_ts[&quot;src/features/trusted-social-manager-host/domain/publicationConfig.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts[&quot;src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts&quot;]
@@ -4251,6 +4376,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
+  module_test_socialManagerConnectionProvenance_test_ts[&quot;test/socialManagerConnectionProvenance.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   module_test_socialManagerLocalSchedule_test_ts[&quot;test/socialManagerLocalSchedule.test.ts&quot;]
   module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
@@ -4313,24 +4439,33 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_projects_ports_ProjectRepository_ts --&gt; module_src_types_projects_ts
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemRepositories_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemRepositories_ts
+  module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_readSocialManagerDraftContent_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerFlowSecurityAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaPreflight_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_domain_resolveLocalRunAt_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
+  module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
+  module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
@@ -4341,10 +4476,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_application_socialManagerPublicationIdentity_ts --&gt; module_src_types_socialManagerPublication_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_socialManagerConnectionIdentity_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_types_socialManager_ts
@@ -4392,6 +4530,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalHostAsync_ts
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --&gt; module_src_features_trusted_social_manager_host_constants_mediaUpload_ts
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts --&gt; module_src_features_trusted_social_manager_host_domain_resolveLocalRunAt_ts
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_domain_publicationConfig_ts --&gt; module_src_types_socialManager_ts
@@ -4439,6 +4578,10 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManager_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManagerPublication_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerFileSystemPersistenceAsync_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerHost_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalHostAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
   module_test_socialManagerLocalSchedule_test_ts --&gt; module_src_index_ts
@@ -4500,10 +4643,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaPreflight_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts&quot;]
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts[&quot;src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts&quot;]
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts[&quot;src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts&quot;]
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts[&quot;src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts&quot;]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts&quot;]
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts[&quot;src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts[&quot;src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts[&quot;src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts&quot;]
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts[&quot;src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts&quot;]
@@ -4521,6 +4667,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts[&quot;src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_composition_targetForConnection_ts[&quot;src/features/trusted-social-manager-host/composition/targetForConnection.ts&quot;]
   module_src_features_trusted_social_manager_host_constants_mediaUpload_ts[&quot;src/features/trusted-social-manager-host/constants/mediaUpload.ts&quot;]
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts[&quot;src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts[&quot;src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_publicationConfig_ts[&quot;src/features/trusted-social-manager-host/domain/publicationConfig.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts[&quot;src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts&quot;]
@@ -4555,6 +4702,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
+  module_test_socialManagerConnectionProvenance_test_ts[&quot;test/socialManagerConnectionProvenance.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   module_test_socialManagerLocalSchedule_test_ts[&quot;test/socialManagerLocalSchedule.test.ts&quot;]
   module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
@@ -4617,24 +4765,33 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_projects_ports_ProjectRepository_ts --&gt; module_src_types_projects_ts
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemRepositories_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemRepositories_ts
+  module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_readSocialManagerDraftContent_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerDraftStoreAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerFlowSecurityAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaPreflight_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_features_trusted_social_manager_host_domain_resolveLocalRunAt_ts
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
+  module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts
+  module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
@@ -4645,10 +4802,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts --&gt; module_src_features_trusted_social_manager_host_domain_publicationConfig_ts
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_application_socialManagerPublicationIdentity_ts --&gt; module_src_types_socialManagerPublication_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts
+  module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_features_trusted_social_manager_host_domain_socialManagerConnectionIdentity_ts
   module_src_features_trusted_social_manager_host_composition_createSocialManagerConnectionOperations_ts --&gt; module_src_types_socialManager_ts
@@ -4696,6 +4856,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalHostAsync_ts
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --&gt; module_src_features_trusted_social_manager_host_constants_mediaUpload_ts
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --&gt; module_src_types_socialManager_ts
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts --&gt; module_src_types_socialManager_ts
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts --&gt; module_src_features_trusted_social_manager_host_domain_resolveLocalRunAt_ts
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts --&gt; module_src_types_socialManagerPublication_ts
   module_src_features_trusted_social_manager_host_domain_publicationConfig_ts --&gt; module_src_types_socialManager_ts
@@ -4743,6 +4904,10 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManager_ts
   module_test_socialManagerCapabilityOperations_test_ts --&gt; module_src_types_socialManagerPublication_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerFileSystemPersistenceAsync_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerHost_ts
+  module_test_socialManagerConnectionProvenance_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalHostAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts
   module_test_socialManagerLocalProviderFixtures_test_ts --&gt; module_src_features_trusted_social_manager_host_composition_createSocialManagerLocalProviderFixtures_ts
   module_test_socialManagerLocalSchedule_test_ts --&gt; module_src_index_ts
@@ -4806,10 +4971,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaPreflight_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts&quot;]
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts[&quot;src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts&quot;]
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts[&quot;src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts&quot;]
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts[&quot;src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts&quot;]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts&quot;]
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts[&quot;src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts[&quot;src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts[&quot;src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts&quot;]
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts[&quot;src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts&quot;]
@@ -4827,6 +4995,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts[&quot;src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_composition_targetForConnection_ts[&quot;src/features/trusted-social-manager-host/composition/targetForConnection.ts&quot;]
   module_src_features_trusted_social_manager_host_constants_mediaUpload_ts[&quot;src/features/trusted-social-manager-host/constants/mediaUpload.ts&quot;]
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts[&quot;src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts[&quot;src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_publicationConfig_ts[&quot;src/features/trusted-social-manager-host/domain/publicationConfig.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts[&quot;src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts&quot;]
@@ -4861,6 +5030,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
+  module_test_socialManagerConnectionProvenance_test_ts[&quot;test/socialManagerConnectionProvenance.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   module_test_socialManagerLocalSchedule_test_ts[&quot;test/socialManagerLocalSchedule.test.ts&quot;]
   module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
@@ -4884,6 +5054,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; export_ConnectionFileSystemStore
   export_createConnectionFileSystemStoreAsync[&quot;createConnectionFileSystemStoreAsync&quot;]
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; export_createConnectionFileSystemStoreAsync
+  export_createConnectionFileSystemStoreAsync -.-&gt; export_SocialManagerConnectionRecord
   export_createExpoProjectMaterializer[&quot;createExpoProjectMaterializer&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; export_createExpoProjectMaterializer
   export_createExpoProjectMaterializer -.-&gt; export_CreateExpoProjectMaterializerInput
@@ -5057,10 +5228,14 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_types_projects_ts --&gt; export_RestoreProjectManifestRevisionInput
   export_SaveProjectManifestInput[&quot;SaveProjectManifestInput&quot;]
   module_src_types_projects_ts --&gt; export_SaveProjectManifestInput
+  export_SocialManagerAuthorizationProvenance[&quot;SocialManagerAuthorizationProvenance&quot;]
+  module_src_types_socialManager_ts --&gt; export_SocialManagerAuthorizationProvenance
   export_SocialManagerCaller[&quot;SocialManagerCaller&quot;]
   module_src_types_socialManager_ts --&gt; export_SocialManagerCaller
   export_SocialManagerCapabilityHostDependencies[&quot;SocialManagerCapabilityHostDependencies&quot;]
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; export_SocialManagerCapabilityHostDependencies
+  export_SocialManagerConnectionRecord[&quot;SocialManagerConnectionRecord&quot;]
+  module_src_types_socialManager_ts --&gt; export_SocialManagerConnectionRecord
   export_SocialManagerContentDraftRow[&quot;SocialManagerContentDraftRow&quot;]
   module_src_types_socialManager_ts --&gt; export_SocialManagerContentDraftRow
   export_SocialManagerContentPublicationRow[&quot;SocialManagerContentPublicationRow&quot;]
@@ -5184,10 +5359,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaPreflight_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialManagerMediaStoreAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialManagerMediaStoreAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_createSocialOperationStoresAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts&quot;]
+  module_src_features_trusted_social_manager_host_adapters_loadCallerConnectionAsync_ts[&quot;src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_adapters_projectSocialManagerConnection_ts[&quot;src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts&quot;]
+  module_src_features_trusted_social_manager_host_adapters_recordSocialManagerConnectionProvenance_ts[&quot;src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts&quot;]
   module_src_features_trusted_social_manager_host_application_createSocialManagerPublicationRuntime_ts[&quot;src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts&quot;]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentPublicationsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_listSocialManagerContentRowsAsync_ts[&quot;src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts&quot;]
+  module_src_features_trusted_social_manager_host_application_readPublicationNodeAsync_ts[&quot;src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_readSocialManagerCalendarEventAsync_ts[&quot;src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_application_resolveSocialManagerPublication_ts[&quot;src/features/trusted-social-manager-host/application/resolveSocialManagerPublication.ts&quot;]
   module_src_features_trusted_social_manager_host_application_scheduleSocialManagerPublicationAsync_ts[&quot;src/features/trusted-social-manager-host/application/scheduleSocialManagerPublicationAsync.ts&quot;]
@@ -5205,6 +5383,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts[&quot;src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts&quot;]
   module_src_features_trusted_social_manager_host_composition_targetForConnection_ts[&quot;src/features/trusted-social-manager-host/composition/targetForConnection.ts&quot;]
   module_src_features_trusted_social_manager_host_constants_mediaUpload_ts[&quot;src/features/trusted-social-manager-host/constants/mediaUpload.ts&quot;]
+  module_src_features_trusted_social_manager_host_domain_createAnalyticsQuery_ts[&quot;src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_normalizeScheduleBody_ts[&quot;src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_publicationConfig_ts[&quot;src/features/trusted-social-manager-host/domain/publicationConfig.ts&quot;]
   module_src_features_trusted_social_manager_host_domain_readSocialManagerConnectionRequest_ts[&quot;src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts&quot;]
@@ -5239,6 +5418,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_projects_test_ts[&quot;test/projects.test.ts&quot;]
   module_test_resolveWorkerDatabaseApis_test_ts[&quot;test/resolveWorkerDatabaseApis.test.ts&quot;]
   module_test_socialManagerCapabilityOperations_test_ts[&quot;test/socialManagerCapabilityOperations.test.ts&quot;]
+  module_test_socialManagerConnectionProvenance_test_ts[&quot;test/socialManagerConnectionProvenance.test.ts&quot;]
   module_test_socialManagerLocalProviderFixtures_test_ts[&quot;test/socialManagerLocalProviderFixtures.test.ts&quot;]
   module_test_socialManagerLocalSchedule_test_ts[&quot;test/socialManagerLocalSchedule.test.ts&quot;]
   module_test_socialManagerMediaOperations_test_ts[&quot;test/socialManagerMediaOperations.test.ts&quot;]
@@ -5262,6 +5442,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; export_ConnectionFileSystemStore
   export_createConnectionFileSystemStoreAsync[&quot;createConnectionFileSystemStoreAsync&quot;]
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --&gt; export_createConnectionFileSystemStoreAsync
+  export_createConnectionFileSystemStoreAsync -.-&gt; export_SocialManagerConnectionRecord
   export_createExpoProjectMaterializer[&quot;createExpoProjectMaterializer&quot;]
   module_src_features_projects_composition_createExpoProjectMaterializer_ts --&gt; export_createExpoProjectMaterializer
   export_createExpoProjectMaterializer -.-&gt; export_CreateExpoProjectMaterializerInput
@@ -5435,10 +5616,14 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_types_projects_ts --&gt; export_RestoreProjectManifestRevisionInput
   export_SaveProjectManifestInput[&quot;SaveProjectManifestInput&quot;]
   module_src_types_projects_ts --&gt; export_SaveProjectManifestInput
+  export_SocialManagerAuthorizationProvenance[&quot;SocialManagerAuthorizationProvenance&quot;]
+  module_src_types_socialManager_ts --&gt; export_SocialManagerAuthorizationProvenance
   export_SocialManagerCaller[&quot;SocialManagerCaller&quot;]
   module_src_types_socialManager_ts --&gt; export_SocialManagerCaller
   export_SocialManagerCapabilityHostDependencies[&quot;SocialManagerCapabilityHostDependencies&quot;]
   module_src_features_trusted_social_manager_host_composition_createSocialManagerCapabilityOperations_ts --&gt; export_SocialManagerCapabilityHostDependencies
+  export_SocialManagerConnectionRecord[&quot;SocialManagerConnectionRecord&quot;]
+  module_src_types_socialManager_ts --&gt; export_SocialManagerConnectionRecord
   export_SocialManagerContentDraftRow[&quot;SocialManagerContentDraftRow&quot;]
   module_src_types_socialManager_ts --&gt; export_SocialManagerContentDraftRow
   export_SocialManagerContentPublicationRow[&quot;SocialManagerContentPublicationRow&quot;]
@@ -6485,21 +6670,21 @@ complete mutable state is proven to be an ancestor of the source.</p>
       <h2>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts</h2>
       <article class="item" data-search="createConnectionFileSystemStoreAsync src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts Create private single-writer filesystem persistence for Connection&#39;s credential-free ports.&#10;The directory is assigned to one process and one adapter instance; cross-process writers are&#10;deliberately unsupported and require a database adapter with external coordination.">
     <h3>createConnectionFileSystemStoreAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:49:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:50:1</code></p>
     <p>Create private single-writer filesystem persistence for Connection&#39;s credential-free ports.
 The directory is assigned to one process and one adapter instance; cross-process writers are
 deliberately unsupported and require a database adapter with external coordination.</p>
 </article><article class="item" data-search="createMutationAsync src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts Serialize durable mutations within the explicitly supported adapter instance.">
     <h3>createMutationAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:79:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:80:1</code></p>
     <p>Serialize durable mutations within the explicitly supported adapter instance.</p>
 </article><article class="item" data-search="readDocumentAsync src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts Read the sole atomic state document through a no-follow handle and validate it before use.">
     <h3>readDocumentAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:90:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:91:1</code></p>
     <p>Read the sole atomic state document through a no-follow handle and validate it before use.</p>
 </article><article class="item" data-search="isDocument src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts Check the atomic envelope before its records reach the credential-free host ports.">
     <h3>isDocument</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:110:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts:111:1</code></p>
     <p>Check the atomic envelope before its records reach the credential-free host ports.</p>
 </article>
     </section>
@@ -6785,59 +6970,93 @@ adapter instance, while multiple processes require an external lock.</p>
     <h3>isCommand</h3>
     <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:259:1</code></p>
     <p>Validate the stable command identity used as the durable operation key.</p>
+</article><article class="item" data-search="isBoundAction src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts Require the operation key, tenant, actor, and complete target shared by commands and receipts.">
+    <h3>isBoundAction</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:264:1</code></p>
+    <p>Require the operation key, tenant, actor, and complete target shared by commands and receipts.</p>
 </article><article class="item" data-search="isInstagramOperation src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts Retain only documented Instagram stages and their stage-specific durable details.">
     <h3>isInstagramOperation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:277:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:280:1</code></p>
     <p>Retain only documented Instagram stages and their stage-specific durable details.</p>
 </article><article class="item" data-search="isReceiptOperation src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts Retain only documented simple provider stages and require complete completion receipts.">
     <h3>isReceiptOperation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:290:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:293:1</code></p>
     <p>Retain only documented simple provider stages and require complete completion receipts.</p>
 </article><article class="item" data-search="isReceipt src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts Require a completion receipt to retain its stable operation, authorization, and target bindings.">
     <h3>isReceipt</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:305:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:308:1</code></p>
     <p>Require a completion receipt to retain its stable operation, authorization, and target bindings.</p>
 </article><article class="item" data-search="createSerialAsyncMutex src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts ">
     <h3>createSerialAsyncMutex</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:322:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:316:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="release src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts ">
     <h3>release</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:329:11</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts:323:11</code></p>
     <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-trusted-social-manager-host-adapters-loadcallerconnectionasync-ts" class="view" data-view="src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts</h2>
+      <article class="item" data-search="loadCallerConnectionAsync src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts Load a connection only when it belongs to the caller selected by authenticated request handling.">
+    <h3>loadCallerConnectionAsync</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts:6:1</code></p>
+    <p>Load a connection only when it belongs to the caller selected by authenticated request handling.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-social-manager-host-adapters-projectsocialmanagerconnection-ts" class="view" data-view="src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts" hidden>
     <section class="panel">
       <h2>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts</h2>
-      <article class="item" data-search="projectSocialManagerConnection src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Project a caller-owned connection without exposing authorization references or credentials.">
+      <article class="item" data-search="projectSocialManagerConnection src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Project a caller-owned connection and its recorded provenance without authorization data.">
     <h3>projectSocialManagerConnection</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:4:1</code></p>
-    <p>Project a caller-owned connection without exposing authorization references or credentials.</p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:10:1</code></p>
+    <p>Project a caller-owned connection and its recorded provenance without authorization data.</p>
+</article><article class="item" data-search="socialManagerConnectionResultSuccess src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Redact a use-case result that carries a durable connection; pass other states through.">
+    <h3>socialManagerConnectionResultSuccess</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:23:1</code></p>
+    <p>Redact a use-case result that carries a durable connection; pass other states through.</p>
+</article><article class="item" data-search="socialManagerConnectionProvenanceMismatch src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Refuse to use a connection this host&#39;s authorization boundary did not establish.">
+    <h3>socialManagerConnectionProvenanceMismatch</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:35:1</code></p>
+    <p>Refuse to use a connection this host&#39;s authorization boundary did not establish.</p>
 </article><article class="item" data-search="isSocialManagerConnectionHealth src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Ensure a trusted health adapter cannot substitute a different durable authorization binding.">
     <h3>isSocialManagerConnectionHealth</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:16:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:40:1</code></p>
     <p>Ensure a trusted health adapter cannot substitute a different durable authorization binding.</p>
 </article><article class="item" data-search="socialManagerConnectionSuccess src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Project one successful connection use-case result through the host response envelope.">
     <h3>socialManagerConnectionSuccess</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:33:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:57:1</code></p>
     <p>Project one successful connection use-case result through the host response envelope.</p>
 </article><article class="item" data-search="socialManagerConnectionInvalid src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Return a stable validation error without reflecting untrusted connection input.">
     <h3>socialManagerConnectionInvalid</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:38:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:62:1</code></p>
     <p>Return a stable validation error without reflecting untrusted connection input.</p>
 </article><article class="item" data-search="socialManagerConnectionMissing src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Hide connection ownership and existence behind one caller-safe response.">
     <h3>socialManagerConnectionMissing</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:43:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:67:1</code></p>
     <p>Hide connection ownership and existence behind one caller-safe response.</p>
 </article><article class="item" data-search="socialManagerConnectionUnavailable src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Keep a trusted provider failure distinct from malformed connection input.">
     <h3>socialManagerConnectionUnavailable</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:48:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:72:1</code></p>
     <p>Keep a trusted provider failure distinct from malformed connection input.</p>
 </article><article class="item" data-search="socialManagerConnectionForbidden src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Preserve the authorization middleware denial if a handler is invoked without it.">
     <h3>socialManagerConnectionForbidden</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:53:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:77:1</code></p>
     <p>Preserve the authorization middleware denial if a handler is invoked without it.</p>
+</article><article class="item" data-search="readProvenance src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts Report anything other than a recorded provenance as unknown.">
+    <h3>readProvenance</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts:82:1</code></p>
+    <p>Report anything other than a recorded provenance as unknown.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-trusted-social-manager-host-adapters-recordsocialmanagerconnectionprovenance-ts" class="view" data-view="src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts</h2>
+      <article class="item" data-search="recordSocialManagerConnectionProvenance src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts Record the host&#39;s provenance on every connection saved through the returned dependencies.">
+    <h3>recordSocialManagerConnectionProvenance</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts:9:1</code></p>
+    <p>Record the host&#39;s provenance on every connection saved through the returned dependencies.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-social-manager-host-application-createsocialmanagerpublicationruntime-ts" class="view" data-view="src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts" hidden>
@@ -6870,19 +7089,19 @@ adapter instance, while multiple processes require an external lock.</p>
       <h2>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts</h2>
       <article class="item" data-search="listSocialManagerContentPublicationsAsync src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts List caller-owned publications with the exact immutable draft revision each run pinned.">
     <h3>listSocialManagerContentPublicationsAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts:21:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts:22:1</code></p>
     <p>List caller-owned publications with the exact immutable draft revision each run pinned.</p>
 </article><article class="item" data-search="contentPublicationOfAsync src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts Read one Social run only when its workflow config is owned by the authenticated caller.">
     <h3>contentPublicationOfAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts:37:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts:38:1</code></p>
     <p>Read one Social run only when its workflow config is owned by the authenticated caller.</p>
 </article><article class="item" data-search="sameCaller src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts Compare the complete caller scope before projecting a durable publication reference.">
     <h3>sameCaller</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts:79:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts:75:1</code></p>
     <p>Compare the complete caller scope before projecting a durable publication reference.</p>
 </article><article class="item" data-search="receiptOf src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts Reuse only the canonical redacted receipt emitted by the protected publication operation.">
     <h3>receiptOf</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts:89:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts:85:1</code></p>
     <p>Reuse only the canonical redacted receipt emitted by the protected publication operation.</p>
 </article>
     </section>
@@ -6909,12 +7128,21 @@ revision and destination. Live and succeeded runs stay.</p>
     <p class="empty">No description available.</p>
 </article>
     </section>
+  </section><section id="view-src-features-trusted-social-manager-host-application-readpublicationnodeasync-ts" class="view" data-view="src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts</h2>
+      <article class="item" data-search="readPublicationNodeAsync src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts Read the publication node from the caller-scoped workflow version that one run pinned.">
+    <h3>readPublicationNodeAsync</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts:8:1</code></p>
+    <p>Read the publication node from the caller-scoped workflow version that one run pinned.</p>
+</article>
+    </section>
   </section><section id="view-src-features-trusted-social-manager-host-application-readsocialmanagercalendareventasync-ts" class="view" data-view="src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts</h2>
       <article class="item" data-search="readSocialManagerCalendarEventAsync src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts Convert a configured durable publication run into a short UTC Calendar appointment.">
     <h3>readSocialManagerCalendarEventAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts:12:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts:13:1</code></p>
     <p>Convert a configured durable publication run into a short UTC Calendar appointment.</p>
 </article>
     </section>
@@ -6986,71 +7214,75 @@ revision and destination. Live and succeeded runs stay.</p>
       <h2>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts</h2>
       <article class="item" data-search="createSocialManagerCapabilityOperations src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts.">
     <h3>createSocialManagerCapabilityOperations</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:47:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:46:1</code></p>
     <p>Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts.</p>
 </article><article class="item" data-search="readCapabilityAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Resolve current provider capability for the selected immutable destination.">
     <h3>readCapabilityAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:71:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:70:1</code></p>
     <p>Resolve current provider capability for the selected immutable destination.</p>
 </article><article class="item" data-search="validateContentAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Validate exact draft content against the current provider capability and immutable media references.">
     <h3>validateContentAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:86:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:80:1</code></p>
     <p>Validate exact draft content against the current provider capability and immutable media references.</p>
 </article><article class="item" data-search="preparePreviewAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Prepare a redaction-safe exact preview after validating the current destination and immutable media.">
     <h3>preparePreviewAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:105:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:92:1</code></p>
     <p>Prepare a redaction-safe exact preview after validating the current destination and immutable media.</p>
+</article><article class="item" data-search="resolveProviderCapabilityAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Resolve the selected destination together with its current provider binding and capability.">
+    <h3>resolveProviderCapabilityAsync</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:117:1</code></p>
+    <p>Resolve the selected destination together with its current provider binding and capability.</p>
+</article><article class="item" data-search="resolveContentAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Extend the provider resolution with every immutable media reference of the destination.">
+    <h3>resolveContentAsync</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:134:1</code></p>
+    <p>Extend the provider resolution with every immutable media reference of the destination.</p>
 </article><article class="item" data-search="readAnalyticsCapabilitiesAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Read provider-native metric availability for one authenticated immutable destination.">
     <h3>readAnalyticsCapabilitiesAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:137:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:148:1</code></p>
     <p>Read provider-native metric availability for one authenticated immutable destination.</p>
 </article><article class="item" data-search="retrieveAnalyticsAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Retrieve provider-native observations without converting metrics, units, provenance, or windows.">
     <h3>retrieveAnalyticsAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:153:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:164:1</code></p>
     <p>Retrieve provider-native observations without converting metrics, units, provenance, or windows.</p>
 </article><article class="item" data-search="resolveAnalyticsAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Resolve exact analytics provenance from trusted caller, binding, and optionally selected published content.">
     <h3>resolveAnalyticsAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:178:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:189:1</code></p>
     <p>Resolve exact analytics provenance from trusted caller, binding, and optionally selected published content.</p>
-</article><article class="item" data-search="createAnalyticsQuery src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Derive analytics provenance solely from server-authenticated identity and selected provider target.">
-    <h3>createAnalyticsQuery</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:201:1</code></p>
-    <p>Derive analytics provenance solely from server-authenticated identity and selected provider target.</p>
 </article><article class="item" data-search="readSelection src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Read one immutable draft destination selector from either API query values or a JSON body.">
     <h3>readSelection</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:220:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:212:1</code></p>
     <p>Read one immutable draft destination selector from either API query values or a JSON body.</p>
 </article><article class="item" data-search="readNumberSelection src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Reject malformed revision and destination indexes before storage or provider work.">
     <h3>readNumberSelection</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:235:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:227:1</code></p>
     <p>Reject malformed revision and destination indexes before storage or provider work.</p>
 </article><article class="item" data-search="readMetricIds src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Read nonempty provider metric names from body arrays or repeated HTTP query values.">
     <h3>readMetricIds</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:246:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:238:1</code></p>
     <p>Read nonempty provider metric names from body arrays or repeated HTTP query values.</p>
 </article><article class="item" data-search="resolveDestinationAsync src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Read the immutable destination rather than trusting a browser-supplied connection or target identity.">
     <h3>resolveDestinationAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:261:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:253:1</code></p>
     <p>Read the immutable destination rather than trusting a browser-supplied connection or target identity.</p>
 </article><article class="item" data-search="validateDestination src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Produce deterministic validation failures that identify provider constraints without reflecting credentials.">
     <h3>validateDestination</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:272:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:264:1</code></p>
     <p>Produce deterministic validation failures that identify provider constraints without reflecting credentials.</p>
 </article><article class="item" data-search="contentTypeErrors src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Verify that the exact draft&#39;s text, link, and media content classes are enabled by this provider target.">
     <h3>contentTypeErrors</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:292:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:284:1</code></p>
     <p>Verify that the exact draft&#39;s text, link, and media content classes are enabled by this provider target.</p>
 </article><article class="item" data-search="mediaCapabilityErrors src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Verify provider media kind, MIME type, and immutable byte length constraints.">
     <h3>mediaCapabilityErrors</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:310:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:302:1</code></p>
     <p>Verify provider media kind, MIME type, and immutable byte length constraints.</p>
 </article><article class="item" data-search="operation src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Declare one canonical capability operation.">
     <h3>operation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:325:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:317:1</code></p>
     <p>Declare one canonical capability operation.</p>
 </article><article class="item" data-search="response src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts Return one redacted invalid or absent Social Manager capability response.">
     <h3>response</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:334:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:326:1</code></p>
     <p>Return one redacted invalid or absent Social Manager capability response.</p>
 </article>
     </section>
@@ -7059,76 +7291,68 @@ revision and destination. Live and succeeded runs stay.</p>
       <h2>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts</h2>
       <article class="item" data-search="createSocialManagerConnectionOperations src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Bind released Connection use cases to verified caller identity and redacted HTTP projections.">
     <h3>createSocialManagerConnectionOperations</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:60:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:69:1</code></p>
     <p>Bind released Connection use cases to verified caller identity and redacted HTTP projections.</p>
 </article><article class="item" data-search="createConnectionStartOperations src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts ">
     <h3>createConnectionStartOperations</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:81:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:90:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createConnectionLifecycleOperations src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts ">
     <h3>createConnectionLifecycleOperations</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:101:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:112:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createConnectionReadOperations src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts ">
     <h3>createConnectionReadOperations</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:132:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:144:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createConnectionRevocationOperations src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts ">
     <h3>createConnectionRevocationOperations</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:151:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:163:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="completeConnectionAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Complete only an attempt whose immutable binding belongs to the authenticated caller.">
     <h3>completeConnectionAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:181:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:193:1</code></p>
     <p>Complete only an attempt whose immutable binding belongs to the authenticated caller.</p>
 </article><article class="item" data-search="cancelConnectionAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Cancel only a pending authorization attempt owned by the authenticated caller.">
     <h3>cancelConnectionAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:196:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:209:1</code></p>
     <p>Cancel only a pending authorization attempt owned by the authenticated caller.</p>
 </article><article class="item" data-search="reconnectConnectionAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Reconnect only a durable connection bound to the authenticated caller.">
     <h3>reconnectConnectionAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:210:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:223:1</code></p>
     <p>Reconnect only a durable connection bound to the authenticated caller.</p>
 </article><article class="item" data-search="refreshCallerConnectionAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Refresh only a durable connection bound to the authenticated caller.">
     <h3>refreshCallerConnectionAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:226:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:239:1</code></p>
     <p>Refresh only a durable connection bound to the authenticated caller.</p>
 </article><article class="item" data-search="readConnectionHealthAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Return health only after the injected provider adapter confirms the same authorization binding.">
     <h3>readConnectionHealthAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:239:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:252:1</code></p>
     <p>Return health only after the injected provider adapter confirms the same authorization binding.</p>
 </article><article class="item" data-search="discoverDestinationsAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Discover only targets below the caller&#39;s current durable connection.">
     <h3>discoverDestinationsAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:253:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:268:1</code></p>
     <p>Discover only targets below the caller&#39;s current durable connection.</p>
 </article><article class="item" data-search="revokeConnectionAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Execute one released revocation use case for a caller-owned connection and target.">
     <h3>revokeConnectionAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:267:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:284:1</code></p>
     <p>Execute one released revocation use case for a caller-owned connection and target.</p>
 </article><article class="item" data-search="readOperation src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Wrap a read operation so invalid provider state remains a stable redacted service failure.">
     <h3>readOperation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:290:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:307:1</code></p>
     <p>Wrap a read operation so invalid provider state remains a stable redacted service failure.</p>
 </article><article class="item" data-search="createOperation src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Wrap a create operation so Connection lifecycle effects retain their declared HTTP method.">
     <h3>createOperation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:295:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:312:1</code></p>
     <p>Wrap a create operation so Connection lifecycle effects retain their declared HTTP method.</p>
 </article><article class="item" data-search="deleteOperation src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Wrap a delete operation so revocation effects retain their declared HTTP method.">
     <h3>deleteOperation</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:300:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:317:1</code></p>
     <p>Wrap a delete operation so revocation effects retain their declared HTTP method.</p>
 </article><article class="item" data-search="safeHandler src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Convert released use-case failures into credential-safe host responses.">
     <h3>safeHandler</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:305:1</code></p>
-    <p>Convert released use-case failures into credential-safe host responses.</p>
-</article><article class="item" data-search="listConnectionsAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts List only the authenticated caller&#39;s account projections without authorization references.">
-    <h3>listConnectionsAsync</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:316:1</code></p>
-    <p>List only the authenticated caller&#39;s account projections without authorization references.</p>
-</article><article class="item" data-search="loadConnectionAsync src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts Load a connection only when it belongs to the caller selected by authenticated request handling.">
-    <h3>loadConnectionAsync</h3>
     <p class="muted"><code>src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts:322:1</code></p>
-    <p>Load a connection only when it belongs to the caller selected by authenticated request handling.</p>
+    <p>Convert released use-case failures into credential-safe host responses.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-social-manager-host-composition-createsocialmanagercontentoperations-ts" class="view" data-view="src/features/trusted-social-manager-host/composition/createSocialManagerContentOperations.ts" hidden>
@@ -7460,39 +7684,39 @@ The embedding host supplies its durable store, audit, grant, rate-limit, and sec
     <p>Bind the released Connection lifecycle implementation to its durable local store and deterministic fixture ports.</p>
 </article><article class="item" data-search="createCapabilityDependencies src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts Bind capability queries to the same server-resolved target and immutable media paths as publication.">
     <h3>createCapabilityDependencies</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:86:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:87:1</code></p>
     <p>Bind capability queries to the same server-resolved target and immutable media paths as publication.</p>
 </article><article class="item" data-search="createPublicationDependencies src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts Bind one durable Flow runtime to publication, security, provider discovery, and fixture-only media validation.">
     <h3>createPublicationDependencies</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:111:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:112:1</code></p>
     <p>Bind one durable Flow runtime to publication, security, provider discovery, and fixture-only media validation.</p>
 </article><article class="item" data-search="createBindingResolver src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts Resolve a caller-owned durable connection and provider-specific target without accepting target details from HTTP.">
     <h3>createBindingResolver</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:150:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:151:1</code></p>
     <p>Resolve a caller-owned durable connection and provider-specific target without accepting target details from HTTP.</p>
 </article><article class="item" data-search="createMediaResolver src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts Load immutable caller-owned media and retain the exact order requested by the stored draft.">
     <h3>createMediaResolver</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:171:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:172:1</code></p>
     <p>Load immutable caller-owned media and retain the exact order requested by the stored draft.</p>
 </article><article class="item" data-search="providerFor src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts Select exactly one local provider fixture from the server-resolved target provider.">
     <h3>providerFor</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:184:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:185:1</code></p>
     <p>Select exactly one local provider fixture from the server-resolved target provider.</p>
 </article><article class="item" data-search="analyticsFor src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts Select analytics from the same server-resolved provider as publication.">
     <h3>analyticsFor</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:200:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:201:1</code></p>
     <p>Select analytics from the same server-resolved provider as publication.</p>
 </article><article class="item" data-search="sameCaller src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts Compare every server-owned scope and actor field before reusing a configured development caller.">
     <h3>sameCaller</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:216:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:217:1</code></p>
     <p>Compare every server-owned scope and actor field before reusing a configured development caller.</p>
 </article><article class="item" data-search="createDevelopmentSecretStore src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts Provide the fixture-only empty secret boundary; local providers never request credentials.">
     <h3>createDevelopmentSecretStore</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:226:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:227:1</code></p>
     <p>Provide the fixture-only empty secret boundary; local providers never request credentials.</p>
 </article><article class="item" data-search="unavailable src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts ">
     <h3>unavailable</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:227:9</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts:228:9</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -7529,6 +7753,15 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
     <h3>targetForConnection</h3>
     <p class="muted"><code>src/features/trusted-social-manager-host/composition/targetForConnection.ts:5:1</code></p>
     <p>Map one connected, provider-authorized target to the published Social provider vocabulary.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-trusted-social-manager-host-domain-createanalyticsquery-ts" class="view" data-view="src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts</h2>
+      <article class="item" data-search="createAnalyticsQuery src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts Derive analytics provenance solely from server-authenticated identity and selected provider target.">
+    <h3>createAnalyticsQuery</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts:6:1</code></p>
+    <p>Derive analytics provenance solely from server-authenticated identity and selected provider target.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-social-manager-host-domain-normalizeschedulebody-ts" class="view" data-view="src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts" hidden>
