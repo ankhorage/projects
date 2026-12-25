@@ -5,7 +5,7 @@ import type {
 
 const generatedDevelopmentDependencies = {
   '@ankhorage/ankh': '^0.13.7',
-  '@ankhorage/devtools': '^2.12.2',
+  '@ankhorage/devtools': '^3.4.46',
   typescript: '~6.0.3',
 } as const;
 
