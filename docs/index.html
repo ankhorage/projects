@@ -275,7 +275,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts">
       src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts
-      <small>2 functions</small>
+      <small>4 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts">
@@ -1691,11 +1691,11 @@ adapter instance, while multiple processes require an external lock.</p>
             </section>
             <section>
               <h3>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts</h3>
-              <article class="item" id="symbol-listsocialmanagercontentrowsasync" data-search="listSocialManagerContentRowsAsync  function src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows. SocialManagerCaller SocialManagerContentRow SocialManagerDraftStore SocialManagerLocalSchedule SocialManagerPublicationRequest SocialManagerScope (drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import(&quot;@ankhorage/flow&quot;).FlowRuntime; readonly resolveLocalRunAt: (local: import(&quot;../../../index.js&quot;).SocialManagerLocalSchedule) =&gt; ReturnType&lt;typeof import(&quot;../domain/resolveLocalRunAt.js&quot;).resolveLocalRunAt&gt;; readonly scheduleAsync: (request: import(&quot;../../../index.js&quot;).SocialManagerPublicationRequest) =&gt; Promise&lt;{ readonly approvalId: string; readonly run: Awaited&lt;ReturnType&lt;import(&quot;@ankhorage/flow&quot;).FlowRuntime[&quot;triggerAsync&quot;]&gt;&gt;; }&gt;; } | undefined, caller: SocialManagerCaller | undefined) =&gt; Promise&lt;readonly SocialManagerContentRow[]&gt;">
+              <article class="item" id="symbol-listsocialmanagercontentrowsasync" data-search="listSocialManagerContentRowsAsync  function src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows. SocialManagerCaller SocialManagerContentRow SocialManagerDraftStore SocialManagerLocalSchedule SocialManagerPublicationRequest SocialManagerScope (drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import(&quot;@ankhorage/flow&quot;).FlowRuntime; readonly resolveLocalRunAt: (local: import(&quot;../../../index.js&quot;).SocialManagerLocalSchedule) =&gt; ReturnType&lt;typeof import(&quot;../domain/resolveLocalRunAt.js&quot;).resolveLocalRunAt&gt;; readonly scheduleAsync: (request: import(&quot;../../../index.js&quot;).SocialManagerPublicationRequest) =&gt; Promise&lt;{ readonly approvalId: string; readonly run: Awaited&lt;ReturnType&lt;import(&quot;@ankhorage/flow&quot;).FlowRuntime[&quot;triggerAsync&quot;]&gt;&gt;; }&gt;; } | undefined, caller: SocialManagerCaller | undefined) =&gt; Promise&lt;readonly SocialManagerContentRow[]&gt;">
     <h4>listSocialManagerContentRowsAsync</h4>
     
     <p class="muted">function • <code>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:18:1</code></p>
-    <p>List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.</p>
+    <p>List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">SocialManagerCaller</li><li class="chip">SocialManagerContentRow</li><li class="chip">SocialManagerDraftStore</li><li class="chip">SocialManagerLocalSchedule</li><li class="chip">SocialManagerPublicationRequest</li><li class="chip">SocialManagerScope</li></ul></div>
@@ -6889,14 +6889,24 @@ adapter instance, while multiple processes require an external lock.</p>
   </section><section id="view-src-features-trusted-social-manager-host-application-listsocialmanagercontentrowsasync-ts" class="view" data-view="src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts</h2>
-      <article class="item" data-search="listSocialManagerContentRowsAsync src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.">
+      <article class="item" data-search="listSocialManagerContentRowsAsync src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows.">
     <h3>listSocialManagerContentRowsAsync</h3>
     <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:18:1</code></p>
-    <p>List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.</p>
+    <p>List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows.</p>
 </article><article class="item" data-search="isCoveredByPublications src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts Require an in-flight or succeeded run for every destination of the exact current draft revision.">
     <h3>isCoveredByPublications</h3>
-    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:53:1</code></p>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:59:1</code></p>
     <p>Require an in-flight or succeeded run for every destination of the exact current draft revision.</p>
+</article><article class="item" data-search="selectCurrentPublicationsAsync src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts Leave historical attempts to publication history: cancelled runs, failed or timed-out runs of a&#10;post whose editable draft is listed, and those followed by a newer attempt for the same draft&#10;revision and destination. Live and succeeded runs stay.">
+    <h3>selectCurrentPublicationsAsync</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:84:1</code></p>
+    <p>Leave historical attempts to publication history: cancelled runs, failed or timed-out runs of a
+post whose editable draft is listed, and those followed by a newer attempt for the same draft
+revision and destination. Live and succeeded runs stay.</p>
+</article><article class="item" data-search="orderOf src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts ">
+    <h3>orderOf</h3>
+    <p class="muted"><code>src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:96:9</code></p>
+    <p class="empty">No description available.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-social-manager-host-application-readsocialmanagercalendareventasync-ts" class="view" data-view="src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts" hidden>

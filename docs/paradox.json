@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v1.9.1",
+      "value": "v1.9.2",
       "color": "cb3837"
     },
     {
@@ -2696,7 +2696,7 @@
     {
       "name": "listSocialManagerContentRowsAsync",
       "title": null,
-      "description": "List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.",
+      "description": "List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -7053,7 +7053,7 @@
     },
     {
       "name": "listSocialManagerContentRowsAsync",
-      "description": "List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.",
+      "description": "List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -7069,8 +7069,30 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
-        "line": 53,
+        "line": 59,
         "column": 1
+      }
+    },
+    {
+      "name": "selectCurrentPublicationsAsync",
+      "description": "Leave historical attempts to publication history: cancelled runs, failed or timed-out runs of a\npost whose editable draft is listed, and those followed by a newer attempt for the same draft\nrevision and destination. Live and succeeded runs stay.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "orderOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
+        "line": 96,
+        "column": 9
       }
     },
     {
@@ -9865,7 +9887,7 @@
       "name": "listSocialManagerContentRowsAsync",
       "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
       "symbolName": "listSocialManagerContentRowsAsync",
-      "description": "List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.",
+      "description": "List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows.",
       "isReadme": false
     },
     {
@@ -11490,6 +11512,12 @@
         "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
       },
       {
+        "fromSymbol": "test/listSocialManagerContentRowsAsync.test.ts",
+        "toSymbol": "readAsync",
+        "callExpression": "readAsync",
+        "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
+      },
+      {
         "fromSymbol": "withDraftsAsync",
         "toSymbol": "mkdtemp",
         "callExpression": "mkdtemp",
@@ -11527,14 +11555,44 @@
       },
       {
         "fromSymbol": "listRowsAsync",
-        "toSymbol": "createPublicationRuntime",
-        "callExpression": "createPublicationRuntime",
+        "toSymbol": "createFixtureRuntime",
+        "callExpression": "createFixtureRuntime",
         "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
       },
       {
         "fromSymbol": "listRowsAsync",
         "toSymbol": "listSocialManagerContentRowsAsync",
         "callExpression": "listSocialManagerContentRowsAsync",
+        "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "createTrustedSocialManagerHost",
+        "callExpression": "createTrustedSocialManagerHost",
+        "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "definitionOfRead",
+        "callExpression": "definitionOfRead",
+        "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "createFixtureRuntime",
+        "callExpression": "createFixtureRuntime",
+        "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "createFixtureRuntime",
+        "toSymbol": "createPublicationRuntime",
+        "callExpression": "createPublicationRuntime",
         "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
       },
       {
@@ -12507,6 +12565,48 @@
         "fromSymbol": "test/socialManagerPublication.test.ts",
         "toSymbol": "rm",
         "callExpression": "rm",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerPublication.test.ts",
+        "toSymbol": "FileFlowRuntimeStore",
+        "callExpression": "FileFlowRuntimeStore",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerPublication.test.ts",
+        "toSymbol": "createSocialManagerPublicationRuntime",
+        "callExpression": "createSocialManagerPublicationRuntime",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerPublication.test.ts",
+        "toSymbol": "FileFlowPersistenceAdapter",
+        "callExpression": "FileFlowPersistenceAdapter",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerPublication.test.ts",
+        "toSymbol": "fixtureSecurity",
+        "callExpression": "fixtureSecurity",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerPublication.test.ts",
+        "toSymbol": "scheduleAsync",
+        "callExpression": "publication.scheduleAsync",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerPublication.test.ts",
+        "toSymbol": "readAsync",
+        "callExpression": "readAsync",
         "sourcePath": "test/socialManagerPublication.test.ts"
       },
       {
@@ -16323,6 +16423,18 @@
         "fromSymbol": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
         "toSymbol": "isCoveredByPublications",
         "callExpression": "isCoveredByPublications",
+        "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts"
+      },
+      {
+        "fromSymbol": "listSocialManagerContentRowsAsync",
+        "toSymbol": "selectCurrentPublicationsAsync",
+        "callExpression": "selectCurrentPublicationsAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
+        "toSymbol": "orderOf",
+        "callExpression": "orderOf",
         "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts"
       },
       {

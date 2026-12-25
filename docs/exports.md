@@ -485,7 +485,7 @@ Kind: `function`
 Module: `src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts`
 Source: `src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts:18:1`
 
-List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.
+List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows.
 
 ### Signatures
 

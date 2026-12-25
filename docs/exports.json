@@ -1340,7 +1340,7 @@
   {
     "name": "listSocialManagerContentRowsAsync",
     "title": null,
-    "description": "List uncovered current drafts and caller-owned publication runs as authoritative Content Hub rows.",
+    "description": "List uncovered current drafts and current caller-owned publication runs as authoritative Content Hub rows.",
     "isReadme": false,
     "see": [],
     "security": [],

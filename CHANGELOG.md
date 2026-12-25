@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.2
+
+### Patch Changes
+
+- a74761c: Align Projects with the published Contracts and Templates materialization contract so release builds resolve compatible theme types.
+- 286d07a: Keep historical publication attempts out of `projects.social.content.list`: cancelled runs,
+  superseded failed or timed-out runs, and failed or timed-out runs of a post whose editable draft is
+  listed. All attempts remain available from the publication history and each draft's publications.
+
 ## 1.9.1
 
 ### Patch Changes
