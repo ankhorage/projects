@@ -1,3 +1,5 @@
+import type { ManagedConnection } from '@ankhorage/connection';
+
 /*** The server-resolved boundary within which collaborators may access drafts. */
 export interface SocialManagerScope {
   readonly environmentId: string;
@@ -91,6 +93,19 @@ export interface SocialManagerDraftStore {
     content: SocialManagerDraftContent,
   ) => Promise<SocialManagerDraftUpdate>;
 }
+
+/***
+ * Which authorization boundary the trusted host composes: deterministic local development fixtures,
+ * or a real provider. The server declares it; a request can never supply it.
+ */
+export type SocialManagerAuthorizationProvenance = 'local-fixture' | 'provider';
+
+/***
+ * Durable connection state owned by this host. The provenance is recorded when an authorization
+ * completes; records without it have unknown provenance and are never treated as provider accounts.
+ */
+export type SocialManagerConnectionRecord = ManagedConnection &
+  Readonly<{ authorizationProvenance?: SocialManagerAuthorizationProvenance }>;
 
 /*** Identity obtained from a trusted authenticator, not from operation input. */
 export interface SocialManagerCaller extends SocialManagerScope {

@@ -10,7 +10,7 @@ const generatedDevelopmentDependencies = {
 } as const;
 
 const generatedScripts = { 'devtools:sync': 'ankh devtools sync .' } as const;
-const generatedProjectsDependency = '^1.3.1';
+const generatedProjectsDependency = '^2.0.0';
 
 /*** Compose generated Runtime dependencies and bindings with caller-owned Navigator extensions. */
 export function composeGeneratedRuntimeMaterialization(

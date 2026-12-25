@@ -1,8 +1,15 @@
-import type { AuthorizationHealthSnapshot, ManagedConnection } from '@ankhorage/connection';
+import type {
+  AuthorizationHealthSnapshot,
+  ConnectionSnapshot,
+  ManagedConnection,
+} from '@ankhorage/connection';
 
-/*** Project a caller-owned connection without exposing authorization references or credentials. */
-export function projectSocialManagerConnection(connection: ManagedConnection) {
+import type { SocialManagerConnectionRecord } from '../../../types/socialManager.js';
+
+/*** Project a caller-owned connection and its recorded provenance without authorization data. */
+export function projectSocialManagerConnection(connection: SocialManagerConnectionRecord) {
   return {
+    authorizationProvenance: readProvenance(connection.authorizationProvenance),
     connectionId: connection.connectionId,
     provider: connection.provider,
     accountId: connection.accountId,
@@ -10,6 +17,23 @@ export function projectSocialManagerConnection(connection: ManagedConnection) {
     scopes: connection.grantedScopes,
     revision: connection.revision,
   };
+}
+
+/*** Redact a use-case result that carries a durable connection; pass other states through. */
+export function socialManagerConnectionResultSuccess<State extends object>(
+  result: ConnectionSnapshot | State,
+) {
+  return socialManagerConnectionSuccess(
+    200,
+    'connection' in result
+      ? { connection: projectSocialManagerConnection(result.connection) }
+      : result,
+  );
+}
+
+/*** Refuse to use a connection this host's authorization boundary did not establish. */
+export function socialManagerConnectionProvenanceMismatch() {
+  return { status: 409, body: { error: { code: 'connection_provenance_mismatch' } } };
 }
 
 /*** Ensure a trusted health adapter cannot substitute a different durable authorization binding. */
@@ -52,4 +76,9 @@ export function socialManagerConnectionUnavailable() {
 /*** Preserve the authorization middleware denial if a handler is invoked without it. */
 export function socialManagerConnectionForbidden() {
   return { status: 403, body: { error: { code: 'forbidden' } } };
+}
+
+/*** Report anything other than a recorded provenance as unknown. */
+function readProvenance(value: unknown) {
+  return value === 'local-fixture' || value === 'provider' ? value : 'unknown';
 }

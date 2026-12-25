@@ -17,17 +17,24 @@ import {
   startConnectAsync,
 } from '@ankhorage/connection';
 
-import type { SocialManagerCaller } from '../../../types/socialManager.js';
+import type {
+  SocialManagerAuthorizationProvenance,
+  SocialManagerCaller,
+} from '../../../types/socialManager.js';
 import type { ConnectionFileSystemStore } from '../adapters/createConnectionFileSystemStoreAsync.js';
+import { loadCallerConnectionAsync } from '../adapters/loadCallerConnectionAsync.js';
 import {
   socialManagerConnectionForbidden as forbiddenResponse,
   socialManagerConnectionInvalid as invalidResponse,
   isSocialManagerConnectionHealth,
+  socialManagerConnectionProvenanceMismatch as mismatchResponse,
   socialManagerConnectionMissing as missingResponse,
   projectSocialManagerConnection,
+  socialManagerConnectionResultSuccess as resultResponse,
   socialManagerConnectionSuccess as successResponse,
   socialManagerConnectionUnavailable as unavailableResponse,
 } from '../adapters/projectSocialManagerConnection.js';
+import { recordSocialManagerConnectionProvenance } from '../adapters/recordSocialManagerConnectionProvenance.js';
 import {
   readSocialManagerConnectionCallback,
   readSocialManagerConnectRequest,
@@ -42,6 +49,8 @@ import {
 
 export type SocialManagerConnectionHostDependencies = Readonly<{
   authorization: DelegatedAuthorizationDependencies['adapter'];
+  /** Must describe the injected `authorization` adapter; it is recorded with each completion. */
+  authorizationProvenance: SocialManagerAuthorizationProvenance;
   now: DelegatedAuthorizationDependencies['now'];
   revocation: Omit<RevocationDependencies, 'repository'>;
   store: ConnectionFileSystemStore;
@@ -71,22 +80,24 @@ export function createSocialManagerConnectionOperations(
     repository: input.store.revocationRepository,
   } satisfies RevocationDependencies;
   return {
-    ...createConnectionStartOperations(input.store, authorization, callerOf),
-    ...createConnectionLifecycleOperations(input.store, authorization, callerOf),
+    ...createConnectionStartOperations(input, authorization, callerOf),
+    ...createConnectionLifecycleOperations(input, authorization, callerOf),
     ...createConnectionReadOperations(input, callerOf),
     ...createConnectionRevocationOperations(input.store, revocation, callerOf),
   };
 }
 
 function createConnectionStartOperations(
-  store: ConnectionFileSystemStore,
+  input: SocialManagerConnectionHostDependencies,
   authorization: DelegatedAuthorizationDependencies,
   callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined,
 ): SocialManagerConnectionOperations {
   return {
     'projects.social.connections.list': readOperation(async (request) => {
       const caller = callerOf(request);
-      return caller ? listConnectionsAsync(store, caller) : forbiddenResponse();
+      if (!caller) return forbiddenResponse();
+      const connections = await input.store.listConnectionsAsync(caller);
+      return successResponse(200, connections.map(projectSocialManagerConnection));
     }),
     'projects.social.connections.connect': createOperation(async (request) => {
       const caller = callerOf(request);
@@ -99,13 +110,14 @@ function createConnectionStartOperations(
 }
 
 function createConnectionLifecycleOperations(
-  store: ConnectionFileSystemStore,
+  input: SocialManagerConnectionHostDependencies,
   authorization: DelegatedAuthorizationDependencies,
   callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined,
 ): SocialManagerConnectionOperations {
+  const { store } = input;
   return {
     'projects.social.connections.complete': createOperation(async (request) =>
-      completeConnectionAsync(store, authorization, callerOf(request), request.body),
+      completeConnectionAsync(input, authorization, callerOf(request), request.body),
     ),
     'projects.social.connections.cancel': deleteOperation(async (request) =>
       cancelConnectionAsync(store, authorization, callerOf(request), request.params.attemptId),
@@ -120,7 +132,7 @@ function createConnectionLifecycleOperations(
     ),
     'projects.social.connections.refresh': createOperation(async (request) =>
       refreshCallerConnectionAsync(
-        store,
+        input,
         authorization,
         callerOf(request),
         request.params.connectionId,
@@ -139,7 +151,7 @@ function createConnectionReadOperations(
     ),
     'projects.social.connections.destinations.list': readOperation(async (request) =>
       discoverDestinationsAsync(
-        input.store,
+        input,
         callerOf(request),
         request.params.connectionId,
         request.query,
@@ -179,7 +191,7 @@ function createConnectionRevocationOperations(
 
 /*** Complete only an attempt whose immutable binding belongs to the authenticated caller. */
 async function completeConnectionAsync(
-  store: ConnectionFileSystemStore,
+  { authorizationProvenance, store }: SocialManagerConnectionHostDependencies,
   authorization: DelegatedAuthorizationDependencies,
   caller: SocialManagerCaller | undefined,
   body: unknown,
@@ -189,7 +201,8 @@ async function completeConnectionAsync(
   const attempt = await store.delegatedAuthorizationRepository.loadAttemptAsync(callback.attemptId);
   if (!attempt || !isSocialManagerConnectionOwner(attempt, caller))
     return missingResponse('connection_not_found');
-  return successResponse(200, await completeConnectAsync(authorization, callback));
+  const recording = recordSocialManagerConnectionProvenance(authorization, authorizationProvenance);
+  return resultResponse(await completeConnectAsync(recording, callback));
 }
 
 /*** Cancel only a pending authorization attempt owned by the authenticated caller. */
@@ -213,7 +226,7 @@ async function reconnectConnectionAsync(
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
 ) {
-  const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(store, caller, connectionId));
   return connection
     ? successResponse(
         201,
@@ -224,15 +237,15 @@ async function reconnectConnectionAsync(
 
 /*** Refresh only a durable connection bound to the authenticated caller. */
 async function refreshCallerConnectionAsync(
-  store: ConnectionFileSystemStore,
+  { authorizationProvenance, store }: SocialManagerConnectionHostDependencies,
   authorization: DelegatedAuthorizationDependencies,
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
 ) {
-  const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
-  return connection
-    ? successResponse(200, await refreshConnectionAsync(authorization, connection.connectionId))
-    : missingResponse('connection_not_found');
+  const connection = caller && (await loadCallerConnectionAsync(store, caller, connectionId));
+  if (!connection) return missingResponse('connection_not_found');
+  if (connection.authorizationProvenance !== authorizationProvenance) return mismatchResponse();
+  return resultResponse(await refreshConnectionAsync(authorization, connection.connectionId));
 }
 
 /*** Return health only after the injected provider adapter confirms the same authorization binding. */
@@ -241,8 +254,10 @@ async function readConnectionHealthAsync(
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
 ) {
-  const connection = caller && (await loadConnectionAsync(input.store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(input.store, caller, connectionId));
   if (!connection) return missingResponse('connection_not_found');
+  if (connection.authorizationProvenance !== input.authorizationProvenance)
+    return mismatchResponse();
   const health = await input.healthAsync(connection);
   return isSocialManagerConnectionHealth(connection, health)
     ? successResponse(200, evaluateAuthorizationHealth(health, connection.grantedScopes))
@@ -251,12 +266,14 @@ async function readConnectionHealthAsync(
 
 /*** Discover only targets below the caller's current durable connection. */
 async function discoverDestinationsAsync(
-  store: ConnectionFileSystemStore,
+  { authorizationProvenance, store }: SocialManagerConnectionHostDependencies,
   caller: SocialManagerCaller | undefined,
   connectionId: string | undefined,
   query: Readonly<Record<string, readonly string[] | string>>,
 ) {
-  const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(store, caller, connectionId));
+  if (connection && connection.authorizationProvenance !== authorizationProvenance)
+    return mismatchResponse();
   const requirement = connection && readSocialManagerDiscoveryRequirement(query, connection);
   return connection && requirement
     ? successResponse(200, await discoverAuthorizedTargetsAsync(store.targetDiscovery, requirement))
@@ -275,7 +292,7 @@ async function revokeConnectionAsync(
     operation: ReturnType<typeof socialManagerRevocationOperation>,
   ) => Promise<unknown>,
 ) {
-  const connection = caller && (await loadConnectionAsync(store, caller, connectionId));
+  const connection = caller && (await loadCallerConnectionAsync(store, caller, connectionId));
   const targetId = readSocialManagerTargetId(body);
   const target = connection?.targets.find((candidate) => candidate.targetId === targetId);
   return connection && target && targetId
@@ -310,22 +327,4 @@ function safeHandler(handler: ApiHandler): ApiHandler {
       return unavailableResponse();
     }
   };
-}
-
-/*** List only the authenticated caller's account projections without authorization references. */
-async function listConnectionsAsync(store: ConnectionFileSystemStore, caller: SocialManagerCaller) {
-  const connections = await store.listConnectionsAsync(caller);
-  return successResponse(200, connections.map(projectSocialManagerConnection));
-}
-
-/*** Load a connection only when it belongs to the caller selected by authenticated request handling. */
-async function loadConnectionAsync(
-  store: ConnectionFileSystemStore,
-  caller: SocialManagerCaller,
-  connectionId: string | undefined,
-) {
-  if (!connectionId) return undefined;
-  return (await store.listConnectionsAsync(caller)).find(
-    (connection) => connection.connectionId === connectionId,
-  );
 }

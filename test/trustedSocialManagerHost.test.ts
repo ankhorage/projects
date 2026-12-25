@@ -120,6 +120,7 @@ describe('Social Manager draft operations', () => {
         connection: {
           store: connection,
           now: () => '2026-12-02T00:00:00.000Z',
+          authorizationProvenance: 'provider',
           authorization: {
             startAsync: async (attempt) => {
               starts.push(attempt.actorId);
