@@ -801,7 +801,7 @@
     "@ankhorage/api": "^0.10.0",
     "@ankhorage/api-fastify": "^0.4.0",
     "@ankhorage/connection": "^0.3.0",
-    "@ankhorage/contracts": "^29.18.0",
+    "@ankhorage/contracts": "^30.3.0",
     "@ankhorage/data-sources": "^2.6.0",
     "@ankhorage/db-fs": "^0.2.1",
     "@ankhorage/expo-runtime": "^10.2.14",
@@ -811,7 +811,7 @@
     "@ankhorage/runtime": "^6.4.7",
     "@ankhorage/secrets": "^0.3.2",
     "@ankhorage/social": "^0.7.0",
-    "@ankhorage/templates": "^13.5.34",
+    "@ankhorage/templates": "^13.32.1",
     "@ankhorage/utility": "^1.14.0"
   },
   "devDependencies": {
