@@ -14,6 +14,7 @@ import type {
 import type { SocialOperationStores } from '../adapters/createSocialOperationStoresAsync.js';
 
 import { createSocialManagerProvider } from './createSocialManagerProvider.js';
+import { respondToLocalFacebookRequestAsync } from './respondToLocalFacebookRequestAsync.js';
 
 export type SocialManagerLocalProviderFixtures = Readonly<{
   analytics: Readonly<
@@ -97,7 +98,7 @@ function createFacebookProvider(operations: SocialOperationStores) {
     input: {
       operations: operations.facebookPages,
       transport: {
-        requestAsync: facebookResponse,
+        requestAsync: respondToLocalFacebookRequestAsync,
         uploadMediaAsync: (request) =>
           Promise.resolve({ status: 200, body: { id: `media:${request.mediaId}` } }),
       },
@@ -290,19 +291,6 @@ function createRevocationProvider(): TrustedProviderRevocationPort {
         evidence: { evidenceId: `local-revocation:${operation.effectId}`, operation },
       }),
   };
-}
-
-/*** Respond to only the Facebook Graph shapes exercised by the published Pages adapter. */
-function facebookResponse(request: Readonly<{ method: string; path: string }>) {
-  if (request.method === 'GET' && request.path === '/me/accounts')
-    return Promise.resolve({
-      status: 200,
-      body: { data: [{ id: 'local-account', name: 'Local Page', tasks: ['CREATE_CONTENT'] }] },
-    });
-  return Promise.resolve({
-    status: 200,
-    body: { id: `facebook:${request.path.replaceAll('/', ':')}` },
-  });
 }
 
 /*** Return completed local Instagram container and publication records without external transport. */

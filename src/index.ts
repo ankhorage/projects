@@ -127,6 +127,16 @@ export type {
   SocialManagerScope,
 } from './types/socialManager.js';
 export type {
+  SocialManagerAccountAnalyticsSelection,
+  SocialManagerAnalyticsCapabilitiesRequest,
+  SocialManagerAnalyticsCapabilitiesResponse,
+  SocialManagerAnalyticsError,
+  SocialManagerAnalyticsRetrieveRequest,
+  SocialManagerAnalyticsRetrieveResponse,
+  SocialManagerAnalyticsSelection,
+  SocialManagerPublicationAnalyticsSelection,
+} from './types/socialManagerAnalytics.js';
+export type {
   SocialManagerLocalSchedule,
   SocialManagerPublicationBinding,
   SocialManagerPublicationDependencies,

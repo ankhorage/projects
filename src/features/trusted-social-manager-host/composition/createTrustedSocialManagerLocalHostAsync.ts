@@ -95,7 +95,7 @@ function createCapabilityDependencies(
     resolveBindingAsync,
     resolveAnalyticsBindingAsync: async (
       caller: SocialManagerCaller,
-      destination: SocialManagerDestination,
+      destination: Pick<SocialManagerDestination, 'connectionId' | 'targetId'>,
     ) => {
       const binding = await resolveBindingAsync(caller, destination);
       return binding === undefined
@@ -153,7 +153,7 @@ function createBindingResolver(
   configuredCaller: SocialManagerCaller,
 ): (
   caller: SocialManagerCaller,
-  destination: SocialManagerDestination,
+  destination: Pick<SocialManagerDestination, 'connectionId' | 'targetId'>,
 ) => Promise<SocialManagerPublicationBinding | undefined> {
   return async (caller, destination) => {
     if (!sameCaller(caller, configuredCaller)) return undefined;

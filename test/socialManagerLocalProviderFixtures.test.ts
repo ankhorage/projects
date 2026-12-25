@@ -3,7 +3,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import type { DelegatedAuthorizationAttempt } from '@ankhorage/connection';
-import type { SocialActionCommand, SocialProviderPort, SocialTargetRef } from '@ankhorage/social';
+import {
+  retrieveSocialAnalyticsAsync,
+  type SocialActionCommand,
+  type SocialProviderPort,
+  type SocialTargetRef,
+} from '@ankhorage/social';
 import { expect, test } from 'bun:test';
 
 import { createSocialOperationStoresAsync } from '../src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.js';
@@ -24,6 +29,37 @@ test('executes all local provider fixtures through durable published provider ad
       );
       expect(decision.state).toBe('completed');
     }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+/*** Keep local Page insights valid for the published adapter and canonical Social validation. */
+test('serves local Facebook Page insights through canonical Social retrieval', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'social-manager-local-analytics-'));
+  try {
+    const fixtures = createSocialManagerLocalProviderFixtures({
+      operations: await createSocialOperationStoresAsync(directory),
+      now: () => '2027-01-01T00:00:00.000Z',
+    });
+    const observations = await retrieveSocialAnalyticsAsync({
+      adapter: fixtures.analytics.facebook,
+      query: {
+        provenance: {
+          tenantId: 'tenant',
+          provider: 'facebook',
+          accountId: 'local-account',
+          targetId: 'local-account',
+        },
+        providerMetricIds: ['page_impressions', 'unknown_metric'],
+      },
+      observedAt: new Date().toISOString(),
+      maximumAgeMs: 60_000,
+    });
+    expect(observations.map((item) => item.availability)).toEqual([
+      { kind: 'available', value: 120 },
+      { kind: 'unsupported' },
+    ]);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
