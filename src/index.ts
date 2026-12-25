@@ -112,6 +112,7 @@ export type {
   TransferProjectInput,
 } from './types/projectTransfer.js';
 export type {
+  SocialManagerAuthorizationProvenance,
   SocialManagerCaller,
   SocialManagerContentDraftRow,
   SocialManagerContentPublicationRow,

@@ -1,15 +1,37 @@
-import type { AuthorizationHealthSnapshot, ManagedConnection } from '@ankhorage/connection';
+import type {
+  AuthorizationHealthSnapshot,
+  ConnectionSnapshot,
+  ManagedConnection,
+} from '@ankhorage/connection';
 
-/*** Project a caller-owned connection without exposing authorization references or credentials. */
-export function projectSocialManagerConnection(connection: ManagedConnection) {
-  return {
+import type { SocialManagerAuthorizationProvenance } from '../../../types/socialManager.js';
+
+/*** Project caller-owned connections, with host-declared provenance, without authorization data. */
+export function projectSocialManagerConnection(
+  authorizationProvenance: SocialManagerAuthorizationProvenance,
+) {
+  return (connection: ManagedConnection) => ({
+    authorizationProvenance,
     connectionId: connection.connectionId,
     provider: connection.provider,
     accountId: connection.accountId,
     status: connection.status,
     scopes: connection.grantedScopes,
     revision: connection.revision,
-  };
+  });
+}
+
+/*** Redact a use-case result that carries a durable connection; pass other states through. */
+export function socialManagerConnectionResultSuccess<State extends object>(
+  result: ConnectionSnapshot | State,
+  authorizationProvenance: SocialManagerAuthorizationProvenance,
+) {
+  return socialManagerConnectionSuccess(
+    200,
+    'connection' in result
+      ? { connection: projectSocialManagerConnection(authorizationProvenance)(result.connection) }
+      : result,
+  );
 }
 
 /*** Ensure a trusted health adapter cannot substitute a different durable authorization binding. */

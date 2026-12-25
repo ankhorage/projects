@@ -92,6 +92,12 @@ export interface SocialManagerDraftStore {
   ) => Promise<SocialManagerDraftUpdate>;
 }
 
+/***
+ * Which authorization boundary the trusted host composes: deterministic local development fixtures,
+ * or a real provider. The server declares it; a request can never supply it.
+ */
+export type SocialManagerAuthorizationProvenance = 'local-fixture' | 'provider';
+
 /*** Identity obtained from a trusted authenticator, not from operation input. */
 export interface SocialManagerCaller extends SocialManagerScope {
   readonly actorId: string;
