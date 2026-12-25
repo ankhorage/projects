@@ -12,16 +12,17 @@ type Selection = Pick<SocialManagerDestination, 'connectionId' | 'targetId'>;
  * Resolve the analytics binding of one selected destination and verify that the authenticated caller
  * owns its connected connection and that the destination is currently discovered on it.
  */
-export async function resolveSocialManagerAnalyticsBindingAsync(
+export async function resolveSocialManagerAnalyticsBindingAsync<TSelection extends Selection>(
   resolveAsync: (
     caller: SocialManagerCaller,
-    destination: Selection,
+    destination: TSelection,
   ) => Promise<SocialManagerAnalyticsBinding | undefined>,
   caller: SocialManagerCaller,
-  { connectionId, targetId }: Selection,
+  selection: TSelection,
 ): Promise<SocialManagerAnalyticsBinding | undefined> {
-  const binding = await resolveAsync(caller, { connectionId, targetId });
+  const binding = await resolveAsync(caller, selection);
   if (!binding) return undefined;
+  const { connectionId, targetId } = selection;
   const { connection, target, provider } = binding;
   const discovered = targetForConnection(connection, targetId);
   return discovered &&

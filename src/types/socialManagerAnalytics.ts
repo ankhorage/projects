@@ -21,7 +21,10 @@ export type SocialManagerAccountAnalyticsSelection = Readonly<
   }
 >;
 
-/*** An immutable publication destination; `contentId` selects post analytics for its published content. */
+/***
+ * An immutable publication destination. `contentId` selects post analytics and must equal the
+ * `resourceId` of a receipt of the caller's own publication of this revision and destination.
+ */
 export type SocialManagerPublicationAnalyticsSelection = Readonly<{
   destinationIndex: number;
   draftId: string;

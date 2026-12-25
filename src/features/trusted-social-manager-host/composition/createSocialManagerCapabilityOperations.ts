@@ -14,11 +14,13 @@ import type {
 } from '../../../types/socialManager.js';
 import type { SocialManagerAnalyticsBinding } from '../../../types/socialManagerAnalytics.js';
 import type { SocialManagerPublicationBinding } from '../../../types/socialManagerPublication.js';
+import type { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
 import { createAnalyticsQuery } from '../domain/createAnalyticsQuery.js';
 import { readSocialManagerAnalyticsSelection } from '../domain/readSocialManagerAnalyticsSelection.js';
 import { readSocialManagerDraftSelection } from '../domain/readSocialManagerDraftSelection.js';
 
-import { resolveSocialManagerAnalyticsBindingAsync } from './resolveSocialManagerAnalyticsBindingAsync.js';
+import { resolveSocialManagerAnalyticsSelectionAsync } from './resolveSocialManagerAnalyticsSelectionAsync.js';
+import { resolveSocialManagerDraftDestinationAsync } from './resolveSocialManagerDraftDestinationAsync.js';
 
 type SocialManagerCapabilityOperation = Readonly<{
   handler: ApiHandler;
@@ -26,12 +28,14 @@ type SocialManagerCapabilityOperation = Readonly<{
   method: 'GET' | 'POST';
 }>;
 
+type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
+
 export type SocialManagerCapabilityHostDependencies = Readonly<{
   drafts: SocialManagerDraftStore;
   now: () => string;
   resolveAnalyticsBindingAsync: (
     caller: SocialManagerCaller,
-    destination: Pick<SocialManagerDestination, 'connectionId' | 'targetId'>,
+    destination: SocialManagerDestination,
   ) => Promise<SocialManagerAnalyticsBinding | undefined>;
   resolveBindingAsync: (
     caller: SocialManagerCaller,
@@ -41,12 +45,21 @@ export type SocialManagerCapabilityHostDependencies = Readonly<{
     caller: SocialManagerCaller,
     mediaIds: readonly string[],
   ) => Promise<readonly SocialMediaRef[]>;
+  /*** Required for account analytics; without it account selections are not found. */
+  resolveAccountAnalyticsBindingAsync?: (
+    caller: SocialManagerCaller,
+    selection: Pick<SocialManagerDestination, 'connectionId' | 'targetId'>,
+  ) => Promise<SocialManagerAnalyticsBinding | undefined>;
 }>;
 
-/*** Bind capability and content preparation to immutable drafts, and analytics to owned destinations. */
+/***
+ * Bind capability and content preparation to immutable drafts, and analytics to owned destinations.
+ * Post analytics needs the publication runtime, whose receipts prove that a `contentId` was published.
+ */
 export function createSocialManagerCapabilityOperations(
   input: SocialManagerCapabilityHostDependencies,
   callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined,
+  publications?: PublicationRuntime,
 ): Readonly<Record<string, SocialManagerCapabilityOperation>> {
   return {
     'projects.social.capabilities.read': operation('read', 'GET', (request) =>
@@ -59,10 +72,10 @@ export function createSocialManagerCapabilityOperations(
       preparePreviewAsync(input, callerOf(request), request.body),
     ),
     'projects.social.analytics.capabilities': operation('read', 'GET', (request) =>
-      readAnalyticsCapabilitiesAsync(input, callerOf(request), request.query),
+      readAnalyticsCapabilitiesAsync(input, publications, callerOf(request), request.query),
     ),
     'projects.social.analytics.retrieve': operation('create', 'POST', (request) =>
-      retrieveAnalyticsAsync(input, callerOf(request), request.body),
+      retrieveAnalyticsAsync(input, publications, callerOf(request), request.body),
     ),
   };
 }
@@ -122,7 +135,7 @@ async function resolveProviderCapabilityAsync(
 ) {
   const selection = readSocialManagerDraftSelection(value);
   if (!caller || !selection) return { ok: false, failure: response('invalid') } as const;
-  const resolved = await resolveDestinationAsync(input, caller, selection);
+  const resolved = await resolveSocialManagerDraftDestinationAsync(input.drafts, caller, selection);
   if (!resolved) return { ok: false, failure: response('missing') } as const;
   const binding = await input.resolveBindingAsync(caller, resolved.destination);
   if (!binding) return { ok: false, failure: response('missing') } as const;
@@ -148,10 +161,11 @@ async function resolveContentAsync(
 /*** Read provider-native metric availability for one authorized analytics selection. */
 async function readAnalyticsCapabilitiesAsync(
   input: SocialManagerCapabilityHostDependencies,
+  publications: PublicationRuntime | undefined,
   caller: SocialManagerCaller | undefined,
   value: unknown,
 ) {
-  const analytics = await resolveAnalyticsAsync(input, caller, value);
+  const analytics = await resolveAnalyticsAsync(input, publications, caller, value);
   if (!analytics.ok) return analytics.failure;
   return respondWithAnalyticsAsync(() =>
     getSocialAnalyticsCapabilitiesAsync({
@@ -164,13 +178,14 @@ async function readAnalyticsCapabilitiesAsync(
 /*** Retrieve provider-native observations without converting metrics, units, provenance, or windows. */
 async function retrieveAnalyticsAsync(
   input: SocialManagerCapabilityHostDependencies,
+  publications: PublicationRuntime | undefined,
   caller: SocialManagerCaller | undefined,
   value: unknown,
 ) {
   const maximumAgeMs = isRecord(value) ? value.maximumAgeMs : undefined;
   if (typeof maximumAgeMs !== 'number' || !Number.isFinite(maximumAgeMs) || maximumAgeMs < 0)
     return response('invalid');
-  const analytics = await resolveAnalyticsAsync(input, caller, value);
+  const analytics = await resolveAnalyticsAsync(input, publications, caller, value);
   if (!analytics.ok) return analytics.failure;
   return respondWithAnalyticsAsync(() =>
     retrieveSocialAnalyticsAsync({
@@ -194,6 +209,7 @@ async function respondWithAnalyticsAsync(readAsync: () => Promise<unknown>) {
 /*** Resolve analytics provenance from the trusted caller and an owned, discovered destination. */
 async function resolveAnalyticsAsync(
   input: SocialManagerCapabilityHostDependencies,
+  publications: PublicationRuntime | undefined,
   caller: SocialManagerCaller | undefined,
   value: unknown,
 ) {
@@ -201,17 +217,12 @@ async function resolveAnalyticsAsync(
   const metricIds = readMetricIds(value);
   if (!caller || !selection || !metricIds)
     return { ok: false, failure: response('invalid') } as const;
-  const destination =
-    selection.draftId === undefined
-      ? selection
-      : (await resolveDestinationAsync(input, caller, selection))?.destination;
-  const binding =
-    destination &&
-    (await resolveSocialManagerAnalyticsBindingAsync(
-      input.resolveAnalyticsBindingAsync,
-      caller,
-      destination,
-    ));
+  const binding = await resolveSocialManagerAnalyticsSelectionAsync(
+    input,
+    publications,
+    caller,
+    selection,
+  );
   if (!binding) return { ok: false, failure: response('missing') } as const;
   return {
     ok: true,
@@ -233,17 +244,6 @@ function readMetricIds(value: unknown): readonly string[] | undefined {
     (metricId): metricId is string => typeof metricId === 'string' && metricId.trim().length > 0,
   );
   return normalized && normalized.length > 0 ? normalized : undefined;
-}
-
-/*** Read the immutable destination rather than trusting a browser-supplied connection or target identity. */
-async function resolveDestinationAsync(
-  input: SocialManagerCapabilityHostDependencies,
-  caller: SocialManagerCaller,
-  selection: Readonly<{ destinationIndex: number; draftId: string; revision: number }>,
-) {
-  const draft = await input.drafts.readAsync(caller, selection.draftId, selection.revision);
-  const destination = draft?.content.destinations[selection.destinationIndex];
-  return destination === undefined ? undefined : { destination };
 }
 
 /*** Produce deterministic validation failures that identify provider constraints without reflecting credentials. */

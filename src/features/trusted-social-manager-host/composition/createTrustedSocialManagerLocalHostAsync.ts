@@ -91,18 +91,20 @@ function createCapabilityDependencies(
   resolveMediaAsync: ReturnType<typeof createMediaResolver>,
   now: LocalHostInput['now'],
 ) {
+  const resolveAnalyticsBindingAsync = async (
+    caller: SocialManagerCaller,
+    destination: Pick<SocialManagerDestination, 'connectionId' | 'targetId'>,
+  ) => {
+    const binding = await resolveBindingAsync(caller, destination);
+    return binding === undefined
+      ? undefined
+      : { ...binding, analytics: analyticsFor(fixtures, binding.target) };
+  };
   return {
     drafts: persistence.drafts,
     resolveBindingAsync,
-    resolveAnalyticsBindingAsync: async (
-      caller: SocialManagerCaller,
-      destination: Pick<SocialManagerDestination, 'connectionId' | 'targetId'>,
-    ) => {
-      const binding = await resolveBindingAsync(caller, destination);
-      return binding === undefined
-        ? undefined
-        : { ...binding, analytics: analyticsFor(fixtures, binding.target) };
-    },
+    resolveAnalyticsBindingAsync,
+    resolveAccountAnalyticsBindingAsync: resolveAnalyticsBindingAsync,
     resolveMediaAsync,
     now,
   };

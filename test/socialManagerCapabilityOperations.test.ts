@@ -137,8 +137,8 @@ test('reports rejected provider data as unavailable without repairing it', async
   const operations = createSocialManagerCapabilityOperations(
     {
       ...input,
-      resolveAnalyticsBindingAsync: async () => {
-        const binding = await input.resolveAnalyticsBindingAsync();
+      resolveAccountAnalyticsBindingAsync: async () => {
+        const binding = await input.resolveAccountAnalyticsBindingAsync();
         const retrieveAsync = () => Promise.reject(new Error('Provider detail.'));
         return { ...binding, analytics: { ...binding.analytics, retrieveAsync } };
       },
@@ -250,6 +250,7 @@ function fixtureInput() {
     drafts,
     resolveBindingAsync: () => Promise.resolve(binding),
     resolveAnalyticsBindingAsync: () => Promise.resolve({ ...binding, analytics }),
+    resolveAccountAnalyticsBindingAsync: () => Promise.resolve({ ...binding, analytics }),
     resolveMediaAsync: () => Promise.resolve(media),
     now: () => '2026-12-02T00:00:00.000Z',
   };
