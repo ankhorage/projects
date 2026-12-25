@@ -257,6 +257,11 @@ function isStoredOperation(provider: Provider, value: unknown): value is StoredO
 
 /*** Validate the stable command identity used as the durable operation key. */
 function isCommand(value: unknown): value is SocialActionCommand {
+  return isBoundAction(value) && isRecord(value.action) && typeof value.action.kind === 'string';
+}
+
+/*** Require the operation key, tenant, actor, and complete target shared by commands and receipts. */
+function isBoundAction(value: unknown): value is Record<string, unknown> {
   return (
     isRecord(value) &&
     typeof value.operationKey === 'string' &&
@@ -267,9 +272,7 @@ function isCommand(value: unknown): value is SocialActionCommand {
     typeof value.target.accountId === 'string' &&
     typeof value.target.accountType === 'string' &&
     typeof value.target.destinationId === 'string' &&
-    typeof value.target.destinationType === 'string' &&
-    isRecord(value.action) &&
-    typeof value.action.kind === 'string'
+    typeof value.target.destinationType === 'string'
   );
 }
 
@@ -304,18 +307,9 @@ function isReceiptOperation(
 /*** Require a completion receipt to retain its stable operation, authorization, and target bindings. */
 function isReceipt(value: unknown): boolean {
   return (
-    isRecord(value) &&
+    isBoundAction(value) &&
     typeof value.receiptId === 'string' &&
-    typeof value.operationKey === 'string' &&
-    typeof value.tenantId === 'string' &&
-    typeof value.actorId === 'string' &&
-    typeof value.authorizationRef === 'string' &&
-    isRecord(value.target) &&
-    typeof value.target.provider === 'string' &&
-    typeof value.target.accountId === 'string' &&
-    typeof value.target.accountType === 'string' &&
-    typeof value.target.destinationId === 'string' &&
-    typeof value.target.destinationType === 'string'
+    typeof value.authorizationRef === 'string'
   );
 }
 

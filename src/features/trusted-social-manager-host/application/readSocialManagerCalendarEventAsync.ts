@@ -5,6 +5,7 @@ import { readPublicationConfig } from '../domain/publicationConfig.js';
 
 import type { createSocialManagerPublicationRuntime } from './createSocialManagerPublicationRuntime.js';
 import type { SocialManagerContentPublication } from './listSocialManagerContentPublicationsAsync.js';
+import { readPublicationNodeAsync } from './readPublicationNodeAsync.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 
@@ -15,12 +16,7 @@ export async function readSocialManagerCalendarEventAsync(
   run: FlowRunSnapshot,
   publication: SocialManagerContentPublication | undefined,
 ) {
-  const workflow = await runtime.runtime.getWorkflowAsync(
-    { tenantId: caller.tenantId, projectId: caller.projectId },
-    run.flow.id,
-    run.flow.version,
-  );
-  const node = workflow?.definition.nodes.find((candidate) => candidate.id === 'publication');
+  const node = await readPublicationNodeAsync(runtime, caller, run);
   if (!node) return [];
   try {
     const { runAt } = readPublicationConfig(node, caller);

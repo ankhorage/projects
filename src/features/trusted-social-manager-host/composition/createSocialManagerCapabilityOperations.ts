@@ -3,10 +3,8 @@ import {
   getSocialAnalyticsCapabilitiesAsync,
   retrieveSocialAnalyticsAsync,
   type SocialAnalyticsAdapter,
-  type SocialAnalyticsQuery,
   type SocialMediaRef,
   type SocialProviderCapability,
-  type SocialTargetRef,
 } from '@ankhorage/social';
 import { isRecord } from '@ankhorage/utility/object';
 
@@ -16,6 +14,7 @@ import type {
   SocialManagerDraftStore,
 } from '../../../types/socialManager.js';
 import type { SocialManagerPublicationBinding } from '../../../types/socialManagerPublication.js';
+import { createAnalyticsQuery } from '../domain/createAnalyticsQuery.js';
 
 type SocialManagerCapabilityOperation = Readonly<{
   handler: ApiHandler;
@@ -73,13 +72,8 @@ async function readCapabilityAsync(
   caller: SocialManagerCaller | undefined,
   value: unknown,
 ) {
-  const selection = readSelection(value);
-  if (!caller || !selection) return response('invalid');
-  const resolved = await resolveDestinationAsync(input, caller, selection);
-  if (!resolved) return response('missing');
-  const binding = await input.resolveBindingAsync(caller, resolved.destination);
-  const capability = binding && (await binding.provider.getCapabilityAsync(binding.target));
-  return capability ? { body: capability } : response('missing');
+  const provider = await resolveProviderCapabilityAsync(input, caller, value);
+  return provider.ok ? { body: provider.capability } : provider.failure;
 }
 
 /*** Validate exact draft content against the current provider capability and immutable media references. */
@@ -88,16 +82,9 @@ async function validateContentAsync(
   caller: SocialManagerCaller | undefined,
   value: unknown,
 ) {
-  const selection = readSelection(value);
-  if (!caller || !selection) return response('invalid');
-  const resolved = await resolveDestinationAsync(input, caller, selection);
-  if (!resolved) return response('missing');
-  const binding = await input.resolveBindingAsync(caller, resolved.destination);
-  if (!binding) return response('missing');
-  const capability = await binding.provider.getCapabilityAsync(binding.target);
-  if (!capability) return response('missing');
-  const media = await input.resolveMediaAsync(caller, resolved.destination.mediaIds);
-  if (media.length !== resolved.destination.mediaIds.length) return response('missing');
+  const content = await resolveContentAsync(input, caller, value);
+  if (!content.ok) return content.failure;
+  const { capability, resolved, media } = content;
   return { body: validateDestination(capability, resolved.destination, media) };
 }
 
@@ -107,16 +94,9 @@ async function preparePreviewAsync(
   caller: SocialManagerCaller | undefined,
   value: unknown,
 ) {
-  const selection = readSelection(value);
-  if (!caller || !selection) return response('invalid');
-  const resolved = await resolveDestinationAsync(input, caller, selection);
-  if (!resolved) return response('missing');
-  const binding = await input.resolveBindingAsync(caller, resolved.destination);
-  if (!binding) return response('missing');
-  const capability = await binding.provider.getCapabilityAsync(binding.target);
-  if (!capability) return response('missing');
-  const media = await input.resolveMediaAsync(caller, resolved.destination.mediaIds);
-  if (media.length !== resolved.destination.mediaIds.length) return response('missing');
+  const content = await resolveContentAsync(input, caller, value);
+  if (!content.ok) return content.failure;
+  const { selection, resolved, binding, capability, media } = content;
   const validation = validateDestination(capability, resolved.destination, media);
   return validation.valid
     ? {
@@ -131,6 +111,37 @@ async function preparePreviewAsync(
         },
       }
     : { status: 422, body: validation };
+}
+
+/*** Resolve the selected destination together with its current provider binding and capability. */
+async function resolveProviderCapabilityAsync(
+  input: SocialManagerCapabilityHostDependencies,
+  caller: SocialManagerCaller | undefined,
+  value: unknown,
+) {
+  const selection = readSelection(value);
+  if (!caller || !selection) return { ok: false, failure: response('invalid') } as const;
+  const resolved = await resolveDestinationAsync(input, caller, selection);
+  if (!resolved) return { ok: false, failure: response('missing') } as const;
+  const binding = await input.resolveBindingAsync(caller, resolved.destination);
+  if (!binding) return { ok: false, failure: response('missing') } as const;
+  const capability = await binding.provider.getCapabilityAsync(binding.target);
+  if (!capability) return { ok: false, failure: response('missing') } as const;
+  return { ok: true, caller, selection, resolved, binding, capability } as const;
+}
+
+/*** Extend the provider resolution with every immutable media reference of the destination. */
+async function resolveContentAsync(
+  input: SocialManagerCapabilityHostDependencies,
+  caller: SocialManagerCaller | undefined,
+  value: unknown,
+) {
+  const provider = await resolveProviderCapabilityAsync(input, caller, value);
+  if (!provider.ok) return provider;
+  const { mediaIds } = provider.resolved.destination;
+  const media = await input.resolveMediaAsync(provider.caller, mediaIds);
+  if (media.length !== mediaIds.length) return { ok: false, failure: response('missing') } as const;
+  return { ...provider, media };
 }
 
 /*** Read provider-native metric availability for one authenticated immutable destination. */
@@ -194,25 +205,6 @@ async function resolveAnalyticsAsync(
   return {
     binding,
     query: createAnalyticsQuery(caller, binding.target, metricIds, contentId),
-  };
-}
-
-/*** Derive analytics provenance solely from server-authenticated identity and selected provider target. */
-function createAnalyticsQuery(
-  caller: SocialManagerCaller,
-  target: SocialTargetRef,
-  providerMetricIds: readonly string[],
-  contentId: string | undefined,
-): SocialAnalyticsQuery {
-  return {
-    provenance: {
-      tenantId: caller.tenantId,
-      provider: target.provider as SocialAnalyticsQuery['provenance']['provider'],
-      accountId: target.accountId,
-      targetId: target.destinationId,
-      ...(contentId === undefined ? {} : { contentId }),
-    },
-    providerMetricIds,
   };
 }
 
