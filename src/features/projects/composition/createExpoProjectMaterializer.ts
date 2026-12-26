@@ -31,6 +31,7 @@ import {
   type NavigatorMaterializationInput,
 } from './createNavigatorMaterializationFiles.js';
 import { createSocialManagerServerFiles } from './createSocialManagerServerFiles.js';
+import { resolveBunLockfileAsync } from './resolveBunLockfileAsync.js';
 
 /*** Inputs fixed by the host before materializing one immutable Projects revision. */
 export interface CreateExpoProjectMaterializerInput {
@@ -40,6 +41,11 @@ export interface CreateExpoProjectMaterializerInput {
   readonly targetEnvironment?: string;
   /** Retained only to validate legacy callers against the Project-owned selector. */
   readonly template?: ProjectTemplateSelection;
+  /**
+   * Resolve the `bun.lock` for the generated package manifest. Defaults to the host's Bun with
+   * lifecycle scripts disabled and without installing packages.
+   */
+  readonly resolveLockfileAsync?: (packageSource: string) => Promise<string>;
 }
 
 /*** The public result of materializing one runnable, self-contained Expo project directory. */
@@ -100,20 +106,30 @@ async function materializeExpoProjectAsync(
       templateFiles.map(({ relativePath }) => relativePath),
       generatedFiles.map(({ relativePath }) => relativePath),
     );
+    const applicationFiles = await appendLockfileAsync(generatedFiles, input.resolveLockfileAsync);
     await materializationFileSystem.writeFilesAsync(targetDirectory, [
       ...templateFiles,
-      ...generatedFiles,
+      ...applicationFiles,
     ]);
     return createMaterializationResult(
       project,
       revision,
       targetDirectory,
       templateFiles,
-      generatedFiles,
+      applicationFiles,
     );
   } finally {
     await rm(stagingDirectory, { recursive: true, force: true });
   }
+}
+
+/*** Complete the generated files with the lockfile of their final package manifest. */
+async function appendLockfileAsync(
+  files: readonly MaterializedFile[],
+  resolveLockfileAsync = resolveBunLockfileAsync,
+): Promise<readonly MaterializedFile[]> {
+  const source = await resolveLockfileAsync(findPackageSource(files));
+  return [...files, { relativePath: 'bun.lock', source }];
 }
 
 /*** Select persisted provenance when available, otherwise retain the verified legacy selector path. */
@@ -189,11 +205,10 @@ function createGeneratedFiles(
   return files;
 }
 
-/*** Read the scaffold's package manifest source, or an empty source when the scaffold has none. */
-function findPackageSource(
-  files: readonly Readonly<{ relativePath: string; source: string }>[],
-): string {
-  return files.find(({ relativePath }) => relativePath === 'package.json')?.source ?? '';
+/*** Read a file set's textual package manifest source, or an empty source when it has none. */
+function findPackageSource(files: readonly MaterializedFile[]): string {
+  const source = files.find(({ relativePath }) => relativePath === 'package.json')?.source;
+  return typeof source === 'string' ? source : '';
 }
 
 /*** Replace only the scaffold package manifest with the fully composed generated application manifest. */

@@ -14,6 +14,7 @@ import { createExpoProjectMaterializer, materializePlainExpoAppAsync } from '../
 import type { Project, ProjectManifestRevision, ProjectTemplateSelection } from '../src/index.js';
 
 const directories: string[] = [];
+const stubLockfileAsync = () => Promise.resolve('{}\n');
 
 afterEach(async () =>
   Promise.all(
@@ -31,6 +32,7 @@ describe('createExpoProjectMaterializer', () => {
     }).manifest;
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'utilities_tools', slug: 'minimal-application' },
       navigator: {
@@ -69,6 +71,7 @@ describe('createExpoProjectMaterializer', () => {
     ) as { dependencies: Record<string, string> };
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       navigator: {
         bindings: { screens: {}, guards: {} },
@@ -135,6 +138,7 @@ describe('createExpoProjectMaterializer', () => {
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {
@@ -160,6 +164,7 @@ describe('createExpoProjectMaterializer', () => {
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       navigator: {
         bindings: { screens: {}, guards: {} },
@@ -178,6 +183,7 @@ describe('createExpoProjectMaterializer', () => {
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {
@@ -201,6 +207,7 @@ describe('createExpoProjectMaterializer', () => {
     await mkdir(targetDirectory);
     await writeFile(join(targetDirectory, 'keep.txt'), 'keep');
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {
@@ -221,6 +228,7 @@ describe('createExpoProjectMaterializer', () => {
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {
@@ -280,6 +288,7 @@ describe('createExpoProjectMaterializer', () => {
     });
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {
@@ -327,6 +336,7 @@ describe('createExpoProjectMaterializer', () => {
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {
@@ -397,6 +407,7 @@ describe('createExpoProjectMaterializer', () => {
       },
     };
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       targetEnvironment: 'production',
@@ -449,6 +460,7 @@ describe('createExpoProjectMaterializer', () => {
     }).manifest;
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'business_productivity', slug: 'acquisition' },
       targetEnvironment: 'production',
@@ -511,6 +523,7 @@ describe('createExpoProjectMaterializer', () => {
       },
     };
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       targetEnvironment: 'production',
@@ -562,6 +575,7 @@ describe('createExpoProjectMaterializer', () => {
       },
     };
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       targetEnvironment: 'local',
@@ -585,6 +599,7 @@ describe('createExpoProjectMaterializer', () => {
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {
@@ -610,6 +625,7 @@ describe('createExpoProjectMaterializer', () => {
     const targetDirectory = join(parentDirectory, 'generated');
     await mkdir(targetDirectory);
     const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {

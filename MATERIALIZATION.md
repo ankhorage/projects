@@ -19,6 +19,12 @@ revision and one caller-owned empty target directory. It uses only released owne
 - Expo Runtime resolves the generated package, native config, and runtime shell sources.
 - Navigator resolves and emits the deterministic Expo Router layout and routes.
 
+The generated package declares Bun as its package manager and ships with a `bun.lock`, so update
+tooling has complete evidence. The lockfile is resolved in an isolated temporary directory with
+`bun install --lockfile-only --ignore-scripts`: nothing is installed and no lifecycle script runs.
+The host therefore needs Bun and registry access; `resolveLockfileAsync` replaces that resolver.
+A failed resolution fails materialization and leaves the target empty.
+
 Projects validates the target before writing, rejects owner diagnostics and output collisions, and
 uses exclusive file creation for every final file. It does not import Studio source or recreate an
 owner emitter. Hosts still provide the selected published template and the narrow Navigator module
