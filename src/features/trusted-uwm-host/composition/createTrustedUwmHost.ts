@@ -9,11 +9,11 @@ import type {
 } from '../../../types/uwm.js';
 import type { UwmHostHandlers } from '../../../types/uwmHost.js';
 import { createUwmPrivateFiles } from '../adapters/createUwmPrivateFiles.js';
-import { createUwmDispatch } from '../application/createUwmDispatch.js';
 import { composeUwmHostApiDefinition } from '../domain/composeUwmHostApiDefinition.js';
 import { withUwmServerGeneratedFields } from '../domain/withUwmServerGeneratedFields.js';
 import { uwmResponse } from '../utils/uwmResponse.js';
 
+import { createUwmDispatch } from './createUwmDispatch.js';
 import { createUwmEventOperations } from './createUwmEventOperations.js';
 import { createUwmFileOperations } from './createUwmFileOperations.js';
 import { createUwmLabImportOperation } from './createUwmLabImportOperation.js';
@@ -50,7 +50,13 @@ export function createTrustedUwmHost(input: CreateTrustedUwmHostInput): TrustedU
         return uwmResponse(404, 'operation_not_found');
       }
       const caller = await authenticateAsync(input, scope, request);
-      return caller ? context.dispatchAsync(caller, request) : uwmResponse(403, 'forbidden');
+      if (!caller) return uwmResponse(403, 'forbidden');
+      try {
+        return await context.dispatchAsync(caller, request);
+      } catch {
+        // Never hand an adapter or policy failure's details to the transport.
+        return uwmResponse(500, 'handler_failed');
+      }
     },
   };
   return {

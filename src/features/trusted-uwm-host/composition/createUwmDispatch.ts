@@ -11,14 +11,14 @@ import type {
   DatabaseDataSourceConfig,
   InternalRestApiDefinition,
 } from '@ankhorage/contracts/data';
+import type { DbCollectionDefinition } from '@ankhorage/contracts/db';
 
 import { UWM_CAPABILITIES } from '../../../capabilities/uwm.js';
 import type { CreateTrustedUwmHostInput, UwmCaller, UwmRecord } from '../../../types/uwm.js';
 import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
 import { createUwmScopedDbAdapter } from '../adapters/createUwmScopedDbAdapter.js';
+import { prepareUwmWriteAsync } from '../application/prepareUwmWriteAsync.js';
 import { uwmResponse } from '../utils/uwmResponse.js';
-
-import { prepareUwmWriteAsync } from './prepareUwmWriteAsync.js';
 
 /***
  * Bind the one invocation path shared by incoming requests and the host operations themselves:
@@ -46,8 +46,7 @@ export function createUwmDispatch(
     if (!binding || !access.isGranted(caller, request.operationId)) {
       return uwmResponse(403, 'forbidden');
     }
-    const target = binding.operation.database;
-    const dataSource = target ? dataSources[target.dataSourceId] : undefined;
+    const dataSource = dataSourceOf(dataSources, binding);
     let { body } = request;
     if (dataSource && ['create', 'update'].includes(binding.operation.intent)) {
       const prepared = await prepareUwmWriteAsync({
@@ -74,11 +73,17 @@ export function createUwmDispatch(
     });
   };
 
-  return {
-    declared,
-    dispatchAsync,
-    host: createHostContext(access.isGranted, declared, dataSources, dispatchAsync),
-  };
+  const host = createHostContext(access.isGranted, declared, dataSources, dispatchAsync);
+  return { declared, dispatchAsync, host };
+}
+
+/*** Find the data source of a database operation; host operations have none. */
+function dataSourceOf(
+  dataSources: Readonly<Record<string, DatabaseDataSourceConfig>>,
+  binding: ApiOperationBinding,
+): DatabaseDataSourceConfig | undefined {
+  const target = binding.operation.database;
+  return target ? dataSources[target.dataSourceId] : undefined;
 }
 
 /*** Decide role grants and record visibility; every failure denies. */
