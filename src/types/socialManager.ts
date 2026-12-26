@@ -1,4 +1,5 @@
 import type { ManagedConnection } from '@ankhorage/connection';
+import type { FlowApprovalAvailability } from '@ankhorage/flow';
 
 /*** The server-resolved boundary within which collaborators may access drafts. */
 export interface SocialManagerScope {
@@ -62,6 +63,8 @@ export interface SocialManagerContentPublicationRow {
   readonly runId: string;
   readonly status: string;
   readonly title: string;
+  /*** Flow's approval decision; `status` stays the execution status. Absent without an approval. */
+  readonly approvalStatus?: FlowApprovalAvailability['status'];
   readonly receipt?: Readonly<Record<string, unknown>>;
 }
 

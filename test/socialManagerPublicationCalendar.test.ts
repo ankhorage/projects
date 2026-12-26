@@ -45,6 +45,7 @@ async function listCalendarAsync(
   const runtime = {
     runtime: {
       listRunsAsync: async () => fixtures.map((fixture) => fixture.run),
+      getApprovalAvailabilityAsync: async () => ({ status: 'pending' }),
       getWorkflowAsync: async (_scope: unknown, flowId: string) => {
         const fixture = fixtures.find((candidate) => candidate.run.flow.id === flowId);
         const publication = { kind: 'inline', value: fixture?.config };
@@ -82,6 +83,10 @@ test('projects the pinned revision and redacted metadata of active caller-owned 
     draftStore,
   );
   const metadata = {
+    approvalStatus: 'pending',
+    draftId: 'draft',
+    revision: 1,
+    destinationIndex: 0,
     provider: 'instagram',
     channel: 'profile',
     mediaIds: ['image', 'destination-image'],
@@ -111,6 +116,12 @@ test('keeps a run visible without invented details when its pinned revision is m
   } as unknown as Drafts);
 
   expect(response?.body).toStrictEqual([
-    { id: 'pending', title: 'Social publication', status: 'tentative', range },
+    {
+      id: 'pending',
+      title: 'Social publication',
+      status: 'tentative',
+      range,
+      metadata: { approvalStatus: 'pending' },
+    },
   ]);
 });
