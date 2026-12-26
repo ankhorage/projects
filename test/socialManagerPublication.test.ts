@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import type { AuthorizedTargetDescriptor, ManagedConnection } from '@ankhorage/connection';
 import { composeAuthorizedApiRuntime } from '@ankhorage/api';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
+import type { FlowRunSnapshot } from '@ankhorage/contracts/flow';
 import {
   FileFlowPersistenceAdapter,
   FileFlowRuntimeStore,
@@ -21,6 +22,7 @@ import {
   createSocialManagerPublicationRuntime,
   createTrustedSocialManagerHost,
 } from '../src/index.js';
+import { createSocialManagerPublicationOperations } from '../src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.js';
 
 const caller = {
   actorId: 'actor',
@@ -209,6 +211,10 @@ test('schedules an exact draft revision through Flow, restores the run and publi
           title: 'Post',
           status: 'tentative',
           metadata: {
+            approvalStatus: 'pending',
+            draftId: draft.id,
+            revision: 1,
+            destinationIndex: 0,
             provider: 'facebook',
             channel: 'page',
             mediaIds: [],
@@ -226,6 +232,10 @@ test('schedules an exact draft revision through Flow, restores the run and publi
           title: 'Post',
           status: 'tentative',
           metadata: {
+            approvalStatus: 'pending',
+            draftId: draft.id,
+            revision: 1,
+            destinationIndex: 0,
             provider: 'facebook',
             channel: 'page',
             mediaIds: [],
@@ -243,6 +253,10 @@ test('schedules an exact draft revision through Flow, restores the run and publi
           title: 'Post',
           status: 'tentative',
           metadata: {
+            approvalStatus: 'pending',
+            draftId: draft.id,
+            revision: 1,
+            destinationIndex: 1,
             provider: 'facebook',
             channel: 'page',
             mediaIds: [],
@@ -467,6 +481,117 @@ test('lists one current row through schedule, cancel and publish now while histo
     expect(current?.publications.map((item) => item.runId).sort()).toEqual(
       [scheduled.run.id, immediate.run.id].sort(),
     );
+    expect(fixture.effects).toEqual([]);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('distinguishes a rejected publication from a failed one in every run projection', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'social-approval-'));
+  try {
+    const drafts = await createSocialManagerDraftStoreAsync(directory);
+    const draft = await drafts.createAsync(caller, {
+      title: 'Post',
+      text: 'Text',
+      mediaIds: [],
+      destinations: [{ connectionId: 'connection', targetId: 'page', text: 'Text', mediaIds: [] }],
+    });
+    const store = FileFlowRuntimeStore(join(directory, 'runtime.json'));
+    const fixture = fixtureProvider();
+    const publication = createSocialManagerPublicationRuntime({
+      scope: caller,
+      drafts,
+      flow: {
+        store,
+        persistence: FileFlowPersistenceAdapter(join(directory, 'worker.json')),
+        clock: { now: () => new Date('2027-01-01T10:00:00.000Z') },
+        security: fixtureSecurity(store),
+      },
+      discovery: {
+        discoverAuthorizedTargetsAsync: () => Promise.resolve([descriptor]),
+        resolveAuthorizedTargetAsync: () => Promise.resolve(descriptor),
+      },
+      resolveBindingAsync: () =>
+        Promise.resolve({ connection, target, provider: fixture.provider }),
+      resolveMediaAsync: () => Promise.resolve([]),
+      mediaPreflight: { preflightAsync: () => Promise.resolve({ accepted: true }) },
+    });
+    const operations = createSocialManagerPublicationOperations(
+      { runtime: publication },
+      () => caller,
+      drafts,
+    );
+    const readAsync = async (operationId: string, runId = '') =>
+      (await operations[operationId]?.handler({ params: { runId } } as never, {} as never))?.body;
+    const request = { caller, draftId: draft.id, revision: 1, destinationIndex: 0 };
+    const rejected = await publication.scheduleAsync({
+      ...request,
+      runAt: '2027-01-01T11:00:00.000Z',
+    });
+    const failed = await publication.scheduleAsync({
+      ...request,
+      runAt: '2027-01-01T11:00:01.000Z',
+    });
+    const identity = { draftId: draft.id, revision: 1, destinationIndex: 0, title: 'Post' };
+
+    await publication.runtime.resolveApprovalAsync({
+      scope: caller,
+      actorId: 'reviewer',
+      approvalId: rejected.approvalId,
+      approved: false,
+    });
+    await publication.runtime.resolveApprovalAsync({
+      scope: caller,
+      actorId: 'reviewer',
+      approvalId: failed.approvalId,
+      approved: true,
+    });
+
+    expect(await readAsync('projects.social.publications.scheduled.list')).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          ...identity,
+          id: rejected.run.id,
+          status: 'pending',
+          approvalStatus: 'rejected',
+        }),
+      ]),
+    );
+
+    // Stand in for Flow's terminal transition so both runs report the same execution status.
+    for (const { run } of [rejected, failed])
+      await store.transitionRunAsync({
+        scope: caller,
+        expectedStatus: run.status,
+        run: { ...run, status: 'failed' },
+        event: { id: 0, runId: run.id, timestamp: run.createdAt, type: 'run_completed' },
+      });
+
+    const history = (await readAsync(
+      'projects.social.publications.history.list',
+    )) as readonly FlowRunSnapshot[];
+    expect(history).toHaveLength(2);
+    expect(history).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          ...identity,
+          id: rejected.run.id,
+          status: 'failed',
+          approvalStatus: 'rejected',
+        }),
+        expect.objectContaining({
+          ...identity,
+          id: failed.run.id,
+          status: 'failed',
+          approvalStatus: 'approved',
+        }),
+      ]),
+    );
+    expect(
+      await readAsync('projects.social.publications.execution.status', rejected.run.id),
+    ).toMatchObject({ status: 'failed', approvalStatus: 'rejected' });
+    expect(JSON.stringify(history)).not.toContain('reviewer');
     expect(fixture.effects).toEqual([]);
   } finally {
     await rm(directory, { recursive: true, force: true });
