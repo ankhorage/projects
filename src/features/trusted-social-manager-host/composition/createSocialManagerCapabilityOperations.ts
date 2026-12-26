@@ -2,6 +2,7 @@ import type { ApiHandler } from '@ankhorage/api';
 import {
   getSocialAnalyticsCapabilitiesAsync,
   retrieveSocialAnalyticsAsync,
+  type SocialAnalyticsQuery,
   type SocialMediaRef,
   type SocialProviderCapability,
 } from '@ankhorage/social';
@@ -17,6 +18,7 @@ import type { SocialManagerPublicationBinding } from '../../../types/socialManag
 import type { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
 import { createAnalyticsQuery } from '../domain/createAnalyticsQuery.js';
 import { readSocialManagerAnalyticsSelection } from '../domain/readSocialManagerAnalyticsSelection.js';
+import { readSocialManagerAnalyticsWindow } from '../domain/readSocialManagerAnalyticsWindow.js';
 import { readSocialManagerDraftSelection } from '../domain/readSocialManagerDraftSelection.js';
 
 import { resolveSocialManagerAnalyticsSelectionAsync } from './resolveSocialManagerAnalyticsSelectionAsync.js';
@@ -165,7 +167,7 @@ async function readAnalyticsCapabilitiesAsync(
   caller: SocialManagerCaller | undefined,
   value: unknown,
 ) {
-  const analytics = await resolveAnalyticsAsync(input, publications, caller, value);
+  const analytics = await resolveAnalyticsAsync(input, publications, caller, value, undefined);
   if (!analytics.ok) return analytics.failure;
   return respondWithAnalyticsAsync(() =>
     getSocialAnalyticsCapabilitiesAsync({
@@ -185,7 +187,15 @@ async function retrieveAnalyticsAsync(
   const maximumAgeMs = isRecord(value) ? value.maximumAgeMs : undefined;
   if (typeof maximumAgeMs !== 'number' || !Number.isFinite(maximumAgeMs) || maximumAgeMs < 0)
     return response('invalid');
-  const analytics = await resolveAnalyticsAsync(input, publications, caller, value);
+  const reporting = readSocialManagerAnalyticsWindow(value);
+  if (!reporting) return response('invalid');
+  const analytics = await resolveAnalyticsAsync(
+    input,
+    publications,
+    caller,
+    value,
+    reporting.window,
+  );
   if (!analytics.ok) return analytics.failure;
   return respondWithAnalyticsAsync(() =>
     retrieveSocialAnalyticsAsync({
@@ -212,6 +222,7 @@ async function resolveAnalyticsAsync(
   publications: PublicationRuntime | undefined,
   caller: SocialManagerCaller | undefined,
   value: unknown,
+  window: SocialAnalyticsQuery['window'],
 ) {
   const selection = readSocialManagerAnalyticsSelection(value);
   const metricIds = readMetricIds(value);
@@ -227,7 +238,13 @@ async function resolveAnalyticsAsync(
   return {
     ok: true,
     binding,
-    query: createAnalyticsQuery(caller, binding.target, metricIds, selection.contentId),
+    query: createAnalyticsQuery(
+      caller,
+      { authorizationRef: binding.connection.authorizationRef, target: binding.target },
+      metricIds,
+      selection.contentId,
+      window,
+    ),
   } as const;
 }
 

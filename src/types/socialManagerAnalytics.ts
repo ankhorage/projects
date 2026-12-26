@@ -2,6 +2,7 @@ import type {
   SocialAnalyticsAdapter,
   SocialAnalyticsCapability,
   SocialAnalyticsObservation,
+  SocialAnalyticsQuery,
 } from '@ankhorage/social';
 
 import type { SocialManagerDestination } from './socialManager.js';
@@ -45,9 +46,17 @@ export type SocialManagerAnalyticsSelection =
 export type SocialManagerAnalyticsCapabilitiesRequest = SocialManagerAnalyticsSelection &
   Readonly<{ providerMetricIds: readonly string[] | string }>;
 
-/*** JSON body of `projects.social.analytics.retrieve`; `maximumAgeMs` is the caller's freshness policy. */
+/***
+ * JSON body of `projects.social.analytics.retrieve`; `maximumAgeMs` is the caller's freshness policy.
+ * `window` is the requested reporting period, for providers that measure over a selected one. The
+ * provider authorization is resolved by the host and cannot be supplied.
+ */
 export type SocialManagerAnalyticsRetrieveRequest = SocialManagerAnalyticsSelection &
-  Readonly<{ maximumAgeMs: number; providerMetricIds: readonly string[] }>;
+  Readonly<{
+    maximumAgeMs: number;
+    providerMetricIds: readonly string[];
+    window?: SocialAnalyticsQuery['window'];
+  }>;
 
 /*** Canonical Social support or unavailability for every requested metric, with unit and provenance. */
 export type SocialManagerAnalyticsCapabilitiesResponse = readonly SocialAnalyticsCapability[];

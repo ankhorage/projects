@@ -2,6 +2,7 @@ import type { ApiHandler, ApiRequest } from '@ankhorage/api';
 import type { ManagedConnection } from '@ankhorage/connection';
 import type {
   SocialAnalyticsAdapter,
+  SocialAnalyticsQuery,
   SocialMediaRef,
   SocialProviderPort,
   SocialTargetRef,
@@ -154,6 +155,59 @@ test('reports rejected provider data as unavailable without repairing it', async
       maximumAgeMs: 0,
     }),
   ).toEqual({ status: 502, body: { error: { code: 'social_analytics_unavailable' } } });
+});
+
+test('passes the reporting window and only the trusted authorization to Social', async () => {
+  const input = fixtureInput();
+  const queries: SocialAnalyticsQuery[] = [];
+  const operations = createSocialManagerCapabilityOperations(
+    {
+      ...input,
+      resolveAccountAnalyticsBindingAsync: async () => {
+        const binding = await input.resolveAccountAnalyticsBindingAsync();
+        const retrieveAsync = (query: SocialAnalyticsQuery) => {
+          queries.push(query);
+          return binding.analytics.retrieveAsync(query);
+        };
+        return { ...binding, analytics: { ...binding.analytics, retrieveAsync } };
+      },
+    },
+    () => caller,
+  );
+  const window = { startedAt: '2026-12-01T00:00:00.000Z', endedAt: '2026-12-02T00:00:00.000Z' };
+
+  await analyticsAsync(operations, 'retrieve', {
+    connectionId: 'connection',
+    targetId: 'page',
+    providerMetricIds: ['page_impressions'],
+    maximumAgeMs: 0,
+    window: { ...window, timeZone: 'ignored' },
+    authorizationRef: 'client-reference',
+  });
+
+  expect(queries).toHaveLength(1);
+  expect(queries[0]?.window).toEqual(window);
+  expect(queries[0]?.authorizationRef).toBe('authorization-ref');
+});
+
+test('rejects a malformed or reversed reporting window', async () => {
+  const operations = createSocialManagerCapabilityOperations(fixtureInput(), () => caller);
+
+  for (const window of [
+    'last-week',
+    { startedAt: '2026-12-01T00:00:00.000Z' },
+    { startedAt: 'yesterday', endedAt: '2026-12-02T00:00:00.000Z' },
+    { startedAt: '2026-12-02T00:00:00.000Z', endedAt: '2026-12-01T00:00:00.000Z' },
+  ])
+    expect(
+      await analyticsAsync(operations, 'retrieve', {
+        connectionId: 'connection',
+        targetId: 'page',
+        providerMetricIds: ['page_impressions'],
+        maximumAgeMs: 0,
+        window,
+      }),
+    ).toMatchObject({ status: 400 });
 });
 
 /*** Invoke one analytics operation with its selection in the transport position its method uses. */

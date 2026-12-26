@@ -10,3 +10,6 @@ the caller's publication of that revision and destination names it; direct users
 `createSocialManagerCapabilityOperations` pass the publication runtime as the third argument, and without
 it every `contentId` is not found. Malformed or missing selections return 400 or 404, provider failures
 return `social_analytics_unavailable`, and the local Facebook fixture answers insight requests.
+
+Retrieval accepts an optional reporting `window` and passes it to Social 0.8.0, together with the
+authorization reference of the server-resolved connection. Clients cannot supply that reference.
