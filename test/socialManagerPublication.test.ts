@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import type { AuthorizedTargetDescriptor, ManagedConnection } from '@ankhorage/connection';
-import { composeAuthorizedApiRuntime } from '@ankhorage/api';
+import { type ApiRequest, composeAuthorizedApiRuntime } from '@ankhorage/api';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 import {
   FileFlowPersistenceAdapter,
@@ -12,15 +12,22 @@ import {
   type FlowRuntimeStorePort,
   type FlowSecurityPort,
 } from '@ankhorage/flow';
-import type { FacebookPagesOperation, SocialTargetRef } from '@ankhorage/social';
+import type {
+  FacebookPagesOperation,
+  SocialAnalyticsAdapter,
+  SocialProviderPort,
+  SocialTargetRef,
+} from '@ankhorage/social';
 import { expect, test } from 'bun:test';
 
 import {
+  createSocialManagerCapabilityOperations,
   createSocialManagerDraftStoreAsync,
   createSocialManagerProvider,
   createSocialManagerPublicationRuntime,
   createTrustedSocialManagerHost,
 } from '../src/index.js';
+import type { SocialManagerDraftStore } from '../src/types/socialManager.js';
 
 const caller = {
   actorId: 'actor',
@@ -380,8 +387,25 @@ test('schedules an exact draft revision through Flow, restores the run and publi
       ?.publications.find((publication) => publication.runId === scheduled.run.id);
     expect(completedPublication).toMatchObject({
       status: 'succeeded',
-      receipt: { destinationId: 'page', provider: 'facebook' },
+      receipt: { destinationId: 'page', provider: 'facebook', resourceId: 'page_post' },
     });
+    const published = { draftId: draft.id, revision: 1, destinationIndex: 0 };
+    const post = { ...published, contentId: 'page_post' };
+    const readPostAsync = createPostAnalyticsReader(drafts, fixture.provider, reopened);
+    expect(await readPostAsync(post)).toMatchObject({
+      body: [{ provenance: { contentId: 'page_post', targetId: 'page' } }],
+    });
+    for (const unproven of [
+      { ...post, contentId: 'foreign_post' },
+      { ...post, destinationIndex: 1 },
+    ])
+      expect(await readPostAsync(unproven)).toMatchObject({ status: 404 });
+    expect(await readPostAsync(post, { ...caller, actorId: 'other' })).toMatchObject({
+      status: 404,
+    });
+    const unbacked = createPostAnalyticsReader(drafts, fixture.provider, undefined);
+    expect(await unbacked(post)).toMatchObject({ status: 404 });
+    expect(await unbacked(published)).toMatchObject({ body: [{}] });
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
@@ -472,6 +496,50 @@ test('lists one current row through schedule, cancel and publish now while histo
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+/*** Read post analytics capabilities through the public operations with one optional receipt source. */
+function createPostAnalyticsReader(
+  drafts: SocialManagerDraftStore,
+  provider: SocialProviderPort,
+  publications: ReturnType<typeof createSocialManagerPublicationRuntime> | undefined,
+) {
+  const analytics: SocialAnalyticsAdapter = {
+    getCapabilitiesAsync: (query) =>
+      Promise.resolve(
+        query.providerMetricIds.map((providerMetricId) => ({
+          provenance: query.provenance,
+          metric: { providerMetricId, meaning: 'Post impressions', unit: 'count' as const },
+          availability: { kind: 'supported' as const },
+        })),
+      ),
+    retrieveAsync: () => Promise.reject(new Error('Not used.')),
+  };
+  return async (selection: Record<string, unknown>, requester = caller) => {
+    const operation = createSocialManagerCapabilityOperations(
+      {
+        drafts,
+        now: () => '2027-01-01T12:00:00.000Z',
+        resolveBindingAsync: () => Promise.resolve({ connection, target, provider }),
+        resolveAnalyticsBindingAsync: () =>
+          Promise.resolve({ connection, target, provider, analytics }),
+        resolveMediaAsync: () => Promise.resolve([]),
+      },
+      () => requester,
+      publications,
+    )['projects.social.analytics.capabilities'];
+    if (!operation) throw new Error('Analytics operation is unavailable.');
+    return operation.handler(
+      {
+        operationId: 'projects.social.analytics.capabilities',
+        method: 'GET',
+        params: {},
+        query: { ...selection, providerMetricIds: 'post_impressions' } as ApiRequest['query'],
+        headers: {},
+      },
+      undefined as never,
+    );
+  };
+}
 
 type ContentRow = Readonly<{
   content: Readonly<{ title: string }>;
