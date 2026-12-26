@@ -22,17 +22,21 @@ import { readPublicationConfig, sameTarget } from '../domain/publicationConfig.j
 import { resolveLocalRunAt } from '../domain/resolveLocalRunAt.js';
 
 import { createSocialManagerDraftCoordinator } from './createSocialManagerDraftCoordinator.js';
+import { createSocialManagerPublicationCommitFeed } from './createSocialManagerPublicationCommitFeed.js';
 import { resolveCommandAsync } from './resolveSocialManagerPublication.js';
 import { scheduleSocialManagerPublicationAsync } from './scheduleSocialManagerPublicationAsync.js';
 
 const capabilityId = 'projects.social.publication.execute';
 const providerId = '@ankhorage/projects';
 
+type CommitFeed = ReturnType<typeof createSocialManagerPublicationCommitFeed>;
+
 /*** Compose the released Flow engine with one protected Social operation and immutable draft references. */
 export function createSocialManagerPublicationRuntime(
   input: SocialManagerPublicationDependencies,
 ): {
   readonly runtime: FlowRuntime;
+  readonly subscribePublicationCommits: CommitFeed['subscribe'];
   readonly resolveLocalRunAt: (
     local: SocialManagerLocalSchedule,
   ) => ReturnType<typeof resolveLocalRunAt>;
@@ -47,10 +51,12 @@ export function createSocialManagerPublicationRuntime(
     readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
   }>;
 } {
+  const feed = createSocialManagerPublicationCommitFeed(input.flow.store, input.scope);
   const operation = createPublicationOperation(input);
   const coordinator = createSocialManagerDraftCoordinator();
   const runtime = createFlowRuntime({
     ...input.flow,
+    store: feed.store,
     nodeRegistry: createFlowNodeOperationResolver({
       capabilityRegistry: {
         getCapability: (node) =>
@@ -73,6 +79,7 @@ export function createSocialManagerPublicationRuntime(
     runDraftDeletionAsync: coordinator.runDeletionAsync,
     scheduleAsync: (request: SocialManagerPublicationRequest) =>
       scheduleSocialManagerPublicationAsync(input, runtime, coordinator, request),
+    subscribePublicationCommits: feed.subscribe,
   };
 }
 

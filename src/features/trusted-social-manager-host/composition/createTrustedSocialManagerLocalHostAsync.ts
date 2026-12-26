@@ -10,6 +10,7 @@ import type {
 import type { SocialManagerPublicationBinding } from '../../../types/socialManagerPublication.js';
 import { createSocialManagerMediaPreflight } from '../adapters/createSocialManagerMediaPreflight.js';
 import { loadCallerConnectionAsync } from '../adapters/loadCallerConnectionAsync.js';
+import { isSameSocialManagerCaller } from '../domain/isSameSocialManagerCaller.js';
 
 import type { createSocialManagerLocalProviderFixtures } from './createSocialManagerLocalProviderFixtures.js';
 import type { createTrustedSocialManagerFileSystemPersistenceAsync } from './createTrustedSocialManagerFileSystemPersistenceAsync.js';
@@ -160,7 +161,7 @@ function createBindingResolver(
   destination: Pick<SocialManagerDestination, 'connectionId' | 'targetId'>,
 ) => Promise<SocialManagerPublicationBinding | undefined> {
   return async (caller, destination) => {
-    if (!sameCaller(caller, configuredCaller)) return undefined;
+    if (!isSameSocialManagerCaller(caller, configuredCaller)) return undefined;
     const connection = await loadCallerConnectionAsync(store, caller, destination.connectionId);
     const target = connection && targetForConnection(connection, destination.targetId);
     return connection && target
@@ -212,16 +213,6 @@ function analyticsFor(fixtures: LocalHostInput['fixtures'], target: SocialTarget
     default:
       throw new Error('Social Manager analytics provider is unsupported.');
   }
-}
-
-/*** Compare every server-owned scope and actor field before reusing a configured development caller. */
-function sameCaller(left: SocialManagerCaller, right: SocialManagerCaller): boolean {
-  return (
-    left.tenantId === right.tenantId &&
-    left.projectId === right.projectId &&
-    left.environmentId === right.environmentId &&
-    left.actorId === right.actorId
-  );
 }
 
 /*** Provide the fixture-only empty secret boundary; local providers never request credentials. */

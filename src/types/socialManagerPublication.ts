@@ -68,3 +68,17 @@ export interface SocialManagerPublicationRequest {
   readonly revision: number;
   readonly runAt?: string;
 }
+
+/***
+ * Names the publication read capabilities whose previous results are no longer authoritative. It
+ * carries no publication, actor, or state data; consumers read the authorized projections again.
+ */
+export type SocialManagerPublicationInvalidation = Readonly<{
+  capabilities: readonly string[];
+}>;
+
+/*** Trusted-host subscription of one authorized caller to its committed publication changes. */
+export type SocialManagerPublicationInvalidationSource = Readonly<{
+  /*** Register a listener and return the function that removes it. */
+  subscribe: (listener: (invalidation: SocialManagerPublicationInvalidation) => void) => () => void;
+}>;

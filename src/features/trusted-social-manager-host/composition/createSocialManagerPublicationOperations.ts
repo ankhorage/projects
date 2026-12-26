@@ -11,8 +11,9 @@ import {
 } from '../application/listSocialManagerContentPublicationsAsync.js';
 import { readSocialManagerApprovalAsync } from '../application/readSocialManagerApprovalAsync.js';
 import { readSocialManagerCalendarEventAsync } from '../application/readSocialManagerCalendarEventAsync.js';
+import { readSocialManagerPublicationOwnerAsync } from '../application/readSocialManagerPublicationOwnerAsync.js';
+import { isSameSocialManagerCaller } from '../domain/isSameSocialManagerCaller.js';
 import { normalizeScheduleBody } from '../domain/normalizeScheduleBody.js';
-import { readPublicationConfig } from '../domain/publicationConfig.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 type PublicationOperation = Readonly<{
@@ -252,25 +253,8 @@ async function isCallerPublicationRunAsync(
   caller: SocialManagerCaller,
   run: FlowRunSnapshot,
 ): Promise<boolean> {
-  if (!run.flow.id.startsWith('social-')) return false;
-  const workflow = await runtime.runtime.getWorkflowAsync(
-    scopeOf(caller),
-    run.flow.id,
-    run.flow.version,
-  );
-  const node = workflow?.definition.nodes.find((candidate) => candidate.id === 'publication');
-  if (!node) return false;
-  try {
-    const config = readPublicationConfig(node, caller);
-    return (
-      config.caller.actorId === caller.actorId &&
-      config.caller.tenantId === caller.tenantId &&
-      config.caller.projectId === caller.projectId &&
-      config.caller.environmentId === caller.environmentId
-    );
-  } catch {
-    return false;
-  }
+  const owner = await readSocialManagerPublicationOwnerAsync(runtime.runtime, caller, run);
+  return owner !== undefined && isSameSocialManagerCaller(owner, caller);
 }
 
 /*** Identify Flow statuses whose durable work is still eligible for future execution. */
