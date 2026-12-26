@@ -19,6 +19,22 @@ interface PrepareUwmWriteInput {
 
 type Prepared = Readonly<{ body: unknown }> | Readonly<{ response: ApiResponse }>;
 
+type UwmReference = Readonly<{
+  collection: string;
+  id: string;
+  field?: string;
+}>;
+
+const DATASET_VERSION_PUBLICATION_FIELDS = [
+  'provider',
+  'license',
+  'version',
+  'representation',
+  'file_name',
+  'uri',
+  'checksum',
+] as const;
+
 /***
  * Authorize the content of one insert or update and derive its audit actor from the caller. Every
  * referenced record must be visible, file references must belong to the project and a publication
@@ -65,10 +81,10 @@ async function checkRecordAsync(
     return uwmResponse(403, 'forbidden');
   }
   const published = readStrings(input.dataSource, 'publishedCollections').includes(collection);
-  for (const [target, id] of readReferences(input.dataSource, collection, record)) {
-    const source = await input.readRecordAsync(target, id);
+  for (const reference of readReferences(input.dataSource, collection, record)) {
+    const source = await input.readRecordAsync(reference.collection, reference.id);
     if (!source) return uwmResponse(403, 'forbidden');
-    if (published && !isPublishable(source, record)) {
+    if (published && !isPublishable(source, record, reference.field)) {
       return uwmResponse(409, 'source_not_publishable');
     }
   }
@@ -78,13 +94,30 @@ async function checkRecordAsync(
     : undefined;
 }
 
-/*** Require an approved source and unchanged copied text where the source carries them. */
-function isPublishable(source: UwmRecord, copy: UwmRecord): boolean {
+/*** Require an approved source, unchanged report text, and authoritative dataset-version fields. */
+function isPublishable(
+  source: UwmRecord,
+  copy: UwmRecord,
+  referenceField: string | undefined,
+): boolean {
   if (typeof source.status === 'string' && source.status !== 'approved') return false;
   const copied = new Map(Object.entries(copy));
-  return Object.entries(source).every(
+  const preservesReportText = Object.entries(source).every(
     ([name, value]) =>
       !['body', 'title'].includes(name) || typeof value !== 'string' || copied.get(name) === value,
+  );
+  return (
+    preservesReportText &&
+    (referenceField !== 'dataset_version_id' || copiesDatasetVersion(source, copied))
+  );
+}
+
+/*** Require every immutable dataset-version publication field to be present and equal to its source. */
+function copiesDatasetVersion(source: UwmRecord, copy: ReadonlyMap<string, unknown>): boolean {
+  const sourceFields = new Map(Object.entries(source));
+  return DATASET_VERSION_PUBLICATION_FIELDS.every(
+    (field) =>
+      typeof sourceFields.get(field) === 'string' && copy.get(field) === sourceFields.get(field),
   );
 }
 
@@ -93,7 +126,7 @@ function readReferences(
   dataSource: DatabaseDataSourceConfig,
   collection: string,
   record: UwmRecord,
-): readonly (readonly [string, string])[] {
+): readonly UwmReference[] {
   const metadata = isRecord(dataSource.metadata) ? dataSource.metadata : {};
   const relationships: readonly unknown[] = Array.isArray(metadata.relationships)
     ? metadata.relationships
@@ -102,12 +135,12 @@ function readReferences(
     if (relationship.collection !== collection || typeof relationship.field !== 'string') return [];
     const id = new Map(Object.entries(record)).get(relationship.field);
     return typeof id === 'string' && typeof relationship.references === 'string'
-      ? [[relationship.references, id] as const]
+      ? [{ collection: relationship.references, field: relationship.field, id }]
       : [];
   });
   const { subject_collection: subject, subject_id: subjectId } = record;
   return typeof subject === 'string' && typeof subjectId === 'string'
-    ? [...declared, [subject, subjectId] as const]
+    ? [...declared, { collection: subject, id: subjectId }]
     : declared;
 }
 
