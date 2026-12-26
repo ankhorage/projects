@@ -26,7 +26,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:64:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:70:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -40,7 +40,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:36:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:37:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -49,6 +49,7 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | navigator | property | `NavigatorMaterializationInput` | yes |  |
+| resolveLockfileAsync | property | `(packageSource: string) => Promise<string>` | no |  |
 | targetDirectory | property | `string` | yes |  |
 | targetEnvironment | property | `string` | no |  |
 | template | property | `Readonly<{ category: import("@ankhorage/contracts").AppCategory; slug: string; }>` | no |  |
@@ -440,7 +441,7 @@ Derive the canonical path-safe project identity from a project name.
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:46:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:52:1`
 
 The public result of materializing one runnable, self-contained Expo project directory.
 
@@ -457,7 +458,7 @@ The public result of materializing one runnable, self-contained Expo project dir
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:54:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:60:1`
 
 A concrete Projects materializer composed solely from released owner APIs.
 

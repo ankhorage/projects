@@ -70,7 +70,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 64,
+      "line": 70,
       "column": 1
     },
     "exportPaths": [
@@ -109,7 +109,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 36,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -123,6 +123,13 @@
         "kind": "property",
         "type": "NavigatorMaterializationInput",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "resolveLockfileAsync",
+        "kind": "property",
+        "type": "(packageSource: string) => Promise<string>",
+        "required": false,
         "description": null
       },
       {
@@ -1237,7 +1244,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 46,
+      "line": 52,
       "column": 1
     },
     "exportPaths": [
@@ -1288,7 +1295,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 54,
+      "line": 60,
       "column": 1
     },
     "exportPaths": [
