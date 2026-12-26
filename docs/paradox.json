@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.2.1",
+      "value": "v2.3.0",
       "color": "cb3837"
     },
     {
@@ -172,6 +172,7 @@
         "src/features/projects/composition/createMaterializationFileSystem.ts",
         "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "src/features/projects/composition/createSocialManagerServerFiles.ts",
+        "src/features/projects/composition/resolveBunLockfileAsync.ts",
         "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
         "src/types/projects.ts"
       ],
@@ -263,6 +264,14 @@
         "materializePlainExpoAppAsync",
         "MaterializePlainExpoAppInput",
         "PlainExpoAppMaterializationResult"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/resolveBunLockfileAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveBunLockfileAsync"
       ]
     },
     {
@@ -1343,6 +1352,14 @@
       "exports": []
     },
     {
+      "path": "test/materializationLockfile.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/migrateProjectFilesToDb.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1652,7 +1669,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 64,
+        "line": 70,
         "column": 1
       },
       "exportPaths": [
@@ -1691,7 +1708,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 36,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -1705,6 +1722,13 @@
           "kind": "property",
           "type": "NavigatorMaterializationInput",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "resolveLockfileAsync",
+          "kind": "property",
+          "type": "(packageSource: string) => Promise<string>",
+          "required": false,
           "description": null
         },
         {
@@ -2819,7 +2843,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 46,
+        "line": 52,
         "column": 1
       },
       "exportPaths": [
@@ -2870,7 +2894,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 54,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -5651,7 +5675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -5662,7 +5686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 65,
+        "line": 67,
         "column": 1
       }
     },
@@ -5673,7 +5697,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 89,
+        "line": 91,
         "column": 1
       }
     },
@@ -5684,7 +5708,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 64,
+        "line": 70,
         "column": 1
       }
     },
@@ -5695,7 +5719,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 74,
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "appendLockfileAsync",
+      "description": "Complete the generated files with the lockfile of their final package manifest.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "line": 127,
         "column": 1
       }
     },
@@ -5706,7 +5741,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 120,
+        "line": 136,
         "column": 1
       }
     },
@@ -5717,18 +5752,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 141,
+        "line": 157,
         "column": 1
       }
     },
     {
       "name": "findPackageSource",
-      "description": "Read the scaffold's package manifest source, or an empty source when the scaffold has none.",
+      "description": "Read a file set's textual package manifest source, or an empty source when it has none.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 193,
+        "line": 209,
         "column": 1
       }
     },
@@ -5739,7 +5774,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 200,
+        "line": 215,
         "column": 1
       }
     },
@@ -5750,7 +5785,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 211,
+        "line": 226,
         "column": 1
       }
     },
@@ -5761,7 +5796,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 224,
+        "line": 239,
         "column": 1
       }
     },
@@ -5772,7 +5807,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 266,
+        "line": 281,
         "column": 1
       }
     },
@@ -5783,7 +5818,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 278,
+        "line": 293,
         "column": 1
       }
     },
@@ -5794,7 +5829,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 291,
+        "line": 306,
         "column": 1
       }
     },
@@ -5805,7 +5840,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 304,
+        "line": 319,
         "column": 1
       }
     },
@@ -5816,7 +5851,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 311,
+        "line": 326,
         "column": 1
       }
     },
@@ -6202,6 +6237,17 @@
       "sourceLocation": {
         "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
         "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBunLockfileAsync",
+      "description": "Resolve one package manifest's Bun lockfile without installing packages or running scripts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/resolveBunLockfileAsync.ts",
+        "line": 8,
         "column": 1
       }
     },
@@ -10782,6 +10828,11 @@
         "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
       },
       {
+        "fromPath": "test/materializationLockfile.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
         "fromPath": "test/migrateProjectFilesToDb.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/migrateProjectFilesToDb.test.ts"
@@ -11184,6 +11235,11 @@
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/projects/composition/createSocialManagerServerFiles.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/projects/composition/resolveBunLockfileAsync.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -12585,6 +12641,108 @@
         "toSymbol": "InMemoryFlowPersistenceAdapter",
         "callExpression": "InMemoryFlowPersistenceAdapter",
         "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "createTargetAsync",
+        "callExpression": "createTargetAsync",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "materializeAsync",
+        "callExpression": "materializeAsync",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "test/materializationLockfile.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "createTargetAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "createTargetAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "createTargetAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "createTargetAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "createExpoProjectMaterializer",
+        "callExpression": "createExpoProjectMaterializer",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "createTemplateArtifact",
+        "callExpression": "createTemplateArtifact",
+        "sourcePath": "test/materializationLockfile.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "materializeAsync",
+        "callExpression": "materializer.materializeAsync",
+        "sourcePath": "test/materializationLockfile.test.ts"
       },
       {
         "fromSymbol": "test/migrateProjectFilesToDb.test.ts",
@@ -15624,6 +15782,12 @@
       },
       {
         "fromSymbol": "materializeExpoProjectAsync",
+        "toSymbol": "appendLockfileAsync",
+        "callExpression": "appendLockfileAsync",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "materializeExpoProjectAsync",
         "toSymbol": "writeFilesAsync",
         "callExpression": "materializationFileSystem.writeFilesAsync",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
@@ -15638,6 +15802,18 @@
         "fromSymbol": "materializeExpoProjectAsync",
         "toSymbol": "rm",
         "callExpression": "rm",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "appendLockfileAsync",
+        "toSymbol": "resolveLockfileAsync",
+        "callExpression": "resolveLockfileAsync",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "appendLockfileAsync",
+        "toSymbol": "findPackageSource",
+        "callExpression": "findPackageSource",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -16161,6 +16337,48 @@
         "toSymbol": "createMaterializationFileSystem",
         "callExpression": "createMaterializationFileSystem",
         "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunLockfileAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/projects/composition/resolveBunLockfileAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunLockfileAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/projects/composition/resolveBunLockfileAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunLockfileAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/projects/composition/resolveBunLockfileAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunLockfileAsync",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/projects/composition/resolveBunLockfileAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunLockfileAsync",
+        "toSymbol": "promisify",
+        "callExpression": "promisify",
+        "sourcePath": "src/features/projects/composition/resolveBunLockfileAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunLockfileAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/projects/composition/resolveBunLockfileAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunLockfileAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/projects/composition/resolveBunLockfileAsync.ts"
       },
       {
         "fromSymbol": "src/features/projects/domain/collectProjectAssetReferences.ts",
