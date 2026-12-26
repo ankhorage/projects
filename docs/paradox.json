@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.1.1",
+      "value": "v2.2.0",
       "color": "cb3837"
     },
     {
@@ -483,6 +483,7 @@
       "dependencies": [
         "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
         "src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts",
+        "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
         "src/features/trusted-social-manager-host/domain/publicationConfig.ts",
         "src/types/socialManager.ts"
       ],
@@ -515,12 +516,24 @@
       ]
     },
     {
+      "path": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
+        "src/types/socialManager.ts"
+      ],
+      "exports": [
+        "readSocialManagerApprovalAsync"
+      ]
+    },
+    {
       "path": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
         "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts",
         "src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts",
+        "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
         "src/features/trusted-social-manager-host/domain/publicationConfig.ts",
         "src/types/socialManager.ts"
       ],
@@ -656,6 +669,7 @@
       "dependencies": [
         "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
         "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts",
+        "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
         "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts",
         "src/features/trusted-social-manager-host/domain/normalizeScheduleBody.ts",
         "src/features/trusted-social-manager-host/domain/publicationConfig.ts",
@@ -1425,6 +1439,7 @@
       "path": "test/socialManagerPublication.test.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
         "src/index.ts",
         "src/types/socialManager.ts"
       ],
@@ -3709,7 +3724,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 101,
+        "line": 104,
         "column": 1
       },
       "exportPaths": [
@@ -3731,7 +3746,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 111,
+        "line": 114,
         "column": 1
       },
       "exportPaths": [
@@ -3804,7 +3819,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 107,
+        "line": 110,
         "column": 1
       },
       "exportPaths": [
@@ -3826,7 +3841,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -3905,7 +3920,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 50,
+        "line": 51,
         "column": 1
       },
       "exportPaths": [
@@ -3914,6 +3929,13 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [
+        {
+          "name": "approvalStatus",
+          "kind": "property",
+          "type": "\"approved\" | \"cancelled\" | \"expired\" | \"pending\" | \"rejected\"",
+          "required": false,
+          "description": "Flow's approval decision; `status` stays the execution status. Absent without an approval."
+        },
         {
           "name": "channel",
           "kind": "property",
@@ -4033,7 +4055,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 69,
+        "line": 72,
         "column": 1
       },
       "exportPaths": [
@@ -4055,7 +4077,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -4113,7 +4135,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -4173,7 +4195,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -4233,7 +4255,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 77,
+        "line": 80,
         "column": 1
       },
       "exportPaths": [
@@ -4296,7 +4318,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 72,
+        "line": 75,
         "column": 1
       },
       "exportPaths": [
@@ -4384,7 +4406,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 116,
+        "line": 119,
         "column": 1
       },
       "exportPaths": [
@@ -4471,7 +4493,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 133,
+        "line": 136,
         "column": 1
       },
       "exportPaths": [
@@ -4540,7 +4562,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 126,
+        "line": 129,
         "column": 1
       },
       "exportPaths": [
@@ -4832,7 +4854,7 @@
       "modulePath": "src/types/socialManager.ts",
       "sourceLocation": {
         "filePath": "src/types/socialManager.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
       },
       "exportPaths": [
@@ -7521,7 +7543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       }
     },
@@ -7532,7 +7554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       }
     },
@@ -7543,7 +7565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts",
-        "line": 75,
+        "line": 78,
         "column": 1
       }
     },
@@ -7554,7 +7576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts",
-        "line": 85,
+        "line": 88,
         "column": 1
       }
     },
@@ -7614,13 +7636,24 @@
       }
     },
     {
+      "name": "readSocialManagerApprovalAsync",
+      "description": "Read Flow's canonical approval availability for the exact revision of an already caller-owned run.\nAbsent when Flow holds no approval for that run.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
       "name": "readSocialManagerCalendarEventAsync",
       "description": "Convert a configured durable publication run into a short UTC Calendar appointment.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -8478,7 +8511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 23,
+        "line": 27,
         "column": 1
       }
     },
@@ -8489,7 +8522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 69,
+        "line": 73,
         "column": 1
       }
     },
@@ -8500,7 +8533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 85,
+        "line": 89,
         "column": 1
       }
     },
@@ -8511,7 +8544,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 98,
+        "line": 104,
         "column": 1
       }
     },
@@ -8522,7 +8555,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 109,
+        "line": 115,
         "column": 1
       }
     },
@@ -8555,7 +8588,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 160,
+        "line": 168,
         "column": 1
       }
     },
@@ -8566,7 +8599,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 180,
+        "line": 188,
         "column": 1
       }
     },
@@ -8577,7 +8610,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 192,
+        "line": 200,
         "column": 1
       }
     },
@@ -8588,7 +8621,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 218,
+        "line": 226,
         "column": 1
       }
     },
@@ -8599,7 +8632,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 228,
+        "line": 236,
         "column": 1
       }
     },
@@ -8610,7 +8643,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 242,
+        "line": 250,
         "column": 1
       }
     },
@@ -8621,18 +8654,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 269,
+        "line": 277,
         "column": 1
       }
     },
     {
-      "name": "projectRun",
-      "description": "Project only redaction-safe execution status from the canonical Flow run snapshot.",
+      "name": "projectRunAsync",
+      "description": "Project redaction-safe execution status with Flow's approval decision, plus the pinned post\nidentity when the caller's list projection resolved it.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 274,
+        "line": 285,
         "column": 1
       }
     },
@@ -8643,7 +8676,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 285,
+        "line": 313,
         "column": 1
       }
     },
@@ -8654,7 +8687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 291,
+        "line": 319,
         "column": 1
       }
     },
@@ -8665,7 +8698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 296,
+        "line": 324,
         "column": 1
       }
     },
@@ -8676,7 +8709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 301,
+        "line": 329,
         "column": 1
       }
     },
@@ -8687,7 +8720,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 306,
+        "line": 334,
         "column": 1
       }
     },
@@ -8698,7 +8731,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 311,
+        "line": 339,
         "column": 1
       }
     },
@@ -8709,7 +8742,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 316,
+        "line": 344,
         "column": 1
       }
     },
@@ -8720,7 +8753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
-        "line": 321,
+        "line": 349,
         "column": 1
       }
     },
@@ -10864,6 +10897,11 @@
       },
       {
         "fromPath": "test/socialManagerPublication.test.ts",
+        "toPath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromPath": "test/socialManagerPublication.test.ts",
         "toPath": "src/types/socialManager.ts",
         "sourcePath": "test/socialManagerPublication.test.ts"
       },
@@ -11333,6 +11371,11 @@
         "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts"
       },
       {
+        "fromPath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts",
+        "toPath": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts"
+      },
+      {
         "fromPath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts",
         "toPath": "src/types/socialManager.ts",
         "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentRowsAsync.ts"
@@ -11356,6 +11399,16 @@
         "fromPath": "src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts",
         "toPath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
         "sourcePath": "src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
+        "toPath": "src/types/socialManager.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
+        "toPath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts"
       },
       {
         "fromPath": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts",
@@ -11380,6 +11433,11 @@
       {
         "fromPath": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts",
         "toPath": "src/features/trusted-social-manager-host/application/readPublicationNodeAsync.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts",
+        "toPath": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
         "sourcePath": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts"
       },
       {
@@ -11570,6 +11628,11 @@
       {
         "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
         "toPath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
+        "toPath": "src/features/trusted-social-manager-host/application/readSocialManagerApprovalAsync.ts",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
       },
       {
@@ -13744,6 +13807,18 @@
         "fromSymbol": "test/socialManagerPublication.test.ts",
         "toSymbol": "readAsync",
         "callExpression": "readAsync",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerPublication.test.ts",
+        "toSymbol": "createSocialManagerPublicationOperations",
+        "callExpression": "createSocialManagerPublicationOperations",
+        "sourcePath": "test/socialManagerPublication.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "handler",
+        "callExpression": "operations[operationId]?.handler",
         "sourcePath": "test/socialManagerPublication.test.ts"
       },
       {
@@ -17599,6 +17674,12 @@
         "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts"
       },
       {
+        "fromSymbol": "contentPublicationOfAsync",
+        "toSymbol": "readSocialManagerApprovalAsync",
+        "callExpression": "readSocialManagerApprovalAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/application/listSocialManagerContentPublicationsAsync.ts"
+      },
+      {
         "fromSymbol": "receiptOf",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
@@ -17644,6 +17725,12 @@
         "fromSymbol": "readSocialManagerCalendarEventAsync",
         "toSymbol": "readPublicationConfig",
         "callExpression": "readPublicationConfig",
+        "sourcePath": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts"
+      },
+      {
+        "fromSymbol": "readSocialManagerCalendarEventAsync",
+        "toSymbol": "readSocialManagerApprovalAsync",
+        "callExpression": "readSocialManagerApprovalAsync",
         "sourcePath": "src/features/trusted-social-manager-host/application/readSocialManagerCalendarEventAsync.ts"
       },
       {
@@ -18896,8 +18983,8 @@
       },
       {
         "fromSymbol": "cancelPublicationAsync",
-        "toSymbol": "projectRun",
-        "callExpression": "projectRun",
+        "toSymbol": "projectRunAsync",
+        "callExpression": "projectRunAsync",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
       },
       {
@@ -18908,8 +18995,8 @@
       },
       {
         "fromSymbol": "readPublicationAsync",
-        "toSymbol": "projectRun",
-        "callExpression": "projectRun",
+        "toSymbol": "projectRunAsync",
+        "callExpression": "projectRunAsync",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
       },
       {
@@ -18932,8 +19019,8 @@
       },
       {
         "fromSymbol": "readApprovalAsync",
-        "toSymbol": "scopeOf",
-        "callExpression": "scopeOf",
+        "toSymbol": "readSocialManagerApprovalAsync",
+        "callExpression": "readSocialManagerApprovalAsync",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
       },
       {
@@ -18967,9 +19054,21 @@
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
       },
       {
+        "fromSymbol": "listPublicationsAsync",
+        "toSymbol": "listSocialManagerContentPublicationsAsync",
+        "callExpression": "listSocialManagerContentPublicationsAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
+      },
+      {
         "fromSymbol": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
         "toSymbol": "isActive",
         "callExpression": "isActive",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts",
+        "toSymbol": "projectRunAsync",
+        "callExpression": "projectRunAsync",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
       },
       {
@@ -19042,6 +19141,12 @@
         "fromSymbol": "isCallerPublicationRunAsync",
         "toSymbol": "readPublicationConfig",
         "callExpression": "readPublicationConfig",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
+      },
+      {
+        "fromSymbol": "projectRunAsync",
+        "toSymbol": "readSocialManagerApprovalAsync",
+        "callExpression": "readSocialManagerApprovalAsync",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerPublicationOperations.ts"
       },
       {
