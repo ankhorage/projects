@@ -15,6 +15,7 @@ import type { SocialOperationStores } from '../adapters/createSocialOperationSto
 
 import { createSocialManagerProvider } from './createSocialManagerProvider.js';
 import { respondToLocalFacebookRequestAsync } from './respondToLocalFacebookRequestAsync.js';
+import { respondToLocalInstagramRequestAsync } from './respondToLocalInstagramRequestAsync.js';
 
 export type SocialManagerLocalProviderFixtures = Readonly<{
   analytics: Readonly<
@@ -122,7 +123,7 @@ function createInstagramProvider(operations: SocialOperationStores) {
           ),
       },
       operations: operations.instagramProfessional,
-      transport: { requestAsync: instagramResponse },
+      transport: { requestAsync: respondToLocalInstagramRequestAsync },
     },
   });
 }
@@ -291,15 +292,6 @@ function createRevocationProvider(): TrustedProviderRevocationPort {
         evidence: { evidenceId: `local-revocation:${operation.effectId}`, operation },
       }),
   };
-}
-
-/*** Return completed local Instagram container and publication records without external transport. */
-function instagramResponse(request: Readonly<{ method: string; path: string }>) {
-  return Promise.resolve(
-    request.method === 'GET'
-      ? { status: 200, body: { status_code: 'FINISHED' } }
-      : { status: 200, body: { id: `instagram:${request.path.replaceAll('/', ':')}` } },
-  );
 }
 
 /*** Return the exact headers and initialization body expected by the published LinkedIn adapter. */

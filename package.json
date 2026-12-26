@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/projects",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Standalone project identity and repository actions.",
   "keywords": [
     "ankhorage",
@@ -806,7 +806,7 @@
     "@ankhorage/data-sources": "^2.6.20",
     "@ankhorage/db-fs": "^0.2.1",
     "@ankhorage/expo-runtime": "^11.1.31",
-    "@ankhorage/flow": "^0.12.0",
+    "@ankhorage/flow": "^0.12.1",
     "@ankhorage/navigator": "^3.16.0",
     "@ankhorage/permissions": "^0.4.22",
     "@ankhorage/runtime": "^6.8.11",

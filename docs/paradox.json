@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.1.0",
+      "value": "v2.1.1",
       "color": "cb3837"
     },
     {
@@ -621,7 +621,8 @@
       "dependencies": [
         "src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts",
         "src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts",
-        "src/features/trusted-social-manager-host/composition/respondToLocalFacebookRequestAsync.ts"
+        "src/features/trusted-social-manager-host/composition/respondToLocalFacebookRequestAsync.ts",
+        "src/features/trusted-social-manager-host/composition/respondToLocalInstagramRequestAsync.ts"
       ],
       "exports": [
         "createSocialManagerLocalProviderFixtures",
@@ -785,6 +786,14 @@
       "dependencies": [],
       "exports": [
         "respondToLocalFacebookRequestAsync"
+      ]
+    },
+    {
+      "path": "src/features/trusted-social-manager-host/composition/respondToLocalInstagramRequestAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "respondToLocalInstagramRequestAsync"
       ]
     },
     {
@@ -1381,7 +1390,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/trusted-social-manager-host/adapters/createSocialOperationStoresAsync.ts",
-        "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts"
+        "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
+        "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
+        "src/features/trusted-social-manager-host/composition/targetForConnection.ts"
       ],
       "exports": []
     },
@@ -2059,7 +2070,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -4307,7 +4318,7 @@
       "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -8115,7 +8126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       }
     },
@@ -8126,7 +8137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 83,
+        "line": 84,
         "column": 1
       }
     },
@@ -8137,7 +8148,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -8148,7 +8159,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 110,
+        "line": 111,
         "column": 1
       }
     },
@@ -8159,7 +8170,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       }
     },
@@ -8170,7 +8181,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 140,
+        "line": 141,
         "column": 1
       }
     },
@@ -8181,7 +8192,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 153,
+        "line": 154,
         "column": 1
       }
     },
@@ -8192,7 +8203,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 171,
+        "line": 172,
         "column": 1
       }
     },
@@ -8203,7 +8214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 185,
+        "line": 186,
         "column": 1
       }
     },
@@ -8214,7 +8225,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 193,
+        "line": 194,
         "column": 1
       }
     },
@@ -8225,7 +8236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 219,
+        "line": 220,
         "column": 1
       }
     },
@@ -8236,7 +8247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 224,
+        "line": 225,
         "column": 1
       }
     },
@@ -8247,7 +8258,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 247,
+        "line": 248,
         "column": 1
       }
     },
@@ -8258,7 +8269,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 271,
+        "line": 272,
         "column": 1
       }
     },
@@ -8269,18 +8280,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 285,
-        "column": 1
-      }
-    },
-    {
-      "name": "instagramResponse",
-      "description": "Return completed local Instagram container and publication records without external transport.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 297,
+        "line": 286,
         "column": 1
       }
     },
@@ -8291,7 +8291,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 306,
+        "line": 298,
         "column": 1
       }
     },
@@ -8302,7 +8302,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-        "line": 323,
+        "line": 315,
         "column": 1
       }
     },
@@ -9095,6 +9095,28 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/respondToLocalFacebookRequestAsync.ts",
         "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "respondToLocalInstagramRequestAsync",
+      "description": "Respond to only the Instagram shapes exercised by the published Professional adapter. Insights are\ndeterministic local-fixture data; every other read reports a finished container and every write\nreturns a local resource identifier.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/respondToLocalInstagramRequestAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "readLocalFixtureInsights",
+      "description": "Return local-fixture insight entries for the local account and its locally published media only.\nAccount totals use `total_value`; media lifetime totals use a single `values` entry. Other objects\nand metric names receive no value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/respondToLocalInstagramRequestAsync.ts",
+        "line": 26,
         "column": 1
       }
     },
@@ -10802,7 +10824,17 @@
       },
       {
         "fromPath": "test/socialManagerLocalProviderFixtures.test.ts",
+        "toPath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromPath": "test/socialManagerLocalProviderFixtures.test.ts",
         "toPath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromPath": "test/socialManagerLocalProviderFixtures.test.ts",
+        "toPath": "src/features/trusted-social-manager-host/composition/targetForConnection.ts",
         "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
       },
       {
@@ -11503,6 +11535,11 @@
       {
         "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
         "toPath": "src/features/trusted-social-manager-host/composition/respondToLocalFacebookRequestAsync.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
+        "toPath": "src/features/trusted-social-manager-host/composition/respondToLocalInstagramRequestAsync.ts",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts"
       },
       {
@@ -13249,8 +13286,62 @@
       },
       {
         "fromSymbol": "test/socialManagerLocalProviderFixtures.test.ts",
+        "toSymbol": "createSocialManagerCapabilityOperations",
+        "callExpression": "createSocialManagerCapabilityOperations",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerLocalProviderFixtures.test.ts",
+        "toSymbol": "instagramAccountDependenciesAsync",
+        "callExpression": "instagramAccountDependenciesAsync",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerLocalProviderFixtures.test.ts",
+        "toSymbol": "handler",
+        "callExpression": "operation.handler",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "readAsync",
+        "toSymbol": "retrieveSocialAnalyticsAsync",
+        "callExpression": "retrieveSocialAnalyticsAsync",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerLocalProviderFixtures.test.ts",
+        "toSymbol": "readAsync",
+        "callExpression": "readAsync",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "test/socialManagerLocalProviderFixtures.test.ts",
         "toSymbol": "authorizationAttempt",
         "callExpression": "authorizationAttempt",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "instagramAccountDependenciesAsync",
+        "toSymbol": "createSocialManagerLocalProviderFixtures",
+        "callExpression": "createSocialManagerLocalProviderFixtures",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "instagramAccountDependenciesAsync",
+        "toSymbol": "createSocialOperationStoresAsync",
+        "callExpression": "createSocialOperationStoresAsync",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "instagramAccountDependenciesAsync",
+        "toSymbol": "authorizationAttempt",
+        "callExpression": "authorizationAttempt",
+        "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
+      },
+      {
+        "fromSymbol": "instagramAccountDependenciesAsync",
+        "toSymbol": "targetForConnection",
+        "callExpression": "targetForConnection",
         "sourcePath": "test/socialManagerLocalProviderFixtures.test.ts"
       },
       {
@@ -19396,6 +19487,12 @@
         "toSymbol": "readLocalFacebookInsights",
         "callExpression": "readLocalFacebookInsights",
         "sourcePath": "src/features/trusted-social-manager-host/composition/respondToLocalFacebookRequestAsync.ts"
+      },
+      {
+        "fromSymbol": "respondToLocalInstagramRequestAsync",
+        "toSymbol": "readLocalFixtureInsights",
+        "callExpression": "readLocalFixtureInsights",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/respondToLocalInstagramRequestAsync.ts"
       },
       {
         "fromSymbol": "normalizeScheduleBody",
