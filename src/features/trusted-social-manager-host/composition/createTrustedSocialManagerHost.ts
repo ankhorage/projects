@@ -18,7 +18,10 @@ import type {
   SocialManagerDraftStore,
   SocialManagerScope,
 } from '../../../types/socialManager.js';
-import type { SocialManagerPublicationDependencies } from '../../../types/socialManagerPublication.js';
+import type {
+  SocialManagerPublicationDependencies,
+  SocialManagerPublicationInvalidationSource,
+} from '../../../types/socialManagerPublication.js';
 import {
   createSocialManagerFlowSecurityAsync,
   type CreateSocialManagerFlowSecurityInput,
@@ -27,6 +30,7 @@ import { createSocialManagerPublicationRuntime } from '../application/createSoci
 import { listSocialManagerDraftsAsync } from '../application/listSocialManagerDraftsAsync.js';
 import { readSocialManagerDraftContent } from '../domain/readSocialManagerDraftContent.js';
 
+import { authenticateScopedSocialManagerCallerAsync } from './authenticateScopedSocialManagerCallerAsync.js';
 import {
   createSocialManagerCapabilityOperations,
   type SocialManagerCapabilityHostDependencies,
@@ -41,6 +45,7 @@ import {
   createSocialManagerMediaOperations,
   type SocialManagerMediaHostDependencies,
 } from './createSocialManagerMediaOperations.js';
+import { createSocialManagerPublicationInvalidationSourceAsync } from './createSocialManagerPublicationInvalidationSourceAsync.js';
 import {
   createSocialManagerPublicationOperations,
   type SocialManagerPublicationHostDependencies,
@@ -80,6 +85,13 @@ export type TrustedSocialManagerHost = Readonly<{
     server: FastifyInstance,
     options?: RegisterFastifyApiOptions,
   ) => Promise<unknown>;
+  /***
+   * Authorize one in-process subscriber to its committed publication changes. Present when
+   * publication is configured; resolves to `undefined` without a permitted publication projection.
+   */
+  createPublicationInvalidationSourceAsync?: (
+    request: ApiRequest,
+  ) => Promise<SocialManagerPublicationInvalidationSource | undefined>;
   startWorkerAsync?: () => Readonly<{ stop: () => Promise<void> }>;
 }>;
 
@@ -125,10 +137,15 @@ export function createTrustedSocialManagerHost(
       : createSocialManagerPublicationOperations(input.publication, callerOf, input.drafts)),
   };
   const composition = createHostComposition(input, scope, operations, callers);
+  const runtime = input.publication?.runtime;
   return {
     composition,
     registerFastifyAsync: (server, options) =>
       registerAuthorizedFastifyApiAsync(server, composition, options),
+    ...(runtime && {
+      createPublicationInvalidationSourceAsync: (request: ApiRequest) =>
+        createSocialManagerPublicationInvalidationSourceAsync(input, scope, runtime, request),
+    }),
   };
 }
 
@@ -220,14 +237,9 @@ async function authorizeAsync(
   callers: WeakMap<object, SocialManagerCaller>,
 ): Promise<boolean> {
   try {
-    const caller = await input.authenticateCallerAsync(request);
+    const caller = await authenticateScopedSocialManagerCallerAsync(input, scope, request);
     const authorized =
       caller !== undefined &&
-      typeof caller.actorId === 'string' &&
-      caller.actorId.trim().length > 0 &&
-      caller.tenantId === scope.tenantId &&
-      caller.projectId === scope.projectId &&
-      caller.environmentId === scope.environmentId &&
       (await input.authorizeCallerAsync({ caller, appId: input.appId, operationId }));
     if (authorized) callers.set(request, caller);
     return authorized;

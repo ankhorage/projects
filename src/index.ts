@@ -62,6 +62,7 @@ export {
   createTrustedSocialManagerHostAsync,
   type CreateTrustedSocialManagerHostAsyncInput,
   type CreateTrustedSocialManagerHostInput,
+  type TrustedSocialManagerHost,
 } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.js';
 export {
   createTrustedSocialManagerLocalServerAsync,
@@ -147,6 +148,8 @@ export type {
   SocialManagerLocalSchedule,
   SocialManagerPublicationBinding,
   SocialManagerPublicationDependencies,
+  SocialManagerPublicationInvalidation,
+  SocialManagerPublicationInvalidationSource,
   SocialManagerPublicationRequest,
   SocialManagerPublicationScheduleBody,
 } from './types/socialManagerPublication.js';
