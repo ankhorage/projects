@@ -9,6 +9,7 @@ import type {
 } from '../../../types/socialManager.js';
 import type { SocialManagerPublicationBinding } from '../../../types/socialManagerPublication.js';
 import { createSocialManagerMediaPreflight } from '../adapters/createSocialManagerMediaPreflight.js';
+import { loadCallerConnectionAsync } from '../adapters/loadCallerConnectionAsync.js';
 
 import type { createSocialManagerLocalProviderFixtures } from './createSocialManagerLocalProviderFixtures.js';
 import type { createTrustedSocialManagerFileSystemPersistenceAsync } from './createTrustedSocialManagerFileSystemPersistenceAsync.js';
@@ -160,9 +161,7 @@ function createBindingResolver(
 ) => Promise<SocialManagerPublicationBinding | undefined> {
   return async (caller, destination) => {
     if (!sameCaller(caller, configuredCaller)) return undefined;
-    const connection = await store.delegatedAuthorizationRepository.loadConnectionAsync(
-      destination.connectionId,
-    );
+    const connection = await loadCallerConnectionAsync(store, caller, destination.connectionId);
     const target = connection && targetForConnection(connection, destination.targetId);
     return connection && target
       ? { connection, target, provider: providerFor(fixtures, target) }
