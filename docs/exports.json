@@ -289,7 +289,7 @@
   {
     "name": "createSocialManagerCapabilityOperations",
     "title": null,
-    "description": "Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts.",
+    "description": "Bind capability and content preparation to immutable drafts, and analytics to owned destinations.\nPost analytics needs the publication runtime, whose receipts prove that a `contentId` was published.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -297,7 +297,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
-      "line": 46,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -307,11 +307,13 @@
       "SocialManagerCaller",
       "SocialManagerDestination",
       "SocialManagerDraftStore",
-      "SocialManagerPublicationBinding"
+      "SocialManagerLocalSchedule",
+      "SocialManagerPublicationBinding",
+      "SocialManagerPublicationRequest"
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; }>>>",
+        "label": "(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerAnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; resolveAccountAnalyticsBindingAsync?: (caller: SocialManagerCaller, selection: Pick<SocialManagerDestination, \"connectionId\" | \"targetId\">) => Promise<SocialManagerAnalyticsBinding | undefined>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined, publications?: { readonly runtime: import(\"@ankhorage/flow\").FlowRuntime; readonly resolveLocalRunAt: (local: import(\"../../../types/socialManagerPublication.js\").SocialManagerLocalSchedule) => ReturnType<typeof import(\"../domain/resolveLocalRunAt.js\").resolveLocalRunAt>; readonly scheduleAsync: (request: import(\"../../../types/socialManagerPublication.js\").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import(\"@ankhorage/flow\").FlowRuntime[\"triggerAsync\"]>>; }>; } | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: \"create\" | \"read\"; method: \"GET\" | \"POST\"; }>>>",
         "parameters": [
           {
             "name": "callerOf",
@@ -321,8 +323,14 @@
           },
           {
             "name": "input",
-            "type": "Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>",
+            "type": "Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerAnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; resolveAccountAnalyticsBindingAsync?: (caller: SocialManagerCaller, selection: Pick<SocialManagerDestination, \"connectionId\" | \"targetId\">) => Promise<SocialManagerAnalyticsBinding | undefined>; }>",
             "required": true,
+            "description": null
+          },
+          {
+            "name": "publications",
+            "type": "{ readonly runtime: import(\"@ankhorage/flow\").FlowRuntime; readonly resolveLocalRunAt: (local: import(\"../../../types/socialManagerPublication.js\").SocialManagerLocalSchedule) => ReturnType<typeof import(\"../domain/resolveLocalRunAt.js\").resolveLocalRunAt>; readonly scheduleAsync: (request: import(\"../../../types/socialManagerPublication.js\").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import(\"@ankhorage/flow\").FlowRuntime[\"triggerAsync\"]>>; }>; } | undefined",
+            "required": false,
             "description": null
           }
         ],
@@ -506,7 +514,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-      "line": 38,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -868,7 +876,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 133,
+      "line": 137,
       "column": 1
     },
     "exportPaths": [
@@ -1981,6 +1989,160 @@
     "structuredRows": []
   },
   {
+    "name": "SocialManagerAccountAnalyticsSelection",
+    "title": null,
+    "description": "A connection and one of its discovered destinations, for account analytics without a draft. The\nhost accepts it only when the authenticated caller owns the connection and the destination is\ncurrently discovered on it.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManagerAnalytics.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerAnalytics.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerAnalyticsCapabilitiesRequest",
+    "title": null,
+    "description": "Query of `projects.social.analytics.capabilities`. `providerMetricIds` holds provider-native metric\nnames, repeated or comma-separated.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManagerAnalytics.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerAnalytics.ts",
+      "line": 46,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerAnalyticsCapabilitiesResponse",
+    "title": null,
+    "description": "Canonical Social support or unavailability for every requested metric, with unit and provenance.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManagerAnalytics.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerAnalytics.ts",
+      "line": 62,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerAnalyticsError",
+    "title": null,
+    "description": "Redacted failure body. Status 400 reports `invalid_social_capability_request`, 404\n`social_destination_not_found`, and 502 `social_analytics_unavailable` when the provider adapter\nfails or returns data that Social rejects.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManagerAnalytics.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerAnalytics.ts",
+      "line": 72,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerAnalyticsRetrieveRequest",
+    "title": null,
+    "description": "JSON body of `projects.social.analytics.retrieve`; `maximumAgeMs` is the caller's freshness policy.\n`window` is the requested reporting period, for providers that measure over a selected one. The\nprovider authorization is resolved by the host and cannot be supplied.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManagerAnalytics.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerAnalytics.ts",
+      "line": 54,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerAnalyticsRetrieveResponse",
+    "title": null,
+    "description": "Canonical Social observations with availability, provenance, unit, window and freshness.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManagerAnalytics.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerAnalytics.ts",
+      "line": 65,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerAnalyticsSelection",
+    "title": null,
+    "description": "Exactly one of the two analytics sources; mixed selections are rejected.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManagerAnalytics.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerAnalytics.ts",
+      "line": 39,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "SocialManagerAuthorizationProvenance",
     "title": null,
     "description": "Which authorization boundary the trusted host composes: deterministic local development fixtures,\nor a real provider. The server declares it; a request can never supply it.",
@@ -2064,7 +2226,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts",
-      "line": 28,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -2600,7 +2762,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-      "line": 18,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [
@@ -2867,6 +3029,28 @@
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts",
       "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SocialManagerPublicationAnalyticsSelection",
+    "title": null,
+    "description": "An immutable publication destination. `contentId` selects post analytics and must equal the\n`resourceId` of a receipt of the caller's own publication of this revision and destination.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/socialManagerAnalytics.ts",
+    "sourceLocation": {
+      "filePath": "src/types/socialManagerAnalytics.ts",
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
