@@ -87,9 +87,12 @@ async function filterVisibleAsync<TRecord extends object>(
   access: 'read' | 'write',
 ): Promise<TRecord[]> {
   const decisions = await Promise.all(
-    rows.map((row) => isVisibleAsync(collection, row as UwmRecord, access)),
+    rows.map(async (row) => ({
+      row,
+      visible: await isVisibleAsync(collection, row as UwmRecord, access),
+    })),
   );
-  return rows.filter((_, index) => decisions[index] === true);
+  return decisions.flatMap(({ row, visible }) => (visible ? [row] : []));
 }
 
 /*** Return the targeted rows only when the caller may write every one before and after the change. */

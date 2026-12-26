@@ -17,7 +17,13 @@ export function createUwmScienceTable(
     .map(({ name }) => name)
     .filter((name) => representation === 'normalized' || !keepsRawText || name !== 'value');
   return {
-    rows: [names, ...records.map((record) => names.map((name) => toCell(record[name])))],
+    rows: [
+      names,
+      ...records.map((record) => {
+        const values = new Map(Object.entries(record));
+        return names.map((name) => toCell(values.get(name)));
+      }),
+    ],
   };
 }
 

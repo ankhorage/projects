@@ -81,8 +81,10 @@ async function checkRecordAsync(
 /*** Require an approved source and unchanged copied text where the source carries them. */
 function isPublishable(source: UwmRecord, copy: UwmRecord): boolean {
   if (typeof source.status === 'string' && source.status !== 'approved') return false;
-  return ['title', 'body'].every(
-    (name) => typeof source[name] !== 'string' || source[name] === copy[name],
+  const copied = new Map(Object.entries(copy));
+  return Object.entries(source).every(
+    ([name, value]) =>
+      !['body', 'title'].includes(name) || typeof value !== 'string' || copied.get(name) === value,
   );
 }
 
@@ -98,7 +100,7 @@ function readReferences(
     : [];
   const declared = relationships.filter(isRecord).flatMap((relationship) => {
     if (relationship.collection !== collection || typeof relationship.field !== 'string') return [];
-    const id = record[relationship.field];
+    const id = new Map(Object.entries(record)).get(relationship.field);
     return typeof id === 'string' && typeof relationship.references === 'string'
       ? [[relationship.references, id] as const]
       : [];
@@ -112,6 +114,6 @@ function readReferences(
 /*** Read one string list from the declared data source metadata. */
 function readStrings(dataSource: DatabaseDataSourceConfig, key: string): readonly string[] {
   const metadata = isRecord(dataSource.metadata) ? dataSource.metadata : {};
-  const value = metadata[key];
+  const value = new Map(Object.entries(metadata)).get(key);
   return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : [];
 }

@@ -24,7 +24,7 @@ export function readUwmLabRows(
     ),
   );
   const headerErrors = header.flatMap((name, index) =>
-    columns[index] === undefined || header.indexOf(name) !== index
+    columns.at(index) === undefined || header.indexOf(name) !== index
       ? [{ row: 1, message: `Column ${index + 1} is not an importable field or is repeated.` }]
       : [],
   );
@@ -60,7 +60,7 @@ function readRow(
   }
   const entries: [string, unknown][] = [];
   for (const [index, field] of columns.entries()) {
-    const cell = cells[index];
+    const cell = cells.at(index);
     if (!field || cell === undefined || cell === null || cell === '') continue;
     const value = readCell(field, cell);
     if (value === undefined) {

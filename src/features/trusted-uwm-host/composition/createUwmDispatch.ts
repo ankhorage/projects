@@ -60,7 +60,7 @@ export function createUwmDispatch(
         readRecordAsync: (collection, id) =>
           readVisibleAsync(input, access, caller, {
             collection,
-            definition: dataSource.collections?.[collection],
+            definition: new Map(Object.entries(dataSource.collections ?? {})).get(collection),
             id,
           }),
       });
@@ -83,18 +83,16 @@ function dataSourceOf(
   binding: ApiOperationBinding,
 ): DatabaseDataSourceConfig | undefined {
   const target = binding.operation.database;
-  return target ? dataSources[target.dataSourceId] : undefined;
+  return target ? new Map(Object.entries(dataSources)).get(target.dataSourceId) : undefined;
 }
 
 /*** Decide role grants and record visibility; every failure denies. */
 function createAccess(input: CreateTrustedUwmHostInput) {
+  // A map only knows the listed roles, so inherited object keys grant nothing.
+  const grants = new Map(Object.entries(input.roleGrants));
   return {
     isGranted: (caller: UwmCaller, operationId: string) =>
-      caller.roles.some(
-        (role) =>
-          Object.hasOwn(input.roleGrants, role) &&
-          input.roleGrants[role]?.includes(operationId) === true,
-      ),
+      caller.roles.some((role) => grants.get(role)?.includes(operationId) === true),
     isVisibleAsync: async (
       caller: UwmCaller,
       collection: string,
