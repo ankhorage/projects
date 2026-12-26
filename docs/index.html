@@ -520,7 +520,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts">
       src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts
-      <small>6 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts">
@@ -10673,29 +10673,33 @@ paging applies after visibility so hidden rows never count. A dry run validates 
       <h2>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts</h2>
       <article class="item" data-search="prepareUwmWriteAsync src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts Authorize the content of one insert or update and derive its audit actor from the caller. Every&#10;referenced record must be visible, file references must belong to the project and a publication&#10;may only copy an approved source.">
     <h3>prepareUwmWriteAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:27:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:43:1</code></p>
     <p>Authorize the content of one insert or update and derive its audit actor from the caller. Every
 referenced record must be visible, file references must belong to the project and a publication
 may only copy an approved source.</p>
 </article><article class="item" data-search="stampActor src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts Replace every declared actor field with the authenticated actor.">
     <h3>stampActor</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:49:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:65:1</code></p>
     <p>Replace every declared actor field with the authenticated actor.</p>
 </article><article class="item" data-search="checkRecordAsync src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts Check file ownership, referenced visibility, publication state and the write policy.">
     <h3>checkRecordAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:57:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:73:1</code></p>
     <p>Check file ownership, referenced visibility, publication state and the write policy.</p>
-</article><article class="item" data-search="isPublishable src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts Require an approved source and unchanged copied text where the source carries them.">
+</article><article class="item" data-search="isPublishable src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts Require an approved source, unchanged report text, and authoritative dataset-version fields.">
     <h3>isPublishable</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:82:1</code></p>
-    <p>Require an approved source and unchanged copied text where the source carries them.</p>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:98:1</code></p>
+    <p>Require an approved source, unchanged report text, and authoritative dataset-version fields.</p>
+</article><article class="item" data-search="copiesDatasetVersion src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts Require every immutable dataset-version publication field to be present and equal to its source.">
+    <h3>copiesDatasetVersion</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:116:1</code></p>
+    <p>Require every immutable dataset-version publication field to be present and equal to its source.</p>
 </article><article class="item" data-search="readReferences src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts List the records named by declared relationships and by the polymorphic subject fields.">
     <h3>readReferences</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:92:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:125:1</code></p>
     <p>List the records named by declared relationships and by the polymorphic subject fields.</p>
 </article><article class="item" data-search="readStrings src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts Read one string list from the declared data source metadata.">
     <h3>readStrings</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:115:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts:148:1</code></p>
     <p>Read one string list from the declared data source metadata.</p>
 </article>
     </section>

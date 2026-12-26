@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.1
+
+### Patch Changes
+
+- 70f81fd: Require published dataset copies to retain their referenced version's provenance and file snapshot.
+
 ## 2.6.0
 
 ### Minor Changes
