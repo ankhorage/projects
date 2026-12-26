@@ -182,7 +182,7 @@ Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerFl
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:39:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:40:1`
 
 Compose deterministic local protocol boundaries for explicitly selected development fixtures.
 This factory never receives credentials or network endpoints; production hosts must inject their
@@ -933,7 +933,7 @@ Source: `src/types/socialManager.ts:72:1`
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:19:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:20:1`
 
 ## SocialManagerLocalSchedule
 

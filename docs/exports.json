@@ -514,7 +514,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-      "line": 39,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -2762,7 +2762,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
