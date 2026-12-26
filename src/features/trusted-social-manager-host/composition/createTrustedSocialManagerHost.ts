@@ -113,7 +113,11 @@ export function createTrustedSocialManagerHost(
     ...(input.media === undefined ? {} : createSocialManagerMediaOperations(input.media, callerOf)),
     ...(input.capabilities === undefined
       ? {}
-      : createSocialManagerCapabilityOperations(input.capabilities, callerOf)),
+      : createSocialManagerCapabilityOperations(
+          input.capabilities,
+          callerOf,
+          input.publication?.runtime,
+        )),
     ...(input.publication === undefined
       ? {}
       : createSocialManagerPublicationOperations(input.publication, callerOf, input.drafts)),

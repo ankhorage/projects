@@ -110,15 +110,17 @@ Create the Projects-owned resolver for host-approved server API operations.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:46:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:61:1`
 
-Bind provider capability, content preparation, and analytics reads to immutable caller-owned drafts.
+Bind capability and content preparation to immutable drafts, and analytics to owned destinations.
+Post analytics needs the publication runtime, whose receipts prove that a `contentId` was published.
 
 ### Signatures
 
-- `(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
+- `(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerAnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; resolveAccountAnalyticsBindingAsync?: (caller: SocialManagerCaller, selection: Pick<SocialManagerDestination, "connectionId" | "targetId">) => Promise<SocialManagerAnalyticsBinding | undefined>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined, publications?: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../types/socialManagerPublication.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly scheduleAsync: (request: import("../../../types/socialManagerPublication.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
   - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
-  - input: `Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<AnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; }>`
+  - input: `Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerAnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; resolveAccountAnalyticsBindingAsync?: (caller: SocialManagerCaller, selection: Pick<SocialManagerDestination, "connectionId" | "targetId">) => Promise<SocialManagerAnalyticsBinding | undefined>; }>`
+  - publications: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../types/socialManagerPublication.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly scheduleAsync: (request: import("../../../types/socialManagerPublication.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined` (optional)
   - returns: `Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
 
 ## createSocialManagerContentOperations
@@ -180,7 +182,7 @@ Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerFl
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:38:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:39:1`
 
 Compose deterministic local protocol boundaries for explicitly selected development fixtures.
 This factory never receives credentials or network endpoints; production hosts must inject their
@@ -316,7 +318,7 @@ Unimplemented provider or execution operations are not registered or simulated.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:133:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:137:1`
 
 Compose the canonical durable Flow security port and publication runtime before HTTP delivery.
 The embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.
@@ -688,6 +690,69 @@ Kind: `unknown`
 Module: `src/types/projects.ts`
 Source: `src/types/projects.ts:47:1`
 
+## SocialManagerAccountAnalyticsSelection
+
+Kind: `unknown`
+Module: `src/types/socialManagerAnalytics.ts`
+Source: `src/types/socialManagerAnalytics.ts:16:1`
+
+A connection and one of its discovered destinations, for account analytics without a draft. The
+host accepts it only when the authenticated caller owns the connection and the destination is
+currently discovered on it.
+
+## SocialManagerAnalyticsCapabilitiesRequest
+
+Kind: `unknown`
+Module: `src/types/socialManagerAnalytics.ts`
+Source: `src/types/socialManagerAnalytics.ts:46:1`
+
+Query of `projects.social.analytics.capabilities`. `providerMetricIds` holds provider-native metric
+names, repeated or comma-separated.
+
+## SocialManagerAnalyticsCapabilitiesResponse
+
+Kind: `unknown`
+Module: `src/types/socialManagerAnalytics.ts`
+Source: `src/types/socialManagerAnalytics.ts:62:1`
+
+Canonical Social support or unavailability for every requested metric, with unit and provenance.
+
+## SocialManagerAnalyticsError
+
+Kind: `unknown`
+Module: `src/types/socialManagerAnalytics.ts`
+Source: `src/types/socialManagerAnalytics.ts:72:1`
+
+Redacted failure body. Status 400 reports `invalid_social_capability_request`, 404
+`social_destination_not_found`, and 502 `social_analytics_unavailable` when the provider adapter
+fails or returns data that Social rejects.
+
+## SocialManagerAnalyticsRetrieveRequest
+
+Kind: `unknown`
+Module: `src/types/socialManagerAnalytics.ts`
+Source: `src/types/socialManagerAnalytics.ts:54:1`
+
+JSON body of `projects.social.analytics.retrieve`; `maximumAgeMs` is the caller's freshness policy.
+`window` is the requested reporting period, for providers that measure over a selected one. The
+provider authorization is resolved by the host and cannot be supplied.
+
+## SocialManagerAnalyticsRetrieveResponse
+
+Kind: `unknown`
+Module: `src/types/socialManagerAnalytics.ts`
+Source: `src/types/socialManagerAnalytics.ts:65:1`
+
+Canonical Social observations with availability, provenance, unit, window and freshness.
+
+## SocialManagerAnalyticsSelection
+
+Kind: `unknown`
+Module: `src/types/socialManagerAnalytics.ts`
+Source: `src/types/socialManagerAnalytics.ts:39:1`
+
+Exactly one of the two analytics sources; mixed selections are rejected.
+
 ## SocialManagerAuthorizationProvenance
 
 Kind: `unknown`
@@ -718,7 +783,7 @@ Identity obtained from a trusted authenticator, not from operation input.
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:28:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerCapabilityOperations.ts:35:1`
 
 ## SocialManagerConnectionRecord
 
@@ -868,7 +933,7 @@ Source: `src/types/socialManager.ts:72:1`
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:18:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:19:1`
 
 ## SocialManagerLocalSchedule
 
@@ -951,6 +1016,15 @@ Raw upload content accepted only at the trusted Social Manager host boundary.
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts`
 Source: `src/features/trusted-social-manager-host/composition/createSocialManagerProvider.ts:9:1`
+
+## SocialManagerPublicationAnalyticsSelection
+
+Kind: `unknown`
+Module: `src/types/socialManagerAnalytics.ts`
+Source: `src/types/socialManagerAnalytics.ts:29:1`
+
+An immutable publication destination. `contentId` selects post analytics and must equal the
+`resourceId` of a receipt of the caller's own publication of this revision and destination.
 
 ## SocialManagerPublicationBinding
 
