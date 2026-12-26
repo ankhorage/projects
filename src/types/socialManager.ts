@@ -76,12 +76,19 @@ export type SocialManagerDraftUpdate =
   | { readonly draft: SocialManagerDraft; readonly status: 'updated' }
   | { readonly status: 'conflict' | 'not-found' };
 
+/*** Result of removing a draft from the editable content projection. */
+export type SocialManagerDraftDelete = 'deleted' | 'not-found';
+
 /*** Durable host-owned draft persistence; scope is supplied by the trusted server, never the body. */
 export interface SocialManagerDraftStore {
   readonly createAsync: (
     scope: SocialManagerScope,
     content: SocialManagerDraftContent,
   ) => Promise<SocialManagerDraft>;
+  readonly deleteAsync: (
+    scope: SocialManagerScope,
+    id: string,
+  ) => Promise<SocialManagerDraftDelete>;
   readonly isMediaReferencedAsync: (scope: SocialManagerScope, mediaId: string) => Promise<boolean>;
   readonly listAsync: (scope: SocialManagerScope) => Promise<readonly SocialManagerDraft[]>;
   readonly readAsync: (

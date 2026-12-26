@@ -316,6 +316,21 @@
         "description": "Append a new draft revision using an expected revision number."
       },
       {
+        "id": "projects.social.drafts.delete",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Delete social draft",
+        "description": "Remove an eligible draft from the active content projection."
+      },
+      {
         "id": "projects.social.media.upload",
         "owner": "@ankhorage/projects",
         "access": [
@@ -817,7 +832,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.50",
-    "@ankhorage/devtools": "^3.4.52",
+    "@ankhorage/devtools": "^3.4.67",
     "@ankhorage/paradox": "^0.7.2",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
