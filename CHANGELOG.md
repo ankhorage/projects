@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.4.0
+
+### Minor Changes
+
+- 9e6c37b: Expose trusted-host deletion for eligible Social Manager drafts while retaining immutable draft revisions and publication records.
+
+  Deletion is refused while any actor in the same project environment has an active publication of the
+  draft, and a deleted draft can no longer be prepared, published or scheduled.
+
 ## 2.3.0
 
 ### Minor Changes
