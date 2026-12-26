@@ -1,0 +1,419 @@
+import type { ApiRequest } from '@ankhorage/api';
+import type {
+  DatabaseDataSourceConfig,
+  InternalRestApiDefinition,
+} from '@ankhorage/contracts/data';
+import type { DbAdapter, DbFieldDefinition, DbFilter, DbRecord } from '@ankhorage/contracts/db';
+import { parseCsv, readXlsxAsync, writeXlsxAsync } from '@ankhorage/utility/tabular';
+import { describe, expect, test } from 'bun:test';
+
+import {
+  createTrustedUwmHost,
+  type CreateTrustedUwmHostInput,
+  type UwmCaller,
+  type UwmEventRules,
+} from '../src/index.js';
+
+const scope = { tenantId: 'tenant-a', projectId: 'project-a', environmentId: 'local' };
+const scientist: UwmCaller = { ...scope, actorId: 'user-1', roles: ['research_team'] };
+const sampleId = '11111111-1111-4111-8111-111111111111';
+const hiddenSampleId = '22222222-2222-4222-8222-222222222222';
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
+
+describe('trusted Urban Water Monitor access control', () => {
+  test('denies unknown callers, other scopes and operations without a role grant', async () => {
+    for (const caller of [
+      undefined,
+      { ...scientist, projectId: 'project-b' },
+      { ...scientist, tenantId: 'tenant-b' },
+      { ...scientist, environmentId: 'other' },
+      { ...scientist, actorId: ' ' },
+      { ...scientist, roles: ['citizen_scientist'] },
+      { ...scientist, roles: ['__proto__'] },
+    ]) {
+      const fixture = createFixture({ caller });
+      const response = await fixture.send('lab_result.list');
+      expect(response.status).toBe(403);
+      expect(fixture.calls).toEqual([]);
+    }
+  });
+
+  test('hides invisible records from lists, reads and updates, also when paging', async () => {
+    const fixture = createFixture({});
+    const list = await fixture.send('sample.list', { query: { limit: '1' } });
+    expect(list.body).toEqual({ data: [{ id: sampleId, qr_code: 'S-1' }] });
+    expect((await fixture.send('sample.get', { params: { id: hiddenSampleId } })).status).toBe(404);
+    const update = await fixture.send('sample.update', {
+      params: { id: hiddenSampleId },
+      body: { qr_code: 'changed' },
+    });
+    expect(update.status).toBe(404);
+    expect(fixture.tables.samples?.[1]?.qr_code).toBe('S-2');
+  });
+
+  test('generates id and receipt time and derives the actor from the caller', async () => {
+    const fixture = createFixture({});
+    const created = await fixture.send('lab_result.create', {
+      body: { sample_id: sampleId, value_state: 'quantified', value: 0, recorded_by: 'spoofed' },
+    });
+    expect(created.status).toBe(201);
+    const [stored] = fixture.tables.lab_results ?? [];
+    expect(stored?.recorded_by).toBe('user-1');
+    expect(String(stored?.id)).toMatch(uuid);
+    expect(Number.isNaN(Date.parse(String(stored?.ingested_at)))).toBe(false);
+
+    const spoofed = await fixture.send('lab_result.create', {
+      body: { sample_id: sampleId, id: sampleId },
+    });
+    expect(spoofed.status).toBe(400);
+  });
+
+  test('rejects references to invisible records', async () => {
+    const fixture = createFixture({});
+    const response = await fixture.send('lab_result.create', {
+      body: { sample_id: hiddenSampleId, value_state: 'unknown' },
+    });
+    expect(response.status).toBe(403);
+    expect(fixture.tables.lab_results).toEqual([]);
+  });
+
+  test('publishes only an unchanged copy of an approved report', async () => {
+    const fixture = createFixture({});
+    const publish = (report: string, title: string) =>
+      fixture.send('published_report.create', { body: { report_id: report, title } });
+    expect((await publish('draft', 'Draft')).status).toBe(409);
+    expect((await publish('approved', 'Rewritten')).status).toBe(409);
+    expect((await publish('approved', 'Approved')).status).toBe(201);
+    expect(fixture.tables.published_reports).toHaveLength(1);
+  });
+});
+
+describe('trusted Urban Water Monitor files and exchange', () => {
+  test('stores private bytes and signs them only through a visible record', async () => {
+    const fixture = createFixture({});
+    const upload = await fixture.send('projects.uwm.files.upload', {
+      body: { contentType: 'image/png', name: 'site.png', base64: 'aGVsbG8=' },
+    });
+    expect(upload.status).toBe(201);
+    const { uri } = (upload.body as { data: { uri: string } }).data;
+    expect(uri.startsWith('uwm-file://')).toBe(true);
+    expect(uri).not.toContain('http');
+    expect(new TextDecoder().decode(fixture.uploads[0])).toBe('hello');
+
+    const orphan = await fixture.send('projects.uwm.files.download', { query: { uri } });
+    expect(orphan.status).toBe(404);
+    await fixture.send('media.create', { body: { uri } });
+    const download = await fixture.send('projects.uwm.files.download', { query: { uri } });
+    expect(download.body).toEqual({ data: { url: 'https://storage.invalid/signed' } });
+
+    const foreign = `uwm-file://${'0'.repeat(64)}/${'0'.repeat(64)}.png`;
+    expect((await fixture.send('media.create', { body: { uri: foreign } })).status).toBe(403);
+  });
+
+  test('refuses public download addresses and unaccepted uploads', async () => {
+    const fixture = createFixture({ access: 'public' });
+    const upload = await fixture.send('projects.uwm.files.upload', {
+      body: { contentType: 'image/png', base64: 'aGVsbG8=' },
+    });
+    const { uri } = (upload.body as { data: { uri: string } }).data;
+    await fixture.send('media.create', { body: { uri } });
+    expect((await fixture.send('projects.uwm.files.download', { query: { uri } })).status).toBe(
+      502,
+    );
+    for (const body of [
+      { contentType: 'text/html', base64: 'aGVsbG8=' },
+      { contentType: 'image/png', base64: 'not base64' },
+    ]) {
+      expect((await fixture.send('projects.uwm.files.upload', { body })).status).toBe(400);
+    }
+  });
+
+  test('imports CSV rows keeping zero, missing values and qualifiers', async () => {
+    const fixture = createFixture({});
+    const csv = `sample_id,value_state,value,raw_value\n${sampleId},quantified,0,0\n${sampleId},below_loq,,<0.5\n`;
+    const response = await fixture.send('projects.uwm.lab.import', { body: csvUpload(csv) });
+    expect(response.status).toBe(201);
+    const [zero, censored] = fixture.tables.lab_results ?? [];
+    expect(zero?.value).toBe(0);
+    expect(censored && 'value' in censored).toBe(false);
+    expect(censored?.raw_value).toBe('<0.5');
+    expect(censored?.provenance).toMatchObject({ import: { row: 3 } });
+    expect(fixture.uploads).toHaveLength(1);
+  });
+
+  test('writes nothing when one imported row is invalid or not permitted', async () => {
+    for (const row of [`${sampleId},quantified,<0.5,x`, `${hiddenSampleId},unknown,,`]) {
+      const fixture = createFixture({});
+      const csv = `sample_id,value_state,value,raw_value\n${sampleId},unknown,,\n${row}\n`;
+      const response = await fixture.send('projects.uwm.lab.import', { body: csvUpload(csv) });
+      expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({ error: { rows: [{ row: 3 }] } });
+      expect(fixture.tables.lab_results).toEqual([]);
+    }
+  });
+
+  test('imports XLSX and exports raw and normalized CSV and XLSX', async () => {
+    const fixture = createFixture({});
+    const workbook = await writeXlsxAsync({
+      rows: [
+        ['sample_id', 'value_state', 'value', 'raw_value'],
+        [sampleId, 'quantified', '1.5', '1.50'],
+      ],
+    });
+    const imported = await fixture.send('projects.uwm.lab.import', {
+      body: {
+        contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        base64: Buffer.from(workbook).toString('base64'),
+      },
+    });
+    expect(imported.status).toBe(201);
+
+    const raw = await fixture.send('projects.uwm.science.export', {
+      query: { resource: 'lab_result', format: 'csv', representation: 'raw' },
+    });
+    const table = parseCsv(String(raw.body));
+    expect(table.ok && table.data.rows[0]).not.toContain('value');
+    expect(table.ok && table.data.rows[1]).toContain('1.50');
+
+    const normalized = await fixture.send('projects.uwm.science.export', {
+      query: { resource: 'lab_result', format: 'xlsx', representation: 'normalized' },
+    });
+    const read = await readXlsxAsync(normalized.body as Uint8Array);
+    expect(read.ok && read.data.rows[0]).toContain('value');
+    expect(read.ok && read.data.rows[1]).toContain('1.5');
+  });
+});
+
+describe('trusted Urban Water Monitor event operations', () => {
+  test('passes only visible records without stored nulls to the template rules', async () => {
+    const fixture = createFixture({});
+    const response = await fixture.send('projects.uwm.events.candidates', {
+      body: {
+        rules: [
+          { kind: 'overflow', above: 0, unit: 'count', maximumGapMinutes: 5, basis: 'study' },
+        ],
+      },
+    });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ data: [{ id: 'visible', value: 1 }] });
+    const invalid = await fixture.send('projects.uwm.events.candidates', {
+      body: { rules: [{ kind: 'overflow', above: 0, unit: 'count', maximumGapMinutes: 5 }] },
+    });
+    expect(invalid.status).toBe(400);
+  });
+});
+
+function csvUpload(csv: string) {
+  return { contentType: 'text/csv', base64: Buffer.from(csv).toString('base64') };
+}
+
+function createFixture(options: { access?: 'public' | 'signed'; caller?: UwmCaller | undefined }) {
+  const tables: Record<string, DbRecord[]> = {
+    samples: [
+      { id: sampleId, qr_code: 'S-1' },
+      { id: hiddenSampleId, qr_code: 'S-2', hidden: true },
+    ],
+    reports: [
+      { id: 'draft', title: 'Draft', status: 'draft' },
+      { id: 'approved', title: 'Approved', status: 'approved' },
+    ],
+    environmental_observations: [
+      { id: 'visible', value: 1, unit: null },
+      { id: 'secret', value: 2, hidden: true },
+    ],
+    lab_results: [],
+    media: [],
+    published_reports: [],
+  };
+  const calls: string[] = [];
+  const uploads: Uint8Array[] = [];
+  const { definition, dataSources } = createDeclaration();
+  const caller = 'caller' in options ? options.caller : scientist;
+  const operations = [
+    ...Object.values(definition.endpoints).flatMap(({ operations: declared }) =>
+      Object.keys(declared),
+    ),
+    'projects.uwm.files.upload',
+    'projects.uwm.files.download',
+    'projects.uwm.lab.import',
+    'projects.uwm.science.export',
+    'projects.uwm.events.candidates',
+  ];
+  const input: CreateTrustedUwmHostInput = {
+    appId: 'urban-water-monitor',
+    scope,
+    definition,
+    dataSources,
+    adapter: createMemoryAdapter(tables, calls),
+    files: {
+      bucket: 'private',
+      adapter: {
+        upload: async ({ body, bucket, path }) => {
+          uploads.push(body);
+          return { ok: true, data: { asset: { bucket, path, publicUrl: 'https://public' } } };
+        },
+        resolve: async ({ bucket, path }) => ({
+          ok: true,
+          data: {
+            asset: {
+              bucket,
+              path,
+              access: options.access ?? 'signed',
+              url: 'https://storage.invalid/signed',
+            },
+          },
+        }),
+      },
+    },
+    eventRules: createRules(),
+    roleGrants: { research_team: operations },
+    isRecordVisibleAsync: async ({ record }) => record.hidden !== true,
+    authenticateCallerAsync: async () => caller,
+  };
+  const host = createTrustedUwmHost(input);
+  return {
+    calls,
+    tables,
+    uploads,
+    send: (operationId: string, request: Partial<ApiRequest> = {}) =>
+      host.runtime.dispatchAsync({
+        headers: {},
+        params: {},
+        query: {},
+        ...request,
+        operationId,
+        method: host.runtime.getBinding(operationId)?.method ?? 'GET',
+      }),
+  };
+}
+
+function createRules(): UwmEventRules {
+  return {
+    createCandidates: (observations) => observations,
+    assessEvent: () => ({}),
+    rankSamplingLocations: () => [],
+    compareModelEstimates: () => [],
+  };
+}
+
+function createDeclaration() {
+  const field = (name: string, type: DbFieldDefinition['type'] = 'text'): DbFieldDefinition => ({
+    name,
+    type,
+  });
+  const base = [field('id', 'uuid')];
+  const entities: Record<string, { table: string; fields: DbFieldDefinition[] }> = {
+    sample: { table: 'samples', fields: [...base, field('qr_code')] },
+    lab_result: {
+      table: 'lab_results',
+      fields: [
+        ...base,
+        field('sample_id', 'uuid'),
+        field('value_state'),
+        field('value', 'number'),
+        field('raw_value'),
+        field('recorded_by'),
+        field('ingested_at', 'datetime'),
+        field('provenance', 'json'),
+      ],
+    },
+    media: { table: 'media', fields: [...base, field('uri')] },
+    published_report: {
+      table: 'published_reports',
+      fields: [...base, field('report_id'), field('title')],
+    },
+    environmental_observation: {
+      table: 'environmental_observations',
+      fields: [...base, field('value', 'number'), field('unit')],
+    },
+  };
+  const dataSources: Record<string, DatabaseDataSourceConfig> = {
+    db: {
+      id: 'db',
+      kind: 'database',
+      name: 'Test',
+      adapter: { id: 'memory', kind: 'database', packageName: 'memory', exportName: 'memory' },
+      endpoints: {},
+      collections: Object.fromEntries(
+        Object.values(entities).map(({ table, fields }) => [table, { name: table, fields }]),
+      ),
+      metadata: {
+        relationships: [
+          { collection: 'lab_results', field: 'sample_id', references: 'samples' },
+          { collection: 'published_reports', field: 'report_id', references: 'reports' },
+        ],
+        publishedCollections: ['published_reports'],
+      },
+    },
+  };
+  const definition: InternalRestApiDefinition = {
+    id: 'urban-water-monitor',
+    name: 'Urban Water Monitor',
+    origin: 'internal',
+    protocol: 'rest',
+    basePath: '/api/urban-water-monitor',
+    endpoints: Object.fromEntries(
+      Object.entries(entities).map(([resource, { table }]) => [
+        resource,
+        {
+          id: resource,
+          kind: 'database',
+          path: `/${resource}`,
+          operations: Object.fromEntries(
+            (
+              [
+                ['list', 'read', 'select', 'GET', '/'],
+                ['get', 'read', 'findById', 'GET', '/:id'],
+                ['create', 'create', 'insert', 'POST', '/'],
+                ['update', 'update', 'update', 'PATCH', '/:id'],
+              ] as const
+            ).map(([verb, intent, operation, method, path]) => [
+              `${resource}.${verb}`,
+              {
+                id: `${resource}.${verb}`,
+                intent,
+                method,
+                path,
+                protocol: 'database',
+                database: { dataSourceId: 'db', collection: table, operations: [operation] },
+                ...(verb === 'list'
+                  ? { pagination: { kind: 'limit-offset', limitParameter: 'limit' } }
+                  : {}),
+              },
+            ]),
+          ),
+        },
+      ]),
+    ),
+  };
+  return { definition, dataSources };
+}
+
+function createMemoryAdapter(tables: Record<string, DbRecord[]>, calls: string[]): DbAdapter {
+  const rows = (table: string) => (tables[table] ??= []);
+  const matches = (row: DbRecord, filters: readonly DbFilter[] = []) =>
+    filters.every(({ field, value }) => row[field] === value);
+  const adapter = {
+    capabilities: { realtime: false, returning: true, transactions: false },
+    select: async ({ table, filters }: { table: string; filters?: readonly DbFilter[] }) => {
+      calls.push(`select:${table}`);
+      return { ok: true, data: rows(table).filter((row) => matches(row, filters)) };
+    },
+    findById: async ({ table, id }: { table: string; id: string }) => ({
+      ok: true,
+      data: rows(table).find((row) => row.id === id) ?? null,
+    }),
+    insert: async ({ table, values }: { table: string; values: DbRecord }) => {
+      calls.push(`insert:${table}`);
+      rows(table).push(values);
+      return { ok: true, data: [values] };
+    },
+    update: async (input: { table: string; filters: readonly DbFilter[]; values: DbRecord }) => {
+      const changed = rows(input.table).filter((row) => matches(row, input.filters));
+      changed.forEach((row) => Object.assign(row, input.values));
+      return { ok: true, data: changed };
+    },
+    delete: async () => ({ ok: true, data: [] }),
+  };
+  return adapter as unknown as DbAdapter;
+}

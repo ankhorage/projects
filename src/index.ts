@@ -69,6 +69,10 @@ export {
   findTrustedSocialManagerApiDefinition,
   type TrustedSocialManagerLocalServer,
 } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.js';
+export { createTrustedUwmHost } from './features/trusted-uwm-host/composition/createTrustedUwmHost.js';
+export { UWM_FILE_UPLOAD_POLICY } from './features/trusted-uwm-host/constants/uwmHost.js';
+export { UWM_HOST_OPERATIONS } from './features/trusted-uwm-host/constants/uwmOperations.js';
+export { composeUwmHostApiDefinition } from './features/trusted-uwm-host/domain/composeUwmHostApiDefinition.js';
 export {
   createTrustedZefixHost,
   type CreateTrustedZefixHostInput,
@@ -145,3 +149,26 @@ export type {
   SocialManagerPublicationRequest,
   SocialManagerPublicationScheduleBody,
 } from './types/socialManagerPublication.js';
+export type {
+  CreateTrustedUwmHostInput,
+  TrustedUwmHost,
+  UwmCaller,
+  UwmCandidateRule,
+  UwmContextWindow,
+  UwmEventCandidatesRequest,
+  UwmEventEvidenceRequest,
+  UwmEventRules,
+  UwmFileDownload,
+  UwmFileDownloadRequest,
+  UwmFileReference,
+  UwmFileStorage,
+  UwmFileUploadRequest,
+  UwmLabImportError,
+  UwmLabImportResult,
+  UwmMeasurementComparisonRequest,
+  UwmRecord,
+  UwmRecordVisibilityPolicy,
+  UwmRoleGrants,
+  UwmScienceExportRequest,
+  UwmScope,
+} from './types/uwm.js';

@@ -1,7 +1,7 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
 import { SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES } from './socialManagerMediaAnalytics.js';
-import { ZEFIX_CAPABILITIES } from './zefix.js';
+import { TRUSTED_HOST_CAPABILITIES } from './trustedHosts.js';
 
 /*** Publish the canonical descriptors for project repository operations. */
 export const CAPABILITIES = [
@@ -87,7 +87,7 @@ export const CAPABILITIES = [
     label: 'Delete project',
     description: 'Delete one persisted project by identity.',
   },
-  ...ZEFIX_CAPABILITIES,
+  ...TRUSTED_HOST_CAPABILITIES,
   {
     id: 'projects.social.drafts.create',
     owner: '@ankhorage/projects',
