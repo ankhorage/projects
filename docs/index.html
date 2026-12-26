@@ -555,7 +555,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts">
       src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts
-      <small>1 function</small>
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/domain/createUwmScienceTable.ts">
@@ -10809,30 +10809,32 @@ role grant, write authorization, then the canonical runtime restricted to visibl
   </section><section id="view-src-features-trusted-uwm-host-composition-createuwmlabimportoperation-ts" class="view" data-view="src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts" hidden>
     <section class="panel">
       <h2>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts</h2>
-      <article class="item" data-search="createUwmLabImportOperation src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts Import laboratory rows through the declared insert operation. Every row is validated and&#10;authorized before the first write, the original file is preserved and each record names it.">
+      <article class="item" data-search="createUwmLabImportOperation src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts Import laboratory rows through the declared insert operation. Every row is validated and&#10;authorized before the first write, the original file is preserved and each record names it.&#10;Rejections expose `error.rejected_rows`; partial writes expose `error.imported_count` and&#10;`error.failed_row` while preserving the existing detailed response fields.">
     <h3>createUwmLabImportOperation</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:25:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:27:1</code></p>
     <p>Import laboratory rows through the declared insert operation. Every row is validated and
-authorized before the first write, the original file is preserved and each record names it.</p>
+authorized before the first write, the original file is preserved and each record names it.
+Rejections expose `error.rejected_rows`; partial writes expose `error.imported_count` and
+`error.failed_row` while preserving the existing detailed response fields.</p>
 </article><article class="item" data-search="writeRowsAsync src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts Validate every row without writing, then insert and report exactly how far it got.">
     <h3>writeRowsAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:62:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:64:1</code></p>
     <p>Validate every row without writing, then insert and report exactly how far it got.</p>
 </article><article class="item" data-search="readCsv src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts Parse UTF-8 text; a byte order mark is not part of the first header.">
     <h3>readCsv</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:95:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:97:1</code></p>
     <p>Parse UTF-8 text; a byte order mark is not part of the first header.</p>
 </article><article class="item" data-search="withImportSource src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts Record the preserved source file and row beside any provenance the file itself states.">
     <h3>withImportSource</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:104:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:106:1</code></p>
     <p>Record the preserved source file and row beside any provenance the file itself states.</p>
 </article><article class="item" data-search="readMessage src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts Keep the API&#39;s own validation message, otherwise its error code.">
     <h3>readMessage</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:121:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:123:1</code></p>
     <p>Keep the API&#39;s own validation message, otherwise its error code.</p>
 </article><article class="item" data-search="rejected src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts Report rejected rows without writing any of the file.">
     <h3>rejected</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:128:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:130:1</code></p>
     <p>Report rejected rows without writing any of the file.</p>
 </article>
     </section>
@@ -10852,6 +10854,14 @@ authorized before the first write, the original file is preserved and each recor
     <h3>composeUwmHostApiDefinition</h3>
     <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:11:1</code></p>
     <p>Add the declared host operations to the Urban Water Monitor internal database API.</p>
+</article><article class="item" data-search="createUwmHostOperationConfig src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts Declare one host operation, including the laboratory import&#39;s caller-safe failure projection.">
+    <h3>createUwmHostOperationConfig</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:44:1</code></p>
+    <p>Declare one host operation, including the laboratory import&#39;s caller-safe failure projection.</p>
+</article><article class="item" data-search="uwmLabImportFailureDetail src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts Declare the exact numeric failure details safe for a laboratory import caller to receive.">
+    <h3>uwmLabImportFailureDetail</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:73:1</code></p>
+    <p>Declare the exact numeric failure details safe for a laboratory import caller to receive.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-uwm-host-domain-createuwmsciencetable-ts" class="view" data-view="src/features/trusted-uwm-host/domain/createUwmScienceTable.ts" hidden>

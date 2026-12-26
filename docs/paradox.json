@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.6.1",
+      "value": "v2.6.2",
       "color": "cb3837"
     },
     {
@@ -11759,12 +11759,12 @@
     },
     {
       "name": "createUwmLabImportOperation",
-      "description": "Import laboratory rows through the declared insert operation. Every row is validated and\nauthorized before the first write, the original file is preserved and each record names it.",
+      "description": "Import laboratory rows through the declared insert operation. Every row is validated and\nauthorized before the first write, the original file is preserved and each record names it.\nRejections expose `error.rejected_rows`; partial writes expose `error.imported_count` and\n`error.failed_row` while preserving the existing detailed response fields.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
-        "line": 25,
+        "line": 27,
         "column": 1
       }
     },
@@ -11775,7 +11775,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
-        "line": 62,
+        "line": 64,
         "column": 1
       }
     },
@@ -11786,7 +11786,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
-        "line": 95,
+        "line": 97,
         "column": 1
       }
     },
@@ -11797,7 +11797,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
-        "line": 104,
+        "line": 106,
         "column": 1
       }
     },
@@ -11808,7 +11808,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
-        "line": 121,
+        "line": 123,
         "column": 1
       }
     },
@@ -11819,7 +11819,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
-        "line": 128,
+        "line": 130,
         "column": 1
       }
     },
@@ -11842,6 +11842,28 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
         "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmHostOperationConfig",
+      "description": "Declare one host operation, including the laboratory import's caller-safe failure projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "uwmLabImportFailureDetail",
+      "description": "Declare the exact numeric failure details safe for a laboratory import caller to receive.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "line": 73,
         "column": 1
       }
     },
@@ -18046,6 +18068,24 @@
       },
       {
         "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "createDeclaration",
+        "callExpression": "createDeclaration",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "composeUwmHostApiDefinition",
+        "callExpression": "composeUwmHostApiDefinition",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
         "toSymbol": "createFixture",
         "callExpression": "createFixture",
         "sourcePath": "test/trustedUwmHost.test.ts"
@@ -18054,12 +18094,6 @@
         "fromSymbol": "test/trustedUwmHost.test.ts",
         "toSymbol": "send",
         "callExpression": "fixture.send",
-        "sourcePath": "test/trustedUwmHost.test.ts"
-      },
-      {
-        "fromSymbol": "test/trustedUwmHost.test.ts",
-        "toSymbol": "expect",
-        "callExpression": "expect",
         "sourcePath": "test/trustedUwmHost.test.ts"
       },
       {
@@ -24577,6 +24611,18 @@
         "toSymbol": "writeXlsxAsync",
         "callExpression": "writeXlsxAsync",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "toSymbol": "createUwmHostOperationConfig",
+        "callExpression": "createUwmHostOperationConfig",
+        "sourcePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"
+      },
+      {
+        "fromSymbol": "createUwmHostOperationConfig",
+        "toSymbol": "uwmLabImportFailureDetail",
+        "callExpression": "uwmLabImportFailureDetail",
+        "sourcePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"
       },
       {
         "fromSymbol": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",

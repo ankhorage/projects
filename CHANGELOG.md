@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.2
+
+### Patch Changes
+
+- e2649f4: Expose safe, typed laboratory import failure details for rejected and incomplete imports.
+
 ## 2.6.1
 
 ### Patch Changes
