@@ -49,6 +49,7 @@ describe('projects', () => {
       'projects.social.content.list',
       'projects.social.drafts.read',
       'projects.social.drafts.update',
+      'projects.social.drafts.delete',
       'projects.social.media.upload',
       'projects.social.media.list',
       'projects.social.media.read',

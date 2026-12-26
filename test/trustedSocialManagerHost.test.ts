@@ -103,6 +103,41 @@ describe('Social Manager draft operations', () => {
     }
   });
 
+  test('deletes only the active draft projection while retaining immutable revisions', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'social-manager-'));
+    try {
+      const drafts = await createSocialManagerDraftStoreAsync(directory);
+      const draft = await drafts.createAsync(scope, content);
+      const host = createTrustedSocialManagerHost({
+        appId: 'social-manager',
+        scope,
+        definition: createDefinition([
+          { id: 'projects.social.drafts.delete', intent: 'delete', method: 'DELETE' },
+        ]),
+        drafts,
+        authenticateCallerAsync: async () => ({ ...scope, actorId: 'actor-a' }),
+        authorizeCallerAsync: async () => true,
+      });
+      const response = await composeAuthorizedApiRuntime(host.composition).dispatchAsync({
+        operationId: 'projects.social.drafts.delete',
+        method: 'DELETE',
+        params: { draftId: draft.id },
+        query: {},
+        headers: {},
+      });
+
+      expect(response.status).toBe(204);
+      expect(await drafts.listAsync(scope)).toEqual([]);
+      expect(await drafts.readAsync(scope, draft.id)).toBeUndefined();
+      expect(await drafts.readAsync(scope, draft.id, 1)).toEqual(draft);
+      expect(await drafts.updateAsync(scope, draft.id, 1, content)).toEqual({
+        status: 'not-found',
+      });
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
   test('binds connection lifecycle handlers to the authenticated caller rather than request identity', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'social-manager-connections-'));
     try {

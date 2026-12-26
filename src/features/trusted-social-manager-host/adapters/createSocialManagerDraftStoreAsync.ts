@@ -9,6 +9,7 @@ import { isRecord } from '@ankhorage/utility/object';
 import type {
   SocialManagerDraft,
   SocialManagerDraftContent,
+  SocialManagerDraftDelete,
   SocialManagerDraftStore,
   SocialManagerDraftUpdate,
   SocialManagerScope,
@@ -35,12 +36,21 @@ export async function createSocialManagerDraftStoreAsync(
       const key = scopeKey(scope);
       return mutations.run(key, () => createDraftAsync(root, key, content));
     },
+    deleteAsync: async (scope, id) => {
+      const key = scopeKey(scope);
+      return mutations.run(key, () => deleteDraftAsync(root, key, id));
+    },
     listAsync: async (scope) => {
-      const records = await readRevisionsAsync(root, scopeKey(scope));
+      const document = await readDocumentAsync(root, scopeKey(scope));
+      const records = document.revisions.filter(
+        (record) => !document.deletedIds.includes(record.id),
+      );
       return Array.from(new Map(records.map((record) => [record.id, record])).values());
     },
     readAsync: async (scope, id, revision) => {
-      const records = await readRevisionsAsync(root, scopeKey(scope));
+      const document = await readDocumentAsync(root, scopeKey(scope));
+      if (revision === undefined && document.deletedIds.includes(id)) return undefined;
+      const { revisions: records } = document;
       return records
         .filter(
           (record) => record.id === id && (revision === undefined || record.revision === revision),
@@ -58,9 +68,23 @@ export async function createSocialManagerDraftStoreAsync(
   };
 }
 
+/*** Tombstone only the editable projection while retaining every immutable revision. */
+async function deleteDraftAsync(
+  root: string,
+  key: string,
+  id: string,
+): Promise<SocialManagerDraftDelete> {
+  const document = await readDocumentAsync(root, key);
+  if (!document.revisions.some((record) => record.id === id) || document.deletedIds.includes(id)) {
+    return 'not-found';
+  }
+  await saveDocumentAsync(root, key, document.revisions, [...document.deletedIds, id]);
+  return 'deleted';
+}
+
 /*** Append the first immutable revision within the serialized scope mutation. */
 async function createDraftAsync(root: string, key: string, content: SocialManagerDraftContent) {
-  const records = await readRevisionsAsync(root, key);
+  const { revisions: records, deletedIds } = await readDocumentAsync(root, key);
   const now = new Date().toISOString();
   const draft = {
     id: randomUUID(),
@@ -69,7 +93,7 @@ async function createDraftAsync(root: string, key: string, content: SocialManage
     updatedAt: now,
     content: requireContent(content),
   };
-  await saveRevisionsAsync(root, key, [...records, draft]);
+  await saveDocumentAsync(root, key, [...records, draft], deletedIds);
   return draft;
 }
 
@@ -81,7 +105,8 @@ async function updateDraftAsync(
   expectedRevision: number,
   content: SocialManagerDraftContent,
 ): Promise<SocialManagerDraftUpdate> {
-  const records = await readRevisionsAsync(root, key);
+  const { revisions: records, deletedIds } = await readDocumentAsync(root, key);
+  if (deletedIds.includes(id)) return { status: 'not-found' };
   const current = records.filter((record) => record.id === id).at(-1);
   if (!current) return { status: 'not-found' };
   if (current.revision !== expectedRevision) return { status: 'conflict' };
@@ -91,7 +116,7 @@ async function updateDraftAsync(
     updatedAt: new Date().toISOString(),
     content: requireContent(content),
   };
-  await saveRevisionsAsync(root, key, [...records, draft]);
+  await saveDocumentAsync(root, key, [...records, draft], deletedIds);
   return { status: 'updated', draft };
 }
 
@@ -114,6 +139,14 @@ async function readRevisionsAsync(
   root: string,
   key: string,
 ): Promise<readonly SocialManagerDraft[]> {
+  return (await readDocumentAsync(root, key)).revisions;
+}
+
+/*** Read append-only revisions and active-projection tombstones without losing historical content. */
+async function readDocumentAsync(
+  root: string,
+  key: string,
+): Promise<Readonly<{ deletedIds: readonly string[]; revisions: readonly SocialManagerDraft[] }>> {
   const path = join(root, `${key}.json`);
   try {
     const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW);
@@ -127,14 +160,26 @@ async function readRevisionsAsync(
       if (!records.every((record) => record !== undefined) || !hasSequentialRevisions(records)) {
         throw new Error('Invalid Social Manager draft revisions.');
       }
-      return records;
+      const deletedIds = readDeletedIds(value.deletedIds);
+      if (!deletedIds || deletedIds.some((id) => !records.some((record) => record.id === id))) {
+        throw new Error('Invalid Social Manager draft document.');
+      }
+      return { revisions: records, deletedIds };
     } finally {
       await handle.close();
     }
   } catch (error) {
-    if (isMissingPathError(error)) return [];
+    if (isMissingPathError(error)) return { revisions: [], deletedIds: [] };
     throw error;
   }
+}
+
+/*** Accept legacy revision documents while validating every newer tombstone identity. */
+function readDeletedIds(value: unknown): readonly string[] | undefined {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || !value.every((id) => typeof id === 'string' && id.trim()))
+    return undefined;
+  return new Set(value).size === value.length ? value : undefined;
 }
 
 /*** Validate every revision before returning any application data from persistence. */
@@ -184,10 +229,11 @@ function hasMediaReference(content: SocialManagerDraftContent, mediaId: string):
 }
 
 /*** Atomically persist all revisions under the server-owned scope. */
-async function saveRevisionsAsync(
+async function saveDocumentAsync(
   root: string,
   key: string,
   revisions: readonly SocialManagerDraft[],
+  deletedIds: readonly string[],
 ): Promise<void> {
-  await writeJsonFileAtomic(join(root, `${key}.json`), { scope: key, revisions });
+  await writeJsonFileAtomic(join(root, `${key}.json`), { scope: key, revisions, deletedIds });
 }
