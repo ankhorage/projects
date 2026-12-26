@@ -21,6 +21,8 @@ const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.s
 /***
  * Import laboratory rows through the declared insert operation. Every row is validated and
  * authorized before the first write, the original file is preserved and each record names it.
+ * Rejections expose `error.rejected_rows`; partial writes expose `error.imported_count` and
+ * `error.failed_row` while preserving the existing detailed response fields.
  */
 export function createUwmLabImportOperation(
   context: UwmHostContext,
@@ -81,7 +83,7 @@ async function writeRowsAsync(
       return {
         status: 500,
         body: {
-          error: { code: 'import_incomplete' },
+          error: { code: 'import_incomplete', imported_count: imported, failed_row: row },
           data: { file, imported, failed: { row, message: readMessage(written) } },
         },
       };
@@ -126,5 +128,10 @@ function readMessage(response: ApiResponse): string {
 
 /*** Report rejected rows without writing any of the file. */
 function rejected(errors: readonly UwmLabImportError[]) {
-  return { status: 400, body: { error: { code: 'import_rejected', rows: errors } } };
+  return {
+    status: 400,
+    body: {
+      error: { code: 'import_rejected', rows: errors, rejected_rows: errors.map(({ row }) => row) },
+    },
+  };
 }

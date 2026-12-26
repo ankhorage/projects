@@ -8,6 +8,7 @@ import { parseCsv, readXlsxAsync, writeXlsxAsync } from '@ankhorage/utility/tabu
 import { describe, expect, test } from 'bun:test';
 
 import {
+  composeUwmHostApiDefinition,
   createTrustedUwmHost,
   type CreateTrustedUwmHostInput,
   type UwmCaller,
@@ -21,6 +22,33 @@ const hiddenSampleId = '22222222-2222-4222-8222-222222222222';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 
 describe('trusted Urban Water Monitor access control', () => {
+  test('declares only numeric import failure details for exact status and code pairs', () => {
+    const { definition } = createDeclaration();
+    const operation =
+      composeUwmHostApiDefinition(definition).endpoints.uwm_host?.operations[
+        'projects.uwm.lab.import'
+      ];
+
+    expect(operation?.failureDetail).toEqual({
+      codePath: 'error.code',
+      cases: [
+        {
+          status: 400,
+          code: 'import_rejected',
+          details: [{ name: 'rejectedRows', path: 'error.rejected_rows', type: 'integer-array' }],
+        },
+        {
+          status: 500,
+          code: 'import_incomplete',
+          details: [
+            { name: 'importedCount', path: 'error.imported_count', type: 'integer' },
+            { name: 'failedRow', path: 'error.failed_row', type: 'integer' },
+          ],
+        },
+      ],
+    });
+  });
+
   test('denies unknown callers, other scopes and operations without a role grant', async () => {
     for (const caller of [
       undefined,
@@ -183,9 +211,25 @@ describe('trusted Urban Water Monitor files and exchange', () => {
       const csv = `sample_id,value_state,value,raw_value\n${sampleId},unknown,,\n${row}\n`;
       const response = await fixture.send('projects.uwm.lab.import', { body: csvUpload(csv) });
       expect(response.status).toBe(400);
-      expect(response.body).toMatchObject({ error: { rows: [{ row: 3 }] } });
+      expect(response.body).toMatchObject({
+        error: { rows: [{ row: 3 }], rejected_rows: [3] },
+      });
       expect(fixture.tables.lab_results).toEqual([]);
     }
+  });
+
+  test('reports the exact partial import count and failed row without relabeling the failure', async () => {
+    const fixture = createFixture({ failLabInsertAt: 2 });
+    const csv = `sample_id,value_state\n${sampleId},unknown\n${sampleId},unknown\n`;
+
+    const response = await fixture.send('projects.uwm.lab.import', { body: csvUpload(csv) });
+
+    expect(response.status).toBe(500);
+    expect(response.body).toMatchObject({
+      error: { code: 'import_incomplete', imported_count: 1, failed_row: 3 },
+      data: { imported: 1, failed: { row: 3 } },
+    });
+    expect(fixture.tables.lab_results).toHaveLength(1);
   });
 
   test('imports XLSX and exports raw and normalized CSV and XLSX', async () => {
@@ -243,7 +287,11 @@ function csvUpload(csv: string) {
   return { contentType: 'text/csv', base64: Buffer.from(csv).toString('base64') };
 }
 
-function createFixture(options: { access?: 'public' | 'signed'; caller?: UwmCaller | undefined }) {
+function createFixture(options: {
+  access?: 'public' | 'signed';
+  caller?: UwmCaller | undefined;
+  failLabInsertAt?: number;
+}) {
   const tables: Record<string, DbRecord[]> = {
     samples: [
       { id: sampleId, qr_code: 'S-1' },
@@ -304,7 +352,7 @@ function createFixture(options: { access?: 'public' | 'signed'; caller?: UwmCall
     scope,
     definition,
     dataSources,
-    adapter: createMemoryAdapter(tables, calls),
+    adapter: createMemoryAdapter(tables, calls, options.failLabInsertAt),
     files: {
       bucket: 'private',
       adapter: {
@@ -469,10 +517,15 @@ function createDeclaration() {
   return { definition, dataSources };
 }
 
-function createMemoryAdapter(tables: Record<string, DbRecord[]>, calls: string[]): DbAdapter {
+function createMemoryAdapter(
+  tables: Record<string, DbRecord[]>,
+  calls: string[],
+  failLabInsertAt: number | undefined,
+): DbAdapter {
   const rows = (table: string) => (tables[table] ??= []);
   const matches = (row: DbRecord, filters: readonly DbFilter[] = []) =>
     filters.every(({ field, value }) => row[field] === value);
+  const insertCounts = { lab_results: 0 };
   const adapter = {
     capabilities: { realtime: false, returning: true, transactions: false },
     select: async ({ table, filters }: { table: string; filters?: readonly DbFilter[] }) => {
@@ -485,6 +538,12 @@ function createMemoryAdapter(tables: Record<string, DbRecord[]>, calls: string[]
     }),
     insert: async ({ table, values }: { table: string; values: DbRecord }) => {
       calls.push(`insert:${table}`);
+      if (table === 'lab_results') {
+        insertCounts.lab_results += 1;
+        if (insertCounts.lab_results === failLabInsertAt) {
+          return { ok: false as const, error: { code: 'write_failed', message: 'not exposed' } };
+        }
+      }
       rows(table).push(values);
       return { ok: true, data: [values] };
     },
