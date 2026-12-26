@@ -1,6 +1,5 @@
 import type { FlowDefinition } from '@ankhorage/contracts/flow';
 import type { FlowRuntime } from '@ankhorage/flow';
-import type { KeyedAsyncMutex } from '@ankhorage/utility/concurrency';
 
 import type {
   SocialManagerPublicationDependencies,
@@ -12,8 +11,8 @@ import {
   readPublicationConfig,
 } from '../domain/publicationConfig.js';
 
+import type { createSocialManagerDraftCoordinator } from './createSocialManagerDraftCoordinator.js';
 import { readDestinationAsync, requireBindingAsync } from './resolveSocialManagerPublication.js';
-import { socialManagerPublicationIdentity } from './socialManagerPublicationIdentity.js';
 
 const capabilityId = 'projects.social.publication.execute';
 const providerId = '@ankhorage/projects';
@@ -22,15 +21,14 @@ const providerId = '@ankhorage/projects';
 export async function scheduleSocialManagerPublicationAsync(
   input: SocialManagerPublicationDependencies,
   runtime: FlowRuntime,
-  mutex: KeyedAsyncMutex<string>,
+  coordinator: ReturnType<typeof createSocialManagerDraftCoordinator>,
   request: SocialManagerPublicationRequest,
 ): Promise<{
   readonly approvalId: string;
   readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
 }> {
-  return mutex.run(socialManagerPublicationIdentity(request), async () => {
+  return coordinator.runScheduleAsync(request, async (id) => {
     const scope = { tenantId: request.caller.tenantId, projectId: request.caller.projectId };
-    const id = socialManagerPublicationIdentity(request);
     const existing = await runtime.getWorkflowAsync(scope, id, 1);
     const scheduledRequest = {
       ...request,
@@ -39,6 +37,9 @@ export async function scheduleSocialManagerPublicationAsync(
     const { caller, draftId, revision, destinationIndex, runAt } = scheduledRequest;
     assertCallerScope(input.scope, caller);
     assertScheduleInput(scheduledRequest);
+    // A pinned revision stays readable for history, so the tombstone is checked on the current draft.
+    if (!(await input.drafts.readAsync(caller, draftId)))
+      throw new Error('Social publication draft is unavailable.');
     const destination = await readDestinationAsync(input, scheduledRequest);
     const binding = await requireBindingAsync(input, caller, destination);
     const config: PublicationConfig = {

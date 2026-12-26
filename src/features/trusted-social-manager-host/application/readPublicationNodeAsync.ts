@@ -1,17 +1,17 @@
 import type { FlowRunSnapshot } from '@ankhorage/contracts/flow';
 
-import type { SocialManagerCaller } from '../../../types/socialManager.js';
+import type { SocialManagerScope } from '../../../types/socialManager.js';
 
 import type { createSocialManagerPublicationRuntime } from './createSocialManagerPublicationRuntime.js';
 
-/*** Read the publication node from the caller-scoped workflow version that one run pinned. */
+/*** Read the publication node from the project-scoped workflow version that one run pinned. */
 export async function readPublicationNodeAsync(
   runtime: PublicationRuntime,
-  caller: SocialManagerCaller,
+  scope: SocialManagerScope,
   run: FlowRunSnapshot,
 ): Promise<undefined | Workflow['definition']['nodes'][number]> {
   const workflow = await runtime.runtime.getWorkflowAsync(
-    { tenantId: caller.tenantId, projectId: caller.projectId },
+    { tenantId: scope.tenantId, projectId: scope.projectId },
     run.flow.id,
     run.flow.version,
   );

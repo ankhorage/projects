@@ -10,8 +10,9 @@ import {
   type SocialActionCommand,
   type SocialReceipt,
 } from '@ankhorage/social';
-import { createKeyedAsyncMutex } from '@ankhorage/utility/concurrency';
+import type { ExclusiveKeyedAsyncResult } from '@ankhorage/utility/concurrency';
 
+import type { SocialManagerScope } from '../../../types/socialManager.js';
 import type {
   SocialManagerLocalSchedule,
   SocialManagerPublicationDependencies,
@@ -20,6 +21,7 @@ import type {
 import { readPublicationConfig, sameTarget } from '../domain/publicationConfig.js';
 import { resolveLocalRunAt } from '../domain/resolveLocalRunAt.js';
 
+import { createSocialManagerDraftCoordinator } from './createSocialManagerDraftCoordinator.js';
 import { resolveCommandAsync } from './resolveSocialManagerPublication.js';
 import { scheduleSocialManagerPublicationAsync } from './scheduleSocialManagerPublicationAsync.js';
 
@@ -34,13 +36,19 @@ export function createSocialManagerPublicationRuntime(
   readonly resolveLocalRunAt: (
     local: SocialManagerLocalSchedule,
   ) => ReturnType<typeof resolveLocalRunAt>;
+  /*** Run a draft deletion only while no publication of that draft is being scheduled. */
+  readonly runDraftDeletionAsync: <Result>(
+    scope: SocialManagerScope,
+    draftId: string,
+    operationAsync: () => Promise<Result>,
+  ) => Promise<ExclusiveKeyedAsyncResult<Result>>;
   readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{
     readonly approvalId: string;
     readonly run: Awaited<ReturnType<FlowRuntime['triggerAsync']>>;
   }>;
 } {
   const operation = createPublicationOperation(input);
-  const mutex = createKeyedAsyncMutex<string>();
+  const coordinator = createSocialManagerDraftCoordinator();
   const runtime = createFlowRuntime({
     ...input.flow,
     nodeRegistry: createFlowNodeOperationResolver({
@@ -62,8 +70,9 @@ export function createSocialManagerPublicationRuntime(
     runtime,
     resolveLocalRunAt: (local: SocialManagerLocalSchedule) =>
       resolveLocalRunAt(local, input.flow.clock?.now() ?? new Date()),
+    runDraftDeletionAsync: coordinator.runDeletionAsync,
     scheduleAsync: (request: SocialManagerPublicationRequest) =>
-      scheduleSocialManagerPublicationAsync(input, runtime, mutex, request),
+      scheduleSocialManagerPublicationAsync(input, runtime, coordinator, request),
   };
 }
 

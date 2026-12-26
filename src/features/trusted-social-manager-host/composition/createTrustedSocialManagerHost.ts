@@ -102,7 +102,7 @@ export function createTrustedSocialManagerHost(
   const callerOf = callers.get.bind(callers);
   const operations = {
     ...createDraftOperations(input.drafts, scope, input.publication, callerOf),
-    ...createSocialManagerDraftDeletionOperation(input.drafts, scope, input.publication, callerOf),
+    ...createSocialManagerDraftDeletionOperation(input.drafts, scope, input.publication),
     ...createSocialManagerContentOperations(
       input.drafts,
       scope,

@@ -1,11 +1,7 @@
 import type { ApiHandler, ApiRequest } from '@ankhorage/api';
 
-import type {
-  SocialManagerCaller,
-  SocialManagerDraftStore,
-  SocialManagerScope,
-} from '../../../types/socialManager.js';
-import { listSocialManagerContentPublicationsAsync } from '../application/listSocialManagerContentPublicationsAsync.js';
+import type { SocialManagerDraftStore, SocialManagerScope } from '../../../types/socialManager.js';
+import { hasActiveSocialManagerPublicationAsync } from '../application/hasActiveSocialManagerPublicationAsync.js';
 
 import type { SocialManagerPublicationHostDependencies } from './createSocialManagerPublicationOperations.js';
 
@@ -15,46 +11,56 @@ type DraftDeletionOperation = Readonly<{
   method: 'DELETE';
 }>;
 
-/*** Bind deletion of an eligible draft to the authenticated trusted-host caller. */
+/*** Bind deletion of an eligible draft behind the trusted host's caller authorization. */
 export function createSocialManagerDraftDeletionOperation(
   drafts: SocialManagerDraftStore,
   scope: SocialManagerScope,
   publication: SocialManagerPublicationHostDependencies | undefined,
-  callerOf: (request: ApiRequest) => SocialManagerCaller | undefined,
 ): Readonly<Record<string, DraftDeletionOperation>> {
   return {
     'projects.social.drafts.delete': {
       intent: 'delete',
       method: 'DELETE',
-      handler: async (request) =>
-        deleteDraftAsync(drafts, scope, publication, callerOf(request), request),
+      handler: async (request) => deleteDraftAsync(drafts, scope, publication, request),
     },
   };
 }
 
-/*** Remove an editable draft only when no caller-owned publication is active for it. */
+/*** Remove an editable draft only when no publication in this environment is active for it. */
 async function deleteDraftAsync(
   drafts: SocialManagerDraftStore,
   scope: SocialManagerScope,
   publication: SocialManagerPublicationHostDependencies | undefined,
-  caller: SocialManagerCaller | undefined,
   request: ApiRequest,
 ) {
   const id = request.params.draftId;
   if (!id) return invalidResponse();
-  const publications =
-    publication && caller
-      ? await listSocialManagerContentPublicationsAsync(publication.runtime, caller, drafts)
-      : [];
-  if (publications.some((item) => item.draftId === id && isActivePublication(item.status))) {
-    return { status: 409, body: { error: { code: 'draft_has_active_publication' } } };
-  }
-  return (await drafts.deleteAsync(scope, id)) === 'deleted' ? { status: 204 } : missingResponse();
+  if (!publication) return tombstoneDraftAsync(drafts, scope, id);
+  const { runtime } = publication;
+  const result = await runtime.runDraftDeletionAsync(scope, id, async () =>
+    (await hasActiveSocialManagerPublicationAsync(runtime, scope, id))
+      ? conflictResponse('draft_has_active_publication')
+      : tombstoneDraftAsync(drafts, scope, id),
+  );
+  if (result.ok) return result.value;
+  // A schedule in flight is about to create an active publication; otherwise a deletion is running.
+  return conflictResponse(
+    result.reason === 'keyed_busy' ? 'draft_has_active_publication' : 'draft_busy',
+  );
 }
 
-/*** Active Flow runs retain an execution obligation and must be cancelled explicitly. */
-function isActivePublication(status: string): boolean {
-  return ['pending', 'running', 'waiting_for_approval'].includes(status);
+/*** Refuse without identifying the publication, or its owner, that holds the draft. */
+function conflictResponse(code: 'draft_busy' | 'draft_has_active_publication') {
+  return { status: 409, body: { error: { code } } };
+}
+
+/*** Tombstone the editable projection and report an absent draft without further detail. */
+async function tombstoneDraftAsync(
+  drafts: SocialManagerDraftStore,
+  scope: SocialManagerScope,
+  id: string,
+) {
+  return (await drafts.deleteAsync(scope, id)) === 'deleted' ? { status: 204 } : missingResponse();
 }
 
 /*** Return a stable validation error without echoing untrusted input. */
