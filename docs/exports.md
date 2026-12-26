@@ -132,10 +132,10 @@ Post analytics needs the publication runtime, whose receipts prove that a `conte
 
 ### Signatures
 
-- `(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerAnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; resolveAccountAnalyticsBindingAsync?: (caller: SocialManagerCaller, selection: Pick<SocialManagerDestination, "connectionId" | "targetId">) => Promise<SocialManagerAnalyticsBinding | undefined>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined, publications?: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../types/socialManagerPublication.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: import("../../../types/socialManager.js").SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../types/socialManagerPublication.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
+- `(input: Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerAnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; resolveAccountAnalyticsBindingAsync?: (caller: SocialManagerCaller, selection: Pick<SocialManagerDestination, "connectionId" | "targetId">) => Promise<SocialManagerAnalyticsBinding | undefined>; }>, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined, publications?: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly subscribePublicationCommits: (listener: (owner: SocialManagerCaller) => void) => () => void; readonly resolveLocalRunAt: (local: import("../../../types/socialManagerPublication.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: import("../../../types/socialManager.js").SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../types/socialManagerPublication.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
   - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
   - input: `Readonly<{ drafts: SocialManagerDraftStore; now: () => string; resolveAnalyticsBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerAnalyticsBinding | undefined>; resolveBindingAsync: (caller: SocialManagerCaller, destination: SocialManagerDestination) => Promise<SocialManagerPublicationBinding | undefined>; resolveMediaAsync: (caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>; resolveAccountAnalyticsBindingAsync?: (caller: SocialManagerCaller, selection: Pick<SocialManagerDestination, "connectionId" | "targetId">) => Promise<SocialManagerAnalyticsBinding | undefined>; }>`
-  - publications: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../types/socialManagerPublication.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: import("../../../types/socialManager.js").SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../types/socialManagerPublication.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined` (optional)
+  - publications: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly subscribePublicationCommits: (listener: (owner: SocialManagerCaller) => void) => () => void; readonly resolveLocalRunAt: (local: import("../../../types/socialManagerPublication.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: import("../../../types/socialManager.js").SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../types/socialManagerPublication.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined` (optional)
   - returns: `Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "create" | "read"; method: "GET" | "POST"; }>>>`
 
 ## createSocialManagerContentOperations
@@ -148,10 +148,10 @@ Bind the flat authoritative Content Hub projection to the authenticated caller.
 
 ### Signatures
 
-- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "read"; method: "GET"; }>>>`
+- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly subscribePublicationCommits: (listener: (owner: SocialManagerCaller) => void) => () => void; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, callerOf: (request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined) => Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "read"; method: "GET"; }>>>`
   - callerOf: `(request: Parameters<ApiHandler>[0]) => SocialManagerCaller | undefined`
   - drafts: `SocialManagerDraftStore`
-  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
+  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly subscribePublicationCommits: (listener: (owner: SocialManagerCaller) => void) => () => void; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
   - scope: `SocialManagerScope`
   - returns: `Readonly<Record<string, Readonly<{ handler: ApiHandler; intent: "read"; method: "GET"; }>>>`
 
@@ -273,15 +273,15 @@ Construct a provider bound to one trusted authorization, never from browser-supp
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts`
-Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:32:1`
+Source: `src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts:35:1`
 
 Compose the released Flow engine with one protected Social operation and immutable draft references.
 
 ### Signatures
 
-- `(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly resolveLocalRunAt: (local: SocialManagerLocalSchedule) => ReturnType<typeof resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
+- `(input: SocialManagerPublicationDependencies) => { readonly runtime: FlowRuntime; readonly subscribePublicationCommits: CommitFeed["subscribe"]; readonly resolveLocalRunAt: (local: SocialManagerLocalSchedule) => ReturnType<typeof resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
   - input: `SocialManagerPublicationDependencies`
-  - returns: `{ readonly runtime: FlowRuntime; readonly resolveLocalRunAt: (local: SocialManagerLocalSchedule) => ReturnType<typeof resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
+  - returns: `{ readonly runtime: FlowRuntime; readonly subscribePublicationCommits: CommitFeed["subscribe"]; readonly resolveLocalRunAt: (local: SocialManagerLocalSchedule) => ReturnType<typeof resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<FlowRuntime["triggerAsync"]>>; }>; }`
 
 ## createSocialOperationStoresAsync
 
@@ -318,43 +318,43 @@ Credentials remain behind the injected trusted authorization and provider bounda
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:96:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:108:1`
 
 Compose the Social Manager draft operations with authenticated, scoped API delivery.
 Unimplemented provider or execution operations are not registered or simulated.
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+- `(input: Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>) => Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
   - input: `Readonly<{ appId: string; definition: InternalRestApiDefinition; drafts: SocialManagerDraftStore; scope: SocialManagerScope; capabilities?: SocialManagerCapabilityHostDependencies; connection?: SocialManagerConnectionHostDependencies; media?: SocialManagerMediaHostDependencies; publication?: SocialManagerPublicationHostDependencies; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: SocialManagerCaller; operationId: string; }>) => Promise<boolean>; }>`
-  - returns: `Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+  - returns: `Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
 
 ## createTrustedSocialManagerHostAsync
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:139:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:156:1`
 
 Compose the canonical durable Flow security port and publication runtime before HTTP delivery.
 The embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.
 
 ### Signatures
 
-- `(input: CreateTrustedSocialManagerHostAsyncInput) => Promise<Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>>`
+- `(input: CreateTrustedSocialManagerHostAsyncInput) => Promise<Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>>`
   - input: `CreateTrustedSocialManagerHostAsyncInput`
-  - returns: `Promise<Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>>`
+  - returns: `Promise<Readonly<{ composition: ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: FastifyInstance, options?: RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>>`
 
 ## CreateTrustedSocialManagerHostAsyncInput
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:64:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:69:1`
 
 ## CreateTrustedSocialManagerHostInput
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:49:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:54:1`
 
 ## createTrustedSocialManagerLocalServerAsync
 
@@ -543,10 +543,10 @@ List uncovered current drafts and current caller-owned publication runs as autho
 
 ### Signatures
 
-- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, caller: SocialManagerCaller | undefined) => Promise<readonly SocialManagerContentRow[]>`
+- `(drafts: SocialManagerDraftStore, scope: SocialManagerScope, runtime: { readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly subscribePublicationCommits: (listener: (owner: SocialManagerCaller) => void) => () => void; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined, caller: SocialManagerCaller | undefined) => Promise<readonly SocialManagerContentRow[]>`
   - caller: `SocialManagerCaller | undefined`
   - drafts: `SocialManagerDraftStore`
-  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
+  - runtime: `{ readonly runtime: import("@ankhorage/flow").FlowRuntime; readonly subscribePublicationCommits: (listener: (owner: SocialManagerCaller) => void) => () => void; readonly resolveLocalRunAt: (local: import("../../../index.js").SocialManagerLocalSchedule) => ReturnType<typeof import("../domain/resolveLocalRunAt.js").resolveLocalRunAt>; readonly runDraftDeletionAsync: <Result>(scope: SocialManagerScope, draftId: string, operationAsync: () => Promise<Result>) => Promise<import("@ankhorage/utility/concurrency").ExclusiveKeyedAsyncResult<Result>>; readonly scheduleAsync: (request: import("../../../index.js").SocialManagerPublicationRequest) => Promise<{ readonly approvalId: string; readonly run: Awaited<ReturnType<import("@ankhorage/flow").FlowRuntime["triggerAsync"]>>; }>; } | undefined`
   - scope: `SocialManagerScope`
   - returns: `Promise<readonly SocialManagerContentRow[]>`
 
@@ -1120,6 +1120,23 @@ Source: `src/types/socialManagerPublication.ts:23:1`
 | resolveMediaAsync | property | `(caller: SocialManagerCaller, mediaIds: readonly string[]) => Promise<readonly SocialMediaRef[]>` | yes |  |
 | scope | property | `SocialManagerScope` | yes |  |
 
+## SocialManagerPublicationInvalidation
+
+Kind: `unknown`
+Module: `src/types/socialManagerPublication.ts`
+Source: `src/types/socialManagerPublication.ts:76:1`
+
+Names the publication read capabilities whose previous results are no longer authoritative. It
+carries no publication, actor, or state data; consumers read the authorized projections again.
+
+## SocialManagerPublicationInvalidationSource
+
+Kind: `unknown`
+Module: `src/types/socialManagerPublication.ts`
+Source: `src/types/socialManagerPublication.ts:81:1`
+
+Trusted-host subscription of one authorized caller to its committed publication changes.
+
 ## SocialManagerPublicationRequest
 
 Kind: `type`
@@ -1199,6 +1216,12 @@ Source: `src/types/projectTransfer.ts:36:1`
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts`
 Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts:16:1`
+
+## TrustedSocialManagerHost
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:82:1`
 
 ## TrustedSocialManagerLocalServer
 

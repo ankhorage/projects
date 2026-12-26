@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.0
+
+### Minor Changes
+
+- 201d55d: The trusted Social Manager host now announces committed publication changes. `createPublicationInvalidationSourceAsync(request)` returns an authorized, in-process subscription that names the publication read capabilities to load again.
+
 ## 2.5.0
 
 ### Minor Changes
