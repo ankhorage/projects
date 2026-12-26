@@ -44,6 +44,13 @@ describe('projects', () => {
       'projects.zefix.search',
       'projects.zefix.get-by-uid',
       'projects.zefix.legal-forms.list',
+      'projects.uwm.files.upload',
+      'projects.uwm.files.download',
+      'projects.uwm.lab.import',
+      'projects.uwm.science.export',
+      'projects.uwm.events.candidates',
+      'projects.uwm.events.evidence',
+      'projects.uwm.measurements.compare',
       'projects.social.drafts.create',
       'projects.social.drafts.list',
       'projects.social.content.list',
@@ -763,7 +770,8 @@ describe('Projects API handler resolver', () => {
             (capability) =>
               capability.id !== 'projects.delete' &&
               !capability.id.startsWith('projects.zefix.') &&
-              !capability.id.startsWith('projects.social.'),
+              !capability.id.startsWith('projects.social.') &&
+              !capability.id.startsWith('projects.uwm.'),
           ).map((capability) => capability.id),
         ),
         context: { appId: 'app', projectId: 'first-project' },

@@ -1,0 +1,180 @@
+import type { ApiRequest, ApiRuntime } from '@ankhorage/api';
+import type { registerFastifyApiAsync, RegisterFastifyApiOptions } from '@ankhorage/api-fastify';
+import type {
+  DatabaseDataSourceConfig,
+  InternalRestApiDefinition,
+} from '@ankhorage/contracts/data';
+import type { DbAdapter } from '@ankhorage/contracts/db';
+import type {
+  StorageAdapter,
+  StorageResolveAdapter,
+  StorageUploadInput,
+} from '@ankhorage/contracts/storage';
+
+/** One authenticated Urban Water Monitor caller. Identity is server-owned, never request input. */
+export interface UwmCaller {
+  readonly actorId: string;
+  readonly environmentId: string;
+  readonly projectId: string;
+  readonly roles: readonly string[];
+  readonly tenantId: string;
+}
+
+/** The project scope one host instance serves. */
+export type UwmScope = Pick<UwmCaller, 'environmentId' | 'projectId' | 'tenantId'>;
+
+/** Explicit operation ids per role. A role or operation that is not listed is denied. */
+export type UwmRoleGrants = Readonly<Record<string, readonly string[]>>;
+
+/** One stored record as the rules and policies see it. */
+export type UwmRecord = Readonly<Record<string, unknown>>;
+
+/** Host-owned record visibility decision. A rejected promise denies access. */
+export type UwmRecordVisibilityPolicy = (
+  input: Readonly<{
+    access: 'read' | 'write';
+    caller: UwmCaller;
+    collection: string;
+    record: UwmRecord;
+  }>,
+) => Promise<boolean>;
+
+/** Injected private object storage. Downloads require signed resolution, never a public URL. */
+export interface UwmFileStorage {
+  readonly adapter: Pick<StorageAdapter, 'upload'> & StorageResolveAdapter;
+  readonly bucket: string;
+  readonly storageId?: StorageUploadInput['storageId'];
+}
+
+/** Explicit event candidate rule. No threshold or gap has a default. */
+export type UwmCandidateRule = Readonly<{
+  above: number;
+  basis: string;
+  maximumGapMinutes: number;
+  unit: string;
+}> &
+  (Readonly<{ kind: 'overflow' }> | Readonly<{ kind: 'rainfall' | 'runoff'; parameter: string }>);
+
+/** Documented study context around one event. */
+export interface UwmContextWindow {
+  readonly basis: string;
+  readonly minutesAfter: number;
+  readonly minutesBefore: number;
+}
+
+/**
+ * The pure scientific rules owned by the Urban Water Monitor template. The host loads authorized
+ * records and passes them through; it implements none of these rules itself.
+ */
+export interface UwmEventRules {
+  assessEvent(input: {
+    readonly estimates: readonly UwmRecord[];
+    readonly event: UwmRecord;
+    readonly events: readonly UwmRecord[];
+    readonly observations: readonly UwmRecord[];
+    readonly samples: readonly UwmRecord[];
+    readonly window: UwmContextWindow;
+  }): unknown;
+  compareModelEstimates(
+    estimates: readonly UwmRecord[],
+    observations: readonly UwmRecord[],
+  ): readonly unknown[];
+  createCandidates(
+    observations: readonly UwmRecord[],
+    rules: readonly UwmCandidateRule[],
+  ): readonly unknown[];
+  rankSamplingLocations(
+    event: UwmRecord,
+    locations: readonly UwmRecord[],
+    samples: readonly UwmRecord[],
+  ): readonly unknown[];
+}
+
+/** Request body of `projects.uwm.files.upload` and `projects.uwm.lab.import`. */
+export interface UwmFileUploadRequest {
+  readonly base64: string;
+  readonly contentType: string;
+  readonly name?: string;
+}
+
+/** Stable private reference returned by `projects.uwm.files.upload` under `data`. */
+export interface UwmFileReference {
+  readonly byte_length: number;
+  readonly checksum: string;
+  readonly media_type: string;
+  readonly uploaded_at: string;
+  readonly uploaded_by: string;
+  readonly uri: string;
+  readonly file_name?: string;
+}
+
+/** Query of `projects.uwm.files.download`. */
+export interface UwmFileDownloadRequest {
+  readonly uri: string;
+}
+
+/** Short-lived signed download returned by `projects.uwm.files.download` under `data`. */
+export interface UwmFileDownload {
+  readonly url: string;
+  readonly expires_at?: string;
+}
+
+/** Response data of `projects.uwm.lab.import`. */
+export interface UwmLabImportResult {
+  readonly file: UwmFileReference;
+  readonly imported: number;
+}
+
+/** One rejected import row, numbered as in the file including its header row. */
+export interface UwmLabImportError {
+  readonly message: string;
+  readonly row: number;
+}
+
+/** Query of `projects.uwm.science.export`. */
+export interface UwmScienceExportRequest {
+  readonly format: 'csv' | 'xlsx';
+  readonly representation: 'normalized' | 'raw';
+  readonly resource: string;
+}
+
+/** Request body of `projects.uwm.events.candidates`. */
+export interface UwmEventCandidatesRequest {
+  readonly rules: readonly UwmCandidateRule[];
+}
+
+/** Request body of `projects.uwm.events.evidence`. */
+export interface UwmEventEvidenceRequest {
+  readonly eventId: string;
+  readonly window: UwmContextWindow;
+}
+
+/** Request body of `projects.uwm.measurements.compare`. */
+export interface UwmMeasurementComparisonRequest {
+  readonly eventId?: string;
+}
+
+/** Everything a composing host has to supply. Nothing is provisioned or read from the environment. */
+export interface CreateTrustedUwmHostInput {
+  /** Adapter of this host's project scope. */
+  readonly adapter: DbAdapter;
+  readonly appId: string;
+  readonly dataSources: Readonly<Record<string, DatabaseDataSourceConfig>>;
+  /** The Urban Water Monitor internal database API, without the host operations. */
+  readonly definition: InternalRestApiDefinition;
+  readonly eventRules: UwmEventRules;
+  readonly files: UwmFileStorage;
+  readonly isRecordVisibleAsync: UwmRecordVisibilityPolicy;
+  readonly roleGrants: UwmRoleGrants;
+  readonly scope: UwmScope;
+  readonly authenticateCallerAsync: (request: ApiRequest) => Promise<undefined | UwmCaller>;
+}
+
+/** The composed authorized runtime and its Fastify registration. */
+export interface TrustedUwmHost {
+  readonly runtime: ApiRuntime;
+  readonly registerFastifyAsync: (
+    server: Parameters<typeof registerFastifyApiAsync>[0],
+    options?: RegisterFastifyApiOptions,
+  ) => Promise<unknown>;
+}

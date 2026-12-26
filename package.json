@@ -241,6 +241,111 @@
         "description": "List curated Zefix legal-form data through a trusted project host."
       },
       {
+        "id": "projects.uwm.files.upload",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Upload scientific file",
+        "description": "Store one bounded private photo or file and return its stable reference."
+      },
+      {
+        "id": "projects.uwm.files.download",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "storage",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Download scientific file",
+        "description": "Sign a private file referenced by a record visible to the caller."
+      },
+      {
+        "id": "projects.uwm.lab.import",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Import laboratory results",
+        "description": "Import laboratory results from a CSV or XLSX file."
+      },
+      {
+        "id": "projects.uwm.science.export",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "storage",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Export scientific records",
+        "description": "Export visible raw or normalized scientific records as CSV or XLSX."
+      },
+      {
+        "id": "projects.uwm.events.candidates",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Derive event candidates",
+        "description": "Derive unsaved event candidates from visible records with explicit rules."
+      },
+      {
+        "id": "projects.uwm.events.evidence",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Assess event evidence",
+        "description": "State the recorded evidence and sampling priorities of one event."
+      },
+      {
+        "id": "projects.uwm.measurements.compare",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Compare model estimates with measurements",
+        "description": "Set visible model estimates beside comparable measurements."
+      },
+      {
         "id": "projects.social.drafts.create",
         "owner": "@ankhorage/projects",
         "access": [
@@ -814,10 +919,10 @@
     "typecheck": "bun run check-types"
   },
   "dependencies": {
-    "@ankhorage/api": "^0.10.0",
+    "@ankhorage/api": "^0.11.0",
     "@ankhorage/api-fastify": "^0.4.0",
     "@ankhorage/connection": "^0.3.0",
-    "@ankhorage/contracts": "^31.0.0",
+    "@ankhorage/contracts": "^31.3.0",
     "@ankhorage/data-sources": "^2.6.20",
     "@ankhorage/db-fs": "^0.2.1",
     "@ankhorage/expo-runtime": "^11.1.31",
@@ -828,7 +933,7 @@
     "@ankhorage/secrets": "^0.3.2",
     "@ankhorage/social": "^0.8.0",
     "@ankhorage/templates": "^13.32.9",
-    "@ankhorage/utility": "^1.14.0"
+    "@ankhorage/utility": "^1.15.0"
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.50",
