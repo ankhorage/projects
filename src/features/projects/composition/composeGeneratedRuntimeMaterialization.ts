@@ -10,6 +10,7 @@ const generatedDevelopmentDependencies = {
 } as const;
 
 const generatedScripts = { 'devtools:sync': 'ankh devtools sync .' } as const;
+const generatedPackageManager = 'bun@1.4.5';
 const generatedProjectsDependency = '^2.0.0';
 
 /*** Compose generated Runtime dependencies and bindings with caller-owned Navigator extensions. */
@@ -38,6 +39,7 @@ export function composeGeneratedRuntimeMaterialization(
     packageSource: `${JSON.stringify(
       {
         ...packageJson,
+        packageManager: generatedPackageManager,
         dependencies: {
           ...packageJson.dependencies,
           ...input.runtimeDependencies,
