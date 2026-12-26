@@ -294,6 +294,7 @@ function fixtureInput() {
   };
   const drafts: SocialManagerDraftStore = {
     createAsync: () => Promise.reject(new Error('Not used.')),
+    deleteAsync: () => Promise.reject(new Error('Not used.')),
     listAsync: () => Promise.resolve([draft]),
     readAsync: (_scope, id, revision) =>
       Promise.resolve(id === 'draft' && revision === 1 ? draft : undefined),

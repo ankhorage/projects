@@ -125,6 +125,7 @@ export type {
   SocialManagerDestination,
   SocialManagerDraft,
   SocialManagerDraftContent,
+  SocialManagerDraftDelete,
   SocialManagerDraftStore,
   SocialManagerDraftUpdate,
   SocialManagerMedia,

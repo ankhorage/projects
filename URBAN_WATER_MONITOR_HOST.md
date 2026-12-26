@@ -38,15 +38,15 @@ Clients bind the operations declared by `composeUwmHostApiDefinition(definition)
 
 All routes are below `<basePath>/host`. Successful JSON responses carry `data`.
 
-| Operation id                      | Route                      | Input                                  |
-| --------------------------------- | -------------------------- | -------------------------------------- |
-| `projects.uwm.files.upload`       | `POST /files`              | `{ contentType, base64, name? }`       |
-| `projects.uwm.files.download`     | `GET /files`               | `uri`                                  |
-| `projects.uwm.lab.import`         | `POST /lab-imports`        | the upload body, CSV or XLSX           |
-| `projects.uwm.science.export`     | `GET /exports`             | `resource`, `format`, `representation` |
-| `projects.uwm.events.candidates`  | `POST /event-candidates`   | `{ rules }`                            |
-| `projects.uwm.events.evidence`    | `POST /event-evidence`     | `{ eventId, window }`                  |
-| `projects.uwm.measurements.compare` | `POST /measurement-comparisons` | `{ eventId? }`                  |
+| Operation id                        | Route                           | Input                                  |
+| ----------------------------------- | ------------------------------- | -------------------------------------- |
+| `projects.uwm.files.upload`         | `POST /files`                   | `{ contentType, base64, name? }`       |
+| `projects.uwm.files.download`       | `GET /files`                    | `uri`                                  |
+| `projects.uwm.lab.import`           | `POST /lab-imports`             | the upload body, CSV or XLSX           |
+| `projects.uwm.science.export`       | `GET /exports`                  | `resource`, `format`, `representation` |
+| `projects.uwm.events.candidates`    | `POST /event-candidates`        | `{ rules }`                            |
+| `projects.uwm.events.evidence`      | `POST /event-evidence`          | `{ eventId, window }`                  |
+| `projects.uwm.measurements.compare` | `POST /measurement-comparisons` | `{ eventId? }`                         |
 
 Host operations also need the grants of the database operations they use: `lab_result.create` for
 the import, `<resource>.list` for an export, the list operation of a collection with a `uri` field

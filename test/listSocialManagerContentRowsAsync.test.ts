@@ -214,6 +214,39 @@ test("does not let another caller's run cover the draft", async () => {
   });
 });
 
+test('refuses draft deletion while a caller-owned publication is active without cancelling it', async () => {
+  await withDraftsAsync(async (drafts) => {
+    const draft = await drafts.createAsync(caller, singleDestination);
+    const host = createTrustedSocialManagerHost({
+      appId: 'social-manager',
+      scope: caller,
+      definition: definitionOfOperation('projects.social.drafts.delete', 'delete', 'DELETE'),
+      drafts,
+      publication: {
+        runtime: createFixtureRuntime(drafts, [
+          { runId: 'run', draft, status: 'waiting_for_approval' },
+        ]),
+      },
+      authenticateCallerAsync: async () => caller,
+      authorizeCallerAsync: async () => true,
+    });
+
+    const response = await composeAuthorizedApiRuntime(host.composition).dispatchAsync({
+      operationId: 'projects.social.drafts.delete',
+      method: 'DELETE',
+      params: { draftId: draft.id },
+      query: {},
+      headers: {},
+    });
+
+    expect(response).toMatchObject({
+      status: 409,
+      body: { error: { code: 'draft_has_active_publication' } },
+    });
+    expect(await drafts.listAsync(caller)).toEqual([draft]);
+  });
+});
+
 /*** Run one scenario against an isolated durable draft store. */
 async function withDraftsAsync(
   runAsync: (drafts: SocialManagerDraftStore) => Promise<void>,
@@ -253,7 +286,7 @@ async function readAsync(
   const host = createTrustedSocialManagerHost({
     appId: 'social-manager',
     scope: caller,
-    definition: definitionOfRead(operationId),
+    definition: definitionOfOperation(operationId, 'read', 'GET'),
     drafts,
     publication: { runtime: createFixtureRuntime(drafts, publications) },
     authenticateCallerAsync: async () => caller,
@@ -270,7 +303,11 @@ async function readAsync(
 }
 
 /*** Declare the single internal read endpoint a scenario dispatches. */
-function definitionOfRead(operationId: `${string}.${string}`): InternalRestApiDefinition {
+function definitionOfOperation(
+  operationId: `${string}.${string}`,
+  intent: 'delete' | 'read',
+  method: 'DELETE' | 'GET',
+): InternalRestApiDefinition {
   return {
     id: 'social-manager-publications',
     origin: 'internal',
@@ -281,7 +318,7 @@ function definitionOfRead(operationId: `${string}.${string}`): InternalRestApiDe
         id: operationId,
         kind: 'http',
         operations: {
-          [operationId]: { id: operationId, protocol: 'http', intent: 'read', method: 'GET' },
+          [operationId]: { id: operationId, protocol: 'http', intent, method },
         },
       },
     },

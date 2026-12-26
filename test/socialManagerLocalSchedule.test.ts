@@ -23,6 +23,7 @@ async function dispatchAsync(body: unknown, authorized = true) {
   const unused = () => Promise.reject(new Error('Unexpected dependency use.'));
   const drafts = {
     createAsync: unused,
+    deleteAsync: unused,
     isMediaReferencedAsync: unused,
     listAsync: unused,
     readAsync: unused,

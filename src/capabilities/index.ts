@@ -1,5 +1,6 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
+import { SOCIAL_MANAGER_DRAFT_CAPABILITIES } from './socialManagerDraftCapabilities.js';
 import { SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES } from './socialManagerMediaAnalytics.js';
 import { TRUSTED_HOST_CAPABILITIES } from './trustedHosts.js';
 
@@ -88,46 +89,7 @@ export const CAPABILITIES = [
     description: 'Delete one persisted project by identity.',
   },
   ...TRUSTED_HOST_CAPABILITIES,
-  {
-    id: 'projects.social.drafts.create',
-    owner: '@ankhorage/projects',
-    access: ['write'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Create social draft',
-    description: 'Create the first immutable social draft revision.',
-  },
-  {
-    id: 'projects.social.drafts.list',
-    owner: '@ankhorage/projects',
-    access: ['read'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'List social drafts',
-    description: 'List current drafts in an authenticated project scope.',
-  },
-  {
-    id: 'projects.social.content.list',
-    owner: '@ankhorage/projects',
-    access: ['read'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'List social content',
-    description: 'List current drafts and caller-owned publication runs as flat content rows.',
-  },
-  {
-    id: 'projects.social.drafts.read',
-    owner: '@ankhorage/projects',
-    access: ['read'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Read social draft',
-    description: 'Read the current draft revision in an authenticated project scope.',
-  },
-  {
-    id: 'projects.social.drafts.update',
-    owner: '@ankhorage/projects',
-    access: ['write'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Update social draft',
-    description: 'Append a new draft revision using an expected revision number.',
-  },
+  ...SOCIAL_MANAGER_DRAFT_CAPABILITIES,
   ...SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES,
   {
     id: 'projects.social.connections.list',
