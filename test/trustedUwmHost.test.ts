@@ -86,6 +86,42 @@ describe('trusted Urban Water Monitor access control', () => {
     expect((await publish('approved', 'Approved')).status).toBe(201);
     expect(fixture.tables.published_reports).toHaveLength(1);
   });
+
+  test('publishes only the authoritative provenance and file snapshot of a visible dataset version', async () => {
+    const fixture = createFixture({});
+    const publication = {
+      dataset_version_id: 'version-visible',
+      provider: 'BAFU',
+      license: 'CC BY 4.0',
+      version: '2026-01',
+      representation: 'normalized',
+      file_name: 'river.csv',
+      uri: 'https://data.invalid/river.csv',
+      checksum: 'sha256:source',
+      title: 'River data',
+    };
+    const publish = (body: Record<string, string>) =>
+      fixture.send('published_dataset.create', { body });
+
+    for (const field of [
+      'provider',
+      'license',
+      'version',
+      'representation',
+      'file_name',
+      'uri',
+      'checksum',
+    ] as const) {
+      expect((await publish({ ...publication, [field]: `changed-${field}` })).status).toBe(409);
+    }
+    const { checksum: _checksum, ...withoutChecksum } = publication;
+    expect((await publish(withoutChecksum)).status).toBe(409);
+    expect((await publish({ ...publication, dataset_version_id: 'version-hidden' })).status).toBe(
+      403,
+    );
+    expect((await publish(publication)).status).toBe(201);
+    expect(fixture.tables.published_datasets).toEqual([expect.objectContaining(publication)]);
+  });
 });
 
 describe('trusted Urban Water Monitor files and exchange', () => {
@@ -217,12 +253,36 @@ function createFixture(options: { access?: 'public' | 'signed'; caller?: UwmCall
       { id: 'draft', title: 'Draft', status: 'draft' },
       { id: 'approved', title: 'Approved', status: 'approved' },
     ],
+    dataset_versions: [
+      {
+        id: 'version-visible',
+        provider: 'BAFU',
+        license: 'CC BY 4.0',
+        version: '2026-01',
+        representation: 'normalized',
+        file_name: 'river.csv',
+        uri: 'https://data.invalid/river.csv',
+        checksum: 'sha256:source',
+      },
+      {
+        id: 'version-hidden',
+        provider: 'BAFU',
+        license: 'CC BY 4.0',
+        version: '2026-01',
+        representation: 'normalized',
+        file_name: 'river.csv',
+        uri: 'https://data.invalid/river.csv',
+        checksum: 'sha256:source',
+        hidden: true,
+      },
+    ],
     environmental_observations: [
       { id: 'visible', value: 1, unit: null },
       { id: 'secret', value: 2, hidden: true },
     ],
     lab_results: [],
     media: [],
+    published_datasets: [],
     published_reports: [],
   };
   const calls: string[] = [];
@@ -322,6 +382,21 @@ function createDeclaration() {
       table: 'published_reports',
       fields: [...base, field('report_id'), field('title')],
     },
+    published_dataset: {
+      table: 'published_datasets',
+      fields: [
+        ...base,
+        field('dataset_version_id'),
+        field('title'),
+        field('provider'),
+        field('license'),
+        field('version'),
+        field('representation'),
+        field('file_name'),
+        field('uri'),
+        field('checksum'),
+      ],
+    },
     environmental_observation: {
       table: 'environmental_observations',
       fields: [...base, field('value', 'number'), field('unit')],
@@ -341,8 +416,13 @@ function createDeclaration() {
         relationships: [
           { collection: 'lab_results', field: 'sample_id', references: 'samples' },
           { collection: 'published_reports', field: 'report_id', references: 'reports' },
+          {
+            collection: 'published_datasets',
+            field: 'dataset_version_id',
+            references: 'dataset_versions',
+          },
         ],
-        publishedCollections: ['published_reports'],
+        publishedCollections: ['published_reports', 'published_datasets'],
       },
     },
   };
