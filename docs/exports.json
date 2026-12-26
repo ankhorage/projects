@@ -514,7 +514,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-      "line": 39,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -2153,7 +2153,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 101,
+      "line": 104,
       "column": 1
     },
     "exportPaths": [
@@ -2175,7 +2175,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 111,
+      "line": 114,
       "column": 1
     },
     "exportPaths": [
@@ -2248,7 +2248,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 107,
+      "line": 110,
       "column": 1
     },
     "exportPaths": [
@@ -2270,7 +2270,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 38,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -2349,7 +2349,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 50,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -2358,6 +2358,13 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [
+      {
+        "name": "approvalStatus",
+        "kind": "property",
+        "type": "\"approved\" | \"cancelled\" | \"expired\" | \"pending\" | \"rejected\"",
+        "required": false,
+        "description": "Flow's approval decision; `status` stays the execution status. Absent without an approval."
+      },
       {
         "name": "channel",
         "kind": "property",
@@ -2477,7 +2484,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 69,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -2499,7 +2506,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -2557,7 +2564,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -2617,7 +2624,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 20,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -2677,7 +2684,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 77,
+      "line": 80,
       "column": 1
     },
     "exportPaths": [
@@ -2740,7 +2747,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 72,
+      "line": 75,
       "column": 1
     },
     "exportPaths": [
@@ -2762,7 +2769,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -2828,7 +2835,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 116,
+      "line": 119,
       "column": 1
     },
     "exportPaths": [
@@ -2915,7 +2922,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 133,
+      "line": 136,
       "column": 1
     },
     "exportPaths": [
@@ -2984,7 +2991,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 126,
+      "line": 129,
       "column": 1
     },
     "exportPaths": [
@@ -3276,7 +3283,7 @@
     "modulePath": "src/types/socialManager.ts",
     "sourceLocation": {
       "filePath": "src/types/socialManager.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [

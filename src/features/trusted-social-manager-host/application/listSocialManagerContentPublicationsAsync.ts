@@ -10,6 +10,7 @@ import { readPublicationConfig } from '../domain/publicationConfig.js';
 
 import type { createSocialManagerPublicationRuntime } from './createSocialManagerPublicationRuntime.js';
 import { readPublicationNodeAsync } from './readPublicationNodeAsync.js';
+import { readSocialManagerApprovalAsync } from './readSocialManagerApprovalAsync.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 
@@ -51,6 +52,7 @@ async function contentPublicationOfAsync(
     const destination = draft?.content.destinations[config.destinationIndex];
     if (!draft || !destination) return undefined;
     const receipt = receiptOf(run);
+    const approval = await readSocialManagerApprovalAsync(runtime, caller, run);
     return {
       runId: run.id,
       draftId: draft.id,
@@ -64,6 +66,7 @@ async function contentPublicationOfAsync(
       destinationIndex: config.destinationIndex,
       plannedAt: config.runAt,
       status: run.status,
+      ...(approval === undefined ? {} : { approvalStatus: approval.status }),
       ...(receipt === undefined ? {} : { receipt }),
     };
   } catch {

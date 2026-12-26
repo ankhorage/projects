@@ -182,7 +182,7 @@ Source: `src/features/trusted-social-manager-host/adapters/createSocialManagerFl
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:39:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:40:1`
 
 Compose deterministic local protocol boundaries for explicitly selected development fixtures.
 This factory never receives credentials or network endpoints; production hosts must inject their
@@ -757,7 +757,7 @@ Exactly one of the two analytics sources; mixed selections are rejected.
 
 Kind: `unknown`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:101:1`
+Source: `src/types/socialManager.ts:104:1`
 
 Which authorization boundary the trusted host composes: deterministic local development fixtures,
 or a real provider. The server declares it; a request can never supply it.
@@ -766,7 +766,7 @@ or a real provider. The server declares it; a request can never supply it.
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:111:1`
+Source: `src/types/socialManager.ts:114:1`
 
 Identity obtained from a trusted authenticator, not from operation input.
 
@@ -789,7 +789,7 @@ Source: `src/features/trusted-social-manager-host/composition/createSocialManage
 
 Kind: `unknown`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:107:1`
+Source: `src/types/socialManager.ts:110:1`
 
 Durable connection state owned by this host. The provenance is recorded when an authorization
 completes; records without it have unknown provenance and are never treated as provider accounts.
@@ -798,7 +798,7 @@ completes; records without it have unknown provenance and are never treated as p
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:38:1`
+Source: `src/types/socialManager.ts:39:1`
 
 A current draft row in the authoritative flat Content Hub read projection.
 
@@ -819,7 +819,7 @@ A current draft row in the authoritative flat Content Hub read projection.
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:50:1`
+Source: `src/types/socialManager.ts:51:1`
 
 A caller-owned publication run row in the authoritative flat Content Hub read projection.
 
@@ -827,6 +827,7 @@ A caller-owned publication run row in the authoritative flat Content Hub read pr
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| approvalStatus | property | `"approved" \| "cancelled" \| "expired" \| "pending" \| "rejected"` | no | Flow's approval decision; `status` stays the execution status. Absent without an approval. |
 | channel | property | `string` | yes |  |
 | connectionId | property | `string` | yes |  |
 | destination | property | `string` | yes |  |
@@ -847,7 +848,7 @@ A caller-owned publication run row in the authoritative flat Content Hub read pr
 
 Kind: `unknown`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:69:1`
+Source: `src/types/socialManager.ts:72:1`
 
 A Content Hub row retaining the exact identity and available authority of its source record.
 
@@ -855,7 +856,7 @@ A Content Hub row retaining the exact identity and available authority of its so
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:11:1`
+Source: `src/types/socialManager.ts:12:1`
 
 An untrusted selection, not an authorization grant. Resolve it before provider execution.
 
@@ -873,7 +874,7 @@ An untrusted selection, not an authorization grant. Resolve it before provider e
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:29:1`
+Source: `src/types/socialManager.ts:30:1`
 
 An immutable draft revision suitable for binding subsequent approval to exact content.
 
@@ -891,7 +892,7 @@ An immutable draft revision suitable for binding subsequent approval to exact co
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:20:1`
+Source: `src/types/socialManager.ts:21:1`
 
 Editable content contains opaque destination and media references, never credentials.
 
@@ -909,7 +910,7 @@ Editable content contains opaque destination and media references, never credent
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:77:1`
+Source: `src/types/socialManager.ts:80:1`
 
 Durable host-owned draft persistence; scope is supplied by the trusted server, never the body.
 
@@ -927,13 +928,13 @@ Durable host-owned draft persistence; scope is supplied by the trusted server, n
 
 Kind: `unknown`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:72:1`
+Source: `src/types/socialManager.ts:75:1`
 
 ## SocialManagerLocalProviderFixtures
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts`
-Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:19:1`
+Source: `src/features/trusted-social-manager-host/composition/createSocialManagerLocalProviderFixtures.ts:20:1`
 
 ## SocialManagerLocalSchedule
 
@@ -955,7 +956,7 @@ A civil `YYYY-MM-DD` date and `HH:mm` time observed in a named IANA time zone su
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:116:1`
+Source: `src/types/socialManager.ts:119:1`
 
 Immutable metadata for host-owned media selected by a Social Manager draft.
 
@@ -980,7 +981,7 @@ Source: `src/features/trusted-social-manager-host/composition/createSocialManage
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:133:1`
+Source: `src/types/socialManager.ts:136:1`
 
 Durable caller-scoped media persistence with immutable content references.
 
@@ -999,7 +1000,7 @@ Durable caller-scoped media persistence with immutable content references.
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:126:1`
+Source: `src/types/socialManager.ts:129:1`
 
 Raw upload content accepted only at the trusted Social Manager host boundary.
 
@@ -1089,7 +1090,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
 
 Kind: `type`
 Module: `src/types/socialManager.ts`
-Source: `src/types/socialManager.ts:4:1`
+Source: `src/types/socialManager.ts:5:1`
 
 The server-resolved boundary within which collaborators may access drafts.
 

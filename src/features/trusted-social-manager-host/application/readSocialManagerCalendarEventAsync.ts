@@ -6,6 +6,7 @@ import { readPublicationConfig } from '../domain/publicationConfig.js';
 import type { createSocialManagerPublicationRuntime } from './createSocialManagerPublicationRuntime.js';
 import type { SocialManagerContentPublication } from './listSocialManagerContentPublicationsAsync.js';
 import { readPublicationNodeAsync } from './readPublicationNodeAsync.js';
+import { readSocialManagerApprovalAsync } from './readSocialManagerApprovalAsync.js';
 
 type PublicationRuntime = ReturnType<typeof createSocialManagerPublicationRuntime>;
 
@@ -20,23 +21,31 @@ export async function readSocialManagerCalendarEventAsync(
   if (!node) return [];
   try {
     const { runAt } = readPublicationConfig(node, caller);
+    const approvalStatus =
+      publication?.approvalStatus ??
+      (await readSocialManagerApprovalAsync(runtime, caller, run))?.status;
+    const metadata = {
+      ...(approvalStatus === undefined ? {} : { approvalStatus }),
+      // Without its pinned revision a run stays visible and cancellable, but gains no post details.
+      ...(publication === undefined
+        ? {}
+        : {
+            draftId: publication.draftId,
+            revision: publication.revision,
+            destinationIndex: publication.destinationIndex,
+            provider: publication.provider,
+            channel: publication.channel,
+            mediaIds: publication.mediaIds,
+            publicationStatus: run.status,
+          }),
+    };
     return [
       {
         id: run.id,
         title: publication?.title ?? 'Social publication',
         status: run.status === 'pending' ? 'tentative' : 'confirmed',
         range: { allDay: false, start: runAt, duration: 'PT1M', timeZone: 'Etc/UTC' },
-        // Without its pinned revision a run stays visible and cancellable, but gains no details.
-        ...(publication === undefined
-          ? {}
-          : {
-              metadata: {
-                provider: publication.provider,
-                channel: publication.channel,
-                mediaIds: publication.mediaIds,
-                publicationStatus: run.status,
-              },
-            }),
+        ...(Object.keys(metadata).length === 0 ? {} : { metadata }),
       },
     ];
   } catch {

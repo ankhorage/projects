@@ -5,7 +5,11 @@ import { isRecord } from '@ankhorage/utility/object';
 import type { SocialManagerCaller, SocialManagerDraftStore } from '../../../types/socialManager.js';
 import type { SocialManagerPublicationRequest } from '../../../types/socialManagerPublication.js';
 import type { createSocialManagerPublicationRuntime } from '../application/createSocialManagerPublicationRuntime.js';
-import { listSocialManagerContentPublicationsAsync } from '../application/listSocialManagerContentPublicationsAsync.js';
+import {
+  listSocialManagerContentPublicationsAsync,
+  type SocialManagerContentPublication,
+} from '../application/listSocialManagerContentPublicationsAsync.js';
+import { readSocialManagerApprovalAsync } from '../application/readSocialManagerApprovalAsync.js';
 import { readSocialManagerCalendarEventAsync } from '../application/readSocialManagerCalendarEventAsync.js';
 import { normalizeScheduleBody } from '../domain/normalizeScheduleBody.js';
 import { readPublicationConfig } from '../domain/publicationConfig.js';
@@ -51,13 +55,13 @@ export function createSocialManagerPublicationOperations(
       resolveApprovalAsync(input.runtime, callerOf(request), request.params.runId, request.body),
     ),
     'projects.social.publications.scheduled.list': readOperation((request) =>
-      listPublicationsAsync(input.runtime, callerOf(request), true),
+      listPublicationsAsync(input.runtime, callerOf(request), drafts, true),
     ),
     'projects.social.publications.calendar.list': readOperation((request) =>
       listPublicationCalendarEventsAsync(input.runtime, callerOf(request), drafts),
     ),
     'projects.social.publications.history.list': readOperation((request) =>
-      listPublicationsAsync(input.runtime, callerOf(request), false),
+      listPublicationsAsync(input.runtime, callerOf(request), drafts, false),
     ),
     'projects.social.publications.receipts.list': readOperation((request) =>
       listReceiptsAsync(input.runtime, callerOf(request)),
@@ -91,7 +95,9 @@ async function cancelPublicationAsync(
     caller && runId ? await readCallerPublicationAsync(runtime, caller, runId) : undefined;
   if (!caller || !run) return missingResponse();
   const cancelled = await runtime.runtime.cancelRunAsync(scopeOf(caller), run.id);
-  return cancelled ? { body: projectRun(cancelled) } : missingResponse();
+  return cancelled
+    ? { body: await projectRunAsync(runtime, caller, cancelled) }
+    : missingResponse();
 }
 
 /*** Project one caller-owned Social publication execution without exposing Flow node configuration. */
@@ -102,7 +108,7 @@ async function readPublicationAsync(
 ) {
   const run =
     caller && runId ? await readCallerPublicationAsync(runtime, caller, runId) : undefined;
-  return run ? { body: projectRun(run) } : missingResponse();
+  return caller && run ? { body: await projectRunAsync(runtime, caller, run) } : missingResponse();
 }
 
 /*** Read approval availability only after resolving the caller-owned durable publication run. */
@@ -114,13 +120,7 @@ async function readApprovalAsync(
   const run =
     caller && runId ? await readCallerPublicationAsync(runtime, caller, runId) : undefined;
   if (!caller || !run) return missingResponse();
-  const approval = await runtime.runtime.getApprovalAvailabilityAsync({
-    scope: scopeOf(caller),
-    flowId: run.flow.id,
-    flowVersion: run.flow.version,
-    runId: run.id,
-    approvalId: `social-approval:${run.id}`,
-  });
+  const approval = await readSocialManagerApprovalAsync(runtime, caller, run);
   return approval ? { body: approval } : missingResponse();
 }
 
@@ -148,12 +148,20 @@ async function resolveApprovalAsync(
 async function listPublicationsAsync(
   runtime: PublicationRuntime,
   caller: SocialManagerCaller | undefined,
+  drafts: SocialManagerDraftStore,
   scheduled: boolean,
 ) {
   if (!caller) return { body: [] };
   const runs = await listCallerPublicationRunsAsync(runtime, caller);
-  const publications = runs;
-  return { body: publications.filter((run) => isActive(run) === scheduled).map(projectRun) };
+  const publications = await listSocialManagerContentPublicationsAsync(runtime, caller, drafts);
+  const publicationByRunId = new Map(publications.map((item) => [item.runId, item]));
+  return {
+    body: await Promise.all(
+      runs
+        .filter((run) => isActive(run) === scheduled)
+        .map((run) => projectRunAsync(runtime, caller, run, publicationByRunId.get(run.id))),
+    ),
+  };
 }
 
 /*** Project active caller-owned durable publications into ZORA's canonical timed Calendar events. */
@@ -270,11 +278,31 @@ function isActive(run: FlowRunSnapshot): boolean {
   return !['cancelled', 'failed', 'succeeded', 'timed_out'].includes(run.status);
 }
 
-/*** Project only redaction-safe execution status from the canonical Flow run snapshot. */
-function projectRun(run: FlowRunSnapshot) {
+/***
+ * Project redaction-safe execution status with Flow's approval decision, plus the pinned post
+ * identity when the caller's list projection resolved it.
+ */
+async function projectRunAsync(
+  runtime: PublicationRuntime,
+  caller: SocialManagerCaller,
+  run: FlowRunSnapshot,
+  publication?: SocialManagerContentPublication,
+) {
+  const approvalStatus =
+    publication?.approvalStatus ??
+    (await readSocialManagerApprovalAsync(runtime, caller, run))?.status;
   return {
     id: run.id,
     status: run.status,
+    ...(approvalStatus === undefined ? {} : { approvalStatus }),
+    ...(publication === undefined
+      ? {}
+      : {
+          draftId: publication.draftId,
+          revision: publication.revision,
+          destinationIndex: publication.destinationIndex,
+          title: publication.title,
+        }),
     createdAt: run.createdAt,
     ...(run.startedAt === undefined ? {} : { startedAt: run.startedAt }),
     ...(run.completedAt === undefined ? {} : { completedAt: run.completedAt }),
