@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.4.0",
+      "value": "v2.5.0",
       "color": "cb3837"
     },
     {
@@ -82,7 +82,7 @@
       "dependencies": [
         "src/capabilities/socialManagerDraftCapabilities.ts",
         "src/capabilities/socialManagerMediaAnalytics.ts",
-        "src/capabilities/zefix.ts"
+        "src/capabilities/trustedHosts.ts"
       ],
       "exports": [
         "CAPABILITIES"
@@ -102,6 +102,25 @@
       "dependencies": [],
       "exports": [
         "SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES"
+      ]
+    },
+    {
+      "path": "src/capabilities/trustedHosts.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/capabilities/uwm.ts",
+        "src/capabilities/zefix.ts"
+      ],
+      "exports": [
+        "TRUSTED_HOST_CAPABILITIES"
+      ]
+    },
+    {
+      "path": "src/capabilities/uwm.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "UWM_CAPABILITIES"
       ]
     },
     {
@@ -1006,6 +1025,233 @@
       ]
     },
     {
+      "path": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "createUwmPrivateFiles"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "createUwmScopedDbAdapter"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "prepareUwmWriteAsync"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createTrustedUwmHost"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/capabilities/uwm.ts",
+        "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmDispatch"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
+        "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmEventOperations"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+        "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmFileOperations"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+        "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmLabImportOperation"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
+        "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmScienceExportOperation"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "UWM_ACTOR_FIELDS",
+        "UWM_EXPORT_RESOURCES",
+        "UWM_FILE_EXTENSIONS",
+        "UWM_FILE_UPLOAD_POLICY",
+        "UWM_FILE_URI_PREFIX",
+        "UWM_MAXIMUM_IMPORT_ROWS"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "UWM_HOST_OPERATIONS"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts"
+      ],
+      "exports": [
+        "composeUwmHostApiDefinition"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "createUwmScienceTable"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "readUwmEventRequest"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmHost.ts"
+      ],
+      "exports": [
+        "readUwmFileUpload"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "readUwmLabRows"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "withUwmServerGeneratedFields"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "readUwmRows"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "uwmResponse"
+      ]
+    },
+    {
       "path": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1136,6 +1382,7 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "composeUwmHostApiDefinition",
         "ConnectionFileSystemStore",
         "createConnectionFileSystemStoreAsync",
         "createExpoProjectMaterializer",
@@ -1163,6 +1410,8 @@
         "CreateTrustedSocialManagerHostInput",
         "createTrustedSocialManagerLocalServerAsync",
         "CreateTrustedSocialManagerLocalServerAsyncInput",
+        "createTrustedUwmHost",
+        "CreateTrustedUwmHostInput",
         "createTrustedZefixHost",
         "CreateTrustedZefixHostInput",
         "createTrustedZefixWorkerEntry",
@@ -1234,6 +1483,7 @@
         "TransferProjectInput",
         "TrustedSocialManagerFileSystemPersistence",
         "TrustedSocialManagerLocalServer",
+        "TrustedUwmHost",
         "TrustedZefixHost",
         "TrustedZefixWorkerCallerAuthentication",
         "TrustedZefixWorkerCredentials",
@@ -1241,7 +1491,28 @@
         "TrustedZefixWorkerEnvironment",
         "TrustedZefixWorkerFetch",
         "TrustedZefixWorkerRequestBudget",
-        "UpdateProjectInput"
+        "UpdateProjectInput",
+        "UWM_FILE_UPLOAD_POLICY",
+        "UWM_HOST_OPERATIONS",
+        "UwmCaller",
+        "UwmCandidateRule",
+        "UwmContextWindow",
+        "UwmEventCandidatesRequest",
+        "UwmEventEvidenceRequest",
+        "UwmEventRules",
+        "UwmFileDownload",
+        "UwmFileDownloadRequest",
+        "UwmFileReference",
+        "UwmFileStorage",
+        "UwmFileUploadRequest",
+        "UwmLabImportError",
+        "UwmLabImportResult",
+        "UwmMeasurementComparisonRequest",
+        "UwmRecord",
+        "UwmRecordVisibilityPolicy",
+        "UwmRoleGrants",
+        "UwmScienceExportRequest",
+        "UwmScope"
       ]
     },
     {
@@ -1344,6 +1615,45 @@
         "TrustedWorkerDatabaseAdapter",
         "TrustedWorkerDatabaseComposition",
         "WorkerDatabaseApis"
+      ]
+    },
+    {
+      "path": "src/types/uwm.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CreateTrustedUwmHostInput",
+        "TrustedUwmHost",
+        "UwmCaller",
+        "UwmCandidateRule",
+        "UwmContextWindow",
+        "UwmEventCandidatesRequest",
+        "UwmEventEvidenceRequest",
+        "UwmEventRules",
+        "UwmFileDownload",
+        "UwmFileDownloadRequest",
+        "UwmFileReference",
+        "UwmFileStorage",
+        "UwmFileUploadRequest",
+        "UwmLabImportError",
+        "UwmLabImportResult",
+        "UwmMeasurementComparisonRequest",
+        "UwmRecord",
+        "UwmRecordVisibilityPolicy",
+        "UwmRoleGrants",
+        "UwmScienceExportRequest",
+        "UwmScope"
+      ]
+    },
+    {
+      "path": "src/types/uwmHost.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "UwmHostContext",
+        "UwmHostHandlers"
       ]
     },
     {
@@ -1634,6 +1944,14 @@
       "exports": []
     },
     {
+      "path": "test/trustedUwmHost.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/trustedWorkerDatabase.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1670,6 +1988,42 @@
     }
   ],
   "exports": [
+    {
+      "name": "composeUwmHostApiDefinition",
+      "title": null,
+      "description": "Add the declared host operations to the Urban Water Monitor internal database API.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "(definition: InternalRestApiDefinition) => InternalRestApiDefinition",
+          "parameters": [
+            {
+              "name": "definition",
+              "type": "InternalRestApiDefinition",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "InternalRestApiDefinition",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
     {
       "name": "ConnectionFileSystemStore",
       "title": null,
@@ -2686,6 +3040,144 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createTrustedUwmHost",
+      "title": null,
+      "description": "Compose the Urban Water Monitor database and host operations for one project scope. Every request\nis authenticated, matched against the scope and explicit role grants, restricted to visible\nrecords and executed by the canonical authorized API runtime.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CreateTrustedUwmHostInput",
+        "TrustedUwmHost"
+      ],
+      "signatures": [
+        {
+          "label": "(input: CreateTrustedUwmHostInput) => TrustedUwmHost",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "CreateTrustedUwmHostInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "TrustedUwmHost",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CreateTrustedUwmHostInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 158,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmCaller",
+        "UwmEventRules",
+        "UwmFileStorage",
+        "UwmRecordVisibilityPolicy",
+        "UwmScope"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "adapter",
+          "kind": "property",
+          "type": "DbAdapter",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "appId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "authenticateCallerAsync",
+          "kind": "property",
+          "type": "(request: ApiRequest) => Promise<undefined | UwmCaller>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "dataSources",
+          "kind": "property",
+          "type": "Readonly<Record<string, DatabaseDataSourceConfig>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "definition",
+          "kind": "property",
+          "type": "InternalRestApiDefinition",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "eventRules",
+          "kind": "property",
+          "type": "UwmEventRules",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "files",
+          "kind": "property",
+          "type": "UwmFileStorage",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "isRecordVisibleAsync",
+          "kind": "property",
+          "type": "UwmRecordVisibilityPolicy",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roleGrants",
+          "kind": "property",
+          "type": "Readonly<Record<string, readonly string[]>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scope",
+          "kind": "property",
+          "type": "UwmScope",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -5158,6 +5650,43 @@
       "structuredRows": []
     },
     {
+      "name": "TrustedUwmHost",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 174,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "registerFastifyAsync",
+          "kind": "property",
+          "type": "(server: Parameters<typeof registerFastifyApiAsync>[0], options?: RegisterFastifyApiOptions) => Promise<unknown>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "runtime",
+          "kind": "property",
+          "type": "ApiRuntime",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "TrustedZefixHost",
       "title": null,
       "description": null,
@@ -5363,6 +5892,765 @@
       "sourceLocation": {
         "filePath": "src/types/projects.ts",
         "line": 25,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UWM_FILE_UPLOAD_POLICY",
+      "title": null,
+      "description": "Bound one decoded upload; the JSON request limit covers its base64 form.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "line": 2,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UWM_HOST_OPERATIONS",
+      "title": null,
+      "description": "Declare the public host operations. Each operation id equals its capability id.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "line": 4,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmCaller",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "actorId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "environmentId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roles",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "tenantId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmCandidateRule",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 50,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmContextWindow",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 59,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "basis",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minutesAfter",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minutesBefore",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmEventCandidatesRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 142,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmCandidateRule"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "rules",
+          "kind": "property",
+          "type": "readonly UwmCandidateRule[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmEventEvidenceRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 147,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmContextWindow"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "eventId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "window",
+          "kind": "property",
+          "type": "UwmContextWindow",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmEventRules",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 69,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmCandidateRule",
+        "UwmContextWindow",
+        "UwmRecord"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "assessEvent",
+          "kind": "method",
+          "type": "(input: { readonly estimates: readonly UwmRecord[]; readonly event: UwmRecord; readonly events: readonly UwmRecord[]; readonly observations: readonly UwmRecord[]; readonly samples: readonly UwmRecord[]; readonly window: UwmContextWindow; }) => unknown",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "compareModelEstimates",
+          "kind": "method",
+          "type": "(estimates: readonly UwmRecord[], observations: readonly UwmRecord[]) => readonly unknown[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "createCandidates",
+          "kind": "method",
+          "type": "(observations: readonly UwmRecord[], rules: readonly UwmCandidateRule[]) => readonly unknown[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "rankSamplingLocations",
+          "kind": "method",
+          "type": "(event: UwmRecord, locations: readonly UwmRecord[], samples: readonly UwmRecord[]) => readonly unknown[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmFileDownload",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 117,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "expires_at",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmFileDownloadRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 112,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "uri",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmFileReference",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 101,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "byte_length",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "checksum",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "file_name",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "media_type",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "uploaded_at",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "uploaded_by",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "uri",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmFileStorage",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 43,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "adapter",
+          "kind": "property",
+          "type": "Pick<StorageAdapter, \"upload\"> & StorageResolveAdapter",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "bucket",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "storageId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmFileUploadRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 94,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "base64",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "contentType",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmLabImportError",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 129,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "message",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "row",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmLabImportResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 123,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmFileReference"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "file",
+          "kind": "property",
+          "type": "UwmFileReference",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "imported",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmMeasurementComparisonRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 153,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "eventId",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmRecord",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 30,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmRecordVisibilityPolicy",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 33,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmRoleGrants",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmScienceExportRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 135,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "\"csv\" | \"xlsx\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "representation",
+          "kind": "property",
+          "type": "\"normalized\" | \"raw\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resource",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmScope",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 24,
         "column": 1
       },
       "exportPaths": [
@@ -9810,6 +11098,644 @@
       }
     },
     {
+      "name": "createUwmPrivateFiles",
+      "description": "Store content-addressed private objects under one server-derived project scope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "uploadAsync",
+      "description": "Upload under a name derived from the content, so a repeated upload is the same object.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "signAsync",
+      "description": "Ask for a short-lived signed address and accept nothing else.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmScopedDbAdapter",
+      "description": "Restrict one caller to visible rows. Hidden rows read as absent and cannot be changed or removed;\npaging applies after visibility so hidden rows never count. A dry run validates inserts only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectVisible",
+      "description": "Select without paging, filter by visibility and page the visible rows.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "findVisibleById",
+      "description": "Read one record and hide it unless the caller may see it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateVisible",
+      "description": "Update only when every targeted row stays writable for the caller.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "deleteVisible",
+      "description": "Remove only rows the caller may write.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "filterVisibleAsync",
+      "description": "Keep only the rows the caller may access.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "writableRowsAsync",
+      "description": "Return the targeted rows only when the caller may write every one before and after the change.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "prepareUwmWriteAsync",
+      "description": "Authorize the content of one insert or update and derive its audit actor from the caller. Every\nreferenced record must be visible, file references must belong to the project and a publication\nmay only copy an approved source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "stampActor",
+      "description": "Replace every declared actor field with the authenticated actor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "checkRecordAsync",
+      "description": "Check file ownership, referenced visibility, publication state and the write policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPublishable",
+      "description": "Require an approved source and unchanged copied text where the source carries them.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "readReferences",
+      "description": "List the records named by declared relationships and by the polymorphic subject fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "readStrings",
+      "description": "Read one string list from the declared data source metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTrustedUwmHost",
+      "description": "Compose the Urban Water Monitor database and host operations for one project scope. Every request\nis authenticated, matched against the scope and explicit role grants, restricted to visible\nrecords and executed by the canonical authorized API runtime.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "authenticateAsync",
+      "description": "Accept only an identified caller of exactly this project scope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBlank",
+      "description": "Treat missing identity parts as absent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmDispatch",
+      "description": "Bind the one invocation path shared by incoming requests and the host operations themselves:\nrole grant, write authorization, then the canonical runtime restricted to visible records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "dispatchAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 40,
+        "column": 9
+      }
+    },
+    {
+      "name": "dataSourceOf",
+      "description": "Find the data source of a database operation; host operations have none.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAccess",
+      "description": "Decide role grants and record visibility; every failure denies.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 90,
+        "column": 1
+      }
+    },
+    {
+      "name": "createComposer",
+      "description": "Compose the canonical authorized runtime for one caller.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "readVisibleAsync",
+      "description": "Read one referenced record only when the caller may see it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 140,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHostContext",
+      "description": "Give the host operations the declared fields and the authorized invocation path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "fieldsOf",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 171,
+        "column": 9
+      }
+    },
+    {
+      "name": "restrict",
+      "description": "Narrow the declaration to the one operation being executed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 200,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHandlerResolver",
+      "description": "Approve only host operations that match their published capability descriptor exactly.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 219,
+        "column": 1
+      }
+    },
+    {
+      "name": "handler",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "line": 226,
+        "column": 11
+      }
+    },
+    {
+      "name": "createUwmEventOperations",
+      "description": "Run the template-owned event rules over the records visible to the caller.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "deriveCandidates",
+      "description": "Derive unsaved candidates from the visible observations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "assessEvidence",
+      "description": "Assess one visible event against the visible records around it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareMeasurements",
+      "description": "Compare visible estimates with visible measurements.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadAsync",
+      "description": "List several collections and stop at the first one the caller may not read.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "line": 104,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmFileOperations",
+      "description": "Bind private uploads and record-scoped signed downloads.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmLabImportOperation",
+      "description": "Import laboratory rows through the declared insert operation. Every row is validated and\nauthorized before the first write, the original file is preserved and each record names it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "writeRowsAsync",
+      "description": "Validate every row without writing, then insert and report exactly how far it got.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "readCsv",
+      "description": "Parse UTF-8 text; a byte order mark is not part of the first header.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "withImportSource",
+      "description": "Record the preserved source file and row beside any provenance the file itself states.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "line": 104,
+        "column": 1
+      }
+    },
+    {
+      "name": "readMessage",
+      "description": "Keep the API's own validation message, otherwise its error code.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "rejected",
+      "description": "Report rejected rows without writing any of the file.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmScienceExportOperation",
+      "description": "Export the caller's visible records of one scientific collection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "composeUwmHostApiDefinition",
+      "description": "Add the declared host operations to the Urban Water Monitor internal database API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmScienceTable",
+      "description": "Lay visible records out by declared field. The raw representation omits the normalized numeric\nvalue wherever the collection keeps the reported text beside it. Absent stays an empty cell.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "toCell",
+      "description": "Write one stored value as text without inventing a value for a missing one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCandidateRule",
+      "description": "Check one rule has a threshold, unit, gap, basis and, except for overflow, a parameter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDuration",
+      "description": "Require a finite, non-negative number of minutes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "isText",
+      "description": "Require stated text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUwmFileUpload",
+      "description": "Decode one bounded, canonical base64 upload of an accepted media type.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "isFileName",
+      "description": "Accept a bounded display name without control characters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUwmLabRows",
+      "description": "Turn a header row of declared field names into records. Missing cells stay absent, a zero stays a\nzero and text such as qualifiers is kept as reported; nothing is guessed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRow",
+      "description": "Convert the cells of one row according to the declared field types.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "readCell",
+      "description": "Read one present cell; only numbers, booleans and JSON objects change representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "withUwmServerGeneratedFields",
+      "description": "Declare record ids and receipt times as server-generated on every supplied collection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "withGeneratedFields",
+      "description": "Mark the UUID primary key and the `ingested_at` timestamp of one collection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUwmRows",
+      "description": "Read database rows, dropping stored nulls and writing timestamps as ISO strings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "uwmResponse",
+      "description": "Create one stable error response without echoing untrusted input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "createTrustedZefixHost",
       "description": "Compose declared Zefix operations into an authenticated, project-scoped trusted host.",
       "see": [],
@@ -10660,6 +12586,14 @@
   "sequenceScenarios": [
     {
       "kind": "export",
+      "name": "composeUwmHostApiDefinition",
+      "sourcePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+      "symbolName": "composeUwmHostApiDefinition",
+      "description": "Add the declared host operations to the Urban Water Monitor internal database API.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createConnectionFileSystemStoreAsync",
       "sourcePath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
       "symbolName": "createConnectionFileSystemStoreAsync",
@@ -10816,6 +12750,14 @@
       "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
       "symbolName": "createTrustedSocialManagerLocalServerAsync",
       "description": "Compose the explicitly enabled loopback-only Social Manager development server.\nIt shares one durable Flow runtime between authenticated HTTP operations and the worker.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createTrustedUwmHost",
+      "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+      "symbolName": "createTrustedUwmHost",
+      "description": "Compose the Urban Water Monitor database and host operations for one project scope. Every request\nis authenticated, matched against the scope and explicit role grants, restricted to visible\nrecords and executed by the canonical authorized API runtime.",
       "isReadme": false
     },
     {
@@ -11012,6 +12954,26 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
         "sourcePath": "src/index.ts"
       },
@@ -11048,6 +13010,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/types/socialManagerPublication.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/uwm.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -11306,6 +13273,11 @@
         "sourcePath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts"
       },
       {
+        "fromPath": "test/trustedUwmHost.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
         "fromPath": "test/trustedWorkerDatabase.test.ts",
         "toPath": "src/worker/index.ts",
         "sourcePath": "test/trustedWorkerDatabase.test.ts"
@@ -11352,8 +13324,18 @@
       },
       {
         "fromPath": "src/capabilities/index.ts",
-        "toPath": "src/capabilities/zefix.ts",
+        "toPath": "src/capabilities/trustedHosts.ts",
         "sourcePath": "src/capabilities/index.ts"
+      },
+      {
+        "fromPath": "src/capabilities/trustedHosts.ts",
+        "toPath": "src/capabilities/uwm.ts",
+        "sourcePath": "src/capabilities/trustedHosts.ts"
+      },
+      {
+        "fromPath": "src/capabilities/trustedHosts.ts",
+        "toPath": "src/capabilities/zefix.ts",
+        "sourcePath": "src/capabilities/trustedHosts.ts"
       },
       {
         "fromPath": "src/types/projectTransfer.ts",
@@ -11379,6 +13361,11 @@
         "fromPath": "src/types/socialManagerPublication.ts",
         "toPath": "src/types/socialManager.ts",
         "sourcePath": "src/types/socialManagerPublication.ts"
+      },
+      {
+        "fromPath": "src/types/uwmHost.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/types/uwmHost.ts"
       },
       {
         "fromPath": "src/worker/index.ts",
@@ -12349,6 +14336,281 @@
         "fromPath": "src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts",
         "toPath": "src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts",
         "sourcePath": "src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/capabilities/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/utils/readUwmRows.ts"
       },
       {
         "fromPath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts",
@@ -15202,6 +17464,132 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "createFixture",
+        "callExpression": "createFixture",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "send",
+        "callExpression": "fixture.send",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "publish",
+        "toSymbol": "send",
+        "callExpression": "fixture.send",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "publish",
+        "callExpression": "publish",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "csvUpload",
+        "callExpression": "csvUpload",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "writeXlsxAsync",
+        "callExpression": "writeXlsxAsync",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "parseCsv",
+        "callExpression": "parseCsv",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "readXlsxAsync",
+        "callExpression": "readXlsxAsync",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createDeclaration",
+        "callExpression": "createDeclaration",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createMemoryAdapter",
+        "callExpression": "createMemoryAdapter",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createRules",
+        "callExpression": "createRules",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "createFixture",
+        "toSymbol": "createTrustedUwmHost",
+        "callExpression": "createTrustedUwmHost",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "createDeclaration",
+        "toSymbol": "field",
+        "callExpression": "field",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "select",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "matches",
+        "callExpression": "matches",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "findById",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "insert",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "update",
+        "toSymbol": "rows",
+        "callExpression": "rows",
+        "sourcePath": "test/trustedUwmHost.test.ts"
       },
       {
         "fromSymbol": "test/trustedWorkerDatabase.test.ts",
@@ -20838,6 +23226,738 @@
         "sourcePath": "src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts"
       },
       {
+        "fromSymbol": "createUwmPrivateFiles",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts"
+      },
+      {
+        "fromSymbol": "uploadAsync",
+        "toSymbol": "uploadAsync",
+        "callExpression": "uploadAsync",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts"
+      },
+      {
+        "fromSymbol": "signAsync",
+        "toSymbol": "signAsync",
+        "callExpression": "signAsync",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts"
+      },
+      {
+        "fromSymbol": "uploadAsync",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts"
+      },
+      {
+        "fromSymbol": "createUwmScopedDbAdapter",
+        "toSymbol": "selectVisible",
+        "callExpression": "selectVisible",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "createUwmScopedDbAdapter",
+        "toSymbol": "findVisibleById",
+        "callExpression": "findVisibleById",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "createUwmScopedDbAdapter",
+        "toSymbol": "updateVisible",
+        "callExpression": "updateVisible",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "createUwmScopedDbAdapter",
+        "toSymbol": "deleteVisible",
+        "callExpression": "deleteVisible",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "toSymbol": "filterVisibleAsync",
+        "callExpression": "filterVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "toSymbol": "isVisibleAsync",
+        "callExpression": "isVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
+        "toSymbol": "writableRowsAsync",
+        "callExpression": "writableRowsAsync",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "writableRowsAsync",
+        "toSymbol": "filterVisibleAsync",
+        "callExpression": "filterVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"
+      },
+      {
+        "fromSymbol": "prepareUwmWriteAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareUwmWriteAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareUwmWriteAsync",
+        "toSymbol": "stampActor",
+        "callExpression": "stampActor",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "prepareUwmWriteAsync",
+        "toSymbol": "checkRecordAsync",
+        "callExpression": "checkRecordAsync",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "checkRecordAsync",
+        "toSymbol": "ownsFile",
+        "callExpression": "input.ownsFile",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "checkRecordAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "checkRecordAsync",
+        "toSymbol": "readStrings",
+        "callExpression": "readStrings",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "checkRecordAsync",
+        "toSymbol": "readReferences",
+        "callExpression": "readReferences",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "checkRecordAsync",
+        "toSymbol": "readRecordAsync",
+        "callExpression": "input.readRecordAsync",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "checkRecordAsync",
+        "toSymbol": "isPublishable",
+        "callExpression": "isPublishable",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "checkRecordAsync",
+        "toSymbol": "canWriteAsync",
+        "callExpression": "input.canWriteAsync",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "readReferences",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "readStrings",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "composeUwmHostApiDefinition",
+        "callExpression": "composeUwmHostApiDefinition",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "withUwmServerGeneratedFields",
+        "callExpression": "withUwmServerGeneratedFields",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmPrivateFiles",
+        "callExpression": "createUwmPrivateFiles",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmDispatch",
+        "callExpression": "createUwmDispatch",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toSymbol": "owns",
+        "callExpression": "files.owns",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmFileOperations",
+        "callExpression": "createUwmFileOperations",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmLabImportOperation",
+        "callExpression": "createUwmLabImportOperation",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmScienceExportOperation",
+        "callExpression": "createUwmScienceExportOperation",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmEventOperations",
+        "callExpression": "createUwmEventOperations",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "authenticateAsync",
+        "callExpression": "authenticateAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "context.dispatchAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "registerFastifyAsync",
+        "toSymbol": "registerFastifyApiAsync",
+        "callExpression": "registerFastifyApiAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "authenticateAsync",
+        "toSymbol": "authenticateCallerAsync",
+        "callExpression": "input.authenticateCallerAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "authenticateAsync",
+        "toSymbol": "isBlank",
+        "callExpression": "isBlank",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createUwmDispatch",
+        "toSymbol": "createAccess",
+        "callExpression": "createAccess",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "createUwmDispatch",
+        "toSymbol": "createComposer",
+        "callExpression": "createComposer",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "createUwmDispatch",
+        "toSymbol": "compose",
+        "callExpression": "compose",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "isGranted",
+        "callExpression": "access.isGranted",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "dataSourceOf",
+        "callExpression": "dataSourceOf",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "prepareUwmWriteAsync",
+        "callExpression": "prepareUwmWriteAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "canWriteAsync",
+        "toSymbol": "isVisibleAsync",
+        "callExpression": "access.isVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "readRecordAsync",
+        "toSymbol": "readVisibleAsync",
+        "callExpression": "readVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "compose",
+        "callExpression": "compose",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "dispatchAsync",
+        "toSymbol": "restrict",
+        "callExpression": "restrict",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "createUwmDispatch",
+        "toSymbol": "createHostContext",
+        "callExpression": "createHostContext",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "isVisibleAsync",
+        "toSymbol": "isRecordVisibleAsync",
+        "callExpression": "input.isRecordVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "authorizeAsync",
+        "toSymbol": "isGranted",
+        "callExpression": "access.isGranted",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "resolveAdapter",
+        "toSymbol": "createUwmScopedDbAdapter",
+        "callExpression": "createUwmScopedDbAdapter",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toSymbol": "isVisibleAsync",
+        "callExpression": "access.isVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toSymbol": "createHandlerResolver",
+        "callExpression": "createHandlerResolver",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "readVisibleAsync",
+        "toSymbol": "isVisibleAsync",
+        "callExpression": "access.isVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toSymbol": "fieldsOf",
+        "callExpression": "fieldsOf",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "invokeAsync",
+        "toSymbol": "dispatchAsync",
+        "callExpression": "dispatchAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "operation",
+        "callExpression": "operation",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromSymbol": "createUwmEventOperations",
+        "toSymbol": "deriveCandidates",
+        "callExpression": "deriveCandidates",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "createUwmEventOperations",
+        "toSymbol": "assessEvidence",
+        "callExpression": "assessEvidence",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "createUwmEventOperations",
+        "toSymbol": "compareMeasurements",
+        "callExpression": "compareMeasurements",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "candidateRules",
+        "callExpression": "readUwmEventRequest.candidateRules",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "loadAsync",
+        "callExpression": "loadAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "createCandidates",
+        "callExpression": "rules.createCandidates",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "contextWindow",
+        "callExpression": "readUwmEventRequest.contextWindow",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "assessEvent",
+        "callExpression": "rules.assessEvent",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "rankSamplingLocations",
+        "callExpression": "rules.rankSamplingLocations",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
+        "toSymbol": "compareModelEstimates",
+        "callExpression": "rules.compareModelEstimates",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.upload.id]",
+        "toSymbol": "readUwmFileUpload",
+        "callExpression": "readUwmFileUpload",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.upload.id]",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.upload.id]",
+        "toSymbol": "uploadAsync",
+        "callExpression": "files.uploadAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.download.id]",
+        "toSymbol": "owns",
+        "callExpression": "files.owns",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.download.id]",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.download.id]",
+        "toSymbol": "listOperationsWithField",
+        "callExpression": "context.listOperationsWithField",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.download.id]",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.download.id]",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.download.id]",
+        "toSymbol": "signAsync",
+        "callExpression": "files.signAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "isGranted",
+        "callExpression": "context.isGranted",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "readUwmFileUpload",
+        "callExpression": "readUwmFileUpload",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "readCsv",
+        "callExpression": "readCsv",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "readXlsxAsync",
+        "callExpression": "readXlsxAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "rejected",
+        "callExpression": "rejected",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "fieldsOf",
+        "callExpression": "context.fieldsOf",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "readUwmLabRows",
+        "callExpression": "readUwmLabRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "uploadAsync",
+        "callExpression": "files.uploadAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "toSymbol": "withImportSource",
+        "callExpression": "withImportSource",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.labImport.id]",
+        "toSymbol": "writeRowsAsync",
+        "callExpression": "writeRowsAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "writeRowsAsync",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "writeRowsAsync",
+        "toSymbol": "readMessage",
+        "callExpression": "readMessage",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "writeRowsAsync",
+        "toSymbol": "rejected",
+        "callExpression": "rejected",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "readCsv",
+        "toSymbol": "parseCsv",
+        "callExpression": "parseCsv",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.scienceExport.id]",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.scienceExport.id]",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.scienceExport.id]",
+        "toSymbol": "createUwmScienceTable",
+        "callExpression": "createUwmScienceTable",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.scienceExport.id]",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.scienceExport.id]",
+        "toSymbol": "fieldsOf",
+        "callExpression": "context.fieldsOf",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.scienceExport.id]",
+        "toSymbol": "writeCsv",
+        "callExpression": "writeCsv",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.scienceExport.id]",
+        "toSymbol": "writeXlsxAsync",
+        "callExpression": "writeXlsxAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
+        "toSymbol": "toCell",
+        "callExpression": "toCell",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts"
+      },
+      {
+        "fromSymbol": "candidateRules",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"
+      },
+      {
+        "fromSymbol": "contextWindow",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"
+      },
+      {
+        "fromSymbol": "contextWindow",
+        "toSymbol": "isDuration",
+        "callExpression": "isDuration",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"
+      },
+      {
+        "fromSymbol": "contextWindow",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"
+      },
+      {
+        "fromSymbol": "isCandidateRule",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"
+      },
+      {
+        "fromSymbol": "isCandidateRule",
+        "toSymbol": "isDuration",
+        "callExpression": "isDuration",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"
+      },
+      {
+        "fromSymbol": "isCandidateRule",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"
+      },
+      {
+        "fromSymbol": "readUwmFileUpload",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts"
+      },
+      {
+        "fromSymbol": "readUwmFileUpload",
+        "toSymbol": "isFileName",
+        "callExpression": "isFileName",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
+        "toSymbol": "readRow",
+        "callExpression": "readRow",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts"
+      },
+      {
+        "fromSymbol": "readRow",
+        "toSymbol": "readCell",
+        "callExpression": "readCell",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
+        "toSymbol": "withGeneratedFields",
+        "callExpression": "withGeneratedFields",
+        "sourcePath": "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts"
+      },
+      {
+        "fromSymbol": "readUwmRows",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/utils/readUwmRows.ts"
+      },
+      {
         "fromSymbol": "createTrustedZefixHost",
         "toSymbol": "assertHostIdentity",
         "callExpression": "assertHostIdentity",
@@ -22307,6 +25427,21 @@
         "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
       },
       {
+        "fromSymbol": "createTrustedUwmHost",
+        "toType": "CreateTrustedUwmHostInput",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toType": "TrustedUwmHost",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "composeUwmHostApiDefinition",
+        "toType": "InternalRestApiDefinition",
+        "sourcePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"
+      },
+      {
         "fromSymbol": "createTrustedZefixHost",
         "toType": "ApiRequest",
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"
@@ -22610,6 +25745,116 @@
         "fromSymbol": "SocialManagerPublicationRequest",
         "toType": "SocialManagerCaller",
         "sourcePath": "src/types/socialManagerPublication.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "ApiRequest",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "DatabaseDataSourceConfig",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "DbAdapter",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "InternalRestApiDefinition",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "Readonly",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "UwmCaller",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "UwmEventRules",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "UwmFileStorage",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "UwmRecordVisibilityPolicy",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "UwmScope",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "TrustedUwmHost",
+        "toType": "ApiRuntime",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "TrustedUwmHost",
+        "toType": "Parameters",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "TrustedUwmHost",
+        "toType": "RegisterFastifyApiOptions",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmEventCandidatesRequest",
+        "toType": "UwmCandidateRule",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmEventEvidenceRequest",
+        "toType": "UwmContextWindow",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmEventRules",
+        "toType": "UwmCandidateRule",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmEventRules",
+        "toType": "UwmContextWindow",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmEventRules",
+        "toType": "UwmRecord",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmFileStorage",
+        "toType": "Pick",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmFileStorage",
+        "toType": "StorageAdapter",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmFileStorage",
+        "toType": "StorageResolveAdapter",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmLabImportResult",
+        "toType": "UwmFileReference",
+        "sourcePath": "src/types/uwm.ts"
       }
     ],
     "componentComposition": []

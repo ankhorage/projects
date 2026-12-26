@@ -2,6 +2,8 @@ graph LR
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_capabilities_socialManagerDraftCapabilities_ts["src/capabilities/socialManagerDraftCapabilities.ts"]
   module_src_capabilities_socialManagerMediaAnalytics_ts["src/capabilities/socialManagerMediaAnalytics.ts"]
+  module_src_capabilities_trustedHosts_ts["src/capabilities/trustedHosts.ts"]
+  module_src_capabilities_uwm_ts["src/capabilities/uwm.ts"]
   module_src_capabilities_zefix_ts["src/capabilities/zefix.ts"]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts["src/features/projects/adapters/createProjectRepositoryDb.ts"]
   module_src_features_projects_adapters_migrateProjectFilesToDbAsync_ts["src/features/projects/adapters/migrateProjectFilesToDbAsync.ts"]
@@ -77,6 +79,25 @@ graph LR
   module_src_features_trusted_social_manager_host_domain_readSocialManagerDraftSelection_ts["src/features/trusted-social-manager-host/domain/readSocialManagerDraftSelection.ts"]
   module_src_features_trusted_social_manager_host_domain_resolveLocalRunAt_ts["src/features/trusted-social-manager-host/domain/resolveLocalRunAt.ts"]
   module_src_features_trusted_social_manager_host_domain_socialManagerConnectionIdentity_ts["src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts"]
+  module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts["src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts"]
+  module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts["src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"]
+  module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts["src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"]
+  module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts["src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"]
+  module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts["src/features/trusted-uwm-host/composition/createUwmDispatch.ts"]
+  module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts["src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"]
+  module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts["src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"]
+  module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts["src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"]
+  module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts["src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"]
+  module_src_features_trusted_uwm_host_constants_uwmHost_ts["src/features/trusted-uwm-host/constants/uwmHost.ts"]
+  module_src_features_trusted_uwm_host_constants_uwmOperations_ts["src/features/trusted-uwm-host/constants/uwmOperations.ts"]
+  module_src_features_trusted_uwm_host_domain_composeUwmHostApiDefinition_ts["src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"]
+  module_src_features_trusted_uwm_host_domain_createUwmScienceTable_ts["src/features/trusted-uwm-host/domain/createUwmScienceTable.ts"]
+  module_src_features_trusted_uwm_host_domain_readUwmEventRequest_ts["src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"]
+  module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts["src/features/trusted-uwm-host/domain/readUwmFileUpload.ts"]
+  module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts["src/features/trusted-uwm-host/domain/readUwmLabRows.ts"]
+  module_src_features_trusted_uwm_host_domain_withUwmServerGeneratedFields_ts["src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts"]
+  module_src_features_trusted_uwm_host_utils_readUwmRows_ts["src/features/trusted-uwm-host/utils/readUwmRows.ts"]
+  module_src_features_trusted_uwm_host_utils_uwmResponse_ts["src/features/trusted-uwm-host/utils/uwmResponse.ts"]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts["src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts"]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts["src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts["src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts"]
@@ -94,6 +115,8 @@ graph LR
   module_src_types_socialManagerAnalytics_ts["src/types/socialManagerAnalytics.ts"]
   module_src_types_socialManagerPublication_ts["src/types/socialManagerPublication.ts"]
   module_src_types_trustedWorkerDatabase_ts["src/types/trustedWorkerDatabase.ts"]
+  module_src_types_uwm_ts["src/types/uwm.ts"]
+  module_src_types_uwmHost_ts["src/types/uwmHost.ts"]
   module_src_worker_index_ts["src/worker/index.ts"]
   module_test_composeGeneratedRuntimeMaterialization_test_ts["test/composeGeneratedRuntimeMaterialization.test.ts"]
   module_test_composeWorkerMaterialization_test_ts["test/composeWorkerMaterialization.test.ts"]
@@ -125,10 +148,13 @@ graph LR
   module_test_trustedSocialManagerHost_test_ts["test/trustedSocialManagerHost.test.ts"]
   module_test_trustedSocialManagerLocalServer_test_ts["test/trustedSocialManagerLocalServer.test.ts"]
   module_test_trustedSocialManagerLocalServerRouterOptions_test_ts["test/trustedSocialManagerLocalServerRouterOptions.test.ts"]
+  module_test_trustedUwmHost_test_ts["test/trustedUwmHost.test.ts"]
   module_test_trustedWorkerDatabase_test_ts["test/trustedWorkerDatabase.test.ts"]
   module_test_trustedZefixHost_test_ts["test/trustedZefixHost.test.ts"]
   module_test_trustedZefixWorkerEntry_test_ts["test/trustedZefixWorkerEntry.test.ts"]
   module_test_trustedZefixWorkerHandler_test_ts["test/trustedZefixWorkerHandler.test.ts"]
+  export_composeUwmHostApiDefinition["composeUwmHostApiDefinition"]
+  module_src_features_trusted_uwm_host_domain_composeUwmHostApiDefinition_ts --> export_composeUwmHostApiDefinition
   export_ConnectionFileSystemStore["ConnectionFileSystemStore"]
   module_src_features_trusted_social_manager_host_adapters_createConnectionFileSystemStoreAsync_ts --> export_ConnectionFileSystemStore
   export_createConnectionFileSystemStoreAsync["createConnectionFileSystemStoreAsync"]
@@ -225,6 +251,17 @@ graph LR
   export_createTrustedSocialManagerLocalServerAsync -.-> export_SocialManagerScope
   export_CreateTrustedSocialManagerLocalServerAsyncInput["CreateTrustedSocialManagerLocalServerAsyncInput"]
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --> export_CreateTrustedSocialManagerLocalServerAsyncInput
+  export_createTrustedUwmHost["createTrustedUwmHost"]
+  module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --> export_createTrustedUwmHost
+  export_createTrustedUwmHost -.-> export_CreateTrustedUwmHostInput
+  export_createTrustedUwmHost -.-> export_TrustedUwmHost
+  export_CreateTrustedUwmHostInput["CreateTrustedUwmHostInput"]
+  module_src_types_uwm_ts --> export_CreateTrustedUwmHostInput
+  export_CreateTrustedUwmHostInput -.-> export_UwmCaller
+  export_CreateTrustedUwmHostInput -.-> export_UwmEventRules
+  export_CreateTrustedUwmHostInput -.-> export_UwmFileStorage
+  export_CreateTrustedUwmHostInput -.-> export_UwmRecordVisibilityPolicy
+  export_CreateTrustedUwmHostInput -.-> export_UwmScope
   export_createTrustedZefixHost["createTrustedZefixHost"]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts --> export_createTrustedZefixHost
   export_CreateTrustedZefixHostInput["CreateTrustedZefixHostInput"]
@@ -409,6 +446,8 @@ graph LR
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerFileSystemPersistenceAsync_ts --> export_TrustedSocialManagerFileSystemPersistence
   export_TrustedSocialManagerLocalServer["TrustedSocialManagerLocalServer"]
   module_src_features_trusted_social_manager_host_composition_createTrustedSocialManagerLocalServerAsync_ts --> export_TrustedSocialManagerLocalServer
+  export_TrustedUwmHost["TrustedUwmHost"]
+  module_src_types_uwm_ts --> export_TrustedUwmHost
   export_TrustedZefixHost["TrustedZefixHost"]
   module_src_features_trusted_zefix_host_composition_createTrustedZefixHost_ts --> export_TrustedZefixHost
   export_TrustedZefixWorkerCallerAuthentication["TrustedZefixWorkerCallerAuthentication"]
@@ -426,3 +465,51 @@ graph LR
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --> export_TrustedZefixWorkerRequestBudget
   export_UpdateProjectInput["UpdateProjectInput"]
   module_src_types_projects_ts --> export_UpdateProjectInput
+  export_UWM_FILE_UPLOAD_POLICY["UWM_FILE_UPLOAD_POLICY"]
+  module_src_features_trusted_uwm_host_constants_uwmHost_ts --> export_UWM_FILE_UPLOAD_POLICY
+  export_UWM_HOST_OPERATIONS["UWM_HOST_OPERATIONS"]
+  module_src_features_trusted_uwm_host_constants_uwmOperations_ts --> export_UWM_HOST_OPERATIONS
+  export_UwmCaller["UwmCaller"]
+  module_src_types_uwm_ts --> export_UwmCaller
+  export_UwmCandidateRule["UwmCandidateRule"]
+  module_src_types_uwm_ts --> export_UwmCandidateRule
+  export_UwmContextWindow["UwmContextWindow"]
+  module_src_types_uwm_ts --> export_UwmContextWindow
+  export_UwmEventCandidatesRequest["UwmEventCandidatesRequest"]
+  module_src_types_uwm_ts --> export_UwmEventCandidatesRequest
+  export_UwmEventCandidatesRequest -.-> export_UwmCandidateRule
+  export_UwmEventEvidenceRequest["UwmEventEvidenceRequest"]
+  module_src_types_uwm_ts --> export_UwmEventEvidenceRequest
+  export_UwmEventEvidenceRequest -.-> export_UwmContextWindow
+  export_UwmEventRules["UwmEventRules"]
+  module_src_types_uwm_ts --> export_UwmEventRules
+  export_UwmEventRules -.-> export_UwmCandidateRule
+  export_UwmEventRules -.-> export_UwmContextWindow
+  export_UwmEventRules -.-> export_UwmRecord
+  export_UwmFileDownload["UwmFileDownload"]
+  module_src_types_uwm_ts --> export_UwmFileDownload
+  export_UwmFileDownloadRequest["UwmFileDownloadRequest"]
+  module_src_types_uwm_ts --> export_UwmFileDownloadRequest
+  export_UwmFileReference["UwmFileReference"]
+  module_src_types_uwm_ts --> export_UwmFileReference
+  export_UwmFileStorage["UwmFileStorage"]
+  module_src_types_uwm_ts --> export_UwmFileStorage
+  export_UwmFileUploadRequest["UwmFileUploadRequest"]
+  module_src_types_uwm_ts --> export_UwmFileUploadRequest
+  export_UwmLabImportError["UwmLabImportError"]
+  module_src_types_uwm_ts --> export_UwmLabImportError
+  export_UwmLabImportResult["UwmLabImportResult"]
+  module_src_types_uwm_ts --> export_UwmLabImportResult
+  export_UwmLabImportResult -.-> export_UwmFileReference
+  export_UwmMeasurementComparisonRequest["UwmMeasurementComparisonRequest"]
+  module_src_types_uwm_ts --> export_UwmMeasurementComparisonRequest
+  export_UwmRecord["UwmRecord"]
+  module_src_types_uwm_ts --> export_UwmRecord
+  export_UwmRecordVisibilityPolicy["UwmRecordVisibilityPolicy"]
+  module_src_types_uwm_ts --> export_UwmRecordVisibilityPolicy
+  export_UwmRoleGrants["UwmRoleGrants"]
+  module_src_types_uwm_ts --> export_UwmRoleGrants
+  export_UwmScienceExportRequest["UwmScienceExportRequest"]
+  module_src_types_uwm_ts --> export_UwmScienceExportRequest
+  export_UwmScope["UwmScope"]
+  module_src_types_uwm_ts --> export_UwmScope

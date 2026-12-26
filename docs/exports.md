@@ -1,5 +1,19 @@
 # Public API
 
+## composeUwmHostApiDefinition
+
+Kind: `function`
+Module: `src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts`
+Source: `src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:11:1`
+
+Add the declared host operations to the Urban Water Monitor internal database API.
+
+### Signatures
+
+- `(definition: InternalRestApiDefinition) => InternalRestApiDefinition`
+  - definition: `InternalRestApiDefinition`
+  - returns: `InternalRestApiDefinition`
+
 ## ConnectionFileSystemStore
 
 Kind: `unknown`
@@ -362,6 +376,43 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
 Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:12:1`
+
+## createTrustedUwmHost
+
+Kind: `function`
+Module: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts`
+Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:27:1`
+
+Compose the Urban Water Monitor database and host operations for one project scope. Every request
+is authenticated, matched against the scope and explicit role grants, restricted to visible
+records and executed by the canonical authorized API runtime.
+
+### Signatures
+
+- `(input: CreateTrustedUwmHostInput) => TrustedUwmHost`
+  - input: `CreateTrustedUwmHostInput`
+  - returns: `TrustedUwmHost`
+
+## CreateTrustedUwmHostInput
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:158:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| adapter | property | `DbAdapter` | yes |  |
+| appId | property | `string` | yes |  |
+| authenticateCallerAsync | property | `(request: ApiRequest) => Promise<undefined \| UwmCaller>` | yes |  |
+| dataSources | property | `Readonly<Record<string, DatabaseDataSourceConfig>>` | yes |  |
+| definition | property | `InternalRestApiDefinition` | yes |  |
+| eventRules | property | `UwmEventRules` | yes |  |
+| files | property | `UwmFileStorage` | yes |  |
+| isRecordVisibleAsync | property | `UwmRecordVisibilityPolicy` | yes |  |
+| roleGrants | property | `Readonly<Record<string, readonly string[]>>` | yes |  |
+| scope | property | `UwmScope` | yes |  |
 
 ## createTrustedZefixHost
 
@@ -1155,6 +1206,19 @@ Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
 Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:25:1`
 
+## TrustedUwmHost
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:174:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| registerFastifyAsync | property | `(server: Parameters<typeof registerFastifyApiAsync>[0], options?: RegisterFastifyApiOptions) => Promise<unknown>` | yes |  |
+| runtime | property | `ApiRuntime` | yes |  |
+
 ## TrustedZefixHost
 
 Kind: `unknown`
@@ -1234,3 +1298,242 @@ Durable request budget with its explicit schema and connection lifecycle.
 Kind: `unknown`
 Module: `src/types/projects.ts`
 Source: `src/types/projects.ts:25:1`
+
+## UWM_FILE_UPLOAD_POLICY
+
+Kind: `value`
+Module: `src/features/trusted-uwm-host/constants/uwmHost.ts`
+Source: `src/features/trusted-uwm-host/constants/uwmHost.ts:2:14`
+
+Bound one decoded upload; the JSON request limit covers its base64 form.
+
+## UWM_HOST_OPERATIONS
+
+Kind: `value`
+Module: `src/features/trusted-uwm-host/constants/uwmOperations.ts`
+Source: `src/features/trusted-uwm-host/constants/uwmOperations.ts:4:14`
+
+Declare the public host operations. Each operation id equals its capability id.
+
+## UwmCaller
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:15:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| actorId | property | `string` | yes |  |
+| environmentId | property | `string` | yes |  |
+| projectId | property | `string` | yes |  |
+| roles | property | `readonly string[]` | yes |  |
+| tenantId | property | `string` | yes |  |
+
+## UwmCandidateRule
+
+Kind: `unknown`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:50:1`
+
+## UwmContextWindow
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:59:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| basis | property | `string` | yes |  |
+| minutesAfter | property | `number` | yes |  |
+| minutesBefore | property | `number` | yes |  |
+
+## UwmEventCandidatesRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:142:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| rules | property | `readonly UwmCandidateRule[]` | yes |  |
+
+## UwmEventEvidenceRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:147:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| eventId | property | `string` | yes |  |
+| window | property | `UwmContextWindow` | yes |  |
+
+## UwmEventRules
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:69:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assessEvent | method | `(input: { readonly estimates: readonly UwmRecord[]; readonly event: UwmRecord; readonly events: readonly UwmRecord[]; readonly observations: readonly UwmRecord[]; readonly samples: readonly UwmRecord[]; readonly window: UwmContextWindow; }) => unknown` | yes |  |
+| compareModelEstimates | method | `(estimates: readonly UwmRecord[], observations: readonly UwmRecord[]) => readonly unknown[]` | yes |  |
+| createCandidates | method | `(observations: readonly UwmRecord[], rules: readonly UwmCandidateRule[]) => readonly unknown[]` | yes |  |
+| rankSamplingLocations | method | `(event: UwmRecord, locations: readonly UwmRecord[], samples: readonly UwmRecord[]) => readonly unknown[]` | yes |  |
+
+## UwmFileDownload
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:117:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| expires_at | property | `string` | no |  |
+| url | property | `string` | yes |  |
+
+## UwmFileDownloadRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:112:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| uri | property | `string` | yes |  |
+
+## UwmFileReference
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:101:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| byte_length | property | `number` | yes |  |
+| checksum | property | `string` | yes |  |
+| file_name | property | `string` | no |  |
+| media_type | property | `string` | yes |  |
+| uploaded_at | property | `string` | yes |  |
+| uploaded_by | property | `string` | yes |  |
+| uri | property | `string` | yes |  |
+
+## UwmFileStorage
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:43:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| adapter | property | `Pick<StorageAdapter, "upload"> & StorageResolveAdapter` | yes |  |
+| bucket | property | `string` | yes |  |
+| storageId | property | `string \| undefined` | no |  |
+
+## UwmFileUploadRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:94:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| base64 | property | `string` | yes |  |
+| contentType | property | `string` | yes |  |
+| name | property | `string` | no |  |
+
+## UwmLabImportError
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:129:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| message | property | `string` | yes |  |
+| row | property | `number` | yes |  |
+
+## UwmLabImportResult
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:123:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| file | property | `UwmFileReference` | yes |  |
+| imported | property | `number` | yes |  |
+
+## UwmMeasurementComparisonRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:153:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| eventId | property | `string` | no |  |
+
+## UwmRecord
+
+Kind: `unknown`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:30:1`
+
+## UwmRecordVisibilityPolicy
+
+Kind: `unknown`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:33:1`
+
+## UwmRoleGrants
+
+Kind: `unknown`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:27:1`
+
+## UwmScienceExportRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:135:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| format | property | `"csv" \| "xlsx"` | yes |  |
+| representation | property | `"normalized" \| "raw"` | yes |  |
+| resource | property | `string` | yes |  |
+
+## UwmScope
+
+Kind: `unknown`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:24:1`
