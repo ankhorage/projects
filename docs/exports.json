@@ -879,7 +879,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 108,
+      "line": 104,
       "column": 1
     },
     "exportPaths": [
@@ -922,7 +922,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 156,
+      "line": 143,
       "column": 1
     },
     "exportPaths": [
@@ -961,7 +961,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 69,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -983,7 +983,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 54,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
@@ -3695,7 +3695,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
-      "line": 82,
+      "line": 78,
       "column": 1
     },
     "exportPaths": [

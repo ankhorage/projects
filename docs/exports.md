@@ -318,7 +318,7 @@ Credentials remain behind the injected trusted authorization and provider bounda
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:108:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:104:1`
 
 Compose the Social Manager draft operations with authenticated, scoped API delivery.
 Unimplemented provider or execution operations are not registered or simulated.
@@ -333,7 +333,7 @@ Unimplemented provider or execution operations are not registered or simulated.
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:156:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:143:1`
 
 Compose the canonical durable Flow security port and publication runtime before HTTP delivery.
 The embedding host supplies its durable store, audit, grant, rate-limit, and secret boundaries.
@@ -348,13 +348,13 @@ The embedding host supplies its durable store, audit, grant, rate-limit, and sec
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:69:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:65:1`
 
 ## CreateTrustedSocialManagerHostInput
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:54:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:50:1`
 
 ## createTrustedSocialManagerLocalServerAsync
 
@@ -1221,7 +1221,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:82:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts:78:1`
 
 ## TrustedSocialManagerLocalServer
 
