@@ -22,14 +22,22 @@ const hiddenSampleId = '22222222-2222-4222-8222-222222222222';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 
 describe('trusted Urban Water Monitor access control', () => {
-  test('declares only numeric import failure details for exact status and code pairs', () => {
+  test('declares exact host validation errors and preserves import failure details', () => {
     const { definition } = createDeclaration();
-    const operation =
-      composeUwmHostApiDefinition(definition).endpoints.uwm_host?.operations[
-        'projects.uwm.lab.import'
-      ];
+    const operations = composeUwmHostApiDefinition(definition).endpoints.uwm_host?.operations;
+    const upload = operations?.['projects.uwm.files.upload'];
+    const labImport = operations?.['projects.uwm.lab.import'];
 
-    expect(operation?.failureDetail).toEqual({
+    expect(upload?.validationError).toEqual({
+      codePath: 'error.code',
+      codes: ['invalid_file'],
+    });
+    expect(labImport?.validationError).toEqual({
+      codePath: 'error.code',
+      codes: ['invalid_file', 'import_rejected'],
+    });
+
+    expect(labImport?.failureDetail).toEqual({
       codePath: 'error.code',
       cases: [
         {

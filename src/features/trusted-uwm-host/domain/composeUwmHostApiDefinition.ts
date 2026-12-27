@@ -40,7 +40,7 @@ export function composeUwmHostApiDefinition(
   };
 }
 
-/*** Declare one host operation, including the laboratory import's caller-safe failure projection. */
+/*** Declare one host operation, including caller-safe validation and failure projections. */
 function createUwmHostOperationConfig(
   operation: (typeof UWM_HOST_OPERATIONS)[keyof typeof UWM_HOST_OPERATIONS],
 ): DataOperationConfig {
@@ -51,9 +51,14 @@ function createUwmHostOperationConfig(
     method,
     path,
     protocol: 'http',
-    ...(id === UWM_HOST_OPERATIONS.labImport.id
-      ? { failureDetail: uwmLabImportFailureDetail() }
-      : {}),
+    ...(id === UWM_HOST_OPERATIONS.upload.id
+      ? { validationError: uwmValidationError(['invalid_file']) }
+      : id === UWM_HOST_OPERATIONS.labImport.id
+        ? {
+            validationError: uwmValidationError(['invalid_file', 'import_rejected']),
+            failureDetail: uwmLabImportFailureDetail(),
+          }
+        : {}),
     ...(query === undefined
       ? {}
       : {
@@ -67,6 +72,11 @@ function createUwmHostOperationConfig(
           },
         }),
   };
+}
+
+/*** Declare the exact HTTP 400 error codes callers may surface from a host response. */
+function uwmValidationError(codes: readonly string[]) {
+  return { codePath: 'error.code', codes };
 }
 
 /*** Declare the exact numeric failure details safe for a laboratory import caller to receive. */
