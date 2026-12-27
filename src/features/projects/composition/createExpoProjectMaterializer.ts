@@ -163,18 +163,18 @@ function createGeneratedFiles(
   const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
   assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
   const runtime = createRuntimeSources(manifest, runtimePlan);
+  const socialManager = createSocialManagerServerFiles(manifest, targetEnvironment);
   const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
     manifest,
     runtimePlan,
-    targetEnvironment === undefined ? {} : { environment: targetEnvironment },
+    socialManager.scaffoldOptions,
   );
-  const socialManagerFiles = createSocialManagerServerFiles(manifest);
   const packageSource = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
     packageSource: findPackageSource(scaffold.files),
     runtimeBindings: runtime.navigatorBindings,
     runtimeDependencies: runtime.dependencies,
-    socialManager: socialManagerFiles.length > 0,
+    socialManager: socialManager.files.length > 0,
   });
   const navigator = createNavigatorMaterializationFiles(
     manifest,
@@ -199,7 +199,7 @@ function createGeneratedFiles(
     },
     ...app.files,
     ...navigator.files,
-    ...socialManagerFiles,
+    ...socialManager.files,
   ];
   assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
   return files;
@@ -267,7 +267,7 @@ const ownerApis = {
   resolveExpoRuntimeGeneratedAppScaffold: resolveExpoRuntimeGeneratedAppScaffold as unknown as (
     manifest: Pick<AppManifest, 'metadata'>,
     plan: RuntimePlan,
-    options: Readonly<{ environment?: string }>,
+    options: NonNullable<Parameters<typeof resolveExpoRuntimeGeneratedAppScaffold>[2]>,
   ) => Readonly<{ files: readonly Readonly<{ relativePath: string; source: string }>[] }>,
 };
 

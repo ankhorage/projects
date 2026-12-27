@@ -128,6 +128,9 @@ describe('createExpoProjectMaterializer', () => {
     expect(await readFile(join(targetDirectory, 'src/app/_layout.tsx'), 'utf8')).toContain(
       'GeneratedRuntimeShell',
     );
+    expect(
+      await readFile(join(targetDirectory, 'src/generated/runtimeShell.tsx'), 'utf8'),
+    ).not.toContain('operationInvalidationSource');
     expect(await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8')).toMatch(
       /^import type \{ AppManifest \} from '@ankhorage\/contracts';\n\nexport default JSON\.parse\(\n  '/u,
     );
@@ -627,6 +630,7 @@ describe('createExpoProjectMaterializer', () => {
     const materializer = createExpoProjectMaterializer({
       resolveLockfileAsync: stubLockfileAsync,
       targetDirectory,
+      targetEnvironment: 'local',
       template: { category: 'books_reading', slug: 'reader' },
       navigator: {
         bindings: { screens: {}, guards: {} },
@@ -635,9 +639,10 @@ describe('createExpoProjectMaterializer', () => {
       },
     });
 
+    const manifest = createSocialManagerManifest('declared-social-manager-api');
     const result = await materializer.materializeAsync({
       project: createProject(),
-      revision: { ...createRevision(), manifest: createSocialManagerManifest() },
+      revision: { ...createRevision(), manifest },
     });
 
     expect(result.files).toContain('src/server/socialManager.ts');
@@ -648,6 +653,11 @@ describe('createExpoProjectMaterializer', () => {
     expect(packageJson.scripts['social-manager:server']).toBe('bun src/server/socialManager.ts');
     expect(await readFile(join(targetDirectory, 'src/server/socialManager.ts'), 'utf8')).toContain(
       "hostname: '127.0.0.1'",
+    );
+    expect(
+      await readFile(join(targetDirectory, 'src/generated/runtimeShell.tsx'), 'utf8'),
+    ).toContain(
+      'target: {"apiId":"declared-social-manager-api","operationId":"projects.social.publications.invalidation"}',
     );
   });
 });
@@ -832,14 +842,14 @@ async function expectRuntimeScreenImportAsync(
 }
 
 /*** Declare a Social Manager capability through its manifest API contract rather than template identity. */
-function createSocialManagerManifest(): AppManifest {
+function createSocialManagerManifest(apiId = 'social-manager'): AppManifest {
   return {
     ...createManifest(),
     infra: {
       ...createManifest().infra,
       apis: {
         socialManager: {
-          id: 'social-manager',
+          id: apiId,
           origin: 'internal',
           protocol: 'rest',
           basePath: '/internal/social',

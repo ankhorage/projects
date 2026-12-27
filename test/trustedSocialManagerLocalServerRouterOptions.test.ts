@@ -27,6 +27,7 @@ test('createTrustedSocialManagerLocalServerAsync passes bounded media and router
       close: async () => {},
       register: async () => {},
       route: () => {},
+      get: () => {},
       ready: async () => {},
     } as never;
   });
@@ -49,6 +50,7 @@ test('createTrustedSocialManagerLocalServerAsync passes bounded media and router
   expect(capturedFastifyOptions).toMatchObject({
     bodyLimit: SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY.maximumRequestBodyByteLength,
     routerOptions: { maxParamLength: MAX_ROUTE_PARAMETER_LENGTH },
+    forceCloseConnections: true,
   });
 });
 

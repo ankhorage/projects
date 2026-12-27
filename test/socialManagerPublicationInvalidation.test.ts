@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import type { AuthorizedTargetDescriptor, ManagedConnection } from '@ankhorage/connection';
 import type { ApiRequest } from '@ankhorage/api';
+import { createFastifyApiServer } from '@ankhorage/api-fastify';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 import {
   FlowSecurityError,
@@ -43,7 +44,7 @@ const loaded = [
   'projects.social.content.list',
   'projects.social.publications.execution.status',
   'projects.social.publications.history.list',
-];
+] as const;
 const request = (actorId: string): ApiRequest => ({
   operationId: 'subscribe',
   method: 'GET',
@@ -62,6 +63,7 @@ async function createFixtureAsync(directory: string) {
     providerAvailable: true,
     permitted: new Set<string>(loaded),
     signedIn: true,
+    authorizations: 0,
   };
   const store = InMemoryFlowRuntimeStore();
   const drafts = await createSocialManagerDraftStoreAsync(directory);
@@ -126,7 +128,10 @@ async function createFixtureAsync(directory: string) {
       Promise.resolve(
         state.signedIn ? { ...caller, actorId: incoming.headers.authorization ?? '' } : undefined,
       ),
-    authorizeCallerAsync: ({ operationId }) => Promise.resolve(state.permitted.has(operationId)),
+    authorizeCallerAsync: ({ operationId }) => {
+      state.authorizations += 1;
+      return Promise.resolve(state.permitted.has(operationId));
+    },
   });
   return {
     state,
@@ -201,10 +206,29 @@ function fixtureProvider() {
 }
 
 /*** Declare only the read handlers that bound this host's publication projections. */
-function createDefinition(capabilities: readonly string[]): InternalRestApiDefinition {
+function createDefinition(
+  capabilities: readonly `${string}.${string}`[],
+): InternalRestApiDefinition {
   return {
-    handlers: Object.fromEntries(capabilities.map((capability) => [capability, { capability }])),
-  } as unknown as InternalRestApiDefinition;
+    id: 'social-manager',
+    origin: 'internal',
+    protocol: 'rest',
+    basePath: '/api/social-manager',
+    endpoints: Object.fromEntries(
+      capabilities.map((id) => [
+        id,
+        {
+          id,
+          kind: 'http',
+          path: `/${id}`,
+          operations: { [id]: { id, protocol: 'http', intent: 'read', method: 'GET' } },
+        },
+      ]),
+    ),
+    handlers: Object.fromEntries(
+      capabilities.map((capability) => [capability, { operationId: capability, capability }]),
+    ),
+  };
 }
 
 /*** Give each scenario an isolated draft directory. */
@@ -337,6 +361,41 @@ test('notifies only the authorized owner and rechecks authorization for every de
     fixture.state.signedIn = true;
     fixture.state.permitted = new Set();
     expect((await fixture.subscribeAsync(caller.actorId)).source).toBeUndefined();
+  }));
+
+test('streams authorized invalidations over Fastify and disposes on disconnect', () =>
+  withFixtureAsync(async (fixture) => {
+    const server = createFastifyApiServer({ forceCloseConnections: true });
+    try {
+      await fixture.host.registerFastifyAsync(server, { prefix: '/host' });
+      const address = await server.listen({ host: '127.0.0.1', port: 0 });
+      const url = `${address}/host/api/social-manager/subscriptions/projects.social.publications.invalidation`;
+      const headers = { authorization: caller.actorId };
+      const client = new AbortController();
+      const pending = fetch(url, { headers, signal: client.signal });
+      await Bun.sleep(100);
+      await fixture.scheduleAsync();
+      const response = await pending;
+      expect(response.headers.get('content-type')).toBe('text/event-stream; charset=utf-8');
+      const chunk = await response.body?.getReader().read();
+      expect(new TextDecoder().decode(chunk?.value)).toStartWith(
+        `event: invalidation\ndata: ${JSON.stringify({ capabilities: loaded })}\n\n`,
+      );
+
+      client.abort();
+      await Bun.sleep(100);
+      const authorizations = fixture.state.authorizations;
+      await fixture.tickAsync();
+      expect(fixture.state.authorizations).toBe(authorizations);
+
+      fixture.state.permitted = new Set();
+      expect((await fetch(url, { headers })).status).toBe(403);
+      fixture.state.permitted = new Set(loaded);
+      fixture.state.signedIn = false;
+      expect((await fetch(url, { headers })).status).toBe(403);
+    } finally {
+      await server.close();
+    }
   }));
 
 test('announces nothing for a transition that did not commit', async () => {
