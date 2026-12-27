@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.6.2",
+      "value": "v2.6.3",
       "color": "cb3837"
     },
     {
@@ -11847,12 +11847,23 @@
     },
     {
       "name": "createUwmHostOperationConfig",
-      "description": "Declare one host operation, including the laboratory import's caller-safe failure projection.",
+      "description": "Declare one host operation, including caller-safe validation and failure projections.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
         "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "uwmValidationError",
+      "description": "Declare the exact HTTP 400 error codes callers may surface from a host response.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "line": 78,
         "column": 1
       }
     },
@@ -11863,7 +11874,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
-        "line": 73,
+        "line": 83,
         "column": 1
       }
     },
@@ -24616,6 +24627,12 @@
         "fromSymbol": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
         "toSymbol": "createUwmHostOperationConfig",
         "callExpression": "createUwmHostOperationConfig",
+        "sourcePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"
+      },
+      {
+        "fromSymbol": "createUwmHostOperationConfig",
+        "toSymbol": "uwmValidationError",
+        "callExpression": "uwmValidationError",
         "sourcePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"
       },
       {

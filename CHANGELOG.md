@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.3
+
+### Patch Changes
+
+- 96d9bff: Declare the existing UWM file upload and laboratory import validation error codes for host API consumers.
+
 ## 2.6.2
 
 ### Patch Changes
