@@ -9,3 +9,7 @@ export const SOCIAL_MANAGER_PUBLICATION_READ_CAPABILITIES = [
   'projects.social.publications.receipts.list',
   'projects.social.publications.scheduled.list',
 ] as const;
+
+/*** Subscription registry identifier of the publication invalidations; not a capability or role. */
+export const SOCIAL_MANAGER_PUBLICATION_INVALIDATION_SUBSCRIPTION_ID =
+  'projects.social.publications.invalidation';

@@ -59,6 +59,40 @@ test('registers the declared Social Manager route once and permits authenticated
   }
 });
 
+test('closes while an invalidation subscription is still open', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'social-manager-local-server-'));
+  const port = await reserveLoopbackPortAsync();
+  const caller = {
+    tenantId: 'tenant-a',
+    projectId: 'project-a',
+    environmentId: 'local',
+    actorId: 'developer-a',
+  };
+  const server = await createTrustedSocialManagerLocalServerAsync({
+    appId: 'social-manager',
+    dataDirectory: directory,
+    definition: createDefinition(),
+    development: { enabled: true, hostname: '127.0.0.1', token },
+    scope: caller,
+    caller,
+  });
+  try {
+    await server.listenAsync(port);
+    const subscription = fetch(
+      `http://127.0.0.1:${port}/api/social-manager/subscriptions/projects.social.publications.invalidation`,
+      { headers: { authorization: `Bearer ${token}` } },
+    ).then(
+      () => 'ended',
+      () => 'ended',
+    );
+    await Bun.sleep(100);
+    await server.closeAsync();
+    expect(await subscription).toBe('ended');
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 /*** Declare the generated application's canonical Social Manager list route. */
 function createDefinition(): InternalRestApiDefinition {
   return {

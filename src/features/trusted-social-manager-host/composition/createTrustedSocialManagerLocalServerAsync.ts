@@ -71,6 +71,8 @@ export async function createTrustedSocialManagerLocalServerAsync(
   const server = createFastifyApiServer({
     bodyLimit: SOCIAL_MANAGER_MEDIA_UPLOAD_POLICY.maximumRequestBodyByteLength,
     routerOptions: { maxParamLength: MAX_ROUTE_PARAMETER_LENGTH },
+    // An open invalidation stream never goes idle and would otherwise keep shutdown waiting.
+    forceCloseConnections: true,
   });
   try {
     await registerFastifyCorsAsync(server, {

@@ -1,9 +1,5 @@
 import type { ApiHandler, ApiRequest, ComposeAuthorizedApiRuntimeOptions } from '@ankhorage/api';
-import {
-  type FastifyInstance,
-  registerAuthorizedFastifyApiAsync,
-  type RegisterFastifyApiOptions,
-} from '@ankhorage/api-fastify';
+import type { FastifyInstance, RegisterFastifyApiOptions } from '@ankhorage/api-fastify';
 import type {
   DataOperationIntent,
   DataOperationMethod,
@@ -41,11 +37,11 @@ import {
 } from './createSocialManagerConnectionOperations.js';
 import { createSocialManagerContentOperations } from './createSocialManagerContentOperations.js';
 import { createSocialManagerDraftDeletionOperation } from './createSocialManagerDraftDeletionOperation.js';
+import { createSocialManagerHostDelivery } from './createSocialManagerHostDelivery.js';
 import {
   createSocialManagerMediaOperations,
   type SocialManagerMediaHostDependencies,
 } from './createSocialManagerMediaOperations.js';
-import { createSocialManagerPublicationInvalidationSourceAsync } from './createSocialManagerPublicationInvalidationSourceAsync.js';
 import {
   createSocialManagerPublicationOperations,
   type SocialManagerPublicationHostDependencies,
@@ -137,16 +133,7 @@ export function createTrustedSocialManagerHost(
       : createSocialManagerPublicationOperations(input.publication, callerOf, input.drafts)),
   };
   const composition = createHostComposition(input, scope, operations, callers);
-  const runtime = input.publication?.runtime;
-  return {
-    composition,
-    registerFastifyAsync: (server, options) =>
-      registerAuthorizedFastifyApiAsync(server, composition, options),
-    ...(runtime && {
-      createPublicationInvalidationSourceAsync: (request: ApiRequest) =>
-        createSocialManagerPublicationInvalidationSourceAsync(input, scope, runtime, request),
-    }),
-  };
+  return createSocialManagerHostDelivery(input, scope, composition);
 }
 
 /***
