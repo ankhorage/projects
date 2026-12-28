@@ -1,3 +1,4 @@
+import type { ApiResponse } from '@ankhorage/api';
 import {
   calculateUwmPollutantLoadScenario,
   compareBgiBioassayMeasurements,
@@ -6,12 +7,10 @@ import {
   predictCalibratedEffect,
 } from '@ankhorage/templates';
 import type {
-  UwmBgiBioassayMeasurement,
   UwmBioassayMeasurement,
   UwmEffectModelEstimate,
   UwmEffectSample,
 } from '@ankhorage/templates';
-import type { ApiResponse } from '@ankhorage/api';
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { UwmCaller, UwmRecord } from '../../../types/uwm.js';
@@ -175,7 +174,7 @@ async function readVisibleAsync(
   caller: UwmCaller,
   resource: string,
   id: string,
-): Promise<{ readonly ok: true; readonly data: UwmRecord } | { readonly ok: false }> {
+): Promise<{ readonly data: UwmRecord; readonly ok: true } | { readonly ok: false }> {
   const response = await context.invokeAsync(caller, {
     operationId: `${resource}.get`,
     params: { id },
@@ -236,35 +235,36 @@ function isEffectSample(value: UwmRecord): value is UwmRecord & UwmEffectSample 
   return isText(value.id) && isText(value.interval_start) && isText(value.interval_end);
 }
 function isBioassay(value: UwmRecord): value is UwmRecord & UwmBioassayMeasurement['bioassay'] {
+  const {
+    assay_name,
+    effect_endpoint,
+    id,
+    method,
+    quality_status,
+    sample_id,
+    unit,
+    value: resultValue,
+    value_state,
+  } = value;
   return (
-    [
-      'id',
-      'sample_id',
-      'assay_name',
-      'effect_endpoint',
-      'method',
-      'value_state',
-      'quality_status',
-    ].every((key) => isText(value[key])) &&
-    (value.value === undefined || isNumber(value.value)) &&
-    (value.unit === undefined || isText(value.unit))
+    [id, sample_id, assay_name, effect_endpoint, method, value_state, quality_status].every(
+      isText,
+    ) &&
+    (resultValue === undefined || isNumber(resultValue)) &&
+    (unit === undefined || isText(unit))
   );
 }
 function isEffectEstimate(value: UwmRecord): value is UwmRecord & UwmEffectModelEstimate {
-  const model = value.model;
+  const { model } = value;
+  const { assay_name, calibration_provenance, effect_endpoint, id, method, output_unit, version } =
+    isRecord(model) ? model : {};
   return (
     isRecord(value.sample) &&
     isEffectSample(value.sample) &&
     isRecord(model) &&
-    [
-      'id',
-      'version',
-      'assay_name',
-      'effect_endpoint',
-      'method',
-      'output_unit',
-      'calibration_provenance',
-    ].every((key) => isText(model[key])) &&
+    [id, version, assay_name, effect_endpoint, method, output_unit, calibration_provenance].every(
+      isText,
+    ) &&
     isText(value.input_name) &&
     isNumber(value.input_value) &&
     isText(value.input_unit) &&

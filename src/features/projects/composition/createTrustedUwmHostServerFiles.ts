@@ -1,8 +1,7 @@
 import type { AppManifest } from '@ankhorage/contracts';
 import { quoteJavaScriptString } from '@ankhorage/utility/string';
 
-import { UWM_CAPABILITIES } from '../../../capabilities/uwm.js';
-import { UWM_SCIENCE_OPERATION_CAPABILITIES } from '../../../capabilities/uwmScienceOperations.js';
+import { CAPABILITIES } from '../../../capabilities/index.js';
 
 const UWM_BASELINE_CAPABILITY_IDS: ReadonlySet<string> = new Set([
   'projects.uwm.files.upload',
@@ -14,7 +13,7 @@ const UWM_BASELINE_CAPABILITY_IDS: ReadonlySet<string> = new Set([
   'projects.uwm.measurements.compare',
 ]);
 const UWM_CAPABILITY_IDS: ReadonlySet<string> = new Set(
-  [...UWM_CAPABILITIES, ...UWM_SCIENCE_OPERATION_CAPABILITIES].map(({ id }) => id),
+  CAPABILITIES.filter(({ id }) => id.startsWith('projects.uwm.')).map(({ id }) => id),
 );
 const PROJECTS_PACKAGE_NAME = '@ankhorage/projects';
 
