@@ -164,7 +164,14 @@ describe('trusted Urban Water Monitor files and exchange', () => {
   test('exchanges the published profile and reconciles identified metadata without duplicates', async () => {
     const fixture = createFixture({});
     const exchange = await fixture.send('projects.uwm.scientific-metadata.exchange', {
-      query: { profile: 'uwm-scientific-metadata', version: '1.0.0' },
+      query: {
+        profile: 'uwm-scientific-metadata',
+        version: '1.0.0',
+        dataset_id: 'dataset-visible',
+        site_id: 'site-visible',
+        time_start: '2026-01-01T00:00:00Z',
+        time_end: '2026-12-31T23:59:59Z',
+      },
     });
     expect(exchange.status).toBe(200);
     const data = (

@@ -70,7 +70,10 @@ function createUwmHostOperationConfig(
             parameters: query.map((name) => ({
               location: 'query' as const,
               name,
-              required: true,
+              required:
+                id !== UWM_HOST_OPERATIONS.metadataExchange.id ||
+                name === 'profile' ||
+                name === 'version',
               schema: { type: 'string' as const },
             })),
           },

@@ -301,36 +301,6 @@
         "description": "Export visible raw or normalized scientific records as CSV or XLSX."
       },
       {
-        "id": "projects.uwm.scientific-metadata.exchange",
-        "owner": "@ankhorage/projects",
-        "access": [
-          "read"
-        ],
-        "binding": {
-          "kind": "storage",
-          "bindableAs": [
-            "target"
-          ]
-        },
-        "label": "Exchange scientific metadata",
-        "description": "Exchange visible UWM scientific metadata using the published versioned profile."
-      },
-      {
-        "id": "projects.uwm.scientific-metadata.import",
-        "owner": "@ankhorage/projects",
-        "access": [
-          "write"
-        ],
-        "binding": {
-          "kind": "action",
-          "bindableAs": [
-            "target"
-          ]
-        },
-        "label": "Reconcile scientific metadata",
-        "description": "Reconcile bounded scientific metadata through visible declared UWM entity operations."
-      },
-      {
         "id": "projects.uwm.events.candidates",
         "owner": "@ankhorage/projects",
         "access": [
@@ -374,6 +344,36 @@
         },
         "label": "Compare model estimates with measurements",
         "description": "Set visible model estimates beside comparable measurements."
+      },
+      {
+        "id": "projects.uwm.scientific-metadata.exchange",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "storage",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Exchange scientific metadata",
+        "description": "Exchange visible UWM scientific metadata using the published versioned profile."
+      },
+      {
+        "id": "projects.uwm.scientific-metadata.import",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Reconcile scientific metadata",
+        "description": "Reconcile bounded scientific metadata through visible declared UWM entity operations."
       },
       {
         "id": "projects.social.drafts.create",
@@ -967,7 +967,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.50",
-    "@ankhorage/devtools": "^3.4.67",
+    "@ankhorage/devtools": "^3.4.74",
     "@ankhorage/paradox": "^0.7.2",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",

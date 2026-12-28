@@ -50,7 +50,9 @@ export function createUwmScientificMetadataOperations(context: UwmHostContext): 
   return {
     [UWM_HOST_OPERATIONS.metadataExchange.id]: async (request, caller) => {
       if (!matchesProfile(request.query)) return uwmResponse(400, 'invalid_profile');
-      const categories = await readCategoriesAsync(context, caller);
+      const scope = readScope(request.query);
+      if (!scope) return uwmResponse(400, 'invalid_metadata_scope');
+      const categories = await readCategoriesAsync(context, caller, scope);
       return {
         status: 200,
         body: {
@@ -71,13 +73,17 @@ export function createUwmScientificMetadataOperations(context: UwmHostContext): 
 }
 
 /*** Read only entity lists declared by this host and authorized for this caller. */
-async function readCategoriesAsync(context: UwmHostContext, caller: UwmCaller) {
+async function readCategoriesAsync(
+  context: UwmHostContext,
+  caller: UwmCaller,
+  scope: Readonly<Record<string, string>>,
+) {
   const categories = await Promise.all(
     Object.entries(CATEGORY_RESOURCES).map(async ([category, resources]) => {
       const entries = await Promise.all(
         resources.map(async (resource) => ({
           resource,
-          ...(await readResourceAsync(context, caller, resource)),
+          ...(await readResourceAsync(context, caller, resource, scope)),
         })),
       );
       return [category, entries] as const;
@@ -87,15 +93,51 @@ async function readCategoriesAsync(context: UwmHostContext, caller: UwmCaller) {
 }
 
 /*** Preserve an unavailable declared operation as incomplete evidence, rather than inventing data. */
-async function readResourceAsync(context: UwmHostContext, caller: UwmCaller, resource: string) {
+async function readResourceAsync(
+  context: UwmHostContext,
+  caller: UwmCaller,
+  resource: string,
+  scope: Readonly<Record<string, string>>,
+) {
   const operationId = `${resource}.list`;
   if (!context.hasOperation(operationId) || !context.isGranted(caller, operationId)) {
     return { status: 'unavailable' as const };
   }
-  const response = await context.invokeAsync(caller, { operationId });
-  return response.status === 200
-    ? { records: readUwmRows(response), status: 'available' as const }
-    : { status: 'unavailable' as const };
+  const fields = new Set(context.fieldsOf(operationId).map(({ name }) => name));
+  const dataset = ['source_dataset_id', 'dataset_version_id'].find((field) => fields.has(field));
+  const site = ['location_id', 'site_id'].find((field) => fields.has(field));
+  const time = [
+    'measured_at',
+    'observed_at',
+    'analysed_at',
+    'reported_at',
+    'computed_at',
+    'valid_from',
+  ].find((field) => fields.has(field));
+  if (!dataset || !site || !time) return { status: 'unavailable' as const };
+  const query = {
+    [`filter[${dataset}]`]: scope.dataset_id,
+    [`filter[${site}]`]: scope.site_id,
+    [`filter[${time}][gte]`]: scope.time_start,
+    [`filter[${time}][lte]`]: scope.time_end,
+  };
+  const pages = await Promise.all(
+    Array.from({ length: 20 }, (_, index) =>
+      context.invokeAsync(caller, {
+        operationId,
+        query: { ...query, limit: '100', offset: String(index * 100) },
+      }),
+    ),
+  );
+  if (pages.some((response) => response.status !== 200)) return { status: 'unavailable' as const };
+  const records = pages.flatMap(readUwmRows);
+  return {
+    records,
+    status:
+      readUwmRows(pages.at(-1) ?? pages[0]!).length === 100
+        ? ('partial' as const)
+        : ('available' as const),
+  };
 }
 
 /*** State the published profile identity including the draft provenance without claiming a standard. */
@@ -107,32 +149,52 @@ function profileReference() {
   };
 }
 
-/*** Report required profile fields as complete, missing, unknown, or not applicable from visible records. */
+/*** Report each requirement from its actual linked resource subjects, never from a flattened list. */
 function validateCompleteness(categories: Record<string, readonly unknown[]>) {
-  const records = Object.values(categories).flatMap((entries) =>
-    entries.flatMap((entry) =>
-      isRecord(entry) && Array.isArray(entry.records) ? entry.records.filter(isRecord) : [],
-    ),
-  );
   return {
-    outcome: records.length === 0 ? 'incomplete' : 'observed',
+    outcome: 'observed',
     fields: UWM_SCIENTIFIC_EXCHANGE_PROFILE.fields.map((field) => ({
       ...field,
-      status: completenessOf(field.id, records),
+      status: completenessOf(field.id, categories),
     })),
   };
 }
 
-/*** Map each published field requirement to the existing entity fields, preserving absent states. */
-function completenessOf(id: string, records: readonly UwmRecord[]) {
-  const fields = uwmScientificMetadataProfileFields(id);
-  const values = fields.flatMap((field) =>
-    records.map((record) => new Map(Object.entries(record)).get(field)),
-  );
-  if (values.some((value) => value !== undefined && value !== null && value !== ''))
+/*** Keep every field of one requirement on the same linked resource record. */
+function completenessOf(id: string, categories: Record<string, readonly unknown[]>) {
+  const requirement = uwmScientificMetadataProfileFields(id);
+  const entries = Object.values(categories)
+    .flat()
+    .filter(
+      (
+        entry,
+      ): entry is Readonly<{ records?: readonly UwmRecord[]; resource: string; status: string }> =>
+        isRecord(entry) &&
+        typeof entry.resource === 'string' &&
+        typeof entry.status === 'string' &&
+        requirement.resources.includes(entry.resource),
+    );
+  if (entries.length === 0 || entries.every((entry) => entry.status === 'unavailable'))
+    return 'unavailable';
+  const records = entries.flatMap((entry) => entry.records ?? []);
+  if (records.length === 0) return 'missing';
+  const statuses = records.map((record) => recordCompleteness(record, requirement.fields));
+  if (statuses.every((status) => status === 'complete')) return 'complete';
+  if (statuses.every((status) => status === 'unknown')) return 'unknown';
+  if (statuses.every((status) => status === 'not_applicable')) return 'not_applicable';
+  return statuses.some((status) => status === 'complete') ? 'partial' : 'missing';
+}
+
+/*** A partial coordinate or unrelated version can never complete this record's requirement. */
+function recordCompleteness(record: UwmRecord, fields: readonly string[]) {
+  if (
+    fields.every(
+      (field) => record[field] !== undefined && record[field] !== null && record[field] !== '',
+    )
+  )
     return 'complete';
-  if (records.some((record) => record.value_state === 'unknown')) return 'unknown';
-  if (records.some((record) => record.value_state === 'not_measured')) return 'not_applicable';
+  if (record.value_state === 'unknown') return 'unknown';
+  if (record.value_state === 'not_measured') return 'not_applicable';
   return 'missing';
 }
 
@@ -199,6 +261,11 @@ async function reconcileAsync(
     const outcome = await reconcileRecordAsync(context, caller, entry, known);
     outcomes.push(outcome);
     if (outcome.status === 'created' || outcome.status === 'reconciled') continue;
+    outcomes.push(
+      ...records
+        .slice(outcomes.length)
+        .map(({ resource }) => ({ resource, status: 'unattempted' })),
+    );
     return {
       status: outcome.status === 'conflict' ? 409 : outcome.status === 'unresolved' ? 422 : 500,
       body: { error: { code: 'metadata_import_incomplete' }, data: { outcomes } },
@@ -223,7 +290,25 @@ async function reconcileRecordAsync(
       reason: 'operation_unavailable',
     };
   }
-  const listed = await context.invokeAsync(caller, { operationId: listOperation });
+  const body = await resolveRelationshipsAsync(context, caller, entry, known);
+  if (!body)
+    return {
+      resource: entry.resource,
+      status: 'unresolved' as const,
+      reason: 'relationship_not_found',
+    };
+  if (!identityMatchesBody(entry))
+    return {
+      resource: entry.resource,
+      status: 'conflict' as const,
+      reason: 'identity_body_mismatch',
+    };
+  const listed = await context.invokeAsync(caller, {
+    operationId: listOperation,
+    query: Object.fromEntries(
+      Object.entries(entry.identity).map(([field, value]) => [`filter[${field}]`, value]),
+    ),
+  });
   if (listed.status !== 200)
     return { resource: entry.resource, status: 'unresolved' as const, reason: 'not_visible' };
   const matches = readUwmRows(listed).filter((record) => matchesIdentity(record, entry.identity));
@@ -235,23 +320,18 @@ async function reconcileRecordAsync(
       return { resource: entry.resource, status: 'incomplete' as const, reason: 'read_incomplete' };
     const id = typeof record.id === 'string' ? record.id : undefined;
     if (id) known.set(identityKey(entry.resource, entry.identity), id);
-    return sameSubmittedValues(record, entry.record)
+    return sameSubmittedValues(record, body)
       ? { resource: entry.resource, status: 'reconciled' as const, id }
       : { resource: entry.resource, status: 'conflict' as const, reason: 'identity_conflict', id };
   }
-  const body = await resolveRelationshipsAsync(context, caller, entry, known);
-  if (!body)
-    return {
-      resource: entry.resource,
-      status: 'unresolved' as const,
-      reason: 'relationship_not_found',
-    };
   const response = await context.invokeAsync(caller, { operationId: createOperation, body });
   if (response.status !== 201)
     return { resource: entry.resource, status: 'incomplete' as const, reason: 'write_rejected' };
   const id = readCreatedId(response.body);
-  if (id) known.set(identityKey(entry.resource, entry.identity), id);
-  return { resource: entry.resource, status: 'created' as const, ...(id ? { id } : {}) };
+  if (!id)
+    return { resource: entry.resource, status: 'unknown' as const, reason: 'write_unconfirmed' };
+  known.set(identityKey(entry.resource, entry.identity), id);
+  return { resource: entry.resource, status: 'created' as const, id };
 }
 
 /*** Resolve each relationship against a prior created record or a caller-visible declared list. */
@@ -313,6 +393,11 @@ function matchesIdentity(record: UwmRecord, identity: Readonly<Record<string, st
   return Object.entries(identity).every(([field, value]) => fields.get(field) === value);
 }
 
+/*** Reject an identity that does not name the submitted record itself. */
+function identityMatchesBody(entry: MetadataImportRecord) {
+  return Object.entries(entry.identity).every(([field, value]) => entry.record[field] === value);
+}
+
 /*** Make a stable in-process key for a resolved entity identity. */
 function identityKey(resource: string, identity: Readonly<Record<string, string>>) {
   return `${resource}:${JSON.stringify(Object.entries(identity).sort(([a], [b]) => a.localeCompare(b)))}`;
@@ -320,9 +405,10 @@ function identityKey(resource: string, identity: Readonly<Record<string, string>
 
 /*** Read the canonical runtime's server-generated id when it returns one. */
 function readCreatedId(value: unknown) {
-  return isRecord(value) && isRecord(value.data) && typeof value.data.id === 'string'
-    ? value.data.id
-    : undefined;
+  if (!isRecord(value)) return undefined;
+  if (isRecord(value.data) && typeof value.data.id === 'string') return value.data.id;
+  const [created] = Array.isArray(value.data) ? value.data : [];
+  return isRecord(created) && typeof created.id === 'string' ? created.id : undefined;
 }
 
 /*** Require the exact published profile and version for reads and writes. */
@@ -332,4 +418,16 @@ function matchesProfile(value: unknown) {
     value.profile === UWM_SCIENTIFIC_EXCHANGE_PROFILE.id &&
     value.version === UWM_SCIENTIFIC_EXCHANGE_PROFILE.version
   );
+}
+
+/*** Require an explicit bounded dataset, site and time selection for every exchange. */
+function readScope(value: unknown): undefined | Readonly<Record<string, string>> {
+  if (!isRecord(value)) return undefined;
+  const names = ['dataset_id', 'site_id', 'time_start', 'time_end'];
+  const entries = names.map((name) => [name, value[name]] as const);
+  return entries.every(
+    ([, candidate]) => typeof candidate === 'string' && candidate.trim().length > 0,
+  )
+    ? (Object.fromEntries(entries) as Readonly<Record<string, string>>)
+    : undefined;
 }

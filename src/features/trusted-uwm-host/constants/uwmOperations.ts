@@ -47,7 +47,7 @@ export const UWM_HOST_OPERATIONS: Readonly<
     intent: 'read',
     method: 'GET',
     path: '/scientific-metadata',
-    query: ['profile', 'version'],
+    query: ['profile', 'version', 'dataset_id', 'site_id', 'time_start', 'time_end'],
   },
   metadataImport: {
     id: 'projects.uwm.scientific-metadata.import',
