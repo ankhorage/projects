@@ -40,7 +40,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:70:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:75:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -54,7 +54,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:37:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:42:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -67,6 +67,7 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 | targetDirectory | property | `string` | yes |  |
 | targetEnvironment | property | `string` | no |  |
 | template | property | `Readonly<{ category: import("@ankhorage/contracts").AppCategory; slug: string; }>` | no |  |
+| trustedUwmHost | property | `TrustedUwmHostServerMaterialization` | no |  |
 
 ## CreateProjectInput
 
@@ -492,9 +493,7 @@ Derive the canonical path-safe project identity from a project name.
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:52:1`
-
-The public result of materializing one runnable, self-contained Expo project directory.
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:58:1`
 
 ### Members
 
@@ -509,9 +508,7 @@ The public result of materializing one runnable, self-contained Expo project dir
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:60:1`
-
-A concrete Projects materializer composed solely from released owner APIs.
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:65:1`
 
 ### Members
 
@@ -1241,6 +1238,22 @@ Source: `src/types/uwm.ts:174:1`
 | --- | --- | --- | --- | --- |
 | registerFastifyAsync | property | `(server: Parameters<typeof registerFastifyApiAsync>[0], options?: RegisterFastifyApiOptions) => Promise<unknown>` | yes |  |
 | runtime | property | `ApiRuntime` | yes |  |
+
+## TrustedUwmHostServerMaterialization
+
+Kind: `type`
+Module: `src/features/projects/composition/createTrustedUwmHostServerFiles.ts`
+Source: `src/features/projects/composition/createTrustedUwmHostServerFiles.ts:10:1`
+
+The server-only source module that supplies one environment's trusted UWM host inputs.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| environment | property | `string` | yes |  |
+| inputModuleSource | property | `Readonly<{ relativePath: string; source: string; }>` | yes |  |
+| inputModuleSpecifier | property | `string` | yes |  |
 
 ## TrustedZefixHost
 

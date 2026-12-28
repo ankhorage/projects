@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.1
+
+### Patch Changes
+
+- 0eda5db: Materialize the canonical trusted Urban Water Monitor server host from the complete manifest-declared Projects capability set and explicit environment-scoped server inputs.
+
 ## 2.7.0
 
 ### Minor Changes

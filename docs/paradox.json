@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.7.0",
+      "value": "v2.7.1",
       "color": "cb3837"
     },
     {
@@ -209,7 +209,9 @@
         "src/features/projects/composition/createMaterializationFileSystem.ts",
         "src/features/projects/composition/createNavigatorMaterializationFiles.ts",
         "src/features/projects/composition/createSocialManagerServerFiles.ts",
+        "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
         "src/features/projects/composition/resolveBunLockfileAsync.ts",
+        "src/features/projects/composition/resolvePackageSource.ts",
         "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
         "src/types/projects.ts"
       ],
@@ -292,6 +294,17 @@
       ]
     },
     {
+      "path": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/capabilities/uwm.ts"
+      ],
+      "exports": [
+        "createTrustedUwmHostServerFiles",
+        "TrustedUwmHostServerMaterialization"
+      ]
+    },
+    {
       "path": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -309,6 +322,14 @@
       "dependencies": [],
       "exports": [
         "resolveBunLockfileAsync"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/resolvePackageSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolvePackageSource"
       ]
     },
     {
@@ -1573,6 +1594,7 @@
         "TrustedSocialManagerHost",
         "TrustedSocialManagerLocalServer",
         "TrustedUwmHost",
+        "TrustedUwmHostServerMaterialization",
         "TrustedZefixHost",
         "TrustedZefixWorkerCallerAuthentication",
         "TrustedZefixWorkerCredentials",
@@ -2195,7 +2217,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 70,
+        "line": 75,
         "column": 1
       },
       "exportPaths": [
@@ -2234,13 +2256,15 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 37,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "TrustedUwmHostServerMaterialization"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2275,6 +2299,13 @@
           "name": "template",
           "kind": "property",
           "type": "Readonly<{ category: import(\"@ankhorage/contracts\").AppCategory; slug: string; }>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trustedUwmHost",
+          "kind": "property",
+          "type": "TrustedUwmHostServerMaterialization",
           "required": false,
           "description": null
         }
@@ -3503,7 +3534,7 @@
     {
       "name": "ExpoProjectMaterializationResult",
       "title": null,
-      "description": "The public result of materializing one runnable, self-contained Expo project directory.",
+      "description": null,
       "isReadme": false,
       "see": [],
       "security": [],
@@ -3511,7 +3542,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 52,
+        "line": 58,
         "column": 1
       },
       "exportPaths": [
@@ -3554,7 +3585,7 @@
     {
       "name": "ExpoProjectMaterializer",
       "title": null,
-      "description": "A concrete Projects materializer composed solely from released owner APIs.",
+      "description": null,
       "isReadme": false,
       "see": [],
       "security": [],
@@ -3562,7 +3593,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 60,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -5855,6 +5886,50 @@
       "structuredRows": []
     },
     {
+      "name": "TrustedUwmHostServerMaterialization",
+      "title": null,
+      "description": "The server-only source module that supplies one environment's trusted UWM host inputs.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "environment",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "inputModuleSource",
+          "kind": "property",
+          "type": "Readonly<{ relativePath: string; source: string; }>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "inputModuleSpecifier",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "TrustedZefixHost",
       "title": null,
       "description": null,
@@ -7246,7 +7321,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 67,
+        "line": 69,
         "column": 1
       }
     },
@@ -7257,7 +7332,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
-        "line": 91,
+        "line": 93,
         "column": 1
       }
     },
@@ -7268,7 +7343,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 70,
+        "line": 75,
         "column": 1
       }
     },
@@ -7279,7 +7354,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 80,
+        "line": 85,
         "column": 1
       }
     },
@@ -7290,7 +7365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 127,
+        "line": 133,
         "column": 1
       }
     },
@@ -7301,7 +7376,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 136,
+        "line": 142,
         "column": 1
       }
     },
@@ -7312,18 +7387,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 157,
-        "column": 1
-      }
-    },
-    {
-      "name": "findPackageSource",
-      "description": "Read a file set's textual package manifest source, or an empty source when it has none.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 209,
+        "line": 163,
         "column": 1
       }
     },
@@ -7779,6 +7843,50 @@
       }
     },
     {
+      "name": "createTrustedUwmHostServerFiles",
+      "description": "Emit the canonical trusted UWM server entry only for the complete declared Projects capability set.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDeclaredUwmCapabilities",
+      "description": "Collect only the UWM requirements whose capability ids are owned by the canonical host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertCompleteUwmRequirements",
+      "description": "Require all canonical capabilities from Projects so a partial declaration cannot expose a partial host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTrustedUwmHostServerSource",
+      "description": "Render the server-only entry that obtains concrete trusted inputs from the deployment owner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
       "name": "materializePlainExpoAppAsync",
       "description": "Materialize the released Runtime-owned plain Expo scaffold into an empty caller-owned directory.",
       "see": [],
@@ -7808,6 +7916,17 @@
       "sourceLocation": {
         "filePath": "src/features/projects/composition/resolveBunLockfileAsync.ts",
         "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePackageSource",
+      "description": "Read the generated application package source, or an empty source when the scaffold has none.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/resolvePackageSource.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -13181,6 +13300,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
         "sourcePath": "src/index.ts"
       },
@@ -13831,7 +13955,17 @@
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/projects/composition/resolveBunLockfileAsync.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/projects/composition/resolvePackageSource.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -13873,6 +14007,11 @@
         "fromPath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts",
         "toPath": "src/features/projects/ports/ProjectRepository.ts",
         "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "toPath": "src/capabilities/uwm.ts",
+        "sourcePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts"
       },
       {
         "fromPath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
@@ -19432,8 +19571,8 @@
       },
       {
         "fromSymbol": "appendLockfileAsync",
-        "toSymbol": "findPackageSource",
-        "callExpression": "findPackageSource",
+        "toSymbol": "resolvePackageSource",
+        "callExpression": "resolvePackageSource",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -19462,6 +19601,12 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
+        "toSymbol": "createTrustedUwmHostServerFiles",
+        "callExpression": "createTrustedUwmHostServerFiles",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedFiles",
         "toSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "callExpression": "ownerApis.resolveExpoRuntimeGeneratedAppScaffold",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
@@ -19474,8 +19619,8 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "findPackageSource",
-        "callExpression": "findPackageSource",
+        "toSymbol": "resolvePackageSource",
+        "callExpression": "resolvePackageSource",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -19486,14 +19631,14 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "applyWorkerMaterialization",
-        "callExpression": "applyWorkerMaterialization",
+        "toSymbol": "addNavigatorDependencies",
+        "callExpression": "addNavigatorDependencies",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "addNavigatorDependencies",
-        "callExpression": "addNavigatorDependencies",
+        "toSymbol": "applyWorkerMaterialization",
+        "callExpression": "applyWorkerMaterialization",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -19927,6 +20072,30 @@
         "toSymbol": "findSocialManagerApiId",
         "callExpression": "findSocialManagerApiId",
         "sourcePath": "src/features/projects/composition/createSocialManagerServerFiles.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHostServerFiles",
+        "toSymbol": "readDeclaredUwmCapabilities",
+        "callExpression": "readDeclaredUwmCapabilities",
+        "sourcePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHostServerFiles",
+        "toSymbol": "assertCompleteUwmRequirements",
+        "callExpression": "assertCompleteUwmRequirements",
+        "sourcePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHostServerFiles",
+        "toSymbol": "createTrustedUwmHostServerSource",
+        "callExpression": "createTrustedUwmHostServerSource",
+        "sourcePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHostServerSource",
+        "toSymbol": "quoteJavaScriptString",
+        "callExpression": "quoteJavaScriptString",
+        "sourcePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts"
       },
       {
         "fromSymbol": "materializePlainExpoAppAsync",
@@ -25538,6 +25707,11 @@
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
+        "fromSymbol": "CreateExpoProjectMaterializerInput",
+        "toType": "TrustedUwmHostServerMaterialization",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
         "fromSymbol": "ExpoProjectMaterializer",
         "toType": "ExpoProjectMaterializationResult",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
@@ -25586,6 +25760,11 @@
         "fromSymbol": "createProjectsApiHandlerResolver",
         "toType": "Readonly",
         "sourcePath": "src/features/projects/composition/createProjectsApiHandlerResolver.ts"
+      },
+      {
+        "fromSymbol": "TrustedUwmHostServerMaterialization",
+        "toType": "Readonly",
+        "sourcePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts"
       },
       {
         "fromSymbol": "materializePlainExpoAppAsync",

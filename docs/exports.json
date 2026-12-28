@@ -106,7 +106,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 70,
+      "line": 75,
       "column": 1
     },
     "exportPaths": [
@@ -145,13 +145,15 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 37,
+      "line": 42,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "TrustedUwmHostServerMaterialization"
+    ],
     "signatures": [],
     "members": [
       {
@@ -186,6 +188,13 @@
         "name": "template",
         "kind": "property",
         "type": "Readonly<{ category: import(\"@ankhorage/contracts\").AppCategory; slug: string; }>",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "trustedUwmHost",
+        "kind": "property",
+        "type": "TrustedUwmHostServerMaterialization",
         "required": false,
         "description": null
       }
@@ -1414,7 +1423,7 @@
   {
     "name": "ExpoProjectMaterializationResult",
     "title": null,
-    "description": "The public result of materializing one runnable, self-contained Expo project directory.",
+    "description": null,
     "isReadme": false,
     "see": [],
     "security": [],
@@ -1422,7 +1431,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 52,
+      "line": 58,
       "column": 1
     },
     "exportPaths": [
@@ -1465,7 +1474,7 @@
   {
     "name": "ExpoProjectMaterializer",
     "title": null,
-    "description": "A concrete Projects materializer composed solely from released owner APIs.",
+    "description": null,
     "isReadme": false,
     "see": [],
     "security": [],
@@ -1473,7 +1482,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 60,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -3759,6 +3768,50 @@
         "name": "runtime",
         "kind": "property",
         "type": "ApiRuntime",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "TrustedUwmHostServerMaterialization",
+    "title": null,
+    "description": "The server-only source module that supplies one environment's trusted UWM host inputs.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+    "sourceLocation": {
+      "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "environment",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "inputModuleSource",
+        "kind": "property",
+        "type": "Readonly<{ relativePath: string; source: string; }>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "inputModuleSpecifier",
+        "kind": "property",
+        "type": "string",
         "required": true,
         "description": null
       }
