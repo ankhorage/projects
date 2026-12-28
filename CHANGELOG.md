@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0
+
+### Minor Changes
+
+- 26a2373: Expose trusted UWM pollutant-load scenario and effect-analysis operations through published Templates rules.
+
 ## 2.7.1
 
 ### Patch Changes

@@ -1,5 +1,6 @@
 import { UWM_SCIENTIFIC_EXCHANGE_PROFILE } from '@ankhorage/templates';
 import { isRecord } from '@ankhorage/utility/object';
+
 import type { UwmCaller, UwmRecord } from '../../../types/uwm.js';
 import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
 import { UWM_HOST_OPERATIONS } from '../constants/uwmOperations.js';
@@ -154,7 +155,7 @@ function completenessOf(id: string, categories: Record<string, readonly unknown[
     .filter(
       (
         entry,
-      ): entry is Readonly<{ resource: string; records?: readonly UwmRecord[]; status: string }> =>
+      ): entry is Readonly<{ resource: string; status: string; records?: readonly UwmRecord[] }> =>
         isRecord(entry) &&
         typeof entry.resource === 'string' &&
         typeof entry.status === 'string' &&
@@ -174,9 +175,10 @@ function completenessOf(id: string, categories: Record<string, readonly unknown[
 /*** Do not label partial coordinates or unrelated versions as complete. */
 function recordCompleteness(record: UwmRecord, fields: readonly string[]) {
   if (
-    fields.every(
-      (field) => record[field] !== undefined && record[field] !== null && record[field] !== '',
-    )
+    fields.every((field) => {
+      const value = valueOf(record, field);
+      return value !== undefined && value !== null && value !== '';
+    })
   )
     return 'complete';
   if (record.value_state === 'unknown') return 'unknown';
@@ -197,11 +199,16 @@ function matchesProfile(value: unknown) {
 function readScope(value: unknown): Readonly<Record<string, string>> | undefined {
   if (!isRecord(value)) return undefined;
   const entries = ['dataset_id', 'site_id', 'time_start', 'time_end'].map(
-    (name) => [name, value[name]] as const,
+    (name) => [name, valueOf(value, name)] as const,
   );
   return entries.every(
     ([, candidate]) => typeof candidate === 'string' && candidate.trim().length > 0,
   )
     ? (Object.fromEntries(entries) as Readonly<Record<string, string>>)
     : undefined;
+}
+
+/*** Read one own record value without permitting inherited properties. */
+function valueOf(record: Record<string, unknown>, field: string): unknown {
+  return Object.entries(record).find(([name]) => name === field)?.[1];
 }

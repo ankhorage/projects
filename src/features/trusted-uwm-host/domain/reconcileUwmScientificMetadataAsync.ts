@@ -1,5 +1,6 @@
 import { UWM_SCIENTIFIC_EXCHANGE_PROFILE } from '@ankhorage/templates';
 import { isRecord } from '@ankhorage/utility/object';
+
 import type { UwmCaller, UwmRecord } from '../../../types/uwm.js';
 import type { UwmHostContext } from '../../../types/uwmHost.js';
 import { readUwmRows } from '../utils/readUwmRows.js';
@@ -51,17 +52,41 @@ async function reconcileRecordAsync(
 ) {
   const list = `${entry.resource}.list`;
   const create = `${entry.resource}.create`;
-  if (
-    !context.hasOperation(list) ||
-    !context.hasOperation(create) ||
-    !context.isGranted(caller, list) ||
-    !context.isGranted(caller, create)
-  )
+  if (!canReconcile(context, caller, list, create))
     return outcome(entry, 'unresolved', 'operation_unavailable');
-  if (!Object.entries(entry.identity).every(([field, value]) => entry.record[field] === value))
-    return outcome(entry, 'conflict', 'identity_body_mismatch');
+  if (!hasMatchingIdentity(entry)) return outcome(entry, 'conflict', 'identity_body_mismatch');
   const body = await resolveRelationshipsAsync(context, caller, entry, known);
   if (!body) return outcome(entry, 'unresolved', 'relationship_not_found');
+  return reconcileResolvedRecordAsync(context, caller, entry, known, list, create, body);
+}
+
+/*** Require both declared operations and grants before reading or writing metadata. */
+function canReconcile(context: UwmHostContext, caller: UwmCaller, list: string, create: string) {
+  return (
+    context.hasOperation(list) &&
+    context.hasOperation(create) &&
+    context.isGranted(caller, list) &&
+    context.isGranted(caller, create)
+  );
+}
+
+/*** Require each portable identity field to agree with the submitted record. */
+function hasMatchingIdentity(entry: Entry) {
+  return Object.entries(entry.identity).every(
+    ([field, value]) => valueOf(entry.record, field) === value,
+  );
+}
+
+/*** Reconcile a record after its identity and relationship body have been resolved. */
+async function reconcileResolvedRecordAsync(
+  context: UwmHostContext,
+  caller: UwmCaller,
+  entry: Entry,
+  known: Map<string, string>,
+  list: string,
+  create: string,
+  body: UwmRecord,
+) {
   const response = await context.invokeAsync(caller, {
     operationId: list,
     query: Object.fromEntries(
@@ -71,12 +96,12 @@ async function reconcileRecordAsync(
   if (response.status !== 200) return outcome(entry, 'unresolved', 'not_visible');
   const matches = readUwmRows(response).filter((record) => matchesIdentity(record, entry.identity));
   if (matches.length > 1) return outcome(entry, 'conflict', 'ambiguous_identity');
-  const existing = matches[0];
+  const [existing] = matches;
   if (existing) {
     const id = typeof existing.id === 'string' ? existing.id : undefined;
     if (id) known.set(key(entry.resource, entry.identity), id);
     return Object.entries(body).every(
-      ([field, item]) => JSON.stringify(existing[field]) === JSON.stringify(item),
+      ([field, item]) => JSON.stringify(valueOf(existing, field)) === JSON.stringify(item),
     )
       ? { resource: entry.resource, status: 'reconciled' as const, id }
       : outcome(entry, 'conflict', 'identity_conflict', id);
@@ -99,7 +124,7 @@ async function resolveRelationshipsAsync(
   caller: UwmCaller,
   entry: Entry,
   known: ReadonlyMap<string, string>,
-): Promise<UwmRecord | undefined> {
+): Promise<undefined | UwmRecord> {
   const pairs = await Promise.all(
     Object.entries(entry.relationships).map(async ([field, target]) => {
       const knownId = known.get(key(target.resource, target.identity));
@@ -112,7 +137,7 @@ async function resolveRelationshipsAsync(
         response.status === 200
           ? readUwmRows(response).filter((record) => matchesIdentity(record, target.identity))
           : [];
-      const match = matches[0];
+      const [match] = matches;
       return matches.length === 1 && match && typeof match.id === 'string'
         ? ([field, match.id] as const)
         : undefined;
@@ -176,7 +201,7 @@ function readRelationships(value: unknown) {
 }
 /*** Compare the submitted stable identity exactly. */
 function matchesIdentity(record: UwmRecord, identity: Readonly<Record<string, string>>) {
-  return Object.entries(identity).every(([field, value]) => record[field] === value);
+  return Object.entries(identity).every(([field, value]) => valueOf(record, field) === value);
 }
 /*** Preserve an explicit incomplete outcome. */
 function outcome(
@@ -195,9 +220,9 @@ function key(resource: string, identity: Readonly<Record<string, string>>) {
 function createdId(value: unknown) {
   if (!isRecord(value)) return undefined;
   if (isRecord(value.data) && typeof value.data.id === 'string') return value.data.id;
-  const data = value.data;
+  const { data } = value;
   if (!Array.isArray(data)) return undefined;
-  const created = data[0];
+  const created: unknown = data.at(0);
   return isRecord(created) && typeof created.id === 'string' ? created.id : undefined;
 }
 /*** Require the exact published profile version. */
@@ -215,4 +240,9 @@ function profileReference() {
     version: UWM_SCIENTIFIC_EXCHANGE_PROFILE.version,
     published_draft: UWM_SCIENTIFIC_EXCHANGE_PROFILE.publishedDraft,
   };
+}
+
+/*** Read one own record value without permitting inherited properties. */
+function valueOf(record: UwmRecord, field: string): unknown {
+  return Object.entries(record).find(([name]) => name === field)?.[1];
 }

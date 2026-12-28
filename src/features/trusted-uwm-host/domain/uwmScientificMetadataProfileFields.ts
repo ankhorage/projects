@@ -57,5 +57,5 @@ const requirements: Readonly<Record<string, UwmScientificMetadataRequirement>> =
 
 /*** Return the actual linked resource subjects and fields for one published profile requirement. */
 export function uwmScientificMetadataProfileFields(id: string): UwmScientificMetadataRequirement {
-  return requirements[id] ?? { resources: [], fields: [] };
+  return new Map(Object.entries(requirements)).get(id) ?? { resources: [], fields: [] };
 }

@@ -1,6 +1,7 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
 import { UWM_CAPABILITIES } from './uwm.js';
+import { UWM_SCIENCE_OPERATION_CAPABILITIES } from './uwmScienceOperations.js';
 import { UWM_SCIENTIFIC_METADATA_CAPABILITIES } from './uwmScientificMetadata.js';
 import { ZEFIX_CAPABILITIES } from './zefix.js';
 
@@ -8,5 +9,6 @@ import { ZEFIX_CAPABILITIES } from './zefix.js';
 export const TRUSTED_HOST_CAPABILITIES = [
   ...ZEFIX_CAPABILITIES,
   ...UWM_CAPABILITIES,
+  ...UWM_SCIENCE_OPERATION_CAPABILITIES,
   ...UWM_SCIENTIFIC_METADATA_CAPABILITIES,
 ] as const satisfies readonly Capability[];

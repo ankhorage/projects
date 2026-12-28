@@ -14,6 +14,7 @@ import type {
 import type { DbCollectionDefinition } from '@ankhorage/contracts/db';
 
 import { UWM_CAPABILITIES } from '../../../capabilities/uwm.js';
+import { UWM_SCIENCE_OPERATION_CAPABILITIES } from '../../../capabilities/uwmScienceOperations.js';
 import { UWM_SCIENTIFIC_METADATA_CAPABILITIES } from '../../../capabilities/uwmScientificMetadata.js';
 import type { CreateTrustedUwmHostInput, UwmCaller, UwmRecord } from '../../../types/uwm.js';
 import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
@@ -223,9 +224,11 @@ function createHandlerResolver(
   caller: undefined | UwmCaller,
 ): ComposeAuthorizedApiRuntimeOptions['resolveHandler'] {
   return ({ binding, declaration, context }) => {
-    const capability = [...UWM_CAPABILITIES, ...UWM_SCIENTIFIC_METADATA_CAPABILITIES].find(
-      (item) => item.id === declaration.capability,
-    );
+    const capability = [
+      ...UWM_CAPABILITIES,
+      ...UWM_SCIENCE_OPERATION_CAPABILITIES,
+      ...UWM_SCIENTIFIC_METADATA_CAPABILITIES,
+    ].find((item) => item.id === declaration.capability);
     if (capability?.id !== binding.operationId) return undefined;
     const handler: ApiHandler = async (request) => {
       const operation = handlers[binding.operationId];

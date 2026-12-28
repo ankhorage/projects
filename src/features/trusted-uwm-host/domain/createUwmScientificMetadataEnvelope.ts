@@ -3,7 +3,7 @@ import { isRecord } from '@ankhorage/utility/object';
 
 import type { UwmRecord } from '../../../types/uwm.js';
 
-type Entry = Readonly<{ resource: string; records?: readonly UwmRecord[]; status: string }>;
+type Entry = Readonly<{ resource: string; status: string; records?: readonly UwmRecord[] }>;
 type InternalRecord = Readonly<{
   identity: Readonly<Record<string, string>>;
   record: UwmRecord;
@@ -53,12 +53,12 @@ export function createUwmScientificMetadataEnvelope(
       version: UWM_SCIENTIFIC_EXCHANGE_PROFILE.version,
     },
     records: converted.flatMap((record) => (record ? [serialize(record)] : [])),
-    unavailable: converted.flatMap((record, index) =>
-      record
+    unavailable: records.flatMap(({ resource }, index) =>
+      converted.at(index)
         ? []
         : [
             {
-              resource: records[index]?.resource,
+              resource,
               status: 'unavailable',
               reason: 'portable_identity_unavailable',
             },
@@ -70,9 +70,9 @@ export function createUwmScientificMetadataEnvelope(
 
 /*** Use declared provider-facing keys and never a host-generated primary key. */
 function identityOf(resource: string, record: UwmRecord) {
-  const fields = IDENTITIES[resource];
+  const fields = new Map(Object.entries(IDENTITIES)).get(resource);
   if (!fields) return undefined;
-  const entries = fields.map((field) => [field, record[field]] as const);
+  const entries = fields.map((field) => [field, valueOf(record, field)] as const);
   return entries.every(([, value]) => typeof value === 'string' && value.trim().length > 0)
     ? (Object.fromEntries(entries) as Readonly<Record<string, string>>)
     : undefined;
@@ -114,6 +114,11 @@ function convert(
 /*** Keep portable provider identifiers distinct from foreign-key relationships. */
 function relationship(field: string) {
   return field.endsWith('_id') && !['canonical_id', 'external_id', 'source_id'].includes(field);
+}
+
+/*** Read one own record value without permitting inherited properties. */
+function valueOf(record: UwmRecord, field: string): unknown {
+  return Object.entries(record).find(([name]) => name === field)?.[1];
 }
 /*** Render explicit identities in the profile's public envelope form. */
 function serialize(record: InternalRecord) {

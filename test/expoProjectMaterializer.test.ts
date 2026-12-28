@@ -723,6 +723,53 @@ describe('createExpoProjectMaterializer', () => {
     expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^2\.\d+\.\d+$/u);
   });
 
+  test('requires the Projects provider for each declared optional UWM capability', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const manifest: AppManifest = {
+      ...createManifest(),
+      requires: {
+        capabilities: [
+          ...uwmCapabilityRequirements.map((capability) => ({
+            capability,
+            provider: { packageName: '@ankhorage/projects' },
+          })),
+          {
+            capability: 'projects.uwm.scenarios.calculate',
+            provider: { packageName: '@ankhorage/templates' },
+          },
+        ],
+      },
+    };
+    const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
+      targetDirectory,
+      targetEnvironment: 'local',
+      trustedUwmHost: {
+        environment: 'local',
+        inputModuleSpecifier: './trustedUwmHostInput',
+        inputModuleSource: {
+          relativePath: 'src/server/trustedUwmHostInput.ts',
+          source: 'export const createTrustedUwmHostInput = () => undefined;\n',
+        },
+      },
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+
+    await expect(
+      materializer.materializeAsync({
+        project: createProject(),
+        revision: { ...createRevision(), manifest },
+      }),
+    ).rejects.toThrow('Trusted UWM host capabilities must be provided by @ankhorage/projects.');
+  });
+
   test('fails closed when a declared trusted UWM host has no server-only inputs', async () => {
     const parentDirectory = await createDirectoryAsync();
     const targetDirectory = join(parentDirectory, 'generated');
