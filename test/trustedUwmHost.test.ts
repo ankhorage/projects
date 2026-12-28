@@ -273,6 +273,37 @@ describe('trusted Urban Water Monitor files and exchange', () => {
 });
 
 describe('trusted Urban Water Monitor event operations', () => {
+  test('executes the published pollutant-load rule without manufacturing a measurement', async () => {
+    const fixture = createFixture({});
+    const response = await fixture.send('projects.uwm.scenarios.calculate', {
+      body: {
+        input: {
+          scenarioId: 'baseline',
+          pollutant: 'zinc',
+          intervalStart: '2026-01-01T00:00:00.000Z',
+          intervalEnd: '2026-01-01T01:00:00.000Z',
+          concentration: { point: 2, lower: 1, upper: 3 },
+          concentrationUnit: 'mg/L',
+          runoff: {
+            kind: 'measured_runoff_volume',
+            volume: { point: 10, lower: 8, upper: 12 },
+            unit: 'm3',
+          },
+          provenance: {
+            modelName: 'screening',
+            modelVersion: '1',
+            inputBasis: 'study',
+            sources: [],
+          },
+        },
+      },
+    });
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({
+      data: { status: 'incomplete', diagnostics: [{ kind: 'missing_input' }] },
+    });
+  });
+
   test('passes only visible records without stored nulls to the template rules', async () => {
     const fixture = createFixture({});
     const response = await fixture.send('projects.uwm.events.candidates', {
@@ -354,6 +385,11 @@ function createFixture(options: {
     'projects.uwm.lab.import',
     'projects.uwm.science.export',
     'projects.uwm.events.candidates',
+    'projects.uwm.scenarios.calculate',
+    'projects.uwm.scenarios.compare',
+    'projects.uwm.effects.predict',
+    'projects.uwm.effects.compare',
+    'projects.uwm.effects.bgi.compare',
   ];
   const input: CreateTrustedUwmHostInput = {
     appId: 'urban-water-monitor',

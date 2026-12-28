@@ -3,6 +3,15 @@ import { quoteJavaScriptString } from '@ankhorage/utility/string';
 
 import { UWM_CAPABILITIES } from '../../../capabilities/uwm.js';
 
+const UWM_BASELINE_CAPABILITY_IDS: ReadonlySet<string> = new Set([
+  'projects.uwm.files.upload',
+  'projects.uwm.files.download',
+  'projects.uwm.lab.import',
+  'projects.uwm.science.export',
+  'projects.uwm.events.candidates',
+  'projects.uwm.events.evidence',
+  'projects.uwm.measurements.compare',
+]);
 const UWM_CAPABILITY_IDS: ReadonlySet<string> = new Set(UWM_CAPABILITIES.map(({ id }) => id));
 const PROJECTS_PACKAGE_NAME = '@ankhorage/projects';
 
@@ -68,7 +77,7 @@ function readDeclaredUwmCapabilities(manifest: AppManifest) {
   );
 }
 
-/*** Require all canonical capabilities from Projects so a partial declaration cannot expose a partial host. */
+/*** Require the published baseline while allowing declared feature additions to remain optional. */
 function assertCompleteUwmRequirements(
   requirements: readonly Readonly<{
     capability: string;
@@ -76,10 +85,7 @@ function assertCompleteUwmRequirements(
   }>[],
 ): void {
   const declared = new Set(requirements.map(({ capability }) => capability));
-  if (
-    declared.size !== UWM_CAPABILITY_IDS.size ||
-    ![...UWM_CAPABILITY_IDS].every((capability) => declared.has(capability))
-  ) {
+  if (![...UWM_BASELINE_CAPABILITY_IDS].every((capability) => declared.has(capability))) {
     throw new Error('Trusted UWM host requires all published Projects UWM capabilities.');
   }
   if (requirements.some(({ provider }) => provider?.packageName !== PROJECTS_PACKAGE_NAME)) {

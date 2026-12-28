@@ -5,9 +5,14 @@ export const UWM_HOST_OPERATIONS: Readonly<
   Record<
     | 'compare'
     | 'download'
+    | 'effectBgiCompare'
+    | 'effectCompare'
+    | 'effectPredict'
     | 'eventCandidates'
     | 'eventEvidence'
     | 'labImport'
+    | 'scenarioCalculate'
+    | 'scenarioCompare'
     | 'scienceExport'
     | 'upload',
     Readonly<{
@@ -57,5 +62,35 @@ export const UWM_HOST_OPERATIONS: Readonly<
     intent: 'action',
     method: 'POST',
     path: '/measurement-comparisons',
+  },
+  scenarioCalculate: {
+    id: 'projects.uwm.scenarios.calculate',
+    intent: 'action',
+    method: 'POST',
+    path: '/scenarios',
+  },
+  scenarioCompare: {
+    id: 'projects.uwm.scenarios.compare',
+    intent: 'action',
+    method: 'POST',
+    path: '/scenario-comparisons',
+  },
+  effectPredict: {
+    id: 'projects.uwm.effects.predict',
+    intent: 'action',
+    method: 'POST',
+    path: '/effect-predictions',
+  },
+  effectCompare: {
+    id: 'projects.uwm.effects.compare',
+    intent: 'action',
+    method: 'POST',
+    path: '/effect-comparisons',
+  },
+  effectBgiCompare: {
+    id: 'projects.uwm.effects.bgi.compare',
+    intent: 'action',
+    method: 'POST',
+    path: '/bgi-effect-comparisons',
   },
 });
