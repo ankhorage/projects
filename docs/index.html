@@ -538,6 +538,11 @@
       <small>7 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts">
+      src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts
+      <small>5 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts">
       src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts
       <small>3 functions</small>
@@ -561,6 +566,11 @@
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts">
       src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts
       <small>6 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts">
+      src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts">
@@ -606,6 +616,11 @@
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/domain/readUwmLabRows.ts">
       src/features/trusted-uwm-host/domain/readUwmLabRows.ts
       <small>3 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts">
+      src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts
+      <small>1 function</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/domain/readUwmScienceInput.ts">
@@ -692,9 +707,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>140</strong><span class="muted">public exports</span></div>
+        <div><strong>146</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>172</strong><span class="muted">modules</span></div>
+        <div><strong>177</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -722,16 +737,21 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>SOCIAL_MANAGER_MEDIA_ANALYTICS_CAPABILITIES</code></p>
-  </article><article class="item" data-search="src/capabilities/trustedHosts.ts src/capabilities/uwm.ts src/capabilities/uwmScienceOperations.ts src/capabilities/uwmScientificMetadata.ts src/capabilities/zefix.ts TRUSTED_HOST_CAPABILITIES">
+  </article><article class="item" data-search="src/capabilities/trustedHosts.ts src/capabilities/uwm.ts src/capabilities/uwmRadar.ts src/capabilities/uwmScienceOperations.ts src/capabilities/uwmScientificMetadata.ts src/capabilities/zefix.ts TRUSTED_HOST_CAPABILITIES">
     <h3>src/capabilities/trustedHosts.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/capabilities/uwm.ts</code>, <code>src/capabilities/uwmScienceOperations.ts</code>, <code>src/capabilities/uwmScientificMetadata.ts</code>, <code>src/capabilities/zefix.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/capabilities/uwm.ts</code>, <code>src/capabilities/uwmRadar.ts</code>, <code>src/capabilities/uwmScienceOperations.ts</code>, <code>src/capabilities/uwmScientificMetadata.ts</code>, <code>src/capabilities/zefix.ts</code></p>
     <p><strong>Exports:</strong> <code>TRUSTED_HOST_CAPABILITIES</code></p>
   </article><article class="item" data-search="src/capabilities/uwm.ts UWM_CAPABILITIES">
     <h3>src/capabilities/uwm.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>UWM_CAPABILITIES</code></p>
+  </article><article class="item" data-search="src/capabilities/uwmRadar.ts UWM_RADAR_CAPABILITIES">
+    <h3>src/capabilities/uwmRadar.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>UWM_RADAR_CAPABILITIES</code></p>
   </article><article class="item" data-search="src/capabilities/uwmScienceOperations.ts UWM_SCIENCE_OPERATION_CAPABILITIES">
     <h3>src/capabilities/uwmScienceOperations.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1177,15 +1197,20 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-uwm-host/constants/uwmHost.ts</code>, <code>src/features/trusted-uwm-host/utils/uwmResponse.ts</code>, <code>src/types/uwm.ts</code></p>
     <p><strong>Exports:</strong> <code>prepareUwmWriteAsync</code></p>
-  </article><article class="item" data-search="src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts src/features/trusted-uwm-host/composition/createUwmDispatch.ts src/features/trusted-uwm-host/composition/createUwmEventOperations.ts src/features/trusted-uwm-host/composition/createUwmFileOperations.ts src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts src/features/trusted-uwm-host/utils/uwmResponse.ts src/types/uwm.ts src/types/uwmHost.ts createTrustedUwmHost">
+  </article><article class="item" data-search="src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts src/features/trusted-uwm-host/utils/readUwmRows.ts src/features/trusted-uwm-host/utils/uwmResponse.ts src/types/uwm.ts src/types/uwmHost.ts retrieveUwmRadarAsync">
+    <h3>src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-uwm-host/utils/readUwmRows.ts</code>, <code>src/features/trusted-uwm-host/utils/uwmResponse.ts</code>, <code>src/types/uwm.ts</code>, <code>src/types/uwmHost.ts</code></p>
+    <p><strong>Exports:</strong> <code>retrieveUwmRadarAsync</code></p>
+  </article><article class="item" data-search="src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts src/features/trusted-uwm-host/composition/createUwmDispatch.ts src/features/trusted-uwm-host/composition/createUwmEventOperations.ts src/features/trusted-uwm-host/composition/createUwmFileOperations.ts src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts src/features/trusted-uwm-host/utils/uwmResponse.ts src/types/uwm.ts src/types/uwmHost.ts createTrustedUwmHost">
     <h3>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmEventOperations.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmFileOperations.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts</code>, <code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts</code>, <code>src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts</code>, <code>src/features/trusted-uwm-host/utils/uwmResponse.ts</code>, <code>src/types/uwm.ts</code>, <code>src/types/uwmHost.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmEventOperations.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmFileOperations.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts</code>, <code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts</code>, <code>src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts</code>, <code>src/features/trusted-uwm-host/utils/uwmResponse.ts</code>, <code>src/types/uwm.ts</code>, <code>src/types/uwmHost.ts</code></p>
     <p><strong>Exports:</strong> <code>createTrustedUwmHost</code></p>
-  </article><article class="item" data-search="src/features/trusted-uwm-host/composition/createUwmDispatch.ts src/capabilities/uwm.ts src/capabilities/uwmScienceOperations.ts src/capabilities/uwmScientificMetadata.ts src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts src/features/trusted-uwm-host/utils/uwmResponse.ts src/types/uwm.ts src/types/uwmHost.ts createUwmDispatch">
+  </article><article class="item" data-search="src/features/trusted-uwm-host/composition/createUwmDispatch.ts src/capabilities/uwm.ts src/capabilities/uwmRadar.ts src/capabilities/uwmScienceOperations.ts src/capabilities/uwmScientificMetadata.ts src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts src/features/trusted-uwm-host/utils/uwmResponse.ts src/types/uwm.ts src/types/uwmHost.ts createUwmDispatch">
     <h3>src/features/trusted-uwm-host/composition/createUwmDispatch.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/capabilities/uwm.ts</code>, <code>src/capabilities/uwmScienceOperations.ts</code>, <code>src/capabilities/uwmScientificMetadata.ts</code>, <code>src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts</code>, <code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts</code>, <code>src/features/trusted-uwm-host/utils/uwmResponse.ts</code>, <code>src/types/uwm.ts</code>, <code>src/types/uwmHost.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/capabilities/uwm.ts</code>, <code>src/capabilities/uwmRadar.ts</code>, <code>src/capabilities/uwmScienceOperations.ts</code>, <code>src/capabilities/uwmScientificMetadata.ts</code>, <code>src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts</code>, <code>src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts</code>, <code>src/features/trusted-uwm-host/utils/uwmResponse.ts</code>, <code>src/types/uwm.ts</code>, <code>src/types/uwmHost.ts</code></p>
     <p><strong>Exports:</strong> <code>createUwmDispatch</code></p>
   </article><article class="item" data-search="src/features/trusted-uwm-host/composition/createUwmEventOperations.ts src/features/trusted-uwm-host/constants/uwmOperations.ts src/features/trusted-uwm-host/domain/readUwmEventRequest.ts src/features/trusted-uwm-host/utils/readUwmRows.ts src/features/trusted-uwm-host/utils/uwmResponse.ts src/types/uwm.ts src/types/uwmHost.ts createUwmEventOperations">
     <h3>src/features/trusted-uwm-host/composition/createUwmEventOperations.ts</h3>
@@ -1202,6 +1227,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts</code>, <code>src/features/trusted-uwm-host/constants/uwmOperations.ts</code>, <code>src/features/trusted-uwm-host/domain/readUwmFileUpload.ts</code>, <code>src/features/trusted-uwm-host/domain/readUwmLabRows.ts</code>, <code>src/features/trusted-uwm-host/utils/uwmResponse.ts</code>, <code>src/types/uwm.ts</code>, <code>src/types/uwmHost.ts</code></p>
     <p><strong>Exports:</strong> <code>createUwmLabImportOperation</code></p>
+  </article><article class="item" data-search="src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts src/features/trusted-uwm-host/constants/uwmOperations.ts src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts src/features/trusted-uwm-host/utils/readUwmRows.ts src/features/trusted-uwm-host/utils/uwmResponse.ts src/types/uwm.ts src/types/uwmHost.ts createUwmRadarOperations">
+    <h3>src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts</code>, <code>src/features/trusted-uwm-host/constants/uwmOperations.ts</code>, <code>src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts</code>, <code>src/features/trusted-uwm-host/utils/readUwmRows.ts</code>, <code>src/features/trusted-uwm-host/utils/uwmResponse.ts</code>, <code>src/types/uwm.ts</code>, <code>src/types/uwmHost.ts</code></p>
+    <p><strong>Exports:</strong> <code>createUwmRadarOperations</code></p>
   </article><article class="item" data-search="src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts src/features/trusted-uwm-host/constants/uwmHost.ts src/features/trusted-uwm-host/constants/uwmOperations.ts src/features/trusted-uwm-host/domain/createUwmScienceTable.ts src/features/trusted-uwm-host/utils/readUwmRows.ts src/features/trusted-uwm-host/utils/uwmResponse.ts src/types/uwmHost.ts createUwmScienceExportOperation">
     <h3>src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1257,6 +1287,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-uwm-host/constants/uwmHost.ts</code>, <code>src/types/uwm.ts</code></p>
     <p><strong>Exports:</strong> <code>readUwmLabRows</code></p>
+  </article><article class="item" data-search="src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts src/types/uwm.ts readUwmRadarRequest">
+    <h3>src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/uwm.ts</code></p>
+    <p><strong>Exports:</strong> <code>readUwmRadarRequest</code></p>
   </article><article class="item" data-search="src/features/trusted-uwm-host/domain/readUwmScienceInput.ts readUwmScienceInput">
     <h3>src/features/trusted-uwm-host/domain/readUwmScienceInput.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1337,11 +1372,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>WORKER_BUILT_ENTRY</code>, <code>WORKER_DATABASE_SOURCE_PATH</code>, <code>WORKER_ENTRY_SOURCE_PATH</code>, <code>WORKER_WEB_DIRECTORY</code></p>
-  </article><article class="item" data-search="src/index.ts composeUwmHostApiDefinition ConnectionFileSystemStore createConnectionFileSystemStoreAsync createExpoProjectMaterializer CreateExpoProjectMaterializerInput CreateProjectInput createProjectRepositoryDb createProjectRepositoryLocalAsync createProjectsApiHandlerResolver createSocialManagerCapabilityOperations createSocialManagerContentOperations createSocialManagerDraftStoreAsync createSocialManagerFlowSecurityAsync CreateSocialManagerFlowSecurityInput createSocialManagerLocalProviderFixtures createSocialManagerMediaOperations createSocialManagerMediaPreflight createSocialManagerMediaStoreAsync createSocialManagerProvider createSocialManagerPublicationRuntime createSocialOperationStoresAsync createTrustedSocialManagerFileSystemPersistenceAsync createTrustedSocialManagerHost createTrustedSocialManagerHostAsync CreateTrustedSocialManagerHostAsyncInput CreateTrustedSocialManagerHostInput createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput createTrustedUwmHost CreateTrustedUwmHostInput createTrustedZefixHost CreateTrustedZefixHostInput createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput deriveProjectIdentity ExpoProjectMaterializationResult ExpoProjectMaterializer findTrustedSocialManagerApiDefinition listSocialManagerContentRowsAsync materializePlainExpoAppAsync MaterializePlainExpoAppInput MaterializeProjectRevisionInput PlainExpoAppMaterializationResult Project ProjectAssetReference ProjectAssetTransferAuthorizationRequest ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectMaterializer ProjectRepository projects ProjectTemplateSelection ProjectTemplateSelector ProjectTransferAuthorizationRequest ProjectTransferDestination ProjectTransferResult ProjectTransferSource ReloadProjectManifestInput RestoreProjectManifestRevisionInput SaveProjectManifestInput SocialManagerAccountAnalyticsSelection SocialManagerAnalyticsCapabilitiesRequest SocialManagerAnalyticsCapabilitiesResponse SocialManagerAnalyticsError SocialManagerAnalyticsRetrieveRequest SocialManagerAnalyticsRetrieveResponse SocialManagerAnalyticsSelection SocialManagerAuthorizationProvenance SocialManagerCaller SocialManagerCapabilityHostDependencies SocialManagerConnectionRecord SocialManagerContentDraftRow SocialManagerContentPublicationRow SocialManagerContentRow SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftDelete SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerLocalProviderFixtures SocialManagerLocalSchedule SocialManagerMedia SocialManagerMediaHostDependencies SocialManagerMediaStore SocialManagerMediaUpload SocialManagerProviderConfiguration SocialManagerPublicationAnalyticsSelection SocialManagerPublicationBinding SocialManagerPublicationDependencies SocialManagerPublicationInvalidation SocialManagerPublicationInvalidationSource SocialManagerPublicationRequest SocialManagerPublicationScheduleBody SocialManagerScope SocialOperationStores transferProjectAsync TransferProjectInput TrustedSocialManagerFileSystemPersistence TrustedSocialManagerHost TrustedSocialManagerLocalServer TrustedUwmHost TrustedUwmHostServerMaterialization TrustedZefixHost TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget UpdateProjectInput UWM_FILE_UPLOAD_POLICY UWM_HOST_OPERATIONS UwmCaller UwmCandidateRule UwmContextWindow UwmEventCandidatesRequest UwmEventEvidenceRequest UwmEventRules UwmFileDownload UwmFileDownloadRequest UwmFileReference UwmFileStorage UwmFileUploadRequest UwmLabImportError UwmLabImportResult UwmMeasurementComparisonRequest UwmRecord UwmRecordVisibilityPolicy UwmRoleGrants UwmScienceExportRequest UwmScientificMetadataExchangeRequest UwmScientificMetadataIdentity UwmScientificMetadataImportRecord UwmScientificMetadataImportRequest UwmScientificMetadataRelationship UwmScope">
+  </article><article class="item" data-search="src/index.ts composeUwmHostApiDefinition ConnectionFileSystemStore createConnectionFileSystemStoreAsync createExpoProjectMaterializer CreateExpoProjectMaterializerInput CreateProjectInput createProjectRepositoryDb createProjectRepositoryLocalAsync createProjectsApiHandlerResolver createSocialManagerCapabilityOperations createSocialManagerContentOperations createSocialManagerDraftStoreAsync createSocialManagerFlowSecurityAsync CreateSocialManagerFlowSecurityInput createSocialManagerLocalProviderFixtures createSocialManagerMediaOperations createSocialManagerMediaPreflight createSocialManagerMediaStoreAsync createSocialManagerProvider createSocialManagerPublicationRuntime createSocialOperationStoresAsync createTrustedSocialManagerFileSystemPersistenceAsync createTrustedSocialManagerHost createTrustedSocialManagerHostAsync CreateTrustedSocialManagerHostAsyncInput CreateTrustedSocialManagerHostInput createTrustedSocialManagerLocalServerAsync CreateTrustedSocialManagerLocalServerAsyncInput createTrustedUwmHost CreateTrustedUwmHostInput createTrustedZefixHost CreateTrustedZefixHostInput createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput deriveProjectIdentity ExpoProjectMaterializationResult ExpoProjectMaterializer findTrustedSocialManagerApiDefinition listSocialManagerContentRowsAsync materializePlainExpoAppAsync MaterializePlainExpoAppInput MaterializeProjectRevisionInput PlainExpoAppMaterializationResult Project ProjectAssetReference ProjectAssetTransferAuthorizationRequest ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectMaterializer ProjectRepository projects ProjectTemplateSelection ProjectTemplateSelector ProjectTransferAuthorizationRequest ProjectTransferDestination ProjectTransferResult ProjectTransferSource ReloadProjectManifestInput RestoreProjectManifestRevisionInput SaveProjectManifestInput SocialManagerAccountAnalyticsSelection SocialManagerAnalyticsCapabilitiesRequest SocialManagerAnalyticsCapabilitiesResponse SocialManagerAnalyticsError SocialManagerAnalyticsRetrieveRequest SocialManagerAnalyticsRetrieveResponse SocialManagerAnalyticsSelection SocialManagerAuthorizationProvenance SocialManagerCaller SocialManagerCapabilityHostDependencies SocialManagerConnectionRecord SocialManagerContentDraftRow SocialManagerContentPublicationRow SocialManagerContentRow SocialManagerDestination SocialManagerDraft SocialManagerDraftContent SocialManagerDraftDelete SocialManagerDraftStore SocialManagerDraftUpdate SocialManagerLocalProviderFixtures SocialManagerLocalSchedule SocialManagerMedia SocialManagerMediaHostDependencies SocialManagerMediaStore SocialManagerMediaUpload SocialManagerProviderConfiguration SocialManagerPublicationAnalyticsSelection SocialManagerPublicationBinding SocialManagerPublicationDependencies SocialManagerPublicationInvalidation SocialManagerPublicationInvalidationSource SocialManagerPublicationRequest SocialManagerPublicationScheduleBody SocialManagerScope SocialOperationStores transferProjectAsync TransferProjectInput TrustedSocialManagerFileSystemPersistence TrustedSocialManagerHost TrustedSocialManagerLocalServer TrustedUwmHost TrustedUwmHostServerMaterialization TrustedZefixHost TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerCredentials TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerFetch TrustedZefixWorkerRequestBudget UpdateProjectInput UWM_FILE_UPLOAD_POLICY UWM_HOST_OPERATIONS UWM_RADAR_CAPABILITIES UwmCaller UwmCandidateRule UwmContextWindow UwmEventCandidatesRequest UwmEventEvidenceRequest UwmEventRules UwmFileDownload UwmFileDownloadRequest UwmFileReference UwmFileStorage UwmFileUploadRequest UwmLabImportError UwmLabImportResult UwmMeasurementComparisonRequest UwmRadarObservation UwmRadarProvider UwmRadarRecordRequest UwmRadarRequest UwmRadarRetrieval UwmRecord UwmRecordVisibilityPolicy UwmRoleGrants UwmScienceExportRequest UwmScientificMetadataExchangeRequest UwmScientificMetadataIdentity UwmScientificMetadataImportRecord UwmScientificMetadataImportRequest UwmScientificMetadataRelationship UwmScope">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>composeUwmHostApiDefinition</code>, <code>ConnectionFileSystemStore</code>, <code>createConnectionFileSystemStoreAsync</code>, <code>createExpoProjectMaterializer</code>, <code>CreateExpoProjectMaterializerInput</code>, <code>CreateProjectInput</code>, <code>createProjectRepositoryDb</code>, <code>createProjectRepositoryLocalAsync</code>, <code>createProjectsApiHandlerResolver</code>, <code>createSocialManagerCapabilityOperations</code>, <code>createSocialManagerContentOperations</code>, <code>createSocialManagerDraftStoreAsync</code>, <code>createSocialManagerFlowSecurityAsync</code>, <code>CreateSocialManagerFlowSecurityInput</code>, <code>createSocialManagerLocalProviderFixtures</code>, <code>createSocialManagerMediaOperations</code>, <code>createSocialManagerMediaPreflight</code>, <code>createSocialManagerMediaStoreAsync</code>, <code>createSocialManagerProvider</code>, <code>createSocialManagerPublicationRuntime</code>, <code>createSocialOperationStoresAsync</code>, <code>createTrustedSocialManagerFileSystemPersistenceAsync</code>, <code>createTrustedSocialManagerHost</code>, <code>createTrustedSocialManagerHostAsync</code>, <code>CreateTrustedSocialManagerHostAsyncInput</code>, <code>CreateTrustedSocialManagerHostInput</code>, <code>createTrustedSocialManagerLocalServerAsync</code>, <code>CreateTrustedSocialManagerLocalServerAsyncInput</code>, <code>createTrustedUwmHost</code>, <code>CreateTrustedUwmHostInput</code>, <code>createTrustedZefixHost</code>, <code>CreateTrustedZefixHostInput</code>, <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>deriveProjectIdentity</code>, <code>ExpoProjectMaterializationResult</code>, <code>ExpoProjectMaterializer</code>, <code>findTrustedSocialManagerApiDefinition</code>, <code>listSocialManagerContentRowsAsync</code>, <code>materializePlainExpoAppAsync</code>, <code>MaterializePlainExpoAppInput</code>, <code>MaterializeProjectRevisionInput</code>, <code>PlainExpoAppMaterializationResult</code>, <code>Project</code>, <code>ProjectAssetReference</code>, <code>ProjectAssetTransferAuthorizationRequest</code>, <code>ProjectManifest</code>, <code>ProjectManifestDraft</code>, <code>ProjectManifestRevision</code>, <code>ProjectMaterializer</code>, <code>ProjectRepository</code>, <code>projects</code>, <code>ProjectTemplateSelection</code>, <code>ProjectTemplateSelector</code>, <code>ProjectTransferAuthorizationRequest</code>, <code>ProjectTransferDestination</code>, <code>ProjectTransferResult</code>, <code>ProjectTransferSource</code>, <code>ReloadProjectManifestInput</code>, <code>RestoreProjectManifestRevisionInput</code>, <code>SaveProjectManifestInput</code>, <code>SocialManagerAccountAnalyticsSelection</code>, <code>SocialManagerAnalyticsCapabilitiesRequest</code>, <code>SocialManagerAnalyticsCapabilitiesResponse</code>, <code>SocialManagerAnalyticsError</code>, <code>SocialManagerAnalyticsRetrieveRequest</code>, <code>SocialManagerAnalyticsRetrieveResponse</code>, <code>SocialManagerAnalyticsSelection</code>, <code>SocialManagerAuthorizationProvenance</code>, <code>SocialManagerCaller</code>, <code>SocialManagerCapabilityHostDependencies</code>, <code>SocialManagerConnectionRecord</code>, <code>SocialManagerContentDraftRow</code>, <code>SocialManagerContentPublicationRow</code>, <code>SocialManagerContentRow</code>, <code>SocialManagerDestination</code>, <code>SocialManagerDraft</code>, <code>SocialManagerDraftContent</code>, <code>SocialManagerDraftDelete</code>, <code>SocialManagerDraftStore</code>, <code>SocialManagerDraftUpdate</code>, <code>SocialManagerLocalProviderFixtures</code>, <code>SocialManagerLocalSchedule</code>, <code>SocialManagerMedia</code>, <code>SocialManagerMediaHostDependencies</code>, <code>SocialManagerMediaStore</code>, <code>SocialManagerMediaUpload</code>, <code>SocialManagerProviderConfiguration</code>, <code>SocialManagerPublicationAnalyticsSelection</code>, <code>SocialManagerPublicationBinding</code>, <code>SocialManagerPublicationDependencies</code>, <code>SocialManagerPublicationInvalidation</code>, <code>SocialManagerPublicationInvalidationSource</code>, <code>SocialManagerPublicationRequest</code>, <code>SocialManagerPublicationScheduleBody</code>, <code>SocialManagerScope</code>, <code>SocialOperationStores</code>, <code>transferProjectAsync</code>, <code>TransferProjectInput</code>, <code>TrustedSocialManagerFileSystemPersistence</code>, <code>TrustedSocialManagerHost</code>, <code>TrustedSocialManagerLocalServer</code>, <code>TrustedUwmHost</code>, <code>TrustedUwmHostServerMaterialization</code>, <code>TrustedZefixHost</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerFetch</code>, <code>TrustedZefixWorkerRequestBudget</code>, <code>UpdateProjectInput</code>, <code>UWM_FILE_UPLOAD_POLICY</code>, <code>UWM_HOST_OPERATIONS</code>, <code>UwmCaller</code>, <code>UwmCandidateRule</code>, <code>UwmContextWindow</code>, <code>UwmEventCandidatesRequest</code>, <code>UwmEventEvidenceRequest</code>, <code>UwmEventRules</code>, <code>UwmFileDownload</code>, <code>UwmFileDownloadRequest</code>, <code>UwmFileReference</code>, <code>UwmFileStorage</code>, <code>UwmFileUploadRequest</code>, <code>UwmLabImportError</code>, <code>UwmLabImportResult</code>, <code>UwmMeasurementComparisonRequest</code>, <code>UwmRecord</code>, <code>UwmRecordVisibilityPolicy</code>, <code>UwmRoleGrants</code>, <code>UwmScienceExportRequest</code>, <code>UwmScientificMetadataExchangeRequest</code>, <code>UwmScientificMetadataIdentity</code>, <code>UwmScientificMetadataImportRecord</code>, <code>UwmScientificMetadataImportRequest</code>, <code>UwmScientificMetadataRelationship</code>, <code>UwmScope</code></p>
+    <p><strong>Exports:</strong> <code>composeUwmHostApiDefinition</code>, <code>ConnectionFileSystemStore</code>, <code>createConnectionFileSystemStoreAsync</code>, <code>createExpoProjectMaterializer</code>, <code>CreateExpoProjectMaterializerInput</code>, <code>CreateProjectInput</code>, <code>createProjectRepositoryDb</code>, <code>createProjectRepositoryLocalAsync</code>, <code>createProjectsApiHandlerResolver</code>, <code>createSocialManagerCapabilityOperations</code>, <code>createSocialManagerContentOperations</code>, <code>createSocialManagerDraftStoreAsync</code>, <code>createSocialManagerFlowSecurityAsync</code>, <code>CreateSocialManagerFlowSecurityInput</code>, <code>createSocialManagerLocalProviderFixtures</code>, <code>createSocialManagerMediaOperations</code>, <code>createSocialManagerMediaPreflight</code>, <code>createSocialManagerMediaStoreAsync</code>, <code>createSocialManagerProvider</code>, <code>createSocialManagerPublicationRuntime</code>, <code>createSocialOperationStoresAsync</code>, <code>createTrustedSocialManagerFileSystemPersistenceAsync</code>, <code>createTrustedSocialManagerHost</code>, <code>createTrustedSocialManagerHostAsync</code>, <code>CreateTrustedSocialManagerHostAsyncInput</code>, <code>CreateTrustedSocialManagerHostInput</code>, <code>createTrustedSocialManagerLocalServerAsync</code>, <code>CreateTrustedSocialManagerLocalServerAsyncInput</code>, <code>createTrustedUwmHost</code>, <code>CreateTrustedUwmHostInput</code>, <code>createTrustedZefixHost</code>, <code>CreateTrustedZefixHostInput</code>, <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>createTrustedZefixWorkerHandler</code>, <code>CreateTrustedZefixWorkerHandlerInput</code>, <code>deriveProjectIdentity</code>, <code>ExpoProjectMaterializationResult</code>, <code>ExpoProjectMaterializer</code>, <code>findTrustedSocialManagerApiDefinition</code>, <code>listSocialManagerContentRowsAsync</code>, <code>materializePlainExpoAppAsync</code>, <code>MaterializePlainExpoAppInput</code>, <code>MaterializeProjectRevisionInput</code>, <code>PlainExpoAppMaterializationResult</code>, <code>Project</code>, <code>ProjectAssetReference</code>, <code>ProjectAssetTransferAuthorizationRequest</code>, <code>ProjectManifest</code>, <code>ProjectManifestDraft</code>, <code>ProjectManifestRevision</code>, <code>ProjectMaterializer</code>, <code>ProjectRepository</code>, <code>projects</code>, <code>ProjectTemplateSelection</code>, <code>ProjectTemplateSelector</code>, <code>ProjectTransferAuthorizationRequest</code>, <code>ProjectTransferDestination</code>, <code>ProjectTransferResult</code>, <code>ProjectTransferSource</code>, <code>ReloadProjectManifestInput</code>, <code>RestoreProjectManifestRevisionInput</code>, <code>SaveProjectManifestInput</code>, <code>SocialManagerAccountAnalyticsSelection</code>, <code>SocialManagerAnalyticsCapabilitiesRequest</code>, <code>SocialManagerAnalyticsCapabilitiesResponse</code>, <code>SocialManagerAnalyticsError</code>, <code>SocialManagerAnalyticsRetrieveRequest</code>, <code>SocialManagerAnalyticsRetrieveResponse</code>, <code>SocialManagerAnalyticsSelection</code>, <code>SocialManagerAuthorizationProvenance</code>, <code>SocialManagerCaller</code>, <code>SocialManagerCapabilityHostDependencies</code>, <code>SocialManagerConnectionRecord</code>, <code>SocialManagerContentDraftRow</code>, <code>SocialManagerContentPublicationRow</code>, <code>SocialManagerContentRow</code>, <code>SocialManagerDestination</code>, <code>SocialManagerDraft</code>, <code>SocialManagerDraftContent</code>, <code>SocialManagerDraftDelete</code>, <code>SocialManagerDraftStore</code>, <code>SocialManagerDraftUpdate</code>, <code>SocialManagerLocalProviderFixtures</code>, <code>SocialManagerLocalSchedule</code>, <code>SocialManagerMedia</code>, <code>SocialManagerMediaHostDependencies</code>, <code>SocialManagerMediaStore</code>, <code>SocialManagerMediaUpload</code>, <code>SocialManagerProviderConfiguration</code>, <code>SocialManagerPublicationAnalyticsSelection</code>, <code>SocialManagerPublicationBinding</code>, <code>SocialManagerPublicationDependencies</code>, <code>SocialManagerPublicationInvalidation</code>, <code>SocialManagerPublicationInvalidationSource</code>, <code>SocialManagerPublicationRequest</code>, <code>SocialManagerPublicationScheduleBody</code>, <code>SocialManagerScope</code>, <code>SocialOperationStores</code>, <code>transferProjectAsync</code>, <code>TransferProjectInput</code>, <code>TrustedSocialManagerFileSystemPersistence</code>, <code>TrustedSocialManagerHost</code>, <code>TrustedSocialManagerLocalServer</code>, <code>TrustedUwmHost</code>, <code>TrustedUwmHostServerMaterialization</code>, <code>TrustedZefixHost</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerCredentials</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerFetch</code>, <code>TrustedZefixWorkerRequestBudget</code>, <code>UpdateProjectInput</code>, <code>UWM_FILE_UPLOAD_POLICY</code>, <code>UWM_HOST_OPERATIONS</code>, <code>UWM_RADAR_CAPABILITIES</code>, <code>UwmCaller</code>, <code>UwmCandidateRule</code>, <code>UwmContextWindow</code>, <code>UwmEventCandidatesRequest</code>, <code>UwmEventEvidenceRequest</code>, <code>UwmEventRules</code>, <code>UwmFileDownload</code>, <code>UwmFileDownloadRequest</code>, <code>UwmFileReference</code>, <code>UwmFileStorage</code>, <code>UwmFileUploadRequest</code>, <code>UwmLabImportError</code>, <code>UwmLabImportResult</code>, <code>UwmMeasurementComparisonRequest</code>, <code>UwmRadarObservation</code>, <code>UwmRadarProvider</code>, <code>UwmRadarRecordRequest</code>, <code>UwmRadarRequest</code>, <code>UwmRadarRetrieval</code>, <code>UwmRecord</code>, <code>UwmRecordVisibilityPolicy</code>, <code>UwmRoleGrants</code>, <code>UwmScienceExportRequest</code>, <code>UwmScientificMetadataExchangeRequest</code>, <code>UwmScientificMetadataIdentity</code>, <code>UwmScientificMetadataImportRecord</code>, <code>UwmScientificMetadataImportRequest</code>, <code>UwmScientificMetadataRelationship</code>, <code>UwmScope</code></p>
   </article><article class="item" data-search="src/types/projects.ts CreateProjectInput MaterializeProjectRevisionInput Project ProjectManifest ProjectManifestDraft ProjectManifestRevision ProjectTemplateSelection ProjectTemplateSelector ReloadProjectManifestInput RestoreProjectManifestRevisionInput SaveProjectManifestInput UpdateProjectInput">
     <h3>src/types/projects.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1372,11 +1407,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>TrustedWorkerDatabaseAdapter</code>, <code>TrustedWorkerDatabaseComposition</code>, <code>WorkerDatabaseApis</code></p>
-  </article><article class="item" data-search="src/types/uwm.ts CreateTrustedUwmHostInput TrustedUwmHost UwmCaller UwmCandidateRule UwmContextWindow UwmEventCandidatesRequest UwmEventEvidenceRequest UwmEventRules UwmFileDownload UwmFileDownloadRequest UwmFileReference UwmFileStorage UwmFileUploadRequest UwmLabImportError UwmLabImportResult UwmMeasurementComparisonRequest UwmRecord UwmRecordVisibilityPolicy UwmRoleGrants UwmScienceExportRequest UwmScientificMetadataExchangeRequest UwmScientificMetadataIdentity UwmScientificMetadataImportRecord UwmScientificMetadataImportRequest UwmScientificMetadataRelationship UwmScope">
+  </article><article class="item" data-search="src/types/uwm.ts CreateTrustedUwmHostInput TrustedUwmHost UwmCaller UwmCandidateRule UwmContextWindow UwmEventCandidatesRequest UwmEventEvidenceRequest UwmEventRules UwmFileDownload UwmFileDownloadRequest UwmFileReference UwmFileStorage UwmFileUploadRequest UwmLabImportError UwmLabImportResult UwmMeasurementComparisonRequest UwmRadarObservation UwmRadarProvider UwmRadarRecordRequest UwmRadarRequest UwmRadarRetrieval UwmRecord UwmRecordVisibilityPolicy UwmRoleGrants UwmScienceExportRequest UwmScientificMetadataExchangeRequest UwmScientificMetadataIdentity UwmScientificMetadataImportRecord UwmScientificMetadataImportRequest UwmScientificMetadataRelationship UwmScope">
     <h3>src/types/uwm.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>CreateTrustedUwmHostInput</code>, <code>TrustedUwmHost</code>, <code>UwmCaller</code>, <code>UwmCandidateRule</code>, <code>UwmContextWindow</code>, <code>UwmEventCandidatesRequest</code>, <code>UwmEventEvidenceRequest</code>, <code>UwmEventRules</code>, <code>UwmFileDownload</code>, <code>UwmFileDownloadRequest</code>, <code>UwmFileReference</code>, <code>UwmFileStorage</code>, <code>UwmFileUploadRequest</code>, <code>UwmLabImportError</code>, <code>UwmLabImportResult</code>, <code>UwmMeasurementComparisonRequest</code>, <code>UwmRecord</code>, <code>UwmRecordVisibilityPolicy</code>, <code>UwmRoleGrants</code>, <code>UwmScienceExportRequest</code>, <code>UwmScientificMetadataExchangeRequest</code>, <code>UwmScientificMetadataIdentity</code>, <code>UwmScientificMetadataImportRecord</code>, <code>UwmScientificMetadataImportRequest</code>, <code>UwmScientificMetadataRelationship</code>, <code>UwmScope</code></p>
+    <p><strong>Exports:</strong> <code>CreateTrustedUwmHostInput</code>, <code>TrustedUwmHost</code>, <code>UwmCaller</code>, <code>UwmCandidateRule</code>, <code>UwmContextWindow</code>, <code>UwmEventCandidatesRequest</code>, <code>UwmEventEvidenceRequest</code>, <code>UwmEventRules</code>, <code>UwmFileDownload</code>, <code>UwmFileDownloadRequest</code>, <code>UwmFileReference</code>, <code>UwmFileStorage</code>, <code>UwmFileUploadRequest</code>, <code>UwmLabImportError</code>, <code>UwmLabImportResult</code>, <code>UwmMeasurementComparisonRequest</code>, <code>UwmRadarObservation</code>, <code>UwmRadarProvider</code>, <code>UwmRadarRecordRequest</code>, <code>UwmRadarRequest</code>, <code>UwmRadarRetrieval</code>, <code>UwmRecord</code>, <code>UwmRecordVisibilityPolicy</code>, <code>UwmRoleGrants</code>, <code>UwmScienceExportRequest</code>, <code>UwmScientificMetadataExchangeRequest</code>, <code>UwmScientificMetadataIdentity</code>, <code>UwmScientificMetadataImportRecord</code>, <code>UwmScientificMetadataImportRequest</code>, <code>UwmScientificMetadataRelationship</code>, <code>UwmScope</code></p>
   </article><article class="item" data-search="src/types/uwmHost.ts src/types/uwm.ts UwmHostContext UwmHostHandlers">
     <h3>src/types/uwmHost.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1567,11 +1602,30 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/uwmRadar.test.ts src/capabilities/uwmRadar.ts src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts src/types/uwm.ts src/types/uwmHost.ts">
+    <h3>test/uwmRadar.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/capabilities/uwmRadar.ts</code>, <code>src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts</code>, <code>src/types/uwm.ts</code>, <code>src/types/uwmHost.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article>
     </section>
     <section class="panel">
       <h2>Public API</h2>
       
+            <section>
+              <h3>src/capabilities/uwmRadar.ts</h3>
+              <article class="item" id="symbol-uwm-radar-capabilities" data-search="UWM_RADAR_CAPABILITIES  value src/capabilities/uwmRadar.ts Publish the separately granted trusted radar retrieval and recording capabilities.">
+    <h4>UWM_RADAR_CAPABILITIES</h4>
+    
+    <p class="muted">value • <code>src/capabilities/uwmRadar.ts:4:14</code></p>
+    <p>Publish the separately granted trusted radar retrieval and recording capabilities.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article>
+            </section>
             <section>
               <h3>src/features/projects/adapters/createProjectRepositoryDb.ts</h3>
               <article class="item" id="symbol-createprojectrepositorydb" data-search="createProjectRepositoryDb  function src/features/projects/adapters/createProjectRepositoryDb.ts Create the project repository port over any published `DbAdapter`, scoped to one tenant.&#10;&#10;The canonical `Project` document is stored unchanged in `project`. Mutations are guarded by a&#10;version and incarnation filters so a concurrent writer is detected by the provider&#39;s atomic&#10;filtered update. Retries stay within the original record incarnation and never mutate a&#10;delete/recreate successor. ProjectRepository (options: Readonly&lt;{ db: DbAdapter; tenantId: string; table?: string; }&gt;) =&gt; ProjectRepository">
@@ -2791,7 +2845,7 @@ It shares one durable Flow runtime between authenticated HTTP operations and the
               <article class="item" id="symbol-createtrusteduwmhost" data-search="createTrustedUwmHost  function src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts Compose the Urban Water Monitor database and host operations for one project scope. Every request&#10;is authenticated, matched against the scope and explicit role grants, restricted to visible&#10;records and executed by the canonical authorized API runtime. CreateTrustedUwmHostInput TrustedUwmHost (input: CreateTrustedUwmHostInput) =&gt; TrustedUwmHost">
     <h4>createTrustedUwmHost</h4>
     
-    <p class="muted">function • <code>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:29:1</code></p>
+    <p class="muted">function • <code>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:30:1</code></p>
     <p>Compose the Urban Water Monitor database and host operations for one project scope. Every request
 is authenticated, matched against the scope and explicit role grants, restricted to visible
 records and executed by the canonical authorized API runtime.</p>
@@ -4227,14 +4281,14 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
             </section>
             <section>
               <h3>src/types/uwm.ts</h3>
-              <article class="item" id="symbol-createtrusteduwmhostinput" data-search="CreateTrustedUwmHostInput  type src/types/uwm.ts  UwmCaller UwmEventRules UwmFileStorage UwmRecordVisibilityPolicy UwmScope">
+              <article class="item" id="symbol-createtrusteduwmhostinput" data-search="CreateTrustedUwmHostInput  type src/types/uwm.ts  UwmCaller UwmEventRules UwmFileStorage UwmRadarProvider UwmRecordVisibilityPolicy UwmScope">
     <h4>CreateTrustedUwmHostInput</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:189:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:236:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">UwmCaller</li><li class="chip">UwmEventRules</li><li class="chip">UwmFileStorage</li><li class="chip">UwmRecordVisibilityPolicy</li><li class="chip">UwmScope</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">UwmCaller</li><li class="chip">UwmEventRules</li><li class="chip">UwmFileStorage</li><li class="chip">UwmRadarProvider</li><li class="chip">UwmRecordVisibilityPolicy</li><li class="chip">UwmScope</li></ul></div>
     
     <table>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -4288,6 +4342,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
             <td>yes</td>
             <td></td>
           </tr><tr>
+            <td><code>radar</code></td>
+            <td>property</td>
+            <td><code>UwmRadarProvider</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>roleGrants</code></td>
             <td>property</td>
             <td><code>Readonly&lt;Record&lt;string, readonly string[]&gt;&gt;</code></td>
@@ -4305,7 +4365,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-trusteduwmhost" data-search="TrustedUwmHost  type src/types/uwm.ts ">
     <h4>TrustedUwmHost</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:205:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:253:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4332,7 +4392,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmcaller" data-search="UwmCaller  type src/types/uwm.ts ">
     <h4>UwmCaller</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:15:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:20:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4377,7 +4437,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmcandidaterule" data-search="UwmCandidateRule  unknown src/types/uwm.ts ">
     <h4>UwmCandidateRule</h4>
     
-    <p class="muted">unknown • <code>src/types/uwm.ts:50:1</code></p>
+    <p class="muted">unknown • <code>src/types/uwm.ts:55:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4387,7 +4447,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmcontextwindow" data-search="UwmContextWindow  type src/types/uwm.ts ">
     <h4>UwmContextWindow</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:59:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:64:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4420,7 +4480,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmeventcandidatesrequest" data-search="UwmEventCandidatesRequest  type src/types/uwm.ts  UwmCandidateRule">
     <h4>UwmEventCandidatesRequest</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:173:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:178:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4441,7 +4501,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmeventevidencerequest" data-search="UwmEventEvidenceRequest  type src/types/uwm.ts  UwmContextWindow">
     <h4>UwmEventEvidenceRequest</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:178:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:183:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4468,7 +4528,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmeventrules" data-search="UwmEventRules  type src/types/uwm.ts  UwmCandidateRule UwmContextWindow UwmRecord">
     <h4>UwmEventRules</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:69:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:74:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4507,7 +4567,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmfiledownload" data-search="UwmFileDownload  type src/types/uwm.ts ">
     <h4>UwmFileDownload</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:117:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:122:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4534,7 +4594,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmfiledownloadrequest" data-search="UwmFileDownloadRequest  type src/types/uwm.ts ">
     <h4>UwmFileDownloadRequest</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:112:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:117:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4555,7 +4615,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmfilereference" data-search="UwmFileReference  type src/types/uwm.ts ">
     <h4>UwmFileReference</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:101:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:106:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4612,7 +4672,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmfilestorage" data-search="UwmFileStorage  type src/types/uwm.ts ">
     <h4>UwmFileStorage</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:43:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:48:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4645,7 +4705,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmfileuploadrequest" data-search="UwmFileUploadRequest  type src/types/uwm.ts ">
     <h4>UwmFileUploadRequest</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:94:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:99:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4678,7 +4738,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmlabimporterror" data-search="UwmLabImportError  type src/types/uwm.ts ">
     <h4>UwmLabImportError</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:129:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:134:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4705,7 +4765,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmlabimportresult" data-search="UwmLabImportResult  type src/types/uwm.ts  UwmFileReference">
     <h4>UwmLabImportResult</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:123:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:128:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4732,7 +4792,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmmeasurementcomparisonrequest" data-search="UwmMeasurementComparisonRequest  type src/types/uwm.ts ">
     <h4>UwmMeasurementComparisonRequest</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:184:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:189:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4750,10 +4810,223 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
           </tr>
     </tbody>
   </table>
+  </article><article class="item" id="symbol-uwmradarobservation" data-search="UwmRadarObservation  type src/types/uwm.ts ">
+    <h4>UwmRadarObservation</h4>
+    
+    <p class="muted">type • <code>src/types/uwm.ts:216:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>accumulationMinutes</code></td>
+            <td>property</td>
+            <td><code>number | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>asset</code></td>
+            <td>property</td>
+            <td><code>Readonly&lt;{ id: string; checksum?: string; }&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>grid</code></td>
+            <td>property</td>
+            <td><code>import(&quot;@ankhorage/data-sources&quot;).MeteoSwissRadarGrid</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>interval</code></td>
+            <td>property</td>
+            <td><code>{ readonly end: string; readonly start: string; }</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>product</code></td>
+            <td>property</td>
+            <td><code>&quot;combiprecip&quot; | &quot;precip&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>quality</code></td>
+            <td>property</td>
+            <td><code>readonly import(&quot;@ankhorage/data-sources&quot;).MeteoSwissRadarQuality[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>sample</code></td>
+            <td>property</td>
+            <td><code>import(&quot;@ankhorage/data-sources&quot;).MeteoSwissRadarGridSample</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>source</code></td>
+            <td>property</td>
+            <td><code>import(&quot;@ankhorage/data-sources&quot;).MeteoSwissSource</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>unit</code></td>
+            <td>property</td>
+            <td><code>&quot;mm&quot; | &quot;mm/h&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-uwmradarprovider" data-search="UwmRadarProvider  type src/types/uwm.ts ">
+    <h4>UwmRadarProvider</h4>
+    
+    <p class="muted">type • <code>src/types/uwm.ts:207:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>decodeAsync</code></td>
+            <td>property</td>
+            <td><code>(input: MeteoSwissRadarDecodeInput) =&gt; Promise&lt;MeteoSwissRadarDecodeResult&gt;</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>fetch</code></td>
+            <td>property</td>
+            <td><code>EndpointTestFetch</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-uwmradarrecordrequest" data-search="UwmRadarRecordRequest  type src/types/uwm.ts ">
+    <h4>UwmRadarRecordRequest</h4>
+    
+    <p class="muted">type • <code>src/types/uwm.ts:202:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>locationId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>product</code></td>
+            <td>property</td>
+            <td><code>&quot;combiprecip&quot; | &quot;precip&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>sourceDatasetId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>timeEnd</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>timeStart</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-uwmradarrequest" data-search="UwmRadarRequest  type src/types/uwm.ts ">
+    <h4>UwmRadarRequest</h4>
+    
+    <p class="muted">type • <code>src/types/uwm.ts:194:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>locationId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>product</code></td>
+            <td>property</td>
+            <td><code>&quot;combiprecip&quot; | &quot;precip&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>timeEnd</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>timeStart</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-uwmradarretrieval" data-search="UwmRadarRetrieval  type src/types/uwm.ts  UwmRadarObservation">
+    <h4>UwmRadarRetrieval</h4>
+    
+    <p class="muted">type • <code>src/types/uwm.ts:229:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">UwmRadarObservation</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>locationId</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>observations</code></td>
+            <td>property</td>
+            <td><code>readonly UwmRadarObservation[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>sourceDataset</code></td>
+            <td>property</td>
+            <td><code>Readonly&lt;{ provider: &quot;meteoswiss&quot;; sourceId: string; }&gt;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
   </article><article class="item" id="symbol-uwmrecord" data-search="UwmRecord  unknown src/types/uwm.ts ">
     <h4>UwmRecord</h4>
     
-    <p class="muted">unknown • <code>src/types/uwm.ts:30:1</code></p>
+    <p class="muted">unknown • <code>src/types/uwm.ts:35:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4763,7 +5036,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmrecordvisibilitypolicy" data-search="UwmRecordVisibilityPolicy  unknown src/types/uwm.ts ">
     <h4>UwmRecordVisibilityPolicy</h4>
     
-    <p class="muted">unknown • <code>src/types/uwm.ts:33:1</code></p>
+    <p class="muted">unknown • <code>src/types/uwm.ts:38:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4773,7 +5046,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmrolegrants" data-search="UwmRoleGrants  unknown src/types/uwm.ts ">
     <h4>UwmRoleGrants</h4>
     
-    <p class="muted">unknown • <code>src/types/uwm.ts:27:1</code></p>
+    <p class="muted">unknown • <code>src/types/uwm.ts:32:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4783,7 +5056,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmscienceexportrequest" data-search="UwmScienceExportRequest  type src/types/uwm.ts ">
     <h4>UwmScienceExportRequest</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:135:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:140:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4816,7 +5089,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmscientificmetadataexchangerequest" data-search="UwmScientificMetadataExchangeRequest  type src/types/uwm.ts ">
     <h4>UwmScientificMetadataExchangeRequest</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:142:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:147:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4843,7 +5116,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmscientificmetadataidentity" data-search="UwmScientificMetadataIdentity  type src/types/uwm.ts ">
     <h4>UwmScientificMetadataIdentity</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:148:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:153:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4864,7 +5137,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmscientificmetadataimportrecord" data-search="UwmScientificMetadataImportRecord  type src/types/uwm.ts  UwmScientificMetadataIdentity UwmScientificMetadataRelationship">
     <h4>UwmScientificMetadataImportRecord</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:159:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:164:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4903,7 +5176,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmscientificmetadataimportrequest" data-search="UwmScientificMetadataImportRequest  type src/types/uwm.ts  UwmScientificMetadataExchangeRequest UwmScientificMetadataImportRecord">
     <h4>UwmScientificMetadataImportRequest</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:167:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:172:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4930,7 +5203,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmscientificmetadatarelationship" data-search="UwmScientificMetadataRelationship  type src/types/uwm.ts  UwmScientificMetadataIdentity">
     <h4>UwmScientificMetadataRelationship</h4>
     
-    <p class="muted">type • <code>src/types/uwm.ts:153:1</code></p>
+    <p class="muted">type • <code>src/types/uwm.ts:158:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4957,7 +5230,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   </article><article class="item" id="symbol-uwmscope" data-search="UwmScope  unknown src/types/uwm.ts ">
     <h4>UwmScope</h4>
     
-    <p class="muted">unknown • <code>src/types/uwm.ts:24:1</code></p>
+    <p class="muted">unknown • <code>src/types/uwm.ts:29:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -4992,11 +5265,14 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_capabilities_trustedHosts_ts[&quot;src/capabilities/trustedHosts.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_trustedHosts_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwm_ts
+  module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmRadar_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmScientificMetadata_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_zefix_ts
   module_src_capabilities_uwm_ts[&quot;src/capabilities/uwm.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_uwm_ts
+  module_src_capabilities_uwmRadar_ts[&quot;src/capabilities/uwmRadar.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_capabilities_uwmRadar_ts
   module_src_capabilities_uwmScienceOperations_ts[&quot;src/capabilities/uwmScienceOperations.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_capabilities_uwmScientificMetadata_ts[&quot;src/capabilities/uwmScientificMetadata.ts&quot;]
@@ -5397,6 +5673,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts[&quot;src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts[&quot;src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts
@@ -5404,6 +5686,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts
+  module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts
@@ -5415,6 +5698,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts[&quot;src/features/trusted-uwm-host/composition/createUwmDispatch.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwm_ts
+  module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmRadar_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmScientificMetadata_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts
@@ -5447,6 +5731,15 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_types_uwmHost_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmOperations_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
@@ -5496,6 +5789,9 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts[&quot;src/features/trusted-uwm-host/domain/readUwmScienceInput.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts[&quot;src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts&quot;]
@@ -5709,6 +6005,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedZefixWorkerHandler_test_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
+  module_test_uwmRadar_test_ts[&quot;test/uwmRadar.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_uwmRadar_test_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_capabilities_uwmRadar_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_types_uwm_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_types_uwmHost_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -5728,11 +6030,14 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_capabilities_trustedHosts_ts[&quot;src/capabilities/trustedHosts.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_trustedHosts_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwm_ts
+  module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmRadar_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmScientificMetadata_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_zefix_ts
   module_src_capabilities_uwm_ts[&quot;src/capabilities/uwm.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_uwm_ts
+  module_src_capabilities_uwmRadar_ts[&quot;src/capabilities/uwmRadar.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_capabilities_uwmRadar_ts
   module_src_capabilities_uwmScienceOperations_ts[&quot;src/capabilities/uwmScienceOperations.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_capabilities_uwmScientificMetadata_ts[&quot;src/capabilities/uwmScientificMetadata.ts&quot;]
@@ -6133,6 +6438,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts[&quot;src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts[&quot;src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts
@@ -6140,6 +6451,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts
+  module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts
@@ -6151,6 +6463,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts[&quot;src/features/trusted-uwm-host/composition/createUwmDispatch.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwm_ts
+  module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmRadar_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmScientificMetadata_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts
@@ -6183,6 +6496,15 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_types_uwmHost_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmOperations_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
@@ -6232,6 +6554,9 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts[&quot;src/features/trusted-uwm-host/domain/readUwmScienceInput.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts[&quot;src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts&quot;]
@@ -6445,6 +6770,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedZefixWorkerHandler_test_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
+  module_test_uwmRadar_test_ts[&quot;test/uwmRadar.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_uwmRadar_test_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_capabilities_uwmRadar_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_types_uwm_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_types_uwmHost_ts
 </pre>
     </details>
   </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
@@ -6456,6 +6787,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
   module_src_capabilities_trustedHosts_ts[&quot;src/capabilities/trustedHosts.ts&quot;]
   module_src_capabilities_uwm_ts[&quot;src/capabilities/uwm.ts&quot;]
+  module_src_capabilities_uwmRadar_ts[&quot;src/capabilities/uwmRadar.ts&quot;]
   module_src_capabilities_uwmScienceOperations_ts[&quot;src/capabilities/uwmScienceOperations.ts&quot;]
   module_src_capabilities_uwmScientificMetadata_ts[&quot;src/capabilities/uwmScientificMetadata.ts&quot;]
   module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
@@ -6545,11 +6877,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts[&quot;src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts&quot;]
   module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts[&quot;src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts&quot;]
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts[&quot;src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts&quot;]
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts[&quot;src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts[&quot;src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts[&quot;src/features/trusted-uwm-host/composition/createUwmDispatch.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmEventOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmFileOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts&quot;]
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts&quot;]
@@ -6561,6 +6895,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_domain_readUwmEventRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmEventRequest.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts[&quot;src/features/trusted-uwm-host/domain/readUwmFileUpload.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts[&quot;src/features/trusted-uwm-host/domain/readUwmLabRows.ts&quot;]
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts[&quot;src/features/trusted-uwm-host/domain/readUwmScienceInput.ts&quot;]
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts[&quot;src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts&quot;]
   module_src_features_trusted_uwm_host_domain_uwmScientificMetadataProfileFields_ts[&quot;src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts&quot;]
@@ -6623,10 +6958,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
+  module_test_uwmRadar_test_ts[&quot;test/uwmRadar.test.ts&quot;]
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerDraftCapabilities_ts
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
   module_src_capabilities_index_ts --&gt; module_src_capabilities_trustedHosts_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwm_ts
+  module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmRadar_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmScientificMetadata_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_zefix_ts
@@ -6852,11 +7189,16 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts
+  module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts
@@ -6866,6 +7208,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwm_ts
+  module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmRadar_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmScientificMetadata_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts
@@ -6892,6 +7235,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_types_uwmHost_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmOperations_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmOperations_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts --&gt; module_src_features_trusted_uwm_host_domain_createUwmScienceTable_ts
@@ -6919,6 +7269,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts --&gt; module_src_types_uwm_ts
@@ -7009,6 +7360,10 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_capabilities_uwmRadar_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_types_uwm_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_types_uwmHost_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -7018,6 +7373,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
   module_src_capabilities_trustedHosts_ts[&quot;src/capabilities/trustedHosts.ts&quot;]
   module_src_capabilities_uwm_ts[&quot;src/capabilities/uwm.ts&quot;]
+  module_src_capabilities_uwmRadar_ts[&quot;src/capabilities/uwmRadar.ts&quot;]
   module_src_capabilities_uwmScienceOperations_ts[&quot;src/capabilities/uwmScienceOperations.ts&quot;]
   module_src_capabilities_uwmScientificMetadata_ts[&quot;src/capabilities/uwmScientificMetadata.ts&quot;]
   module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
@@ -7107,11 +7463,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts[&quot;src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts&quot;]
   module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts[&quot;src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts&quot;]
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts[&quot;src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts&quot;]
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts[&quot;src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts[&quot;src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts[&quot;src/features/trusted-uwm-host/composition/createUwmDispatch.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmEventOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmFileOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts&quot;]
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts&quot;]
@@ -7123,6 +7481,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_domain_readUwmEventRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmEventRequest.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts[&quot;src/features/trusted-uwm-host/domain/readUwmFileUpload.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts[&quot;src/features/trusted-uwm-host/domain/readUwmLabRows.ts&quot;]
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts[&quot;src/features/trusted-uwm-host/domain/readUwmScienceInput.ts&quot;]
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts[&quot;src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts&quot;]
   module_src_features_trusted_uwm_host_domain_uwmScientificMetadataProfileFields_ts[&quot;src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts&quot;]
@@ -7185,10 +7544,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
+  module_test_uwmRadar_test_ts[&quot;test/uwmRadar.test.ts&quot;]
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerDraftCapabilities_ts
   module_src_capabilities_index_ts --&gt; module_src_capabilities_socialManagerMediaAnalytics_ts
   module_src_capabilities_index_ts --&gt; module_src_capabilities_trustedHosts_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwm_ts
+  module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmRadar_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_uwmScientificMetadata_ts
   module_src_capabilities_trustedHosts_ts --&gt; module_src_capabilities_zefix_ts
@@ -7414,11 +7775,16 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts
+  module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts
@@ -7428,6 +7794,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwm_ts
+  module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmRadar_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmScienceOperations_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_capabilities_uwmScientificMetadata_ts
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts --&gt; module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts
@@ -7454,6 +7821,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts --&gt; module_src_types_uwmHost_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmOperations_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts --&gt; module_src_types_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmOperations_ts
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts --&gt; module_src_features_trusted_uwm_host_domain_createUwmScienceTable_ts
@@ -7481,6 +7855,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts --&gt; module_src_features_trusted_uwm_host_constants_uwmHost_ts
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts --&gt; module_src_types_uwm_ts
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts --&gt; module_src_types_uwm_ts
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_readUwmRows_ts
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts --&gt; module_src_features_trusted_uwm_host_utils_uwmResponse_ts
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts --&gt; module_src_types_uwm_ts
@@ -7571,6 +7946,10 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixHost_test_ts --&gt; module_src_index_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_capabilities_uwmRadar_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_types_uwm_ts
+  module_test_uwmRadar_test_ts --&gt; module_src_types_uwmHost_ts
 </pre>
     </details>
   </article><article class="item" data-search="Export graph diagrams/export-graph.mmd">
@@ -7582,6 +7961,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
   module_src_capabilities_trustedHosts_ts[&quot;src/capabilities/trustedHosts.ts&quot;]
   module_src_capabilities_uwm_ts[&quot;src/capabilities/uwm.ts&quot;]
+  module_src_capabilities_uwmRadar_ts[&quot;src/capabilities/uwmRadar.ts&quot;]
   module_src_capabilities_uwmScienceOperations_ts[&quot;src/capabilities/uwmScienceOperations.ts&quot;]
   module_src_capabilities_uwmScientificMetadata_ts[&quot;src/capabilities/uwmScientificMetadata.ts&quot;]
   module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
@@ -7671,11 +8051,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts[&quot;src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts&quot;]
   module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts[&quot;src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts&quot;]
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts[&quot;src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts&quot;]
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts[&quot;src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts[&quot;src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts[&quot;src/features/trusted-uwm-host/composition/createUwmDispatch.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmEventOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmFileOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts&quot;]
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts&quot;]
@@ -7687,6 +8069,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_domain_readUwmEventRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmEventRequest.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts[&quot;src/features/trusted-uwm-host/domain/readUwmFileUpload.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts[&quot;src/features/trusted-uwm-host/domain/readUwmLabRows.ts&quot;]
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts[&quot;src/features/trusted-uwm-host/domain/readUwmScienceInput.ts&quot;]
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts[&quot;src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts&quot;]
   module_src_features_trusted_uwm_host_domain_uwmScientificMetadataProfileFields_ts[&quot;src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts&quot;]
@@ -7749,6 +8132,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
+  module_test_uwmRadar_test_ts[&quot;test/uwmRadar.test.ts&quot;]
   export_composeUwmHostApiDefinition[&quot;composeUwmHostApiDefinition&quot;]
   module_src_features_trusted_uwm_host_domain_composeUwmHostApiDefinition_ts --&gt; export_composeUwmHostApiDefinition
   export_ConnectionFileSystemStore[&quot;ConnectionFileSystemStore&quot;]
@@ -7859,6 +8243,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmCaller
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmEventRules
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmFileStorage
+  export_CreateTrustedUwmHostInput -.-&gt; export_UwmRadarProvider
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmRecordVisibilityPolicy
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmScope
   export_createTrustedZefixHost[&quot;createTrustedZefixHost&quot;]
@@ -8076,6 +8461,8 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_constants_uwmHost_ts --&gt; export_UWM_FILE_UPLOAD_POLICY
   export_UWM_HOST_OPERATIONS[&quot;UWM_HOST_OPERATIONS&quot;]
   module_src_features_trusted_uwm_host_constants_uwmOperations_ts --&gt; export_UWM_HOST_OPERATIONS
+  export_UWM_RADAR_CAPABILITIES[&quot;UWM_RADAR_CAPABILITIES&quot;]
+  module_src_capabilities_uwmRadar_ts --&gt; export_UWM_RADAR_CAPABILITIES
   export_UwmCaller[&quot;UwmCaller&quot;]
   module_src_types_uwm_ts --&gt; export_UwmCaller
   export_UwmCandidateRule[&quot;UwmCandidateRule&quot;]
@@ -8110,6 +8497,17 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   export_UwmLabImportResult -.-&gt; export_UwmFileReference
   export_UwmMeasurementComparisonRequest[&quot;UwmMeasurementComparisonRequest&quot;]
   module_src_types_uwm_ts --&gt; export_UwmMeasurementComparisonRequest
+  export_UwmRadarObservation[&quot;UwmRadarObservation&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarObservation
+  export_UwmRadarProvider[&quot;UwmRadarProvider&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarProvider
+  export_UwmRadarRecordRequest[&quot;UwmRadarRecordRequest&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarRecordRequest
+  export_UwmRadarRequest[&quot;UwmRadarRequest&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarRequest
+  export_UwmRadarRetrieval[&quot;UwmRadarRetrieval&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarRetrieval
+  export_UwmRadarRetrieval -.-&gt; export_UwmRadarObservation
   export_UwmRecord[&quot;UwmRecord&quot;]
   module_src_types_uwm_ts --&gt; export_UwmRecord
   export_UwmRecordVisibilityPolicy[&quot;UwmRecordVisibilityPolicy&quot;]
@@ -8144,6 +8542,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_capabilities_socialManagerMediaAnalytics_ts[&quot;src/capabilities/socialManagerMediaAnalytics.ts&quot;]
   module_src_capabilities_trustedHosts_ts[&quot;src/capabilities/trustedHosts.ts&quot;]
   module_src_capabilities_uwm_ts[&quot;src/capabilities/uwm.ts&quot;]
+  module_src_capabilities_uwmRadar_ts[&quot;src/capabilities/uwmRadar.ts&quot;]
   module_src_capabilities_uwmScienceOperations_ts[&quot;src/capabilities/uwmScienceOperations.ts&quot;]
   module_src_capabilities_uwmScientificMetadata_ts[&quot;src/capabilities/uwmScientificMetadata.ts&quot;]
   module_src_capabilities_zefix_ts[&quot;src/capabilities/zefix.ts&quot;]
@@ -8233,11 +8632,13 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts[&quot;src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts&quot;]
   module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts[&quot;src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts&quot;]
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts[&quot;src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts&quot;]
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts[&quot;src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts[&quot;src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts[&quot;src/features/trusted-uwm-host/composition/createUwmDispatch.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmEventOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmFileOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts&quot;]
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts&quot;]
   module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts[&quot;src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts&quot;]
@@ -8249,6 +8650,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_domain_readUwmEventRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmEventRequest.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts[&quot;src/features/trusted-uwm-host/domain/readUwmFileUpload.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts[&quot;src/features/trusted-uwm-host/domain/readUwmLabRows.ts&quot;]
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts[&quot;src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts&quot;]
   module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts[&quot;src/features/trusted-uwm-host/domain/readUwmScienceInput.ts&quot;]
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts[&quot;src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts&quot;]
   module_src_features_trusted_uwm_host_domain_uwmScientificMetadataProfileFields_ts[&quot;src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts&quot;]
@@ -8311,6 +8713,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
+  module_test_uwmRadar_test_ts[&quot;test/uwmRadar.test.ts&quot;]
   export_composeUwmHostApiDefinition[&quot;composeUwmHostApiDefinition&quot;]
   module_src_features_trusted_uwm_host_domain_composeUwmHostApiDefinition_ts --&gt; export_composeUwmHostApiDefinition
   export_ConnectionFileSystemStore[&quot;ConnectionFileSystemStore&quot;]
@@ -8421,6 +8824,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmCaller
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmEventRules
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmFileStorage
+  export_CreateTrustedUwmHostInput -.-&gt; export_UwmRadarProvider
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmRecordVisibilityPolicy
   export_CreateTrustedUwmHostInput -.-&gt; export_UwmScope
   export_createTrustedZefixHost[&quot;createTrustedZefixHost&quot;]
@@ -8638,6 +9042,8 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_uwm_host_constants_uwmHost_ts --&gt; export_UWM_FILE_UPLOAD_POLICY
   export_UWM_HOST_OPERATIONS[&quot;UWM_HOST_OPERATIONS&quot;]
   module_src_features_trusted_uwm_host_constants_uwmOperations_ts --&gt; export_UWM_HOST_OPERATIONS
+  export_UWM_RADAR_CAPABILITIES[&quot;UWM_RADAR_CAPABILITIES&quot;]
+  module_src_capabilities_uwmRadar_ts --&gt; export_UWM_RADAR_CAPABILITIES
   export_UwmCaller[&quot;UwmCaller&quot;]
   module_src_types_uwm_ts --&gt; export_UwmCaller
   export_UwmCandidateRule[&quot;UwmCandidateRule&quot;]
@@ -8672,6 +9078,17 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   export_UwmLabImportResult -.-&gt; export_UwmFileReference
   export_UwmMeasurementComparisonRequest[&quot;UwmMeasurementComparisonRequest&quot;]
   module_src_types_uwm_ts --&gt; export_UwmMeasurementComparisonRequest
+  export_UwmRadarObservation[&quot;UwmRadarObservation&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarObservation
+  export_UwmRadarProvider[&quot;UwmRadarProvider&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarProvider
+  export_UwmRadarRecordRequest[&quot;UwmRadarRecordRequest&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarRecordRequest
+  export_UwmRadarRequest[&quot;UwmRadarRequest&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarRequest
+  export_UwmRadarRetrieval[&quot;UwmRadarRetrieval&quot;]
+  module_src_types_uwm_ts --&gt; export_UwmRadarRetrieval
+  export_UwmRadarRetrieval -.-&gt; export_UwmRadarObservation
   export_UwmRecord[&quot;UwmRecord&quot;]
   module_src_types_uwm_ts --&gt; export_UwmRecord
   export_UwmRecordVisibilityPolicy[&quot;UwmRecordVisibilityPolicy&quot;]
@@ -11276,22 +11693,47 @@ may only copy an approved source.</p>
     <p>Read one string list from the declared data source metadata.</p>
 </article>
     </section>
+  </section><section id="view-src-features-trusted-uwm-host-application-retrieveuwmradarasync-ts" class="view" data-view="src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts</h2>
+      <article class="item" data-search="retrieveUwmRadarAsync src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts Resolve a visible monitoring location and sample only bounded official radar assets.">
+    <h3>retrieveUwmRadarAsync</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts:28:1</code></p>
+    <p>Resolve a visible monitoring location and sample only bounded official radar assets.</p>
+</article><article class="item" data-search="readLocationAsync src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts Require the caller-visible location&#39;s actual WGS84 coordinates.">
+    <h3>readLocationAsync</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts:68:1</code></p>
+    <p>Require the caller-visible location&#39;s actual WGS84 coordinates.</p>
+</article><article class="item" data-search="toObservation src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts Expose one decoded sample and its actual source metadata.">
+    <h3>toObservation</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts:96:1</code></p>
+    <p>Expose one decoded sample and its actual source metadata.</p>
+</article><article class="item" data-search="discoverAssetsAsync src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts Discover exactly the requested UTC days through the published STAC descriptor.">
+    <h3>discoverAssetsAsync</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts:121:1</code></p>
+    <p>Discover exactly the requested UTC days through the published STAC descriptor.</p>
+</article><article class="item" data-search="sampleAssetAsync src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts Retrieve a server-verified STAC asset with the released byte bound, then decode one cell.">
+    <h3>sampleAssetAsync</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts:163:1</code></p>
+    <p>Retrieve a server-verified STAC asset with the released byte bound, then decode one cell.</p>
+</article>
+    </section>
   </section><section id="view-src-features-trusted-uwm-host-composition-createtrusteduwmhost-ts" class="view" data-view="src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts" hidden>
     <section class="panel">
       <h2>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts</h2>
       <article class="item" data-search="createTrustedUwmHost src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts Compose the Urban Water Monitor database and host operations for one project scope. Every request&#10;is authenticated, matched against the scope and explicit role grants, restricted to visible&#10;records and executed by the canonical authorized API runtime.">
     <h3>createTrustedUwmHost</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:29:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:30:1</code></p>
     <p>Compose the Urban Water Monitor database and host operations for one project scope. Every request
 is authenticated, matched against the scope and explicit role grants, restricted to visible
 records and executed by the canonical authorized API runtime.</p>
 </article><article class="item" data-search="authenticateAsync src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts Accept only an identified caller of exactly this project scope.">
     <h3>authenticateAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:73:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:75:1</code></p>
     <p>Accept only an identified caller of exactly this project scope.</p>
 </article><article class="item" data-search="isBlank src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts Treat missing identity parts as absent.">
     <h3>isBlank</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:93:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:95:1</code></p>
     <p>Treat missing identity parts as absent.</p>
 </article>
     </section>
@@ -11300,48 +11742,48 @@ records and executed by the canonical authorized API runtime.</p>
       <h2>src/features/trusted-uwm-host/composition/createUwmDispatch.ts</h2>
       <article class="item" data-search="createUwmDispatch src/features/trusted-uwm-host/composition/createUwmDispatch.ts Bind the one invocation path shared by incoming requests and the host operations themselves:&#10;role grant, write authorization, then the canonical runtime restricted to visible records.">
     <h3>createUwmDispatch</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:29:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:30:1</code></p>
     <p>Bind the one invocation path shared by incoming requests and the host operations themselves:
 role grant, write authorization, then the canonical runtime restricted to visible records.</p>
 </article><article class="item" data-search="dispatchAsync src/features/trusted-uwm-host/composition/createUwmDispatch.ts ">
     <h3>dispatchAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:42:9</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:43:9</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="dataSourceOf src/features/trusted-uwm-host/composition/createUwmDispatch.ts Find the data source of a database operation; host operations have none.">
     <h3>dataSourceOf</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:83:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:84:1</code></p>
     <p>Find the data source of a database operation; host operations have none.</p>
 </article><article class="item" data-search="createAccess src/features/trusted-uwm-host/composition/createUwmDispatch.ts Decide role grants and record visibility; every failure denies.">
     <h3>createAccess</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:92:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:93:1</code></p>
     <p>Decide role grants and record visibility; every failure denies.</p>
 </article><article class="item" data-search="createComposer src/features/trusted-uwm-host/composition/createUwmDispatch.ts Compose the canonical authorized runtime for one caller.">
     <h3>createComposer</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:114:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:115:1</code></p>
     <p>Compose the canonical authorized runtime for one caller.</p>
 </article><article class="item" data-search="readVisibleAsync src/features/trusted-uwm-host/composition/createUwmDispatch.ts Read one referenced record only when the caller may see it.">
     <h3>readVisibleAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:142:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:143:1</code></p>
     <p>Read one referenced record only when the caller may see it.</p>
 </article><article class="item" data-search="createHostContext src/features/trusted-uwm-host/composition/createUwmDispatch.ts Give the host operations the declared fields and the authorized invocation path.">
     <h3>createHostContext</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:167:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:168:1</code></p>
     <p>Give the host operations the declared fields and the authorized invocation path.</p>
 </article><article class="item" data-search="fieldsOf src/features/trusted-uwm-host/composition/createUwmDispatch.ts ">
     <h3>fieldsOf</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:173:9</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:174:9</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="restrict src/features/trusted-uwm-host/composition/createUwmDispatch.ts Narrow the declaration to the one operation being executed.">
     <h3>restrict</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:203:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:204:1</code></p>
     <p>Narrow the declaration to the one operation being executed.</p>
 </article><article class="item" data-search="createHandlerResolver src/features/trusted-uwm-host/composition/createUwmDispatch.ts Approve only host operations that match their published capability descriptor exactly.">
     <h3>createHandlerResolver</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:222:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:223:1</code></p>
     <p>Approve only host operations that match their published capability descriptor exactly.</p>
 </article><article class="item" data-search="handler src/features/trusted-uwm-host/composition/createUwmDispatch.ts ">
     <h3>handler</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:233:11</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmDispatch.ts:235:11</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -11409,6 +11851,23 @@ Rejections expose `error.rejected_rows`; partial writes expose `error.imported_c
     <h3>rejected</h3>
     <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts:130:1</code></p>
     <p>Report rejected rows without writing any of the file.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-trusted-uwm-host-composition-createuwmradaroperations-ts" class="view" data-view="src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts</h2>
+      <article class="item" data-search="createUwmRadarOperations src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts Add separately granted radar retrieval and explicit recording to the trusted UWM host.">
+    <h3>createUwmRadarOperations</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts:21:1</code></p>
+    <p>Add separately granted radar retrieval and explicit recording to the trusted UWM host.</p>
+</article><article class="item" data-search="recordObservationsAsync src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts Preflight every normalized insert, then use the authorized generated-field write path.">
+    <h3>recordObservationsAsync</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts:66:1</code></p>
+    <p>Preflight every normalized insert, then use the authorized generated-field write path.</p>
+</article><article class="item" data-search="toObservationRecord src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts Preserve the decoded cell status and ODIM facts in the existing observation model.">
+    <h3>toObservationRecord</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts:98:1</code></p>
+    <p>Preserve the decoded cell status and ODIM facts in the existing observation model.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-uwm-host-composition-createuwmscienceexportoperation-ts" class="view" data-view="src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts" hidden>
@@ -11547,11 +12006,11 @@ Rejections expose `error.rejected_rows`; partial writes expose `error.imported_c
     <p>Declare one host operation, including caller-safe validation and failure projections.</p>
 </article><article class="item" data-search="uwmValidationError src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts Declare the exact HTTP 400 error codes callers may surface from a host response.">
     <h3>uwmValidationError</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:85:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:87:1</code></p>
     <p>Declare the exact HTTP 400 error codes callers may surface from a host response.</p>
 </article><article class="item" data-search="uwmLabImportFailureDetail src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts Declare the exact numeric failure details safe for a laboratory import caller to receive.">
     <h3>uwmLabImportFailureDetail</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:90:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:92:1</code></p>
     <p>Declare the exact numeric failure details safe for a laboratory import caller to receive.</p>
 </article>
     </section>
@@ -11644,6 +12103,15 @@ zero and text such as qualifiers is kept as reported; nothing is guessed.</p>
     <h3>readCell</h3>
     <p class="muted"><code>src/features/trusted-uwm-host/domain/readUwmLabRows.ts:75:1</code></p>
     <p>Read one present cell; only numbers, booleans and JSON objects change representation.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-trusted-uwm-host-domain-readuwmradarrequest-ts" class="view" data-view="src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts" hidden>
+    <section class="panel">
+      <h2>src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts</h2>
+      <article class="item" data-search="readUwmRadarRequest src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts Validate a bounded UTC radar request before discovery or persistence.">
+    <h3>readUwmRadarRequest</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts:8:1</code></p>
+    <p>Validate a bounded UTC radar request before discovery or persistence.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-uwm-host-domain-readuwmscienceinput-ts" class="view" data-view="src/features/trusted-uwm-host/domain/readUwmScienceInput.ts" hidden>

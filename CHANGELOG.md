@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.0
+
+### Minor Changes
+
+- 8a2cbf3: Add trusted MeteoSwiss radar retrieval and explicit UWM observation recording using the released Data Sources 2.15.0 STAC, bounded binary transport, and WGS84 ODIM decoder.
+
 ## 2.9.0
 
 ### Minor Changes

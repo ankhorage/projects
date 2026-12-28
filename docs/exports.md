@@ -382,7 +382,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `function`
 Module: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts`
-Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:29:1`
+Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:30:1`
 
 Compose the Urban Water Monitor database and host operations for one project scope. Every request
 is authenticated, matched against the scope and explicit role grants, restricted to visible
@@ -398,7 +398,7 @@ records and executed by the canonical authorized API runtime.
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:189:1`
+Source: `src/types/uwm.ts:236:1`
 
 ### Members
 
@@ -412,6 +412,7 @@ Source: `src/types/uwm.ts:189:1`
 | eventRules | property | `UwmEventRules` | yes |  |
 | files | property | `UwmFileStorage` | yes |  |
 | isRecordVisibleAsync | property | `UwmRecordVisibilityPolicy` | yes |  |
+| radar | property | `UwmRadarProvider` | no |  |
 | roleGrants | property | `Readonly<Record<string, readonly string[]>>` | yes |  |
 | scope | property | `UwmScope` | yes |  |
 
@@ -1230,7 +1231,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:205:1`
+Source: `src/types/uwm.ts:253:1`
 
 ### Members
 
@@ -1351,11 +1352,19 @@ Source: `src/features/trusted-uwm-host/constants/uwmOperations.ts:4:14`
 
 Declare the public host operations. Each operation id equals its capability id.
 
+## UWM_RADAR_CAPABILITIES
+
+Kind: `value`
+Module: `src/capabilities/uwmRadar.ts`
+Source: `src/capabilities/uwmRadar.ts:4:14`
+
+Publish the separately granted trusted radar retrieval and recording capabilities.
+
 ## UwmCaller
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:15:1`
+Source: `src/types/uwm.ts:20:1`
 
 ### Members
 
@@ -1371,13 +1380,13 @@ Source: `src/types/uwm.ts:15:1`
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:50:1`
+Source: `src/types/uwm.ts:55:1`
 
 ## UwmContextWindow
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:59:1`
+Source: `src/types/uwm.ts:64:1`
 
 ### Members
 
@@ -1391,7 +1400,7 @@ Source: `src/types/uwm.ts:59:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:173:1`
+Source: `src/types/uwm.ts:178:1`
 
 ### Members
 
@@ -1403,7 +1412,7 @@ Source: `src/types/uwm.ts:173:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:178:1`
+Source: `src/types/uwm.ts:183:1`
 
 ### Members
 
@@ -1416,7 +1425,7 @@ Source: `src/types/uwm.ts:178:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:69:1`
+Source: `src/types/uwm.ts:74:1`
 
 ### Members
 
@@ -1431,7 +1440,7 @@ Source: `src/types/uwm.ts:69:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:117:1`
+Source: `src/types/uwm.ts:122:1`
 
 ### Members
 
@@ -1444,7 +1453,7 @@ Source: `src/types/uwm.ts:117:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:112:1`
+Source: `src/types/uwm.ts:117:1`
 
 ### Members
 
@@ -1456,7 +1465,7 @@ Source: `src/types/uwm.ts:112:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:101:1`
+Source: `src/types/uwm.ts:106:1`
 
 ### Members
 
@@ -1474,7 +1483,7 @@ Source: `src/types/uwm.ts:101:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:43:1`
+Source: `src/types/uwm.ts:48:1`
 
 ### Members
 
@@ -1488,7 +1497,7 @@ Source: `src/types/uwm.ts:43:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:94:1`
+Source: `src/types/uwm.ts:99:1`
 
 ### Members
 
@@ -1502,7 +1511,7 @@ Source: `src/types/uwm.ts:94:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:129:1`
+Source: `src/types/uwm.ts:134:1`
 
 ### Members
 
@@ -1515,7 +1524,7 @@ Source: `src/types/uwm.ts:129:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:123:1`
+Source: `src/types/uwm.ts:128:1`
 
 ### Members
 
@@ -1528,7 +1537,7 @@ Source: `src/types/uwm.ts:123:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:184:1`
+Source: `src/types/uwm.ts:189:1`
 
 ### Members
 
@@ -1536,29 +1545,107 @@ Source: `src/types/uwm.ts:184:1`
 | --- | --- | --- | --- | --- |
 | eventId | property | `string` | no |  |
 
+## UwmRadarObservation
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:216:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accumulationMinutes | property | `number \| undefined` | no |  |
+| asset | property | `Readonly<{ id: string; checksum?: string; }>` | yes |  |
+| grid | property | `import("@ankhorage/data-sources").MeteoSwissRadarGrid` | yes |  |
+| interval | property | `{ readonly end: string; readonly start: string; }` | yes |  |
+| product | property | `"combiprecip" \| "precip"` | yes |  |
+| quality | property | `readonly import("@ankhorage/data-sources").MeteoSwissRadarQuality[]` | yes |  |
+| sample | property | `import("@ankhorage/data-sources").MeteoSwissRadarGridSample` | yes |  |
+| source | property | `import("@ankhorage/data-sources").MeteoSwissSource` | yes |  |
+| unit | property | `"mm" \| "mm/h"` | yes |  |
+
+## UwmRadarProvider
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:207:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| decodeAsync | property | `(input: MeteoSwissRadarDecodeInput) => Promise<MeteoSwissRadarDecodeResult>` | no |  |
+| fetch | property | `EndpointTestFetch` | yes |  |
+
+## UwmRadarRecordRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:202:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| locationId | property | `string` | yes |  |
+| product | property | `"combiprecip" \| "precip"` | yes |  |
+| sourceDatasetId | property | `string` | yes |  |
+| timeEnd | property | `string` | yes |  |
+| timeStart | property | `string` | yes |  |
+
+## UwmRadarRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:194:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| locationId | property | `string` | yes |  |
+| product | property | `"combiprecip" \| "precip"` | yes |  |
+| timeEnd | property | `string` | yes |  |
+| timeStart | property | `string` | yes |  |
+
+## UwmRadarRetrieval
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:229:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| locationId | property | `string` | yes |  |
+| observations | property | `readonly UwmRadarObservation[]` | yes |  |
+| sourceDataset | property | `Readonly<{ provider: "meteoswiss"; sourceId: string; }>` | yes |  |
+
 ## UwmRecord
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:30:1`
+Source: `src/types/uwm.ts:35:1`
 
 ## UwmRecordVisibilityPolicy
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:33:1`
+Source: `src/types/uwm.ts:38:1`
 
 ## UwmRoleGrants
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:27:1`
+Source: `src/types/uwm.ts:32:1`
 
 ## UwmScienceExportRequest
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:135:1`
+Source: `src/types/uwm.ts:140:1`
 
 ### Members
 
@@ -1572,7 +1659,7 @@ Source: `src/types/uwm.ts:135:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:142:1`
+Source: `src/types/uwm.ts:147:1`
 
 ### Members
 
@@ -1585,7 +1672,7 @@ Source: `src/types/uwm.ts:142:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:148:1`
+Source: `src/types/uwm.ts:153:1`
 
 ### Members
 
@@ -1597,7 +1684,7 @@ Source: `src/types/uwm.ts:148:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:159:1`
+Source: `src/types/uwm.ts:164:1`
 
 ### Members
 
@@ -1612,7 +1699,7 @@ Source: `src/types/uwm.ts:159:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:167:1`
+Source: `src/types/uwm.ts:172:1`
 
 ### Members
 
@@ -1625,7 +1712,7 @@ Source: `src/types/uwm.ts:167:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:153:1`
+Source: `src/types/uwm.ts:158:1`
 
 ### Members
 
@@ -1638,4 +1725,4 @@ Source: `src/types/uwm.ts:153:1`
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:24:1`
+Source: `src/types/uwm.ts:29:1`

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.9.0",
+      "value": "v2.10.0",
       "color": "cb3837"
     },
     {
@@ -109,6 +109,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/capabilities/uwm.ts",
+        "src/capabilities/uwmRadar.ts",
         "src/capabilities/uwmScienceOperations.ts",
         "src/capabilities/uwmScientificMetadata.ts",
         "src/capabilities/zefix.ts"
@@ -123,6 +124,14 @@
       "dependencies": [],
       "exports": [
         "UWM_CAPABILITIES"
+      ]
+    },
+    {
+      "path": "src/capabilities/uwmRadar.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "UWM_RADAR_CAPABILITIES"
       ]
     },
     {
@@ -1183,6 +1192,19 @@
       ]
     },
     {
+      "path": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "retrieveUwmRadarAsync"
+      ]
+    },
+    {
       "path": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1191,6 +1213,7 @@
         "src/features/trusted-uwm-host/composition/createUwmEventOperations.ts",
         "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
         "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
+        "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
         "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
         "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
         "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
@@ -1209,6 +1232,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/capabilities/uwm.ts",
+        "src/capabilities/uwmRadar.ts",
         "src/capabilities/uwmScienceOperations.ts",
         "src/capabilities/uwmScientificMetadata.ts",
         "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
@@ -1265,6 +1289,22 @@
       ],
       "exports": [
         "createUwmLabImportOperation"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts",
+        "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmRadarOperations"
       ]
     },
     {
@@ -1394,6 +1434,16 @@
       ],
       "exports": [
         "readUwmLabRows"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "readUwmRadarRequest"
       ]
     },
     {
@@ -1699,6 +1749,7 @@
         "UpdateProjectInput",
         "UWM_FILE_UPLOAD_POLICY",
         "UWM_HOST_OPERATIONS",
+        "UWM_RADAR_CAPABILITIES",
         "UwmCaller",
         "UwmCandidateRule",
         "UwmContextWindow",
@@ -1713,6 +1764,11 @@
         "UwmLabImportError",
         "UwmLabImportResult",
         "UwmMeasurementComparisonRequest",
+        "UwmRadarObservation",
+        "UwmRadarProvider",
+        "UwmRadarRecordRequest",
+        "UwmRadarRequest",
+        "UwmRadarRetrieval",
         "UwmRecord",
         "UwmRecordVisibilityPolicy",
         "UwmRoleGrants",
@@ -1850,6 +1906,11 @@
         "UwmLabImportError",
         "UwmLabImportResult",
         "UwmMeasurementComparisonRequest",
+        "UwmRadarObservation",
+        "UwmRadarProvider",
+        "UwmRadarRecordRequest",
+        "UwmRadarRequest",
+        "UwmRadarRetrieval",
         "UwmRecord",
         "UwmRecordVisibilityPolicy",
         "UwmRoleGrants",
@@ -2209,6 +2270,17 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/uwmRadar.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/capabilities/uwmRadar.ts",
+        "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
       ],
       "exports": []
     }
@@ -3290,7 +3362,7 @@
       "modulePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -3329,7 +3401,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 189,
+        "line": 236,
         "column": 1
       },
       "exportPaths": [
@@ -3339,6 +3411,7 @@
         "UwmCaller",
         "UwmEventRules",
         "UwmFileStorage",
+        "UwmRadarProvider",
         "UwmRecordVisibilityPolicy",
         "UwmScope"
       ],
@@ -3398,6 +3471,13 @@
           "kind": "property",
           "type": "UwmRecordVisibilityPolicy",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "radar",
+          "kind": "property",
+          "type": "UwmRadarProvider",
+          "required": false,
           "description": null
         },
         {
@@ -5963,7 +6043,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 205,
+        "line": 253,
         "column": 1
       },
       "exportPaths": [
@@ -6294,6 +6374,28 @@
       "structuredRows": []
     },
     {
+      "name": "UWM_RADAR_CAPABILITIES",
+      "title": null,
+      "description": "Publish the separately granted trusted radar retrieval and recording capabilities.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/capabilities/uwmRadar.ts",
+      "sourceLocation": {
+        "filePath": "src/capabilities/uwmRadar.ts",
+        "line": 4,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "UwmCaller",
       "title": null,
       "description": null,
@@ -6304,7 +6406,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 15,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -6362,7 +6464,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 50,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -6384,7 +6486,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 59,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -6428,7 +6530,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 173,
+        "line": 178,
         "column": 1
       },
       "exportPaths": [
@@ -6460,7 +6562,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 178,
+        "line": 183,
         "column": 1
       },
       "exportPaths": [
@@ -6499,7 +6601,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 69,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -6554,7 +6656,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 117,
+        "line": 122,
         "column": 1
       },
       "exportPaths": [
@@ -6591,7 +6693,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 112,
+        "line": 117,
         "column": 1
       },
       "exportPaths": [
@@ -6621,7 +6723,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 101,
+        "line": 106,
         "column": 1
       },
       "exportPaths": [
@@ -6693,7 +6795,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 43,
+        "line": 48,
         "column": 1
       },
       "exportPaths": [
@@ -6737,7 +6839,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 94,
+        "line": 99,
         "column": 1
       },
       "exportPaths": [
@@ -6781,7 +6883,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 129,
+        "line": 134,
         "column": 1
       },
       "exportPaths": [
@@ -6818,7 +6920,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 123,
+        "line": 128,
         "column": 1
       },
       "exportPaths": [
@@ -6857,7 +6959,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 184,
+        "line": 189,
         "column": 1
       },
       "exportPaths": [
@@ -6877,6 +6979,284 @@
       "structuredRows": []
     },
     {
+      "name": "UwmRadarObservation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 216,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accumulationMinutes",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "asset",
+          "kind": "property",
+          "type": "Readonly<{ id: string; checksum?: string; }>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "grid",
+          "kind": "property",
+          "type": "import(\"@ankhorage/data-sources\").MeteoSwissRadarGrid",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "interval",
+          "kind": "property",
+          "type": "{ readonly end: string; readonly start: string; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "product",
+          "kind": "property",
+          "type": "\"combiprecip\" | \"precip\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "quality",
+          "kind": "property",
+          "type": "readonly import(\"@ankhorage/data-sources\").MeteoSwissRadarQuality[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sample",
+          "kind": "property",
+          "type": "import(\"@ankhorage/data-sources\").MeteoSwissRadarGridSample",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "source",
+          "kind": "property",
+          "type": "import(\"@ankhorage/data-sources\").MeteoSwissSource",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "\"mm\" | \"mm/h\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmRadarProvider",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 207,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "decodeAsync",
+          "kind": "property",
+          "type": "(input: MeteoSwissRadarDecodeInput) => Promise<MeteoSwissRadarDecodeResult>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fetch",
+          "kind": "property",
+          "type": "EndpointTestFetch",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmRadarRecordRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 202,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "locationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "product",
+          "kind": "property",
+          "type": "\"combiprecip\" | \"precip\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sourceDatasetId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timeEnd",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timeStart",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmRadarRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 194,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "locationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "product",
+          "kind": "property",
+          "type": "\"combiprecip\" | \"precip\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timeEnd",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timeStart",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmRadarRetrieval",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 229,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmRadarObservation"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "locationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "observations",
+          "kind": "property",
+          "type": "readonly UwmRadarObservation[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sourceDataset",
+          "kind": "property",
+          "type": "Readonly<{ provider: \"meteoswiss\"; sourceId: string; }>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "UwmRecord",
       "title": null,
       "description": null,
@@ -6887,7 +7267,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 30,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -6909,7 +7289,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 33,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -6931,7 +7311,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 27,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -6953,7 +7333,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 135,
+        "line": 140,
         "column": 1
       },
       "exportPaths": [
@@ -6997,7 +7377,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 142,
+        "line": 147,
         "column": 1
       },
       "exportPaths": [
@@ -7034,7 +7414,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 148,
+        "line": 153,
         "column": 1
       },
       "exportPaths": [
@@ -7064,7 +7444,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 159,
+        "line": 164,
         "column": 1
       },
       "exportPaths": [
@@ -7118,7 +7498,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 167,
+        "line": 172,
         "column": 1
       },
       "exportPaths": [
@@ -7158,7 +7538,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 153,
+        "line": 158,
         "column": 1
       },
       "exportPaths": [
@@ -7197,7 +7577,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 24,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -11986,13 +12366,68 @@
       }
     },
     {
+      "name": "retrieveUwmRadarAsync",
+      "description": "Resolve a visible monitoring location and sample only bounded official radar assets.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "readLocationAsync",
+      "description": "Require the caller-visible location's actual WGS84 coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "toObservation",
+      "description": "Expose one decoded sample and its actual source metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "discoverAssetsAsync",
+      "description": "Discover exactly the requested UTC days through the published STAC descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "sampleAssetAsync",
+      "description": "Retrieve a server-verified STAC asset with the released byte bound, then decode one cell.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "line": 163,
+        "column": 1
+      }
+    },
+    {
       "name": "createTrustedUwmHost",
       "description": "Compose the Urban Water Monitor database and host operations for one project scope. Every request\nis authenticated, matched against the scope and explicit role grants, restricted to visible\nrecords and executed by the canonical authorized API runtime.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -12003,7 +12438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 73,
+        "line": 75,
         "column": 1
       }
     },
@@ -12014,7 +12449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 93,
+        "line": 95,
         "column": 1
       }
     },
@@ -12025,7 +12460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -12036,7 +12471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 42,
+        "line": 43,
         "column": 9
       }
     },
@@ -12047,7 +12482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 83,
+        "line": 84,
         "column": 1
       }
     },
@@ -12058,7 +12493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 92,
+        "line": 93,
         "column": 1
       }
     },
@@ -12069,7 +12504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 114,
+        "line": 115,
         "column": 1
       }
     },
@@ -12080,7 +12515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 142,
+        "line": 143,
         "column": 1
       }
     },
@@ -12091,7 +12526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 167,
+        "line": 168,
         "column": 1
       }
     },
@@ -12102,7 +12537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 173,
+        "line": 174,
         "column": 9
       }
     },
@@ -12113,7 +12548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 203,
+        "line": 204,
         "column": 1
       }
     },
@@ -12124,7 +12559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 222,
+        "line": 223,
         "column": 1
       }
     },
@@ -12135,7 +12570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 233,
+        "line": 235,
         "column": 11
       }
     },
@@ -12268,6 +12703,39 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
         "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmRadarOperations",
+      "description": "Add separately granted radar retrieval and explicit recording to the trusted UWM host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "recordObservationsAsync",
+      "description": "Preflight every normalized insert, then use the authorized generated-field write path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "line": 66,
+        "column": 1
+      }
+    },
+    {
+      "name": "toObservationRecord",
+      "description": "Preserve the decoded cell status and ODIM facts in the existing observation model.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "line": 98,
         "column": 1
       }
     },
@@ -12597,7 +13065,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
-        "line": 85,
+        "line": 87,
         "column": 1
       }
     },
@@ -12608,7 +13076,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
-        "line": 90,
+        "line": 92,
         "column": 1
       }
     },
@@ -12785,6 +13253,17 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
         "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUwmRadarRequest",
+      "description": "Validate a bounded UTC radar request before discovery or persistence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts",
+        "line": 8,
         "column": 1
       }
     },
@@ -14256,6 +14735,11 @@
     "imports": [
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/capabilities/uwmRadar.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/projects/adapters/createProjectRepositoryDb.ts",
         "sourcePath": "src/index.ts"
       },
@@ -14755,6 +15239,26 @@
         "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
       },
       {
+        "fromPath": "test/uwmRadar.test.ts",
+        "toPath": "src/capabilities/uwmRadar.ts",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromPath": "test/uwmRadar.test.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromPath": "test/uwmRadar.test.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromPath": "test/uwmRadar.test.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
         "fromPath": "src/capabilities/index.ts",
         "toPath": "src/capabilities/socialManagerDraftCapabilities.ts",
         "sourcePath": "src/capabilities/index.ts"
@@ -14772,6 +15276,11 @@
       {
         "fromPath": "src/capabilities/trustedHosts.ts",
         "toPath": "src/capabilities/uwm.ts",
+        "sourcePath": "src/capabilities/trustedHosts.ts"
+      },
+      {
+        "fromPath": "src/capabilities/trustedHosts.ts",
+        "toPath": "src/capabilities/uwmRadar.ts",
         "sourcePath": "src/capabilities/trustedHosts.ts"
       },
       {
@@ -15950,6 +16459,26 @@
         "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
       },
       {
+        "fromPath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
         "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
         "toPath": "src/types/uwm.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
@@ -16001,6 +16530,11 @@
       },
       {
         "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
         "toPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
       },
@@ -16017,6 +16551,11 @@
       {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
         "toPath": "src/capabilities/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/capabilities/uwmRadar.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
       },
       {
@@ -16148,6 +16687,41 @@
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
         "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
       },
       {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
@@ -16283,6 +16857,11 @@
         "fromPath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
         "toPath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
         "sourcePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts"
       },
       {
         "fromPath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
@@ -19875,6 +20454,66 @@
         "toSymbol": "__type",
         "callExpression": "createHandler(counters, {\n      resolveCredentialsAsync: () => Promise.resolve(undefined),\n    })",
         "sourcePath": "test/trustedZefixWorkerHandler.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmRadar.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmRadar.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmRadar.test.ts",
+        "toSymbol": "createFixture",
+        "callExpression": "createFixture",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmRadar.test.ts",
+        "toSymbol": "send",
+        "callExpression": "fixture.send",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmRadar.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmRadar.test.ts",
+        "toSymbol": "send",
+        "callExpression": "untrusted.send",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmRadar.test.ts",
+        "toSymbol": "send",
+        "callExpression": "credentialed.send",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmRadar.test.ts",
+        "toSymbol": "send",
+        "callExpression": "outside.send",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "send",
+        "toSymbol": "createUwmRadarOperations",
+        "callExpression": "createUwmRadarOperations",
+        "sourcePath": "test/uwmRadar.test.ts"
+      },
+      {
+        "fromSymbol": "send",
+        "toSymbol": "__type",
+        "callExpression": "handlers[operationId]!",
+        "sourcePath": "test/uwmRadar.test.ts"
       },
       {
         "fromSymbol": "createDatabaseApiManifest",
@@ -25469,6 +26108,96 @@
         "sourcePath": "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"
       },
       {
+        "fromSymbol": "retrieveUwmRadarAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "retrieveUwmRadarAsync",
+        "toSymbol": "readLocationAsync",
+        "callExpression": "readLocationAsync",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "retrieveUwmRadarAsync",
+        "toSymbol": "discoverAssetsAsync",
+        "callExpression": "discoverAssetsAsync",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "retrieveUwmRadarAsync",
+        "toSymbol": "sampleAssetAsync",
+        "callExpression": "sampleAssetAsync",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readLocationAsync",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readLocationAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readLocationAsync",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "toSymbol": "testEndpoint",
+        "callExpression": "testEndpoint",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "toSymbol": "createMeteoSwissStacApi",
+        "callExpression": "createMeteoSwissStacApi",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts",
+        "toSymbol": "mapMeteoSwissRadarResult",
+        "callExpression": "mapMeteoSwissRadarResult",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "discoverAssetsAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "sampleAssetAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "sampleAssetAsync",
+        "toSymbol": "normalizeManualRestApi",
+        "callExpression": "normalizeManualRestApi",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "sampleAssetAsync",
+        "toSymbol": "testEndpoint",
+        "callExpression": "testEndpoint",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "sampleAssetAsync",
+        "toSymbol": "__type",
+        "callExpression": "(provider.decodeAsync ?? decodeMeteoSwissRadarAsync)",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"
+      },
+      {
         "fromSymbol": "createTrustedUwmHost",
         "toSymbol": "composeUwmHostApiDefinition",
         "callExpression": "composeUwmHostApiDefinition",
@@ -25532,6 +26261,12 @@
         "fromSymbol": "createTrustedUwmHost",
         "toSymbol": "createUwmScientificMetadataOperations",
         "callExpression": "createUwmScientificMetadataOperations",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmRadarOperations",
+        "callExpression": "createUwmRadarOperations",
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
       },
       {
@@ -25935,6 +26670,96 @@
         "toSymbol": "parseCsv",
         "callExpression": "parseCsv",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRetrieve.id]",
+        "toSymbol": "readUwmRadarRequest",
+        "callExpression": "readUwmRadarRequest",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRetrieve.id]",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRetrieve.id]",
+        "toSymbol": "retrieveUwmRadarAsync",
+        "callExpression": "retrieveUwmRadarAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRecord.id]",
+        "toSymbol": "readUwmRadarRequest",
+        "callExpression": "readUwmRadarRequest",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRecord.id]",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRecord.id]",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRecord.id]",
+        "toSymbol": "isGranted",
+        "callExpression": "context.isGranted",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRecord.id]",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRecord.id]",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRecord.id]",
+        "toSymbol": "retrieveUwmRadarAsync",
+        "callExpression": "retrieveUwmRadarAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.radarRecord.id]",
+        "toSymbol": "recordObservationsAsync",
+        "callExpression": "recordObservationsAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts",
+        "toSymbol": "toObservationRecord",
+        "callExpression": "toObservationRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "recordObservationsAsync",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "recordObservationsAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
+      },
+      {
+        "fromSymbol": "recordObservationsAsync",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"
       },
       {
         "fromSymbol": "[UWM_HOST_OPERATIONS.scienceExport.id]",
@@ -26487,6 +27312,12 @@
         "toSymbol": "readCell",
         "callExpression": "readCell",
         "sourcePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts"
+      },
+      {
+        "fromSymbol": "readUwmRadarRequest",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts"
       },
       {
         "fromSymbol": "calibration",
@@ -28751,6 +29582,11 @@
       },
       {
         "fromSymbol": "CreateTrustedUwmHostInput",
+        "toType": "UwmRadarProvider",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "CreateTrustedUwmHostInput",
         "toType": "UwmRecordVisibilityPolicy",
         "sourcePath": "src/types/uwm.ts"
       },
@@ -28817,6 +29653,56 @@
       {
         "fromSymbol": "UwmLabImportResult",
         "toType": "UwmFileReference",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarObservation",
+        "toType": "MeteoSwissRadarGrid",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarObservation",
+        "toType": "MeteoSwissRadarGridSample",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarObservation",
+        "toType": "MeteoSwissRadarQuality",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarObservation",
+        "toType": "MeteoSwissSource",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarObservation",
+        "toType": "Readonly",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarProvider",
+        "toType": "EndpointTestFetch",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarProvider",
+        "toType": "MeteoSwissRadarDecodeInput",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarProvider",
+        "toType": "MeteoSwissRadarDecodeResult",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarRetrieval",
+        "toType": "Readonly",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmRadarRetrieval",
+        "toType": "UwmRadarObservation",
         "sourcePath": "src/types/uwm.ts"
       },
       {

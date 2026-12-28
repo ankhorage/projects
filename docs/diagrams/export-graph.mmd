@@ -4,6 +4,7 @@ graph LR
   module_src_capabilities_socialManagerMediaAnalytics_ts["src/capabilities/socialManagerMediaAnalytics.ts"]
   module_src_capabilities_trustedHosts_ts["src/capabilities/trustedHosts.ts"]
   module_src_capabilities_uwm_ts["src/capabilities/uwm.ts"]
+  module_src_capabilities_uwmRadar_ts["src/capabilities/uwmRadar.ts"]
   module_src_capabilities_uwmScienceOperations_ts["src/capabilities/uwmScienceOperations.ts"]
   module_src_capabilities_uwmScientificMetadata_ts["src/capabilities/uwmScientificMetadata.ts"]
   module_src_capabilities_zefix_ts["src/capabilities/zefix.ts"]
@@ -93,11 +94,13 @@ graph LR
   module_src_features_trusted_uwm_host_adapters_createUwmPrivateFiles_ts["src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts"]
   module_src_features_trusted_uwm_host_adapters_createUwmScopedDbAdapter_ts["src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts"]
   module_src_features_trusted_uwm_host_application_prepareUwmWriteAsync_ts["src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts"]
+  module_src_features_trusted_uwm_host_application_retrieveUwmRadarAsync_ts["src/features/trusted-uwm-host/application/retrieveUwmRadarAsync.ts"]
   module_src_features_trusted_uwm_host_composition_createTrustedUwmHost_ts["src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmDispatch_ts["src/features/trusted-uwm-host/composition/createUwmDispatch.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmEventOperations_ts["src/features/trusted-uwm-host/composition/createUwmEventOperations.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmFileOperations_ts["src/features/trusted-uwm-host/composition/createUwmFileOperations.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts["src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"]
+  module_src_features_trusted_uwm_host_composition_createUwmRadarOperations_ts["src/features/trusted-uwm-host/composition/createUwmRadarOperations.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts["src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts["src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts["src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"]
@@ -109,6 +112,7 @@ graph LR
   module_src_features_trusted_uwm_host_domain_readUwmEventRequest_ts["src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"]
   module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts["src/features/trusted-uwm-host/domain/readUwmFileUpload.ts"]
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts["src/features/trusted-uwm-host/domain/readUwmLabRows.ts"]
+  module_src_features_trusted_uwm_host_domain_readUwmRadarRequest_ts["src/features/trusted-uwm-host/domain/readUwmRadarRequest.ts"]
   module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts["src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"]
   module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts["src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"]
   module_src_features_trusted_uwm_host_domain_uwmScientificMetadataProfileFields_ts["src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts"]
@@ -171,6 +175,7 @@ graph LR
   module_test_trustedZefixHost_test_ts["test/trustedZefixHost.test.ts"]
   module_test_trustedZefixWorkerEntry_test_ts["test/trustedZefixWorkerEntry.test.ts"]
   module_test_trustedZefixWorkerHandler_test_ts["test/trustedZefixWorkerHandler.test.ts"]
+  module_test_uwmRadar_test_ts["test/uwmRadar.test.ts"]
   export_composeUwmHostApiDefinition["composeUwmHostApiDefinition"]
   module_src_features_trusted_uwm_host_domain_composeUwmHostApiDefinition_ts --> export_composeUwmHostApiDefinition
   export_ConnectionFileSystemStore["ConnectionFileSystemStore"]
@@ -281,6 +286,7 @@ graph LR
   export_CreateTrustedUwmHostInput -.-> export_UwmCaller
   export_CreateTrustedUwmHostInput -.-> export_UwmEventRules
   export_CreateTrustedUwmHostInput -.-> export_UwmFileStorage
+  export_CreateTrustedUwmHostInput -.-> export_UwmRadarProvider
   export_CreateTrustedUwmHostInput -.-> export_UwmRecordVisibilityPolicy
   export_CreateTrustedUwmHostInput -.-> export_UwmScope
   export_createTrustedZefixHost["createTrustedZefixHost"]
@@ -498,6 +504,8 @@ graph LR
   module_src_features_trusted_uwm_host_constants_uwmHost_ts --> export_UWM_FILE_UPLOAD_POLICY
   export_UWM_HOST_OPERATIONS["UWM_HOST_OPERATIONS"]
   module_src_features_trusted_uwm_host_constants_uwmOperations_ts --> export_UWM_HOST_OPERATIONS
+  export_UWM_RADAR_CAPABILITIES["UWM_RADAR_CAPABILITIES"]
+  module_src_capabilities_uwmRadar_ts --> export_UWM_RADAR_CAPABILITIES
   export_UwmCaller["UwmCaller"]
   module_src_types_uwm_ts --> export_UwmCaller
   export_UwmCandidateRule["UwmCandidateRule"]
@@ -532,6 +540,17 @@ graph LR
   export_UwmLabImportResult -.-> export_UwmFileReference
   export_UwmMeasurementComparisonRequest["UwmMeasurementComparisonRequest"]
   module_src_types_uwm_ts --> export_UwmMeasurementComparisonRequest
+  export_UwmRadarObservation["UwmRadarObservation"]
+  module_src_types_uwm_ts --> export_UwmRadarObservation
+  export_UwmRadarProvider["UwmRadarProvider"]
+  module_src_types_uwm_ts --> export_UwmRadarProvider
+  export_UwmRadarRecordRequest["UwmRadarRecordRequest"]
+  module_src_types_uwm_ts --> export_UwmRadarRecordRequest
+  export_UwmRadarRequest["UwmRadarRequest"]
+  module_src_types_uwm_ts --> export_UwmRadarRequest
+  export_UwmRadarRetrieval["UwmRadarRetrieval"]
+  module_src_types_uwm_ts --> export_UwmRadarRetrieval
+  export_UwmRadarRetrieval -.-> export_UwmRadarObservation
   export_UwmRecord["UwmRecord"]
   module_src_types_uwm_ts --> export_UwmRecord
   export_UwmRecordVisibilityPolicy["UwmRecordVisibilityPolicy"]
