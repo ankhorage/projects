@@ -8,6 +8,8 @@ export const UWM_HOST_OPERATIONS: Readonly<
     | 'eventCandidates'
     | 'eventEvidence'
     | 'labImport'
+    | 'metadataExchange'
+    | 'metadataImport'
     | 'scienceExport'
     | 'upload',
     Readonly<{
@@ -39,6 +41,19 @@ export const UWM_HOST_OPERATIONS: Readonly<
     method: 'GET',
     path: '/exports',
     query: ['resource', 'format', 'representation'],
+  },
+  metadataExchange: {
+    id: 'projects.uwm.scientific-metadata.exchange',
+    intent: 'read',
+    method: 'GET',
+    path: '/scientific-metadata',
+    query: ['profile', 'version'],
+  },
+  metadataImport: {
+    id: 'projects.uwm.scientific-metadata.import',
+    intent: 'create',
+    method: 'POST',
+    path: '/scientific-metadata',
   },
   eventCandidates: {
     id: 'projects.uwm.events.candidates',

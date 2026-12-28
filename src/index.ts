@@ -175,5 +175,10 @@ export type {
   UwmRecordVisibilityPolicy,
   UwmRoleGrants,
   UwmScienceExportRequest,
+  UwmScientificMetadataExchangeRequest,
+  UwmScientificMetadataIdentity,
+  UwmScientificMetadataImportRecord,
+  UwmScientificMetadataImportRequest,
+  UwmScientificMetadataRelationship,
   UwmScope,
 } from './types/uwm.js';

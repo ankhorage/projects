@@ -38,15 +38,17 @@ Clients bind the operations declared by `composeUwmHostApiDefinition(definition)
 
 All routes are below `<basePath>/host`. Successful JSON responses carry `data`.
 
-| Operation id                        | Route                           | Input                                  |
-| ----------------------------------- | ------------------------------- | -------------------------------------- |
-| `projects.uwm.files.upload`         | `POST /files`                   | `{ contentType, base64, name? }`       |
-| `projects.uwm.files.download`       | `GET /files`                    | `uri`                                  |
-| `projects.uwm.lab.import`           | `POST /lab-imports`             | the upload body, CSV or XLSX           |
-| `projects.uwm.science.export`       | `GET /exports`                  | `resource`, `format`, `representation` |
-| `projects.uwm.events.candidates`    | `POST /event-candidates`        | `{ rules }`                            |
-| `projects.uwm.events.evidence`      | `POST /event-evidence`          | `{ eventId, window }`                  |
-| `projects.uwm.measurements.compare` | `POST /measurement-comparisons` | `{ eventId? }`                         |
+| Operation id                                | Route                           | Input                                  |
+| ------------------------------------------- | ------------------------------- | -------------------------------------- |
+| `projects.uwm.files.upload`                 | `POST /files`                   | `{ contentType, base64, name? }`       |
+| `projects.uwm.files.download`               | `GET /files`                    | `uri`                                  |
+| `projects.uwm.lab.import`                   | `POST /lab-imports`             | the upload body, CSV or XLSX           |
+| `projects.uwm.science.export`               | `GET /exports`                  | `resource`, `format`, `representation` |
+| `projects.uwm.scientific-metadata.exchange` | `GET /scientific-metadata`      | `profile`, `version`                   |
+| `projects.uwm.scientific-metadata.import`   | `POST /scientific-metadata`     | profile and identified entity records  |
+| `projects.uwm.events.candidates`            | `POST /event-candidates`        | `{ rules }`                            |
+| `projects.uwm.events.evidence`              | `POST /event-evidence`          | `{ eventId, window }`                  |
+| `projects.uwm.measurements.compare`         | `POST /measurement-comparisons` | `{ eventId? }`                         |
 
 Host operations also need the grants of the database operations they use: `lab_result.create` for
 the import, `<resource>.list` for an export, the list operation of a collection with a `uri` field
@@ -59,6 +61,15 @@ for a download, and the list operations of the records an event operation reads.
   separate operations, so a later storage failure reports `import_incomplete` with the count stored.
   XLSX date and boolean cells are rejected: write them as text.
 - **Export** `raw` omits the normalized numeric `value` where the collection keeps `raw_value`.
+- **Scientific metadata exchange** accepts only the published
+  `uwm-scientific-metadata` profile at version `1.0.0`. It groups caller-visible declared entity
+  records in the draft's `what`, `where`, `how`, `log`, and `find_it` categories and reports each
+  profile field as complete, missing, unknown, or not applicable; an unavailable entity operation
+  remains unavailable rather than being represented as absent metadata.
+- **Scientific metadata reconciliation** is limited to 200 explicitly identified records. It reads
+  and creates only through the declared entity operations authorized for the caller, resolves
+  relationships from visible provider-scoped identities, preserves existing records on an identity
+  conflict, and reports unresolved and partial outcomes without claiming a complete import.
 
 ## Event rules
 

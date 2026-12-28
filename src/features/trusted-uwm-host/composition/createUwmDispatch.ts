@@ -176,6 +176,7 @@ function createHostContext(
   };
   return {
     isGranted,
+    hasOperation: (operationId) => declared.getBinding(operationId) !== undefined,
     fieldsOf,
     listOperationsWithField: (field) =>
       declared.bindings

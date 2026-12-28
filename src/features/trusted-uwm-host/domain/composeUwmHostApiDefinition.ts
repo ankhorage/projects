@@ -58,7 +58,11 @@ function createUwmHostOperationConfig(
             validationError: uwmValidationError(['invalid_file', 'import_rejected']),
             failureDetail: uwmLabImportFailureDetail(),
           }
-        : {}),
+        : id === UWM_HOST_OPERATIONS.metadataExchange.id
+          ? { validationError: uwmValidationError(['invalid_profile']) }
+          : id === UWM_HOST_OPERATIONS.metadataImport.id
+            ? { validationError: uwmValidationError(['invalid_metadata_import']) }
+            : {}),
     ...(query === undefined
       ? {}
       : {

@@ -48,6 +48,8 @@ describe('projects', () => {
       'projects.uwm.files.download',
       'projects.uwm.lab.import',
       'projects.uwm.science.export',
+      'projects.uwm.scientific-metadata.exchange',
+      'projects.uwm.scientific-metadata.import',
       'projects.uwm.events.candidates',
       'projects.uwm.events.evidence',
       'projects.uwm.measurements.compare',

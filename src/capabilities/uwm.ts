@@ -35,6 +35,23 @@ export const UWM_CAPABILITIES = [
     description: 'Export visible raw or normalized scientific records as CSV or XLSX.',
   },
   {
+    id: 'projects.uwm.scientific-metadata.exchange',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'storage', bindableAs: ['target'] },
+    label: 'Exchange scientific metadata',
+    description: 'Exchange visible UWM scientific metadata using the published versioned profile.',
+  },
+  {
+    id: 'projects.uwm.scientific-metadata.import',
+    owner: '@ankhorage/projects',
+    access: ['write'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Reconcile scientific metadata',
+    description:
+      'Reconcile bounded scientific metadata through visible declared UWM entity operations.',
+  },
+  {
     id: 'projects.uwm.events.candidates',
     owner: '@ankhorage/projects',
     access: ['invoke'],
