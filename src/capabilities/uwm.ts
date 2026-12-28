@@ -58,46 +58,4 @@ export const UWM_CAPABILITIES = [
     label: 'Compare model estimates with measurements',
     description: 'Set visible model estimates beside comparable measurements.',
   },
-  {
-    id: 'projects.uwm.scenarios.calculate',
-    owner: '@ankhorage/projects',
-    access: ['invoke'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Calculate pollutant-load scenario',
-    description:
-      'Calculate one documented pollutant-load scenario using the published scientific rule.',
-  },
-  {
-    id: 'projects.uwm.scenarios.compare',
-    owner: '@ankhorage/projects',
-    access: ['invoke'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Compare pollutant-load scenarios',
-    description: 'Compare documented baseline and changed-event pollutant-load scenarios.',
-  },
-  {
-    id: 'projects.uwm.effects.predict',
-    owner: '@ankhorage/projects',
-    access: ['invoke'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Predict calibrated effect',
-    description:
-      'Evaluate a supplied versioned calibrated effect model without inferring calibration.',
-  },
-  {
-    id: 'projects.uwm.effects.compare',
-    owner: '@ankhorage/projects',
-    access: ['invoke'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Compare bioassay and model effect',
-    description: 'Compare compatible measured bioassays and modelled effect estimates.',
-  },
-  {
-    id: 'projects.uwm.effects.bgi.compare',
-    owner: '@ankhorage/projects',
-    access: ['invoke'],
-    binding: { kind: 'action', bindableAs: ['target'] },
-    label: 'Compare BGI bioassays',
-    description: 'Compare compatible paired BGI influent and effluent bioassay measurements.',
-  },
 ] as const satisfies readonly Capability[];

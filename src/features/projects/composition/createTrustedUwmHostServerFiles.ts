@@ -2,6 +2,7 @@ import type { AppManifest } from '@ankhorage/contracts';
 import { quoteJavaScriptString } from '@ankhorage/utility/string';
 
 import { UWM_CAPABILITIES } from '../../../capabilities/uwm.js';
+import { UWM_SCIENCE_OPERATION_CAPABILITIES } from '../../../capabilities/uwmScienceOperations.js';
 
 const UWM_BASELINE_CAPABILITY_IDS: ReadonlySet<string> = new Set([
   'projects.uwm.files.upload',
@@ -12,7 +13,9 @@ const UWM_BASELINE_CAPABILITY_IDS: ReadonlySet<string> = new Set([
   'projects.uwm.events.evidence',
   'projects.uwm.measurements.compare',
 ]);
-const UWM_CAPABILITY_IDS: ReadonlySet<string> = new Set(UWM_CAPABILITIES.map(({ id }) => id));
+const UWM_CAPABILITY_IDS: ReadonlySet<string> = new Set(
+  [...UWM_CAPABILITIES, ...UWM_SCIENCE_OPERATION_CAPABILITIES].map(({ id }) => id),
+);
 const PROJECTS_PACKAGE_NAME = '@ankhorage/projects';
 
 /*** The server-only source module that supplies one environment's trusted UWM host inputs. */
