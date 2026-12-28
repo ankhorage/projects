@@ -1,3 +1,4 @@
+export { UWM_ENVIRONMENTAL_SOURCE_CAPABILITIES } from './capabilities/uwmEnvironmentalSources.js';
 export { UWM_RADAR_CAPABILITIES } from './capabilities/uwmRadar.js';
 export { createProjectRepositoryDb } from './features/projects/adapters/createProjectRepositoryDb.js';
 export { projects } from './features/projects/application/projects.js';

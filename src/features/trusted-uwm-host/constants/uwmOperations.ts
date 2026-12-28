@@ -8,11 +8,13 @@ export const UWM_HOST_OPERATIONS: Readonly<
     | 'effectBgiCompare'
     | 'effectCompare'
     | 'effectPredict'
+    | 'environmentalRetrieve'
     | 'eventCandidates'
     | 'eventEvidence'
     | 'labImport'
     | 'metadataExchange'
     | 'metadataImport'
+    | 'nawaRecord'
     | 'radarRecord'
     | 'radarRetrieve'
     | 'scenarioCalculate'
@@ -61,6 +63,18 @@ export const UWM_HOST_OPERATIONS: Readonly<
     intent: 'create',
     method: 'POST',
     path: '/scientific-metadata',
+  },
+  environmentalRetrieve: {
+    id: 'projects.uwm.sources.retrieve',
+    intent: 'read',
+    method: 'POST',
+    path: '/sources/retrieve',
+  },
+  nawaRecord: {
+    id: 'projects.uwm.nawa-trend.record',
+    intent: 'create',
+    method: 'POST',
+    path: '/sources/nawa-trend/record',
   },
   radarRetrieve: {
     id: 'projects.uwm.radar.retrieve',
