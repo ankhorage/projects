@@ -31,7 +31,12 @@ import {
   type NavigatorMaterializationInput,
 } from './createNavigatorMaterializationFiles.js';
 import { createSocialManagerServerFiles } from './createSocialManagerServerFiles.js';
+import {
+  createTrustedUwmHostServerFiles,
+  type TrustedUwmHostServerMaterialization,
+} from './createTrustedUwmHostServerFiles.js';
 import { resolveBunLockfileAsync } from './resolveBunLockfileAsync.js';
+import { resolvePackageSource } from './resolvePackageSource.js';
 
 /*** Inputs fixed by the host before materializing one immutable Projects revision. */
 export interface CreateExpoProjectMaterializerInput {
@@ -41,6 +46,8 @@ export interface CreateExpoProjectMaterializerInput {
   readonly targetEnvironment?: string;
   /** Retained only to validate legacy callers against the Project-owned selector. */
   readonly template?: ProjectTemplateSelection;
+  /** Explicit server-only UWM inputs for one target environment; never written into the manifest. */
+  readonly trustedUwmHost?: TrustedUwmHostServerMaterialization;
   /**
    * Resolve the `bun.lock` for the generated package manifest. Defaults to the host's Bun with
    * lifecycle scripts disabled and without installing packages.
@@ -48,7 +55,6 @@ export interface CreateExpoProjectMaterializerInput {
   readonly resolveLockfileAsync?: (packageSource: string) => Promise<string>;
 }
 
-/*** The public result of materializing one runnable, self-contained Expo project directory. */
 export interface ExpoProjectMaterializationResult {
   readonly files: readonly string[];
   readonly projectId: string;
@@ -56,7 +62,6 @@ export interface ExpoProjectMaterializationResult {
   readonly targetDirectory: string;
 }
 
-/*** A concrete Projects materializer composed solely from released owner APIs. */
 export interface ExpoProjectMaterializer {
   materializeAsync(
     input: Readonly<{
@@ -91,6 +96,7 @@ async function materializeExpoProjectAsync(
     project.id,
     input.navigator,
     input.targetEnvironment,
+    input.trustedUwmHost,
   );
   const projectTemplate = selectProjectTemplate(project, input.template);
   const stagingDirectory = await mkdtemp(`${dirname(targetDirectory)}/.ankhorage-projects-`);
@@ -128,7 +134,7 @@ async function appendLockfileAsync(
   files: readonly MaterializedFile[],
   resolveLockfileAsync = resolveBunLockfileAsync,
 ): Promise<readonly MaterializedFile[]> {
-  const source = await resolveLockfileAsync(findPackageSource(files));
+  const source = await resolveLockfileAsync(resolvePackageSource(files));
   return [...files, { relativePath: 'bun.lock', source }];
 }
 
@@ -159,34 +165,33 @@ function createGeneratedFiles(
   projectId: string,
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
   targetEnvironment: string | undefined,
+  trustedUwmHost: CreateExpoProjectMaterializerInput['trustedUwmHost'],
 ): readonly MaterializedFile[] {
   const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
   assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
   const runtime = createRuntimeSources(manifest, runtimePlan);
   const socialManager = createSocialManagerServerFiles(manifest, targetEnvironment);
+  const uwm = createTrustedUwmHostServerFiles(manifest, targetEnvironment, trustedUwmHost);
   const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
     manifest,
     runtimePlan,
     socialManager.scaffoldOptions,
   );
-  const packageSource = composeGeneratedRuntimeMaterialization({
+  const { navigatorBindings, packageSource } = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
-    packageSource: findPackageSource(scaffold.files),
+    packageSource: resolvePackageSource(scaffold.files),
     runtimeBindings: runtime.navigatorBindings,
     runtimeDependencies: runtime.dependencies,
     socialManager: socialManager.files.length > 0,
+    trustedUwmHost: uwm.length > 0,
   });
   const navigator = createNavigatorMaterializationFiles(
     manifest,
     navigatorInput,
-    packageSource.navigatorBindings,
+    navigatorBindings,
   );
-  const app = applyWorkerMaterialization(
-    manifest,
-    projectId,
-    addNavigatorDependencies(packageSource.packageSource, navigator.dependencies),
-    targetEnvironment,
-  );
+  const source = addNavigatorDependencies(packageSource, navigator.dependencies);
+  const app = applyWorkerMaterialization(manifest, projectId, source, targetEnvironment);
   const files = [
     ...createScaffoldMaterializationFiles(scaffold.files, app.packageSource),
     ...runtime.files.map((file): MaterializedFile => ({
@@ -200,15 +205,10 @@ function createGeneratedFiles(
     ...app.files,
     ...navigator.files,
     ...socialManager.files,
+    ...uwm,
   ];
   assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
   return files;
-}
-
-/*** Read a file set's textual package manifest source, or an empty source when it has none. */
-function findPackageSource(files: readonly MaterializedFile[]): string {
-  const source = files.find(({ relativePath }) => relativePath === 'package.json')?.source;
-  return typeof source === 'string' ? source : '';
 }
 
 /*** Replace only the scaffold package manifest with the fully composed generated application manifest. */
