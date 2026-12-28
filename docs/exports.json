@@ -1075,7 +1075,7 @@
     "modulePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-      "line": 28,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -1114,7 +1114,7 @@
     "modulePath": "src/types/uwm.ts",
     "sourceLocation": {
       "filePath": "src/types/uwm.ts",
-      "line": 158,
+      "line": 189,
       "column": 1
     },
     "exportPaths": [
@@ -3748,7 +3748,7 @@
     "modulePath": "src/types/uwm.ts",
     "sourceLocation": {
       "filePath": "src/types/uwm.ts",
-      "line": 174,
+      "line": 205,
       "column": 1
     },
     "exportPaths": [
@@ -4213,7 +4213,7 @@
     "modulePath": "src/types/uwm.ts",
     "sourceLocation": {
       "filePath": "src/types/uwm.ts",
-      "line": 142,
+      "line": 173,
       "column": 1
     },
     "exportPaths": [
@@ -4245,7 +4245,7 @@
     "modulePath": "src/types/uwm.ts",
     "sourceLocation": {
       "filePath": "src/types/uwm.ts",
-      "line": 147,
+      "line": 178,
       "column": 1
     },
     "exportPaths": [
@@ -4642,7 +4642,7 @@
     "modulePath": "src/types/uwm.ts",
     "sourceLocation": {
       "filePath": "src/types/uwm.ts",
-      "line": 153,
+      "line": 184,
       "column": 1
     },
     "exportPaths": [
@@ -4758,6 +4758,206 @@
         "name": "representation",
         "kind": "property",
         "type": "\"normalized\" | \"raw\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resource",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "UwmScientificMetadataExchangeRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/uwm.ts",
+    "sourceLocation": {
+      "filePath": "src/types/uwm.ts",
+      "line": 142,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "profile",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "version",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "UwmScientificMetadataIdentity",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/uwm.ts",
+    "sourceLocation": {
+      "filePath": "src/types/uwm.ts",
+      "line": 148,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "fields",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "UwmScientificMetadataImportRecord",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/uwm.ts",
+    "sourceLocation": {
+      "filePath": "src/types/uwm.ts",
+      "line": 159,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "UwmScientificMetadataIdentity",
+      "UwmScientificMetadataRelationship"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "identity",
+        "kind": "property",
+        "type": "UwmScientificMetadataIdentity",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "record",
+        "kind": "property",
+        "type": "Readonly<Record<string, unknown>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "relationships",
+        "kind": "property",
+        "type": "Readonly<Record<string, UwmScientificMetadataRelationship>>",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "resource",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "UwmScientificMetadataImportRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/uwm.ts",
+    "sourceLocation": {
+      "filePath": "src/types/uwm.ts",
+      "line": 167,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "UwmScientificMetadataExchangeRequest",
+      "UwmScientificMetadataImportRecord"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "profile",
+        "kind": "property",
+        "type": "UwmScientificMetadataExchangeRequest",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "records",
+        "kind": "property",
+        "type": "readonly UwmScientificMetadataImportRecord[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "UwmScientificMetadataRelationship",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/uwm.ts",
+    "sourceLocation": {
+      "filePath": "src/types/uwm.ts",
+      "line": 153,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "UwmScientificMetadataIdentity"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "identity",
+        "kind": "property",
+        "type": "UwmScientificMetadataIdentity",
         "required": true,
         "description": null
       },

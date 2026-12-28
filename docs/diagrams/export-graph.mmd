@@ -5,6 +5,7 @@ graph LR
   module_src_capabilities_trustedHosts_ts["src/capabilities/trustedHosts.ts"]
   module_src_capabilities_uwm_ts["src/capabilities/uwm.ts"]
   module_src_capabilities_uwmScienceOperations_ts["src/capabilities/uwmScienceOperations.ts"]
+  module_src_capabilities_uwmScientificMetadata_ts["src/capabilities/uwmScientificMetadata.ts"]
   module_src_capabilities_zefix_ts["src/capabilities/zefix.ts"]
   module_src_constants_socialManagerPublicationReads_ts["src/constants/socialManagerPublicationReads.ts"]
   module_src_features_projects_adapters_createProjectRepositoryDb_ts["src/features/projects/adapters/createProjectRepositoryDb.ts"]
@@ -99,14 +100,18 @@ graph LR
   module_src_features_trusted_uwm_host_composition_createUwmLabImportOperation_ts["src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmScienceExportOperation_ts["src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"]
   module_src_features_trusted_uwm_host_composition_createUwmScienceOperations_ts["src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"]
+  module_src_features_trusted_uwm_host_composition_createUwmScientificMetadataOperations_ts["src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"]
   module_src_features_trusted_uwm_host_constants_uwmHost_ts["src/features/trusted-uwm-host/constants/uwmHost.ts"]
   module_src_features_trusted_uwm_host_constants_uwmOperations_ts["src/features/trusted-uwm-host/constants/uwmOperations.ts"]
   module_src_features_trusted_uwm_host_domain_composeUwmHostApiDefinition_ts["src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"]
   module_src_features_trusted_uwm_host_domain_createUwmScienceTable_ts["src/features/trusted-uwm-host/domain/createUwmScienceTable.ts"]
+  module_src_features_trusted_uwm_host_domain_createUwmScientificMetadataEnvelope_ts["src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"]
   module_src_features_trusted_uwm_host_domain_readUwmEventRequest_ts["src/features/trusted-uwm-host/domain/readUwmEventRequest.ts"]
   module_src_features_trusted_uwm_host_domain_readUwmFileUpload_ts["src/features/trusted-uwm-host/domain/readUwmFileUpload.ts"]
   module_src_features_trusted_uwm_host_domain_readUwmLabRows_ts["src/features/trusted-uwm-host/domain/readUwmLabRows.ts"]
   module_src_features_trusted_uwm_host_domain_readUwmScienceInput_ts["src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"]
+  module_src_features_trusted_uwm_host_domain_reconcileUwmScientificMetadataAsync_ts["src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"]
+  module_src_features_trusted_uwm_host_domain_uwmScientificMetadataProfileFields_ts["src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts"]
   module_src_features_trusted_uwm_host_domain_withUwmServerGeneratedFields_ts["src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts"]
   module_src_features_trusted_uwm_host_utils_readUwmRows_ts["src/features/trusted-uwm-host/utils/readUwmRows.ts"]
   module_src_features_trusted_uwm_host_utils_uwmResponse_ts["src/features/trusted-uwm-host/utils/uwmResponse.ts"]
@@ -535,5 +540,20 @@ graph LR
   module_src_types_uwm_ts --> export_UwmRoleGrants
   export_UwmScienceExportRequest["UwmScienceExportRequest"]
   module_src_types_uwm_ts --> export_UwmScienceExportRequest
+  export_UwmScientificMetadataExchangeRequest["UwmScientificMetadataExchangeRequest"]
+  module_src_types_uwm_ts --> export_UwmScientificMetadataExchangeRequest
+  export_UwmScientificMetadataIdentity["UwmScientificMetadataIdentity"]
+  module_src_types_uwm_ts --> export_UwmScientificMetadataIdentity
+  export_UwmScientificMetadataImportRecord["UwmScientificMetadataImportRecord"]
+  module_src_types_uwm_ts --> export_UwmScientificMetadataImportRecord
+  export_UwmScientificMetadataImportRecord -.-> export_UwmScientificMetadataIdentity
+  export_UwmScientificMetadataImportRecord -.-> export_UwmScientificMetadataRelationship
+  export_UwmScientificMetadataImportRequest["UwmScientificMetadataImportRequest"]
+  module_src_types_uwm_ts --> export_UwmScientificMetadataImportRequest
+  export_UwmScientificMetadataImportRequest -.-> export_UwmScientificMetadataExchangeRequest
+  export_UwmScientificMetadataImportRequest -.-> export_UwmScientificMetadataImportRecord
+  export_UwmScientificMetadataRelationship["UwmScientificMetadataRelationship"]
+  module_src_types_uwm_ts --> export_UwmScientificMetadataRelationship
+  export_UwmScientificMetadataRelationship -.-> export_UwmScientificMetadataIdentity
   export_UwmScope["UwmScope"]
   module_src_types_uwm_ts --> export_UwmScope

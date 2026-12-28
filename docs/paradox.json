@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.8.0",
+      "value": "v2.9.0",
       "color": "cb3837"
     },
     {
@@ -110,6 +110,7 @@
       "dependencies": [
         "src/capabilities/uwm.ts",
         "src/capabilities/uwmScienceOperations.ts",
+        "src/capabilities/uwmScientificMetadata.ts",
         "src/capabilities/zefix.ts"
       ],
       "exports": [
@@ -130,6 +131,14 @@
       "dependencies": [],
       "exports": [
         "UWM_SCIENCE_OPERATION_CAPABILITIES"
+      ]
+    },
+    {
+      "path": "src/capabilities/uwmScientificMetadata.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "UWM_SCIENTIFIC_METADATA_CAPABILITIES"
       ]
     },
     {
@@ -1184,6 +1193,7 @@
         "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
         "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
         "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
         "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
         "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
         "src/features/trusted-uwm-host/utils/uwmResponse.ts",
@@ -1200,6 +1210,7 @@
       "dependencies": [
         "src/capabilities/uwm.ts",
         "src/capabilities/uwmScienceOperations.ts",
+        "src/capabilities/uwmScientificMetadata.ts",
         "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
         "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
         "src/features/trusted-uwm-host/utils/uwmResponse.ts",
@@ -1287,6 +1298,23 @@
       ]
     },
     {
+      "path": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts",
+        "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmScientificMetadataOperations"
+      ]
+    },
+    {
       "path": "src/features/trusted-uwm-host/constants/uwmHost.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1328,6 +1356,16 @@
       ]
     },
     {
+      "path": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/uwm.ts"
+      ],
+      "exports": [
+        "createUwmScientificMetadataEnvelope"
+      ]
+    },
+    {
       "path": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1364,6 +1402,28 @@
       "dependencies": [],
       "exports": [
         "readUwmScienceInput"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "reconcileUwmScientificMetadataAsync"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "uwmScientificMetadataProfileFields",
+        "UwmScientificMetadataRequirement"
       ]
     },
     {
@@ -1657,6 +1717,11 @@
         "UwmRecordVisibilityPolicy",
         "UwmRoleGrants",
         "UwmScienceExportRequest",
+        "UwmScientificMetadataExchangeRequest",
+        "UwmScientificMetadataIdentity",
+        "UwmScientificMetadataImportRecord",
+        "UwmScientificMetadataImportRequest",
+        "UwmScientificMetadataRelationship",
         "UwmScope"
       ]
     },
@@ -1789,6 +1854,11 @@
         "UwmRecordVisibilityPolicy",
         "UwmRoleGrants",
         "UwmScienceExportRequest",
+        "UwmScientificMetadataExchangeRequest",
+        "UwmScientificMetadataIdentity",
+        "UwmScientificMetadataImportRecord",
+        "UwmScientificMetadataImportRequest",
+        "UwmScientificMetadataRelationship",
         "UwmScope"
       ]
     },
@@ -3220,7 +3290,7 @@
       "modulePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -3259,7 +3329,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 158,
+        "line": 189,
         "column": 1
       },
       "exportPaths": [
@@ -5893,7 +5963,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 174,
+        "line": 205,
         "column": 1
       },
       "exportPaths": [
@@ -6358,7 +6428,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 142,
+        "line": 173,
         "column": 1
       },
       "exportPaths": [
@@ -6390,7 +6460,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 147,
+        "line": 178,
         "column": 1
       },
       "exportPaths": [
@@ -6787,7 +6857,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 153,
+        "line": 184,
         "column": 1
       },
       "exportPaths": [
@@ -6903,6 +6973,206 @@
           "name": "representation",
           "kind": "property",
           "type": "\"normalized\" | \"raw\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resource",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmScientificMetadataExchangeRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 142,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "profile",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "version",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmScientificMetadataIdentity",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 148,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "fields",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmScientificMetadataImportRecord",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 159,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmScientificMetadataIdentity",
+        "UwmScientificMetadataRelationship"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "identity",
+          "kind": "property",
+          "type": "UwmScientificMetadataIdentity",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "record",
+          "kind": "property",
+          "type": "Readonly<Record<string, unknown>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "relationships",
+          "kind": "property",
+          "type": "Readonly<Record<string, UwmScientificMetadataRelationship>>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resource",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmScientificMetadataImportRequest",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 167,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmScientificMetadataExchangeRequest",
+        "UwmScientificMetadataImportRecord"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "profile",
+          "kind": "property",
+          "type": "UwmScientificMetadataExchangeRequest",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "records",
+          "kind": "property",
+          "type": "readonly UwmScientificMetadataImportRecord[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwmScientificMetadataRelationship",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/uwm.ts",
+      "sourceLocation": {
+        "filePath": "src/types/uwm.ts",
+        "line": 153,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwmScientificMetadataIdentity"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "identity",
+          "kind": "property",
+          "type": "UwmScientificMetadataIdentity",
           "required": true,
           "description": null
         },
@@ -11722,7 +11992,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     },
@@ -11733,7 +12003,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 71,
+        "line": 73,
         "column": 1
       }
     },
@@ -11744,7 +12014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 91,
+        "line": 93,
         "column": 1
       }
     },
@@ -11755,7 +12025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     },
@@ -11766,7 +12036,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 41,
+        "line": 42,
         "column": 9
       }
     },
@@ -11777,7 +12047,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 82,
+        "line": 83,
         "column": 1
       }
     },
@@ -11788,7 +12058,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 91,
+        "line": 92,
         "column": 1
       }
     },
@@ -11799,7 +12069,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 113,
+        "line": 114,
         "column": 1
       }
     },
@@ -11810,7 +12080,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 141,
+        "line": 142,
         "column": 1
       }
     },
@@ -11821,7 +12091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 166,
+        "line": 167,
         "column": 1
       }
     },
@@ -11832,7 +12102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 172,
+        "line": 173,
         "column": 9
       }
     },
@@ -11843,7 +12113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 201,
+        "line": 203,
         "column": 1
       }
     },
@@ -11854,7 +12124,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 220,
+        "line": 222,
         "column": 1
       }
     },
@@ -11865,7 +12135,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 229,
+        "line": 233,
         "column": 11
       }
     },
@@ -12173,7 +12443,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
-        "line": 237,
+        "line": 241,
         "column": 1
       }
     },
@@ -12184,29 +12454,117 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
-        "line": 257,
+        "line": 261,
         "column": 1
       }
     },
     {
-      "name": "isText",
-      "description": null,
+      "name": "createUwmScientificMetadataOperations",
+      "description": "Exchange the published UWM profile without creating another scientific model.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
-        "line": 277,
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 36,
         "column": 1
       }
     },
     {
-      "name": "isNumber",
-      "description": null,
+      "name": "readCategoriesAsync",
+      "description": "Read only entity lists declared by this host and authorized for this caller.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
-        "line": 281,
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "readResourceAsync",
+      "description": "Preserve unavailable declared operations as evidence rather than inventing records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "profileReference",
+      "description": "State the profile provenance without claiming external standard conformance.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 131,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateCompleteness",
+      "description": "Report each requirement from its real linked resource subjects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 140,
+        "column": 1
+      }
+    },
+    {
+      "name": "completenessOf",
+      "description": "Keep every field of one requirement on the same linked resource record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 151,
+        "column": 1
+      }
+    },
+    {
+      "name": "recordCompleteness",
+      "description": "Do not label partial coordinates or unrelated versions as complete.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 176,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesProfile",
+      "description": "Require the exact published profile and version for reads and writes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 190,
+        "column": 1
+      }
+    },
+    {
+      "name": "readScope",
+      "description": "Require an explicit bounded dataset, site and time selection for every exchange.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 199,
+        "column": 1
+      }
+    },
+    {
+      "name": "valueOf",
+      "description": "Read one own record value without permitting inherited properties.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 212,
         "column": 1
       }
     },
@@ -12239,7 +12597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
-        "line": 78,
+        "line": 85,
         "column": 1
       }
     },
@@ -12250,7 +12608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
-        "line": 83,
+        "line": 90,
         "column": 1
       }
     },
@@ -12273,6 +12631,72 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
         "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmScientificMetadataEnvelope",
+      "description": "Build the public import-compatible envelope without exposing host-generated IDs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "identityOf",
+      "description": "Use declared provider-facing keys and never a host-generated primary key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "convert",
+      "description": "Convert only complete portable graphs; unresolved internal references stay explicitly unavailable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "relationship",
+      "description": "Keep portable provider identifiers distinct from foreign-key relationships.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "valueOf",
+      "description": "Read one own record value without permitting inherited properties.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "serialize",
+      "description": "Render explicit identities in the profile's public envelope form.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "line": 124,
         "column": 1
       }
     },
@@ -12493,6 +12917,204 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
         "line": 137,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileUwmScientificMetadataAsync",
+      "description": "Reconcile the bounded profile envelope through only visible declared entity operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileRecordAsync",
+      "description": "Resolve relationships, reuse an equal record, or create exactly one visible record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "canReconcile",
+      "description": "Require both declared operations and grants before reading or writing metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasMatchingIdentity",
+      "description": "Require each portable identity field to agree with the submitted record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileResolvedRecordAsync",
+      "description": "Reconcile a record after its identity and relationship body have been resolved.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRelationshipsAsync",
+      "description": "Resolve each relationship through an earlier created record or a caller-visible list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "readImport",
+      "description": "Parse only the exact published profile and bounded explicitly identified records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 152,
+        "column": 1
+      }
+    },
+    {
+      "name": "readEntry",
+      "description": "Reject anonymous records before a declared operation executes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
+      "name": "readIdentity",
+      "description": "Read a non-empty provider identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 174,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRelationships",
+      "description": "Read relationship identities without accepting foreign internal IDs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 185,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesIdentity",
+      "description": "Compare the submitted stable identity exactly.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 203,
+        "column": 1
+      }
+    },
+    {
+      "name": "outcome",
+      "description": "Preserve an explicit incomplete outcome.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 207,
+        "column": 1
+      }
+    },
+    {
+      "name": "key",
+      "description": "Build a deterministic identity key for one reconciliation pass.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 216,
+        "column": 1
+      }
+    },
+    {
+      "name": "createdId",
+      "description": "Read only a server-confirmed generated ID.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 220,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesProfile",
+      "description": "Require the exact published profile version.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 229,
+        "column": 1
+      }
+    },
+    {
+      "name": "profileReference",
+      "description": "State profile provenance without external-standard claims.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 237,
+        "column": 1
+      }
+    },
+    {
+      "name": "valueOf",
+      "description": "Read one own record value without permitting inherited properties.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "line": 246,
+        "column": 1
+      }
+    },
+    {
+      "name": "uwmScientificMetadataProfileFields",
+      "description": "Return the actual linked resource subjects and fields for one published profile requirement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts",
+        "line": 59,
         "column": 1
       }
     },
@@ -14159,6 +14781,11 @@
       },
       {
         "fromPath": "src/capabilities/trustedHosts.ts",
+        "toPath": "src/capabilities/uwmScientificMetadata.ts",
+        "sourcePath": "src/capabilities/trustedHosts.ts"
+      },
+      {
+        "fromPath": "src/capabilities/trustedHosts.ts",
         "toPath": "src/capabilities/zefix.ts",
         "sourcePath": "src/capabilities/trustedHosts.ts"
       },
@@ -15383,6 +16010,11 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
       },
       {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
         "toPath": "src/capabilities/uwm.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
@@ -15390,6 +16022,11 @@
       {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
         "toPath": "src/capabilities/uwmScienceOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/capabilities/uwmScientificMetadata.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
       },
       {
@@ -15573,6 +16210,46 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
       },
       {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
         "fromPath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
         "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
         "sourcePath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts"
@@ -15581,6 +16258,11 @@
         "fromPath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts",
         "toPath": "src/types/uwm.ts",
         "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"
       },
       {
         "fromPath": "src/features/trusted-uwm-host/domain/readUwmEventRequest.ts",
@@ -15601,6 +16283,26 @@
         "fromPath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
         "toPath": "src/features/trusted-uwm-host/constants/uwmHost.ts",
         "sourcePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
       },
       {
         "fromPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
@@ -24827,6 +25529,12 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
       },
       {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmScientificMetadataOperations",
+        "callExpression": "createUwmScientificMetadataOperations",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
         "fromSymbol": "dispatchAsync",
         "toSymbol": "uwmResponse",
         "callExpression": "uwmResponse",
@@ -25494,20 +26202,14 @@
       },
       {
         "fromSymbol": "isEffectSample",
-        "toSymbol": "isText",
-        "callExpression": "isText",
+        "toSymbol": "text",
+        "callExpression": "readUwmScienceInput.text",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
       },
       {
         "fromSymbol": "isBioassay",
-        "toSymbol": "isNumber",
-        "callExpression": "isNumber",
-        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
-      },
-      {
-        "fromSymbol": "isBioassay",
-        "toSymbol": "isText",
-        "callExpression": "isText",
+        "toSymbol": "text",
+        "callExpression": "readUwmScienceInput.text",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
       },
       {
@@ -25524,15 +26226,135 @@
       },
       {
         "fromSymbol": "isEffectEstimate",
-        "toSymbol": "isText",
-        "callExpression": "isText",
+        "toSymbol": "text",
+        "callExpression": "readUwmScienceInput.text",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
       },
       {
-        "fromSymbol": "isEffectEstimate",
-        "toSymbol": "isNumber",
-        "callExpression": "isNumber",
-        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataExchange.id]",
+        "toSymbol": "matchesProfile",
+        "callExpression": "matchesProfile",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataExchange.id]",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataExchange.id]",
+        "toSymbol": "readScope",
+        "callExpression": "readScope",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataExchange.id]",
+        "toSymbol": "readCategoriesAsync",
+        "callExpression": "readCategoriesAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataExchange.id]",
+        "toSymbol": "validateCompleteness",
+        "callExpression": "validateCompleteness",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataExchange.id]",
+        "toSymbol": "createUwmScientificMetadataEnvelope",
+        "callExpression": "createUwmScientificMetadataEnvelope",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataExchange.id]",
+        "toSymbol": "profileReference",
+        "callExpression": "profileReference",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataImport.id]",
+        "toSymbol": "reconcileUwmScientificMetadataAsync",
+        "callExpression": "reconcileUwmScientificMetadataAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toSymbol": "readResourceAsync",
+        "callExpression": "readResourceAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "readResourceAsync",
+        "toSymbol": "hasOperation",
+        "callExpression": "context.hasOperation",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "readResourceAsync",
+        "toSymbol": "isGranted",
+        "callExpression": "context.isGranted",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "readResourceAsync",
+        "toSymbol": "fieldsOf",
+        "callExpression": "context.fieldsOf",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "readResourceAsync",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toSymbol": "completenessOf",
+        "callExpression": "completenessOf",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "completenessOf",
+        "toSymbol": "uwmScientificMetadataProfileFields",
+        "callExpression": "uwmScientificMetadataProfileFields",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toSymbol": "recordCompleteness",
+        "callExpression": "recordCompleteness",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toSymbol": "valueOf",
+        "callExpression": "valueOf",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "matchesProfile",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "readScope",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
       },
       {
         "fromSymbol": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
@@ -25557,6 +26379,48 @@
         "toSymbol": "toCell",
         "callExpression": "toCell",
         "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScienceTable.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "toSymbol": "identityOf",
+        "callExpression": "identityOf",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "toSymbol": "convert",
+        "callExpression": "convert",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "toSymbol": "serialize",
+        "callExpression": "serialize",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "toSymbol": "valueOf",
+        "callExpression": "valueOf",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"
+      },
+      {
+        "fromSymbol": "convert",
+        "toSymbol": "identityOf",
+        "callExpression": "identityOf",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "toSymbol": "relationship",
+        "callExpression": "relationship",
+        "sourcePath": "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts"
       },
       {
         "fromSymbol": "candidateRules",
@@ -25803,6 +26667,216 @@
         "toSymbol": "isText",
         "callExpression": "isText",
         "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "reconcileUwmScientificMetadataAsync",
+        "toSymbol": "readImport",
+        "callExpression": "readImport",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileUwmScientificMetadataAsync",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileUwmScientificMetadataAsync",
+        "toSymbol": "reconcileRecordAsync",
+        "callExpression": "reconcileRecordAsync",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileUwmScientificMetadataAsync",
+        "toSymbol": "profileReference",
+        "callExpression": "profileReference",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileRecordAsync",
+        "toSymbol": "canReconcile",
+        "callExpression": "canReconcile",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileRecordAsync",
+        "toSymbol": "outcome",
+        "callExpression": "outcome",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileRecordAsync",
+        "toSymbol": "hasMatchingIdentity",
+        "callExpression": "hasMatchingIdentity",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileRecordAsync",
+        "toSymbol": "resolveRelationshipsAsync",
+        "callExpression": "resolveRelationshipsAsync",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileRecordAsync",
+        "toSymbol": "reconcileResolvedRecordAsync",
+        "callExpression": "reconcileResolvedRecordAsync",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "canReconcile",
+        "toSymbol": "hasOperation",
+        "callExpression": "context.hasOperation",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "canReconcile",
+        "toSymbol": "isGranted",
+        "callExpression": "context.isGranted",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "valueOf",
+        "callExpression": "valueOf",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileResolvedRecordAsync",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileResolvedRecordAsync",
+        "toSymbol": "outcome",
+        "callExpression": "outcome",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileResolvedRecordAsync",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "matchesIdentity",
+        "callExpression": "matchesIdentity",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileResolvedRecordAsync",
+        "toSymbol": "key",
+        "callExpression": "key",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileResolvedRecordAsync",
+        "toSymbol": "createdId",
+        "callExpression": "createdId",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "key",
+        "callExpression": "key",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "hasOperation",
+        "callExpression": "context.hasOperation",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "isGranted",
+        "callExpression": "context.isGranted",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readImport",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readImport",
+        "toSymbol": "matchesProfile",
+        "callExpression": "matchesProfile",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readEntry",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readEntry",
+        "toSymbol": "readIdentity",
+        "callExpression": "readIdentity",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readEntry",
+        "toSymbol": "readRelationships",
+        "callExpression": "readRelationships",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readIdentity",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "readRelationships",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "__function",
+        "callExpression": "(() => {\n          const identity = readIdentity(target.identity);\n          return identity ? ([field, { identity, resource: target.resource }] as const) : undefined;\n        })",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
+        "toSymbol": "readIdentity",
+        "callExpression": "readIdentity",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "createdId",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
+      },
+      {
+        "fromSymbol": "matchesProfile",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts"
       },
       {
         "fromSymbol": "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
@@ -27743,6 +28817,41 @@
       {
         "fromSymbol": "UwmLabImportResult",
         "toType": "UwmFileReference",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmScientificMetadataIdentity",
+        "toType": "Readonly",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmScientificMetadataImportRecord",
+        "toType": "Readonly",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmScientificMetadataImportRecord",
+        "toType": "UwmScientificMetadataIdentity",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmScientificMetadataImportRecord",
+        "toType": "UwmScientificMetadataRelationship",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmScientificMetadataImportRequest",
+        "toType": "UwmScientificMetadataExchangeRequest",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmScientificMetadataImportRequest",
+        "toType": "UwmScientificMetadataImportRecord",
+        "sourcePath": "src/types/uwm.ts"
+      },
+      {
+        "fromSymbol": "UwmScientificMetadataRelationship",
+        "toType": "UwmScientificMetadataIdentity",
         "sourcePath": "src/types/uwm.ts"
       }
     ],

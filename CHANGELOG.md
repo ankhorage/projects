@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0
+
+### Minor Changes
+
+- dc7cc13: Add trusted, profile-versioned UWM scientific metadata exchange and bounded reconciliation.
+
 ## 2.8.0
 
 ### Minor Changes
