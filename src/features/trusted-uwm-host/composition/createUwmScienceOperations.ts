@@ -232,7 +232,11 @@ async function readBgiMeasurementAsync(context: UwmHostContext, caller: UwmCalle
 }
 
 function isEffectSample(value: UwmRecord): value is UwmRecord & UwmEffectSample {
-  return isText(value.id) && isText(value.interval_start) && isText(value.interval_end);
+  return (
+    readUwmScienceInput.text(value.id) !== undefined &&
+    readUwmScienceInput.text(value.interval_start) !== undefined &&
+    readUwmScienceInput.text(value.interval_end) !== undefined
+  );
 }
 function isBioassay(value: UwmRecord): value is UwmRecord & UwmBioassayMeasurement['bioassay'] {
   const {
@@ -248,10 +252,10 @@ function isBioassay(value: UwmRecord): value is UwmRecord & UwmBioassayMeasureme
   } = value;
   return (
     [id, sample_id, assay_name, effect_endpoint, method, value_state, quality_status].every(
-      isText,
+      (item) => readUwmScienceInput.text(item) !== undefined,
     ) &&
-    (resultValue === undefined || isNumber(resultValue)) &&
-    (unit === undefined || isText(unit))
+    (resultValue === undefined || typeof resultValue === 'number') &&
+    (unit === undefined || readUwmScienceInput.text(unit) !== undefined)
   );
 }
 function isEffectEstimate(value: UwmRecord): value is UwmRecord & UwmEffectModelEstimate {
@@ -263,21 +267,14 @@ function isEffectEstimate(value: UwmRecord): value is UwmRecord & UwmEffectModel
     isEffectSample(value.sample) &&
     isRecord(model) &&
     [id, version, assay_name, effect_endpoint, method, output_unit, calibration_provenance].every(
-      isText,
+      (item) => readUwmScienceInput.text(item) !== undefined,
     ) &&
-    isText(value.input_name) &&
-    isNumber(value.input_value) &&
-    isText(value.input_unit) &&
-    isNumber(value.value) &&
-    (value.uncertainty === undefined || isNumber(value.uncertainty)) &&
-    (value.uncertainty_basis === undefined || isText(value.uncertainty_basis))
+    readUwmScienceInput.text(value.input_name) !== undefined &&
+    typeof value.input_value === 'number' &&
+    readUwmScienceInput.text(value.input_unit) !== undefined &&
+    typeof value.value === 'number' &&
+    (value.uncertainty === undefined || typeof value.uncertainty === 'number') &&
+    (value.uncertainty_basis === undefined ||
+      readUwmScienceInput.text(value.uncertainty_basis) !== undefined)
   );
-}
-
-function isText(value: unknown): value is string {
-  return typeof value === 'string' && value.trim().length > 0;
-}
-
-function isNumber(value: unknown): value is number {
-  return typeof value === 'number';
 }

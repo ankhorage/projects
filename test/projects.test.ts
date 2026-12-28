@@ -56,6 +56,8 @@ describe('projects', () => {
       'projects.uwm.effects.predict',
       'projects.uwm.effects.compare',
       'projects.uwm.effects.bgi.compare',
+      'projects.uwm.scientific-metadata.exchange',
+      'projects.uwm.scientific-metadata.import',
       'projects.social.drafts.create',
       'projects.social.drafts.list',
       'projects.social.content.list',
