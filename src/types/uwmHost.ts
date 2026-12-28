@@ -6,6 +6,7 @@ import type { UwmCaller } from './uwm.js';
 /** Internal view the host operations have of the authorized runtime. */
 export interface UwmHostContext {
   readonly fieldsOf: (operationId: string) => readonly DbFieldDefinition[];
+  readonly hasOperation: (operationId: string) => boolean;
   readonly invokeAsync: (
     caller: UwmCaller,
     request: Readonly<{ operationId: string }> &

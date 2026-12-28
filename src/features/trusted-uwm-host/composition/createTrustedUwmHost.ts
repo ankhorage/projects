@@ -19,6 +19,7 @@ import { createUwmFileOperations } from './createUwmFileOperations.js';
 import { createUwmLabImportOperation } from './createUwmLabImportOperation.js';
 import { createUwmScienceExportOperation } from './createUwmScienceExportOperation.js';
 import { createUwmScienceOperations } from './createUwmScienceOperations.js';
+import { createUwmScientificMetadataOperations } from './createUwmScientificMetadataOperations.js';
 
 /***
  * Compose the Urban Water Monitor database and host operations for one project scope. Every request
@@ -44,6 +45,7 @@ export function createTrustedUwmHost(input: CreateTrustedUwmHostInput): TrustedU
     createUwmScienceExportOperation(context.host),
     createUwmEventOperations(context.host, input.eventRules),
     createUwmScienceOperations(context.host),
+    createUwmScientificMetadataOperations(context.host),
   );
   const runtime: ApiRuntime = {
     ...context.declared,

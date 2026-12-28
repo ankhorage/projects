@@ -382,7 +382,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `function`
 Module: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts`
-Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:28:1`
+Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:29:1`
 
 Compose the Urban Water Monitor database and host operations for one project scope. Every request
 is authenticated, matched against the scope and explicit role grants, restricted to visible
@@ -398,7 +398,7 @@ records and executed by the canonical authorized API runtime.
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:158:1`
+Source: `src/types/uwm.ts:189:1`
 
 ### Members
 
@@ -1230,7 +1230,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:174:1`
+Source: `src/types/uwm.ts:205:1`
 
 ### Members
 
@@ -1391,7 +1391,7 @@ Source: `src/types/uwm.ts:59:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:142:1`
+Source: `src/types/uwm.ts:173:1`
 
 ### Members
 
@@ -1403,7 +1403,7 @@ Source: `src/types/uwm.ts:142:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:147:1`
+Source: `src/types/uwm.ts:178:1`
 
 ### Members
 
@@ -1528,7 +1528,7 @@ Source: `src/types/uwm.ts:123:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:153:1`
+Source: `src/types/uwm.ts:184:1`
 
 ### Members
 
@@ -1566,6 +1566,72 @@ Source: `src/types/uwm.ts:135:1`
 | --- | --- | --- | --- | --- |
 | format | property | `"csv" \| "xlsx"` | yes |  |
 | representation | property | `"normalized" \| "raw"` | yes |  |
+| resource | property | `string` | yes |  |
+
+## UwmScientificMetadataExchangeRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:142:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| profile | property | `string` | yes |  |
+| version | property | `string` | yes |  |
+
+## UwmScientificMetadataIdentity
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:148:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| fields | property | `Readonly<Record<string, string>>` | yes |  |
+
+## UwmScientificMetadataImportRecord
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:159:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| identity | property | `UwmScientificMetadataIdentity` | yes |  |
+| record | property | `Readonly<Record<string, unknown>>` | yes |  |
+| relationships | property | `Readonly<Record<string, UwmScientificMetadataRelationship>>` | no |  |
+| resource | property | `string` | yes |  |
+
+## UwmScientificMetadataImportRequest
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:167:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| profile | property | `UwmScientificMetadataExchangeRequest` | yes |  |
+| records | property | `readonly UwmScientificMetadataImportRecord[]` | yes |  |
+
+## UwmScientificMetadataRelationship
+
+Kind: `type`
+Module: `src/types/uwm.ts`
+Source: `src/types/uwm.ts:153:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| identity | property | `UwmScientificMetadataIdentity` | yes |  |
 | resource | property | `string` | yes |  |
 
 ## UwmScope

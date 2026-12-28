@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/projects",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Standalone project identity and repository actions.",
   "keywords": [
     "ankhorage",
@@ -419,6 +419,36 @@
         },
         "label": "Compare BGI bioassays",
         "description": "Compare visible paired BGI bioassay measurements."
+      },
+      {
+        "id": "projects.uwm.scientific-metadata.exchange",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "storage",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Exchange scientific metadata",
+        "description": "Exchange visible UWM scientific metadata using the published versioned profile."
+      },
+      {
+        "id": "projects.uwm.scientific-metadata.import",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Reconcile scientific metadata",
+        "description": "Reconcile bounded scientific metadata through visible declared UWM entity operations."
       },
       {
         "id": "projects.social.drafts.create",

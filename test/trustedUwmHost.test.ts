@@ -13,6 +13,7 @@ import {
   type CreateTrustedUwmHostInput,
   type UwmCaller,
   type UwmEventRules,
+  type UwmScientificMetadataImportRequest,
 } from '../src/index.js';
 
 const scope = { tenantId: 'tenant-a', projectId: 'project-a', environmentId: 'local' };
@@ -161,6 +162,77 @@ describe('trusted Urban Water Monitor access control', () => {
 });
 
 describe('trusted Urban Water Monitor files and exchange', () => {
+  test('exchanges the published profile and reconciles identified metadata without duplicates', async () => {
+    const fixture = createFixture({});
+    const exchange = await fixture.send('projects.uwm.scientific-metadata.exchange', {
+      query: {
+        profile: 'uwm-scientific-metadata',
+        version: '1.0.0',
+        dataset_id: 'dataset-visible',
+        site_id: 'site-visible',
+        time_start: '2026-01-01T00:00:00Z',
+        time_end: '2026-12-31T23:59:59Z',
+      },
+    });
+    expect(exchange.status).toBe(200);
+    const data = (
+      exchange.body as {
+        data: { categories: { what: readonly { resource: string }[] }; profile: unknown };
+      }
+    ).data;
+    expect(data.profile).toMatchObject({ id: 'uwm-scientific-metadata', version: '1.0.0' });
+    expect(data.categories.what).toContainEqual(
+      expect.objectContaining({ resource: 'scientific_variable' }),
+    );
+
+    const body = (exchange.body as { data: { envelope: UwmScientificMetadataImportRequest } }).data
+      .envelope;
+    expect(body).toMatchObject({
+      profile: { profile: 'uwm-scientific-metadata', version: '1.0.0' },
+      records: [
+        {
+          resource: 'scientific_variable',
+          identity: { fields: { canonical_id: 'urn:variable:temperature' } },
+          record: {
+            canonical_id: 'urn:variable:temperature',
+            name: 'Temperature',
+            domain: 'physical',
+            default_unit: 'degC',
+            sample_medium: 'water',
+          },
+        },
+        {
+          resource: 'variable_identifier',
+          relationships: {
+            variable_id: {
+              resource: 'scientific_variable',
+              identity: { fields: { canonical_id: 'urn:variable:temperature' } },
+            },
+          },
+        },
+      ],
+    });
+    expect((await fixture.send('projects.uwm.scientific-metadata.import', { body })).status).toBe(
+      201,
+    );
+    const repeated = await fixture.send('projects.uwm.scientific-metadata.import', { body });
+    expect(
+      (repeated.body as { data: { outcomes: readonly { status: string }[] } }).data.outcomes,
+    ).toContainEqual(expect.objectContaining({ status: 'reconciled' }));
+    expect(fixture.tables.scientific_variables).toHaveLength(1);
+
+    const [submitted] = body.records;
+    if (!submitted) throw new Error('The metadata import fixture must contain one record.');
+    const conflict = await fixture.send('projects.uwm.scientific-metadata.import', {
+      body: {
+        ...body,
+        records: [{ ...submitted, record: { ...submitted.record, name: 'Changed' } }],
+      },
+    });
+    expect(conflict.status).toBe(409);
+    expect(fixture.tables.scientific_variables).toHaveLength(1);
+  });
+
   test('stores private bytes and signs them only through a visible record', async () => {
     const fixture = createFixture({});
     const upload = await fixture.send('projects.uwm.files.upload', {
@@ -404,6 +476,24 @@ function createFixture(options: {
       { id: 'visible', value: 1, unit: null },
       { id: 'secret', value: 2, hidden: true },
     ],
+    scientific_variables: [
+      {
+        id: 'variable-visible',
+        canonical_id: 'urn:variable:temperature',
+        name: 'Temperature',
+        domain: 'physical',
+        default_unit: 'degC',
+        sample_medium: 'water',
+      },
+    ],
+    variable_identifiers: [
+      {
+        id: 'identifier-visible',
+        variable_id: 'variable-visible',
+        provider: 'BAFU',
+        identifier: 'temperature',
+      },
+    ],
     lab_results: [],
     model_estimates: [],
     media: [],
@@ -422,6 +512,8 @@ function createFixture(options: {
     'projects.uwm.files.download',
     'projects.uwm.lab.import',
     'projects.uwm.science.export',
+    'projects.uwm.scientific-metadata.exchange',
+    'projects.uwm.scientific-metadata.import',
     'projects.uwm.events.candidates',
     'projects.uwm.scenarios.calculate',
     'projects.uwm.scenarios.compare',
@@ -546,6 +638,21 @@ function createDeclaration() {
         field('uncertainty', 'number'),
         field('provenance', 'json'),
       ],
+    },
+    scientific_variable: {
+      table: 'scientific_variables',
+      fields: [
+        ...base,
+        field('canonical_id'),
+        field('name'),
+        field('domain'),
+        field('default_unit'),
+        field('sample_medium'),
+      ],
+    },
+    variable_identifier: {
+      table: 'variable_identifiers',
+      fields: [...base, field('variable_id', 'uuid'), field('provider'), field('identifier')],
     },
   };
   const dataSources: Record<string, DatabaseDataSourceConfig> = {

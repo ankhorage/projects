@@ -138,6 +138,37 @@ export interface UwmScienceExportRequest {
   readonly resource: string;
 }
 
+/** One profile-versioned scientific metadata exchange request. */
+export interface UwmScientificMetadataExchangeRequest {
+  readonly profile: string;
+  readonly version: string;
+}
+
+/** A provider-scoped identity used to reconcile one declared UWM entity. */
+export interface UwmScientificMetadataIdentity {
+  readonly fields: Readonly<Record<string, string>>;
+}
+
+/** A relationship is named by a declared resource and its provider-scoped identity. */
+export interface UwmScientificMetadataRelationship {
+  readonly identity: UwmScientificMetadataIdentity;
+  readonly resource: string;
+}
+
+/** One bounded record submitted to the profile-aware reconciliation operation. */
+export interface UwmScientificMetadataImportRecord {
+  readonly identity: UwmScientificMetadataIdentity;
+  readonly record: UwmRecord;
+  readonly resource: string;
+  readonly relationships?: Readonly<Record<string, UwmScientificMetadataRelationship>>;
+}
+
+/** Request body of `projects.uwm.scientific-metadata.import`. */
+export interface UwmScientificMetadataImportRequest {
+  readonly profile: UwmScientificMetadataExchangeRequest;
+  readonly records: readonly UwmScientificMetadataImportRecord[];
+}
+
 /** Request body of `projects.uwm.events.candidates`. */
 export interface UwmEventCandidatesRequest {
   readonly rules: readonly UwmCandidateRule[];
