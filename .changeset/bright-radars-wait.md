@@ -1,5 +1,5 @@
 ---
-'@ankhorage/projects': patch
+'@ankhorage/projects': minor
 ---
 
-Update the MeteoSwiss provider dependency to the released 2.14.1 binary transport and ODIM radar decoder.
+Add trusted MeteoSwiss radar retrieval and explicit UWM observation recording using the released Data Sources 2.15.0 STAC, bounded binary transport, and WGS84 ODIM decoder.

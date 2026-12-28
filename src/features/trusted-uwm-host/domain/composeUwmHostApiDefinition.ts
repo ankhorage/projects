@@ -60,9 +60,11 @@ function createUwmHostOperationConfig(
           }
         : id === UWM_HOST_OPERATIONS.metadataExchange.id
           ? { validationError: uwmValidationError(['invalid_profile']) }
-          : id === UWM_HOST_OPERATIONS.metadataImport.id
-            ? { validationError: uwmValidationError(['invalid_metadata_import']) }
-            : {}),
+          : id === UWM_HOST_OPERATIONS.radarRetrieve.id || id === UWM_HOST_OPERATIONS.radarRecord.id
+            ? { validationError: uwmValidationError(['invalid_radar_request']) }
+            : id === UWM_HOST_OPERATIONS.metadataImport.id
+              ? { validationError: uwmValidationError(['invalid_metadata_import']) }
+              : {}),
     ...(query === undefined
       ? {}
       : {
