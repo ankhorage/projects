@@ -382,7 +382,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `function`
 Module: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts`
-Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:30:1`
+Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:32:1`
 
 Compose the Urban Water Monitor database and host operations for one project scope. Every request
 is authenticated, matched against the scope and explicit role grants, restricted to visible
@@ -398,7 +398,7 @@ records and executed by the canonical authorized API runtime.
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:236:1`
+Source: `src/types/uwm.ts:237:1`
 
 ### Members
 
@@ -409,6 +409,7 @@ Source: `src/types/uwm.ts:236:1`
 | authenticateCallerAsync | property | `(request: ApiRequest) => Promise<undefined \| UwmCaller>` | yes |  |
 | dataSources | property | `Readonly<Record<string, DatabaseDataSourceConfig>>` | yes |  |
 | definition | property | `InternalRestApiDefinition` | yes |  |
+| environmental | property | `Readonly<{ fetch: EndpointTestFetch; bafuLiveMaxAgeMinutes?: number; credentialResolver?: EndpointTestCredentialResolver; }>` | no |  |
 | eventRules | property | `UwmEventRules` | yes |  |
 | files | property | `UwmFileStorage` | yes |  |
 | isRecordVisibleAsync | property | `UwmRecordVisibilityPolicy` | yes |  |
@@ -1231,7 +1232,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:253:1`
+Source: `src/types/uwm.ts:261:1`
 
 ### Members
 
@@ -1336,6 +1337,14 @@ Kind: `unknown`
 Module: `src/types/projects.ts`
 Source: `src/types/projects.ts:25:1`
 
+## UWM_ENVIRONMENTAL_SOURCE_CAPABILITIES
+
+Kind: `value`
+Module: `src/capabilities/uwmEnvironmentalSources.ts`
+Source: `src/capabilities/uwmEnvironmentalSources.ts:4:14`
+
+Publish separately granted official-source discovery and retrieval.
+
 ## UWM_FILE_UPLOAD_POLICY
 
 Kind: `value`
@@ -1364,7 +1373,7 @@ Publish the separately granted trusted radar retrieval and recording capabilitie
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:20:1`
+Source: `src/types/uwm.ts:21:1`
 
 ### Members
 
@@ -1380,13 +1389,13 @@ Source: `src/types/uwm.ts:20:1`
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:55:1`
+Source: `src/types/uwm.ts:56:1`
 
 ## UwmContextWindow
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:64:1`
+Source: `src/types/uwm.ts:65:1`
 
 ### Members
 
@@ -1400,7 +1409,7 @@ Source: `src/types/uwm.ts:64:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:178:1`
+Source: `src/types/uwm.ts:179:1`
 
 ### Members
 
@@ -1412,7 +1421,7 @@ Source: `src/types/uwm.ts:178:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:183:1`
+Source: `src/types/uwm.ts:184:1`
 
 ### Members
 
@@ -1425,7 +1434,7 @@ Source: `src/types/uwm.ts:183:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:74:1`
+Source: `src/types/uwm.ts:75:1`
 
 ### Members
 
@@ -1440,7 +1449,7 @@ Source: `src/types/uwm.ts:74:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:122:1`
+Source: `src/types/uwm.ts:123:1`
 
 ### Members
 
@@ -1453,7 +1462,7 @@ Source: `src/types/uwm.ts:122:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:117:1`
+Source: `src/types/uwm.ts:118:1`
 
 ### Members
 
@@ -1465,7 +1474,7 @@ Source: `src/types/uwm.ts:117:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:106:1`
+Source: `src/types/uwm.ts:107:1`
 
 ### Members
 
@@ -1483,7 +1492,7 @@ Source: `src/types/uwm.ts:106:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:48:1`
+Source: `src/types/uwm.ts:49:1`
 
 ### Members
 
@@ -1497,7 +1506,7 @@ Source: `src/types/uwm.ts:48:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:99:1`
+Source: `src/types/uwm.ts:100:1`
 
 ### Members
 
@@ -1511,7 +1520,7 @@ Source: `src/types/uwm.ts:99:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:134:1`
+Source: `src/types/uwm.ts:135:1`
 
 ### Members
 
@@ -1524,7 +1533,7 @@ Source: `src/types/uwm.ts:134:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:128:1`
+Source: `src/types/uwm.ts:129:1`
 
 ### Members
 
@@ -1537,7 +1546,7 @@ Source: `src/types/uwm.ts:128:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:189:1`
+Source: `src/types/uwm.ts:190:1`
 
 ### Members
 
@@ -1549,7 +1558,7 @@ Source: `src/types/uwm.ts:189:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:216:1`
+Source: `src/types/uwm.ts:217:1`
 
 ### Members
 
@@ -1569,7 +1578,7 @@ Source: `src/types/uwm.ts:216:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:207:1`
+Source: `src/types/uwm.ts:208:1`
 
 ### Members
 
@@ -1582,7 +1591,7 @@ Source: `src/types/uwm.ts:207:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:202:1`
+Source: `src/types/uwm.ts:203:1`
 
 ### Members
 
@@ -1598,7 +1607,7 @@ Source: `src/types/uwm.ts:202:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:194:1`
+Source: `src/types/uwm.ts:195:1`
 
 ### Members
 
@@ -1613,7 +1622,7 @@ Source: `src/types/uwm.ts:194:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:229:1`
+Source: `src/types/uwm.ts:230:1`
 
 ### Members
 
@@ -1627,25 +1636,25 @@ Source: `src/types/uwm.ts:229:1`
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:35:1`
+Source: `src/types/uwm.ts:36:1`
 
 ## UwmRecordVisibilityPolicy
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:38:1`
+Source: `src/types/uwm.ts:39:1`
 
 ## UwmRoleGrants
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:32:1`
+Source: `src/types/uwm.ts:33:1`
 
 ## UwmScienceExportRequest
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:140:1`
+Source: `src/types/uwm.ts:141:1`
 
 ### Members
 
@@ -1659,7 +1668,7 @@ Source: `src/types/uwm.ts:140:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:147:1`
+Source: `src/types/uwm.ts:148:1`
 
 ### Members
 
@@ -1672,7 +1681,7 @@ Source: `src/types/uwm.ts:147:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:153:1`
+Source: `src/types/uwm.ts:154:1`
 
 ### Members
 
@@ -1684,7 +1693,7 @@ Source: `src/types/uwm.ts:153:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:164:1`
+Source: `src/types/uwm.ts:165:1`
 
 ### Members
 
@@ -1699,7 +1708,7 @@ Source: `src/types/uwm.ts:164:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:172:1`
+Source: `src/types/uwm.ts:173:1`
 
 ### Members
 
@@ -1712,7 +1721,7 @@ Source: `src/types/uwm.ts:172:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:158:1`
+Source: `src/types/uwm.ts:159:1`
 
 ### Members
 
@@ -1725,4 +1734,4 @@ Source: `src/types/uwm.ts:158:1`
 
 Kind: `unknown`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:29:1`
+Source: `src/types/uwm.ts:30:1`

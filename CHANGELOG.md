@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.11.0
+
+### Minor Changes
+
+- 204cdf8: Add bounded, classified official environmental source retrieval to the trusted Urban Water Monitor host, plus explicit NAWA Trend observation reconciliation through the published scientific metadata import.
+
 ## 2.10.0
 
 ### Minor Changes
