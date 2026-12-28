@@ -1,3 +1,4 @@
+export { UWM_RADAR_CAPABILITIES } from './capabilities/uwmRadar.js';
 export { createProjectRepositoryDb } from './features/projects/adapters/createProjectRepositoryDb.js';
 export { projects } from './features/projects/application/projects.js';
 export { transferProjectAsync } from './features/projects/application/transferProjectAsync.js';
@@ -171,6 +172,11 @@ export type {
   UwmLabImportError,
   UwmLabImportResult,
   UwmMeasurementComparisonRequest,
+  UwmRadarObservation,
+  UwmRadarProvider,
+  UwmRadarRecordRequest,
+  UwmRadarRequest,
+  UwmRadarRetrieval,
   UwmRecord,
   UwmRecordVisibilityPolicy,
   UwmRoleGrants,

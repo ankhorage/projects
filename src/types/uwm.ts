@@ -10,6 +10,11 @@ import type {
   StorageResolveAdapter,
   StorageUploadInput,
 } from '@ankhorage/contracts/storage';
+import type {
+  EndpointTestFetch,
+  MeteoSwissRadarDecodeInput,
+  MeteoSwissRadarDecodeResult,
+} from '@ankhorage/data-sources';
 
 /** One authenticated Urban Water Monitor caller. Identity is server-owned, never request input. */
 export interface UwmCaller {
@@ -185,6 +190,48 @@ export interface UwmMeasurementComparisonRequest {
   readonly eventId?: string;
 }
 
+/** A bounded, scoped radar query. The host selects assets from official discovery. */
+export interface UwmRadarRequest {
+  readonly locationId: string;
+  readonly product: 'combiprecip' | 'precip';
+  readonly timeEnd: string;
+  readonly timeStart: string;
+}
+
+/** Recording requires a visible, verified MeteoSwiss source-dataset record. */
+export interface UwmRadarRecordRequest extends UwmRadarRequest {
+  readonly sourceDatasetId: string;
+}
+
+/** Server-only transport and decoder inputs for radar retrieval. */
+export interface UwmRadarProvider {
+  /** Enforce `arrayBuffer(maxBytes)`, reject redirects and never attach credentials. */
+  readonly fetch: EndpointTestFetch;
+  readonly decodeAsync?: (
+    input: MeteoSwissRadarDecodeInput,
+  ) => Promise<MeteoSwissRadarDecodeResult>;
+}
+
+/** One caller-safe sample with the source facts required for later recording. */
+export interface UwmRadarObservation {
+  readonly asset: Readonly<{ id: string; checksum?: string }>;
+  readonly grid: MeteoSwissRadarDecodeResult['grid'];
+  readonly interval: MeteoSwissRadarDecodeResult['interval'];
+  readonly product: MeteoSwissRadarDecodeResult['product'];
+  readonly quality: MeteoSwissRadarDecodeResult['quality'];
+  readonly sample: MeteoSwissRadarDecodeResult['samples'][number];
+  readonly source: MeteoSwissRadarDecodeResult['source'];
+  readonly unit: MeteoSwissRadarDecodeResult['unit'];
+  readonly accumulationMinutes?: MeteoSwissRadarDecodeResult['accumulationMinutes'];
+}
+
+/** Retrieval has no database side effect. */
+export interface UwmRadarRetrieval {
+  readonly locationId: string;
+  readonly observations: readonly UwmRadarObservation[];
+  readonly sourceDataset: Readonly<{ provider: 'meteoswiss'; sourceId: string }>;
+}
+
 /** Everything a composing host has to supply. Nothing is provisioned or read from the environment. */
 export interface CreateTrustedUwmHostInput {
   /** Adapter of this host's project scope. */
@@ -198,6 +245,7 @@ export interface CreateTrustedUwmHostInput {
   readonly isRecordVisibleAsync: UwmRecordVisibilityPolicy;
   readonly roleGrants: UwmRoleGrants;
   readonly scope: UwmScope;
+  readonly radar?: UwmRadarProvider;
   readonly authenticateCallerAsync: (request: ApiRequest) => Promise<undefined | UwmCaller>;
 }
 

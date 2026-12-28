@@ -17,6 +17,7 @@ import { createUwmDispatch } from './createUwmDispatch.js';
 import { createUwmEventOperations } from './createUwmEventOperations.js';
 import { createUwmFileOperations } from './createUwmFileOperations.js';
 import { createUwmLabImportOperation } from './createUwmLabImportOperation.js';
+import { createUwmRadarOperations } from './createUwmRadarOperations.js';
 import { createUwmScienceExportOperation } from './createUwmScienceExportOperation.js';
 import { createUwmScienceOperations } from './createUwmScienceOperations.js';
 import { createUwmScientificMetadataOperations } from './createUwmScientificMetadataOperations.js';
@@ -46,6 +47,7 @@ export function createTrustedUwmHost(input: CreateTrustedUwmHostInput): TrustedU
     createUwmEventOperations(context.host, input.eventRules),
     createUwmScienceOperations(context.host),
     createUwmScientificMetadataOperations(context.host),
+    createUwmRadarOperations(context.host, input.radar),
   );
   const runtime: ApiRuntime = {
     ...context.declared,

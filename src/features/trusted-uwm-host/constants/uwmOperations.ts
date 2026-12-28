@@ -13,6 +13,8 @@ export const UWM_HOST_OPERATIONS: Readonly<
     | 'labImport'
     | 'metadataExchange'
     | 'metadataImport'
+    | 'radarRecord'
+    | 'radarRetrieve'
     | 'scenarioCalculate'
     | 'scenarioCompare'
     | 'scienceExport'
@@ -59,6 +61,18 @@ export const UWM_HOST_OPERATIONS: Readonly<
     intent: 'create',
     method: 'POST',
     path: '/scientific-metadata',
+  },
+  radarRetrieve: {
+    id: 'projects.uwm.radar.retrieve',
+    intent: 'read',
+    method: 'POST',
+    path: '/radar/retrieve',
+  },
+  radarRecord: {
+    id: 'projects.uwm.radar.record',
+    intent: 'create',
+    method: 'POST',
+    path: '/radar/record',
   },
   eventCandidates: {
     id: 'projects.uwm.events.candidates',
