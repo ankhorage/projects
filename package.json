@@ -346,6 +346,81 @@
         "description": "Set visible model estimates beside comparable measurements."
       },
       {
+        "id": "projects.uwm.scenarios.calculate",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Calculate pollutant-load scenario",
+        "description": "Calculate one documented pollutant-load scenario using the published scientific rule."
+      },
+      {
+        "id": "projects.uwm.scenarios.compare",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Compare pollutant-load scenarios",
+        "description": "Compare documented baseline and changed-event pollutant-load scenarios."
+      },
+      {
+        "id": "projects.uwm.effects.predict",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Predict calibrated effect",
+        "description": "Evaluate an explicit versioned calibrated effect model without inferring calibration."
+      },
+      {
+        "id": "projects.uwm.effects.compare",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Compare bioassay and model effect",
+        "description": "Compare visible measured bioassays and modelled effect estimates."
+      },
+      {
+        "id": "projects.uwm.effects.bgi.compare",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "invoke"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Compare BGI bioassays",
+        "description": "Compare visible paired BGI bioassay measurements."
+      },
+      {
         "id": "projects.social.drafts.create",
         "owner": "@ankhorage/projects",
         "access": [
@@ -922,7 +997,7 @@
     "@ankhorage/api": "^0.12.0",
     "@ankhorage/api-fastify": "^0.5.1",
     "@ankhorage/connection": "^0.3.0",
-    "@ankhorage/contracts": "^31.5.0",
+    "@ankhorage/contracts": "^31.7.0",
     "@ankhorage/data-sources": "^2.6.20",
     "@ankhorage/db-fs": "^0.2.1",
     "@ankhorage/expo-runtime": "^11.7.0",
@@ -932,12 +1007,12 @@
     "@ankhorage/runtime": "^6.8.11",
     "@ankhorage/secrets": "^0.3.2",
     "@ankhorage/social": "^0.8.0",
-    "@ankhorage/templates": "^13.46.0",
+    "@ankhorage/templates": "^13.49.5",
     "@ankhorage/utility": "^1.15.0"
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.50",
-    "@ankhorage/devtools": "^3.4.67",
+    "@ankhorage/devtools": "^3.4.77",
     "@ankhorage/paradox": "^0.7.2",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
