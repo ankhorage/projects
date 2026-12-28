@@ -346,6 +346,36 @@
         "description": "Set visible model estimates beside comparable measurements."
       },
       {
+        "id": "projects.uwm.sources.retrieve",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "read"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Retrieve official environmental source",
+        "description": "Retrieve a bounded, classified result from a configured official provider."
+      },
+      {
+        "id": "projects.uwm.nawa-trend.record",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Reconcile NAWA Trend observations",
+        "description": "Reconcile evaluated NAWA Trend rows through visible UWM entity operations."
+      },
+      {
         "id": "projects.uwm.radar.retrieve",
         "owner": "@ankhorage/projects",
         "access": [
@@ -449,36 +479,6 @@
         },
         "label": "Compare BGI bioassays",
         "description": "Compare visible paired BGI bioassay measurements."
-      },
-      {
-        "id": "projects.uwm.sources.retrieve",
-        "owner": "@ankhorage/projects",
-        "access": [
-          "read"
-        ],
-        "binding": {
-          "kind": "action",
-          "bindableAs": [
-            "target"
-          ]
-        },
-        "label": "Retrieve official environmental source",
-        "description": "Retrieve a bounded, classified result from a configured official provider."
-      },
-      {
-        "id": "projects.uwm.nawa-trend.record",
-        "owner": "@ankhorage/projects",
-        "access": [
-          "write"
-        ],
-        "binding": {
-          "kind": "action",
-          "bindableAs": [
-            "target"
-          ]
-        },
-        "label": "Reconcile NAWA Trend observations",
-        "description": "Reconcile evaluated NAWA Trend rows through visible UWM entity operations."
       },
       {
         "id": "projects.uwm.scientific-metadata.exchange",
