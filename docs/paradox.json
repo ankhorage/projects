@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.7.1",
+      "value": "v2.8.0",
       "color": "cb3837"
     },
     {
@@ -109,6 +109,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/capabilities/uwm.ts",
+        "src/capabilities/uwmScienceOperations.ts",
         "src/capabilities/zefix.ts"
       ],
       "exports": [
@@ -121,6 +122,14 @@
       "dependencies": [],
       "exports": [
         "UWM_CAPABILITIES"
+      ]
+    },
+    {
+      "path": "src/capabilities/uwmScienceOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "UWM_SCIENCE_OPERATION_CAPABILITIES"
       ]
     },
     {
@@ -297,7 +306,7 @@
       "path": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/capabilities/uwm.ts"
+        "src/capabilities/index.ts"
       ],
       "exports": [
         "createTrustedUwmHostServerFiles",
@@ -1174,6 +1183,7 @@
         "src/features/trusted-uwm-host/composition/createUwmFileOperations.ts",
         "src/features/trusted-uwm-host/composition/createUwmLabImportOperation.ts",
         "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
+        "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
         "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
         "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
         "src/features/trusted-uwm-host/utils/uwmResponse.ts",
@@ -1189,6 +1199,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/capabilities/uwm.ts",
+        "src/capabilities/uwmScienceOperations.ts",
         "src/features/trusted-uwm-host/adapters/createUwmScopedDbAdapter.ts",
         "src/features/trusted-uwm-host/application/prepareUwmWriteAsync.ts",
         "src/features/trusted-uwm-host/utils/uwmResponse.ts",
@@ -1261,6 +1272,21 @@
       ]
     },
     {
+      "path": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmScienceOperations"
+      ]
+    },
+    {
       "path": "src/features/trusted-uwm-host/constants/uwmHost.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1330,6 +1356,14 @@
       ],
       "exports": [
         "readUwmLabRows"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readUwmScienceInput"
       ]
     },
     {
@@ -3186,7 +3220,7 @@
       "modulePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -5896,7 +5930,7 @@
       "modulePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
-        "line": 10,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -7849,7 +7883,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
-        "line": 20,
+        "line": 31,
         "column": 1
       }
     },
@@ -7860,18 +7894,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
-        "line": 65,
+        "line": 76,
         "column": 1
       }
     },
     {
       "name": "assertCompleteUwmRequirements",
-      "description": "Require all canonical capabilities from Projects so a partial declaration cannot expose a partial host.",
+      "description": "Require the published baseline while allowing declared feature additions to remain optional.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
-        "line": 72,
+        "line": 83,
         "column": 1
       }
     },
@@ -7882,7 +7916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
-        "line": 91,
+        "line": 99,
         "column": 1
       }
     },
@@ -11688,7 +11722,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -11699,7 +11733,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 69,
+        "line": 71,
         "column": 1
       }
     },
@@ -11710,7 +11744,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 89,
+        "line": 91,
         "column": 1
       }
     },
@@ -11721,7 +11755,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -11732,7 +11766,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 40,
+        "line": 41,
         "column": 9
       }
     },
@@ -11743,7 +11777,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 81,
+        "line": 82,
         "column": 1
       }
     },
@@ -11754,7 +11788,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 90,
+        "line": 91,
         "column": 1
       }
     },
@@ -11765,7 +11799,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 112,
+        "line": 113,
         "column": 1
       }
     },
@@ -11776,7 +11810,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 140,
+        "line": 141,
         "column": 1
       }
     },
@@ -11787,7 +11821,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 165,
+        "line": 166,
         "column": 1
       }
     },
@@ -11798,7 +11832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 171,
+        "line": 172,
         "column": 9
       }
     },
@@ -11809,7 +11843,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 200,
+        "line": 201,
         "column": 1
       }
     },
@@ -11820,7 +11854,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 219,
+        "line": 220,
         "column": 1
       }
     },
@@ -11831,7 +11865,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
-        "line": 226,
+        "line": 229,
         "column": 11
       }
     },
@@ -11975,6 +12009,204 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
         "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmScienceOperations",
+      "description": "Bind published scientific rules to visible evidence and explicit researcher assumptions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "calculateScenario",
+      "description": "Calculate explicit researcher assumptions after verifying referenced records are visible.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareScenarios",
+      "description": "Compare two explicit researcher scenario assumptions through the published rule.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "predictEffect",
+      "description": "Evaluate an explicit calibration against one visible sample rather than caller-supplied evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareEffects",
+      "description": "Compare one visible bioassay and sample against visible persisted model estimates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareBgiEffects",
+      "description": "Compare visible bioassays using explicitly documented pairing assumptions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 132,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPersistedCandidate",
+      "description": "Preserve complete rule input, researcher assumptions and bounds in a persisted estimate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "persistenceFailure",
+      "description": "Return the actual failed write status without representing it as persisted evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 167,
+        "column": 1
+      }
+    },
+    {
+      "name": "readVisibleAsync",
+      "description": "Resolve one declared record only through the caller-scoped host operation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 172,
+        "column": 1
+      }
+    },
+    {
+      "name": "readEffectSampleAsync",
+      "description": "Decode the stored sample fields required by the Templates effect-rule contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 187,
+        "column": 1
+      }
+    },
+    {
+      "name": "readMeasurementAsync",
+      "description": "Join a visible stored bioassay to its visible stored source sample.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 195,
+        "column": 1
+      }
+    },
+    {
+      "name": "readEstimateAsync",
+      "description": "Decode one visible persisted model estimate into the published comparison shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 214,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBgiMeasurementAsync",
+      "description": "Join stored evidence to the caller-declared non-evidence BGI pairing basis.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 222,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEffectSample",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 234,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBioassay",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 237,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEffectEstimate",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 257,
+        "column": 1
+      }
+    },
+    {
+      "name": "isText",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 277,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNumber",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "line": 281,
         "column": 1
       }
     },
@@ -12129,6 +12361,138 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts",
         "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "isScenario",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "isScenarioDescription",
+      "description": "Validate the scalar scientific inputs required to identify one scenario.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "isScenarioProvenance",
+      "description": "Validate the declared provenance without accepting inferred source evidence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "isScenarioSource",
+      "description": "Validate one explicitly declared source reference and its stated basis.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOptionalText",
+      "description": "Keep optional record references absent or textually valid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBgiTreatment",
+      "description": "Validate the optional BGI treatment assumptions when a scenario declares them.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRange",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRunoff",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "isModel",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPairing",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "isText",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 134,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNumber",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "line": 137,
         "column": 1
       }
     },
@@ -13790,6 +14154,11 @@
       },
       {
         "fromPath": "src/capabilities/trustedHosts.ts",
+        "toPath": "src/capabilities/uwmScienceOperations.ts",
+        "sourcePath": "src/capabilities/trustedHosts.ts"
+      },
+      {
+        "fromPath": "src/capabilities/trustedHosts.ts",
         "toPath": "src/capabilities/zefix.ts",
         "sourcePath": "src/capabilities/trustedHosts.ts"
       },
@@ -14010,7 +14379,7 @@
       },
       {
         "fromPath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
-        "toPath": "src/capabilities/uwm.ts",
+        "toPath": "src/capabilities/index.ts",
         "sourcePath": "src/features/projects/composition/createTrustedUwmHostServerFiles.ts"
       },
       {
@@ -15009,8 +15378,18 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
       },
       {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
         "toPath": "src/capabilities/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
+        "toPath": "src/capabilities/uwmScienceOperations.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts"
       },
       {
@@ -15162,6 +15541,36 @@
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts",
         "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/readUwmRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
       },
       {
         "fromPath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
@@ -24412,6 +24821,12 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
       },
       {
+        "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmScienceOperations",
+        "callExpression": "createUwmScienceOperations",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
         "fromSymbol": "dispatchAsync",
         "toSymbol": "uwmResponse",
         "callExpression": "uwmResponse",
@@ -24856,6 +25271,270 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceExportOperation.ts"
       },
       {
+        "fromSymbol": "createUwmScienceOperations",
+        "toSymbol": "calculateScenario",
+        "callExpression": "calculateScenario",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "createUwmScienceOperations",
+        "toSymbol": "compareScenarios",
+        "callExpression": "compareScenarios",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "createUwmScienceOperations",
+        "toSymbol": "predictEffect",
+        "callExpression": "predictEffect",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "createUwmScienceOperations",
+        "toSymbol": "compareEffects",
+        "callExpression": "compareEffects",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "createUwmScienceOperations",
+        "toSymbol": "compareBgiEffects",
+        "callExpression": "compareBgiEffects",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "object",
+        "callExpression": "readUwmScienceInput.object",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "scenario",
+        "callExpression": "readUwmScienceInput.scenario",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "readVisibleAsync",
+        "callExpression": "readVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "calculateUwmPollutantLoadScenario",
+        "callExpression": "calculateUwmPollutantLoadScenario",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "createPersistedCandidate",
+        "callExpression": "createPersistedCandidate",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "persistenceFailure",
+        "callExpression": "persistenceFailure",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "compareUwmPollutantLoadScenarios",
+        "callExpression": "compareUwmPollutantLoadScenarios",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "calibration",
+        "callExpression": "readUwmScienceInput.calibration",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "text",
+        "callExpression": "readUwmScienceInput.text",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "readEffectSampleAsync",
+        "callExpression": "readEffectSampleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "predictCalibratedEffect",
+        "callExpression": "predictCalibratedEffect",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "textArray",
+        "callExpression": "readUwmScienceInput.textArray",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "readMeasurementAsync",
+        "callExpression": "readMeasurementAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "readEstimateAsync",
+        "callExpression": "readEstimateAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "compareBioassayEffectEstimates",
+        "callExpression": "compareBioassayEffectEstimates",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "readBgiMeasurementAsync",
+        "callExpression": "readBgiMeasurementAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts",
+        "toSymbol": "compareBgiBioassayMeasurements",
+        "callExpression": "compareBgiBioassayMeasurements",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readVisibleAsync",
+        "toSymbol": "invokeAsync",
+        "callExpression": "context.invokeAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readVisibleAsync",
+        "toSymbol": "readUwmRows",
+        "callExpression": "readUwmRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readEffectSampleAsync",
+        "toSymbol": "readVisibleAsync",
+        "callExpression": "readVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readEffectSampleAsync",
+        "toSymbol": "isEffectSample",
+        "callExpression": "isEffectSample",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readMeasurementAsync",
+        "toSymbol": "readVisibleAsync",
+        "callExpression": "readVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readMeasurementAsync",
+        "toSymbol": "readEffectSampleAsync",
+        "callExpression": "readEffectSampleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readMeasurementAsync",
+        "toSymbol": "isBioassay",
+        "callExpression": "isBioassay",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readEstimateAsync",
+        "toSymbol": "readVisibleAsync",
+        "callExpression": "readVisibleAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readEstimateAsync",
+        "toSymbol": "isEffectEstimate",
+        "callExpression": "isEffectEstimate",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readBgiMeasurementAsync",
+        "toSymbol": "object",
+        "callExpression": "readUwmScienceInput.object",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readBgiMeasurementAsync",
+        "toSymbol": "text",
+        "callExpression": "readUwmScienceInput.text",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readBgiMeasurementAsync",
+        "toSymbol": "pairing",
+        "callExpression": "readUwmScienceInput.pairing",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "readBgiMeasurementAsync",
+        "toSymbol": "readMeasurementAsync",
+        "callExpression": "readMeasurementAsync",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "isEffectSample",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "isBioassay",
+        "toSymbol": "isNumber",
+        "callExpression": "isNumber",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "isBioassay",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "isEffectEstimate",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "isEffectEstimate",
+        "toSymbol": "isEffectSample",
+        "callExpression": "isEffectSample",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "isEffectEstimate",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
+        "fromSymbol": "isEffectEstimate",
+        "toSymbol": "isNumber",
+        "callExpression": "isNumber",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScienceOperations.ts"
+      },
+      {
         "fromSymbol": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
         "toSymbol": "createUwmHostOperationConfig",
         "callExpression": "createUwmHostOperationConfig",
@@ -24944,6 +25623,186 @@
         "toSymbol": "readCell",
         "callExpression": "readCell",
         "sourcePath": "src/features/trusted-uwm-host/domain/readUwmLabRows.ts"
+      },
+      {
+        "fromSymbol": "calibration",
+        "toSymbol": "isModel",
+        "callExpression": "isModel",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "object",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "pairing",
+        "toSymbol": "isPairing",
+        "callExpression": "isPairing",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "scenario",
+        "toSymbol": "isScenario",
+        "callExpression": "isScenario",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "text",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenario",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenario",
+        "toSymbol": "isScenarioDescription",
+        "callExpression": "isScenarioDescription",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenario",
+        "toSymbol": "isScenarioProvenance",
+        "callExpression": "isScenarioProvenance",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenario",
+        "toSymbol": "isRunoff",
+        "callExpression": "isRunoff",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenario",
+        "toSymbol": "isOptionalText",
+        "callExpression": "isOptionalText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenario",
+        "toSymbol": "isBgiTreatment",
+        "callExpression": "isBgiTreatment",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenarioDescription",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenarioDescription",
+        "toSymbol": "isRange",
+        "callExpression": "isRange",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenarioProvenance",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenarioProvenance",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenarioSource",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isScenarioSource",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isOptionalText",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isBgiTreatment",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isBgiTreatment",
+        "toSymbol": "isRange",
+        "callExpression": "isRange",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isBgiTreatment",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isRange",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isRange",
+        "toSymbol": "isNumber",
+        "callExpression": "isNumber",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isRunoff",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isRunoff",
+        "toSymbol": "isRange",
+        "callExpression": "isRange",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isModel",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isModel",
+        "toSymbol": "isNumber",
+        "callExpression": "isNumber",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isModel",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isPairing",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
+      },
+      {
+        "fromSymbol": "isPairing",
+        "toSymbol": "isText",
+        "callExpression": "isText",
+        "sourcePath": "src/features/trusted-uwm-host/domain/readUwmScienceInput.ts"
       },
       {
         "fromSymbol": "src/features/trusted-uwm-host/domain/withUwmServerGeneratedFields.ts",
