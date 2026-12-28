@@ -21,6 +21,7 @@ export function composeGeneratedRuntimeMaterialization(
     readonly runtimeBindings: NavigatorGenerationBindings;
     readonly runtimeDependencies: Readonly<Record<string, string>>;
     readonly socialManager: boolean;
+    readonly trustedUwmHost: boolean;
   }>,
 ): Readonly<{ navigatorBindings: NavigatorGenerationBindings; packageSource: string }> {
   assertNoConflictingRuntimeBindings(input.callerBindings, input.runtimeBindings);
@@ -29,6 +30,7 @@ export function composeGeneratedRuntimeMaterialization(
     devDependencies?: Readonly<Record<string, string>>;
     scripts?: Readonly<Record<string, string>>;
   }>;
+  const requiresProjects = input.socialManager || input.trustedUwmHost;
   return {
     navigatorBindings: {
       ...input.callerBindings,
@@ -43,7 +45,7 @@ export function composeGeneratedRuntimeMaterialization(
         dependencies: {
           ...packageJson.dependencies,
           ...input.runtimeDependencies,
-          ...(input.socialManager ? { '@ankhorage/projects': generatedProjectsDependency } : {}),
+          ...(requiresProjects ? { '@ankhorage/projects': generatedProjectsDependency } : {}),
         },
         devDependencies: {
           ...packageJson.devDependencies,

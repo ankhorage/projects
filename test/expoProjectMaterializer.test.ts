@@ -15,6 +15,15 @@ import type { Project, ProjectManifestRevision, ProjectTemplateSelection } from 
 
 const directories: string[] = [];
 const stubLockfileAsync = () => Promise.resolve('{}\n');
+const uwmCapabilityRequirements = [
+  'projects.uwm.files.upload',
+  'projects.uwm.files.download',
+  'projects.uwm.lab.import',
+  'projects.uwm.science.export',
+  'projects.uwm.events.candidates',
+  'projects.uwm.events.evidence',
+  'projects.uwm.measurements.compare',
+] as const;
 
 afterEach(async () =>
   Promise.all(
@@ -659,6 +668,92 @@ describe('createExpoProjectMaterializer', () => {
     ).toContain(
       'target: {"apiId":"declared-social-manager-api","operationId":"projects.social.publications.invalidation"}',
     );
+  });
+
+  test('materializes the canonical trusted UWM host only from the complete Projects requirement set', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const manifest: AppManifest = {
+      ...createManifest(),
+      requires: {
+        capabilities: uwmCapabilityRequirements.map((capability) => ({
+          capability,
+          provider: { packageName: '@ankhorage/projects' },
+        })),
+      },
+    };
+    const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
+      targetDirectory,
+      targetEnvironment: 'local',
+      trustedUwmHost: {
+        environment: 'local',
+        inputModuleSpecifier: './trustedUwmHostInput',
+        inputModuleSource: {
+          relativePath: 'src/server/trustedUwmHostInput.ts',
+          source:
+            "export const createTrustedUwmHostInput = () => { throw new Error('configured by deployment'); };\n",
+        },
+      },
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest },
+    });
+
+    expect(result.files).toContain('src/server/uwm.ts');
+    expect(result.files).toContain('src/server/trustedUwmHostInput.ts');
+    expect(await readFile(join(targetDirectory, 'src/server/uwm.ts'), 'utf8')).toContain(
+      "createTrustedUwmHostInput } from './trustedUwmHostInput'",
+    );
+    expect(await readFile(join(targetDirectory, 'src/server/uwm.ts'), 'utf8')).toContain(
+      "targetEnvironment: 'local'",
+    );
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as { dependencies: Record<string, string> };
+    expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^2\.\d+\.\d+$/u);
+  });
+
+  test('fails closed when a declared trusted UWM host has no server-only inputs', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const manifest: AppManifest = {
+      ...createManifest(),
+      requires: {
+        capabilities: uwmCapabilityRequirements.map((capability) => ({
+          capability,
+          provider: { packageName: '@ankhorage/projects' },
+        })),
+      },
+    };
+    const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
+      targetDirectory,
+      targetEnvironment: 'local',
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+
+    await expect(
+      materializer.materializeAsync({
+        project: createProject(),
+        revision: { ...createRevision(), manifest },
+      }),
+    ).rejects.toThrow("Trusted UWM host inputs are required for target environment 'local'.");
   });
 });
 

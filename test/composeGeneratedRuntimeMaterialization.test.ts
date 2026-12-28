@@ -25,6 +25,7 @@ describe('composeGeneratedRuntimeMaterialization', () => {
       },
       runtimeDependencies: {},
       socialManager: false,
+      trustedUwmHost: false,
     });
 
     expect(result.navigatorBindings.screens).toEqual({
@@ -48,6 +49,7 @@ describe('composeGeneratedRuntimeMaterialization', () => {
       runtimeBindings: { guards: {}, screens: {} },
       runtimeDependencies: {},
       socialManager: true,
+      trustedUwmHost: false,
     });
 
     expect(

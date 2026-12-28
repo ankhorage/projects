@@ -9,6 +9,7 @@ export {
 } from './features/projects/composition/createExpoProjectMaterializer.js';
 export { createProjectRepositoryLocalAsync } from './features/projects/composition/createProjectRepositoryLocalAsync.js';
 export { createProjectsApiHandlerResolver } from './features/projects/composition/createProjectsApiHandlerResolver.js';
+export type { TrustedUwmHostServerMaterialization } from './features/projects/composition/createTrustedUwmHostServerFiles.js';
 export {
   materializePlainExpoAppAsync,
   type MaterializePlainExpoAppInput,
