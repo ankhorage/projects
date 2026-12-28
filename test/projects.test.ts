@@ -51,6 +51,8 @@ describe('projects', () => {
       'projects.uwm.events.candidates',
       'projects.uwm.events.evidence',
       'projects.uwm.measurements.compare',
+      'projects.uwm.sources.retrieve',
+      'projects.uwm.nawa-trend.record',
       'projects.uwm.radar.retrieve',
       'projects.uwm.radar.record',
       'projects.uwm.scenarios.calculate',

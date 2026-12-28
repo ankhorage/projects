@@ -14,6 +14,7 @@ import type {
 import type { DbCollectionDefinition } from '@ankhorage/contracts/db';
 
 import { UWM_CAPABILITIES } from '../../../capabilities/uwm.js';
+import { UWM_ENVIRONMENTAL_SOURCE_CAPABILITIES } from '../../../capabilities/uwmEnvironmentalSources.js';
 import { UWM_RADAR_CAPABILITIES } from '../../../capabilities/uwmRadar.js';
 import { UWM_SCIENCE_OPERATION_CAPABILITIES } from '../../../capabilities/uwmScienceOperations.js';
 import { UWM_SCIENTIFIC_METADATA_CAPABILITIES } from '../../../capabilities/uwmScientificMetadata.js';
@@ -227,6 +228,7 @@ function createHandlerResolver(
   return ({ binding, declaration, context }) => {
     const capability = [
       ...UWM_CAPABILITIES,
+      ...UWM_ENVIRONMENTAL_SOURCE_CAPABILITIES,
       ...UWM_RADAR_CAPABILITIES,
       ...UWM_SCIENCE_OPERATION_CAPABILITIES,
       ...UWM_SCIENTIFIC_METADATA_CAPABILITIES,

@@ -11,6 +11,7 @@ import type {
   StorageUploadInput,
 } from '@ankhorage/contracts/storage';
 import type {
+  EndpointTestCredentialResolver,
   EndpointTestFetch,
   MeteoSwissRadarDecodeInput,
   MeteoSwissRadarDecodeResult,
@@ -245,6 +246,13 @@ export interface CreateTrustedUwmHostInput {
   readonly isRecordVisibleAsync: UwmRecordVisibilityPolicy;
   readonly roleGrants: UwmRoleGrants;
   readonly scope: UwmScope;
+  /** Server-controlled transport and optional credential resolution for published official APIs. */
+  readonly environmental?: Readonly<{
+    fetch: EndpointTestFetch;
+    /** Explicit BAFU live-data staleness threshold, in minutes. */
+    bafuLiveMaxAgeMinutes?: number;
+    credentialResolver?: EndpointTestCredentialResolver;
+  }>;
   readonly radar?: UwmRadarProvider;
   readonly authenticateCallerAsync: (request: ApiRequest) => Promise<undefined | UwmCaller>;
 }
