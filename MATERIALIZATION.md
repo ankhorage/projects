@@ -41,6 +41,13 @@ directory, under Expo Runtime's `assets/images/` path rule.
 Without `applicationDirectory`, the verified template provenance requirements apply unchanged. A
 materializer with `applicationDirectory` rejects a project or input that also names a template.
 
+## Host extensions
+
+The optional `sameOriginInternalApiIds` and `applicationCapabilityExecutor` inputs are Expo
+Runtime's generated-app host extensions. Projects passes them unchanged to the Runtime scaffold
+generator, which validates them and composes the generated shell. The executor is imported from its
+`moduleSpecifier`; Projects does not write that module into the target.
+
 ## Trusted Worker database routes
 
 The `workers` trusted host serves every declared database operation on its REST route, as the

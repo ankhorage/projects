@@ -1,6 +1,7 @@
 import type { AppManifest } from '@ankhorage/contracts';
 import type { NavigatorGenerationBindings } from '@ankhorage/contracts/navigator';
 import {
+  type ExpoRuntimeGeneratedAppHostExtensions,
   resolveExpoRuntimeGeneratedAppScaffold,
   resolveExpoRuntimeGeneratedAppSources,
 } from '@ankhorage/expo-runtime/generated-app';
@@ -44,11 +45,15 @@ import { resolvePackageSource } from './resolvePackageSource.js';
 export interface CreateExpoProjectMaterializerInput {
   readonly navigator: NavigatorMaterializationInput;
   readonly targetDirectory: string;
+  /** Expo Runtime host extension: static import of the application-owned capability executor. */
+  readonly applicationCapabilityExecutor?: ExpoRuntimeGeneratedAppHostExtensions['applicationCapabilityExecutor'];
   /**
    * Root of the application that owns the revision's manifest and its bundled assets. Selects
    * materialization without a catalog Template, so it cannot be combined with template provenance.
    */
   readonly applicationDirectory?: string;
+  /** Expo Runtime host extension: declared internal APIs that the page's own origin serves. */
+  readonly sameOriginInternalApiIds?: ExpoRuntimeGeneratedAppHostExtensions['sameOriginInternalApiIds'];
   /** Explicit server-only Social Manager production inputs for the selected environment. */
   readonly socialManagerProductionServer?: SocialManagerProductionServerMaterialization;
   /** Manifest environment this build targets; Worker hosting is generated only when it runs on Workers. */
@@ -106,6 +111,14 @@ async function materializeExpoProjectAsync(
     input.navigator,
     input.targetEnvironment,
     input.socialManagerProductionServer,
+    {
+      ...(input.applicationCapabilityExecutor === undefined
+        ? {}
+        : { applicationCapabilityExecutor: input.applicationCapabilityExecutor }),
+      ...(input.sameOriginInternalApiIds === undefined
+        ? {}
+        : { sameOriginInternalApiIds: input.sameOriginInternalApiIds }),
+    },
   );
   const contentFiles = await readProjectContentFilesAsync({
     applicationDirectory: input.applicationDirectory,
@@ -148,19 +161,18 @@ function createGeneratedFiles(
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
   targetEnvironment: string | undefined,
   socialManagerProductionServer: CreateExpoProjectMaterializerInput['socialManagerProductionServer'],
+  hostExtensions: ExpoRuntimeGeneratedAppHostExtensions,
 ): readonly MaterializedFile[] {
   const { generatedManifest, uwm } = preparedUwm;
-  const { runtimePlan, runtime } = createRuntimeSources(generatedManifest);
   const socialManager = createSocialManagerServerFiles(
     generatedManifest,
     targetEnvironment,
     socialManagerProductionServer,
   );
-  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
-    generatedManifest,
-    runtimePlan,
-    socialManager.scaffoldOptions,
-  );
+  const { runtime, scaffold } = createRuntimeSources(generatedManifest, {
+    ...socialManager.scaffoldOptions,
+    ...hostExtensions,
+  });
   const { navigatorBindings, packageSource } = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
     packageSource: resolvePackageSource(scaffold.files),
@@ -220,10 +232,10 @@ function composeUwmMaterializationManifest(manifest: AppManifest): AppManifest {
 }
 
 /*** Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files. */
-function createRuntimeSources(manifest: AppManifest): Readonly<{
-  runtime: RuntimeGeneratedSources;
-  runtimePlan: RuntimePlan;
-}> {
+function createRuntimeSources(
+  manifest: AppManifest,
+  scaffoldOptions: Parameters<typeof ownerApis.resolveExpoRuntimeGeneratedAppScaffold>[2],
+) {
   const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
   assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
   const runtime = ownerApis.resolveExpoRuntimeGeneratedAppSources(manifest, runtimePlan, {
@@ -231,7 +243,12 @@ function createRuntimeSources(manifest: AppManifest): Readonly<{
     screenModuleSpecifier: '@/generated/runtimeManifestScreens',
   });
   assertNoErrors(runtime.diagnostics, 'Expo Runtime');
-  return { runtimePlan, runtime };
+  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
+    manifest,
+    runtimePlan,
+    scaffoldOptions,
+  );
+  return { runtime, scaffold };
 }
 
 /*** Return the stable public materialization identity and complete sorted generated-file inventory. */
