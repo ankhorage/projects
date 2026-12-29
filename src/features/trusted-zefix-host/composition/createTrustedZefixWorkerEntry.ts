@@ -7,6 +7,7 @@ import {
   createTrustedZefixWorkerHandler,
   type TrustedZefixWorkerCredentials,
 } from './createTrustedZefixWorkerHandler.js';
+import { toTrustedBrokerRequestAsync } from './toTrustedBrokerRequestAsync.js';
 import type { TrustedWorkerExternalOperation } from './zefixOperations.js';
 
 /** Acquisition authorizes exactly two configured subjects; any other configuration denies access. */
@@ -56,7 +57,11 @@ export interface TrustedZefixWorkerEntry {
   fetch(request: Request, env: TrustedZefixWorkerEnvironment): Promise<Response>;
 }
 
-/*** Compose the deployable Worker entry from injected adapters and server-side bindings. */
+/***
+ * Compose the deployable Worker entry from injected adapters and server-side bindings. Declared
+ * database operations are served on their REST routes, as the generated client addresses them, and
+ * on the broker route.
+ */
 export function createTrustedZefixWorkerEntry(
   input: CreateTrustedZefixWorkerEntryInput,
 ): TrustedZefixWorkerEntry {
@@ -68,6 +73,8 @@ export function createTrustedZefixWorkerEntry(
   const schema = { ready: false };
   return {
     fetch: async (request, env) => {
+      const translated = await toTrustedBrokerRequestAsync(request, input.database?.apis ?? []);
+      if (translated instanceof Response) return translated;
       const budget = createBudget(input, env);
       if (budget === undefined) return unavailable();
       const adapter = createDatabaseAdapter(input, env);
@@ -80,7 +87,7 @@ export function createTrustedZefixWorkerEntry(
           await budget.ensureSchemaAsync();
           schema.ready = true;
         }
-        return await createRequestHandler(input, env, budget, adapter)(request);
+        return await createRequestHandler(input, env, budget, adapter)(translated);
       } catch {
         return unavailable();
       } finally {

@@ -10,12 +10,15 @@ interface DatabaseRoute {
   readonly segments: readonly string[];
 }
 
+/** The broker's own request body limit; a route request must not buffer more before authentication. */
+const BODY_LIMIT = 1_048_576;
+
 const PARAMETER_SEGMENT = /^(?::([A-Za-z0-9_-]+)|\{([^}]+)\})$/u;
 
 /***
  * Translate a request on a declared database REST route into the canonical broker request, so both
  * shapes pass the same authentication, authorization and request budget. Other requests are returned
- * unchanged, and a body that is not JSON yields the `invalid_input` response.
+ * unchanged, and a body that is not JSON or exceeds the broker limit yields the `invalid_input` response.
  */
 export async function toTrustedBrokerRequestAsync(
   request: Request,
@@ -117,15 +120,40 @@ function toQuery(search: URLSearchParams): Readonly<Record<string, readonly stri
   );
 }
 
-/*** Read the optional JSON body; undefined reports a body that is not JSON. */
+/*** Read the optional JSON body; undefined reports a body that is too large or not JSON. */
 async function readJsonBodyAsync(
   request: Request,
 ): Promise<Readonly<{ body?: unknown }> | undefined> {
-  const source = await request.text();
+  const source = await readBoundedTextAsync(request);
+  if (source === undefined) return undefined;
   if (source === '') return {};
   try {
     return { body: JSON.parse(source) as unknown };
   } catch {
     return undefined;
+  }
+}
+
+/*** Count actual streamed bytes, independently of the caller-controlled Content-Length. */
+async function readBoundedTextAsync(request: Request): Promise<string | undefined> {
+  if (request.body === null) return '';
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  const chunks: string[] = [];
+  // Stream consumption owns the mutable byte counter and buffer.
+  let size = 0;
+  try {
+    for (;;) {
+      const chunk = await reader.read();
+      if (chunk.done) return [...chunks, decoder.decode()].join('');
+      size += chunk.value.byteLength;
+      if (size > BODY_LIMIT) {
+        await reader.cancel();
+        return undefined;
+      }
+      chunks.push(decoder.decode(chunk.value, { stream: true }));
+    }
+  } finally {
+    reader.releaseLock();
   }
 }
