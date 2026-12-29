@@ -30,6 +30,17 @@ uses exclusive file creation for every final file. It does not import Studio sou
 owner emitter. Hosts still provide the selected published template and the narrow Navigator module
 bindings that represent their screen/guard implementations.
 
+## Application-owned manifests
+
+An application that owns its AppManifest passes `applicationDirectory` instead of a template
+selector. The output then contains the revision's manifest as `ankh.config.json` and the
+`kind: 'bundled'` media that the manifest declares, read from that directory. No template files,
+`ankh.template.json` or template identity are produced. Each asset must be a regular file inside the
+directory, under Expo Runtime's `assets/images/` path rule.
+
+Without `applicationDirectory`, the verified template provenance requirements apply unchanged. A
+materializer with `applicationDirectory` rejects a project or input that also names a template.
+
 ## Trusted host on Minikube
 
 A target environment with the `minikube` runtime, Neon Auth and declared Zefix, LINDAS or database

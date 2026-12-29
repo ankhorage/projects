@@ -1,6 +1,3 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-
 import type { AppManifest } from '@ankhorage/contracts';
 import type { NavigatorGenerationBindings } from '@ankhorage/contracts/navigator';
 import {
@@ -8,7 +5,6 @@ import {
   resolveExpoRuntimeGeneratedAppSources,
 } from '@ankhorage/expo-runtime/generated-app';
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
-import { materializeTemplateRevision } from '@ankhorage/templates';
 
 import type {
   Project,
@@ -39,6 +35,7 @@ import {
   createTrustedUwmHostServerFiles,
   type TrustedUwmHostServerMaterialization,
 } from './createTrustedUwmHostServerFiles.js';
+import { readProjectContentFilesAsync } from './readProjectContentFilesAsync.js';
 import { resolveBunLockfileAsync } from './resolveBunLockfileAsync.js';
 import { resolvePackageSource } from './resolvePackageSource.js';
 
@@ -46,6 +43,11 @@ import { resolvePackageSource } from './resolvePackageSource.js';
 export interface CreateExpoProjectMaterializerInput {
   readonly navigator: NavigatorMaterializationInput;
   readonly targetDirectory: string;
+  /**
+   * Root of the application that owns the revision's manifest and its bundled assets. Selects
+   * materialization without a catalog Template, so it cannot be combined with template provenance.
+   */
+  readonly applicationDirectory?: string;
   /** Explicit server-only Social Manager production inputs for the selected environment. */
   readonly socialManagerProductionServer?: SocialManagerProductionServerMaterialization;
   /** Manifest environment this build targets; Worker hosting is generated only when it runs on Workers. */
@@ -87,7 +89,7 @@ export function createExpoProjectMaterializer(
   };
 }
 
-/*** Coordinate owner plans and Template output into one prevalidated caller-owned Expo target. */
+/*** Coordinate owner plans and application or Template content into one prevalidated caller-owned Expo target. */
 async function materializeExpoProjectAsync(
   input: CreateExpoProjectMaterializerInput,
   project: Project,
@@ -105,35 +107,29 @@ async function materializeExpoProjectAsync(
     input.trustedUwmHost,
     input.socialManagerProductionServer,
   );
-  const projectTemplate = selectProjectTemplate(project, input.template);
-  const stagingDirectory = await mkdtemp(`${dirname(targetDirectory)}/.ankhorage-projects-`);
-  try {
-    const template = await ownerApis.materializeTemplateRevision({
-      cwd: stagingDirectory,
-      projectSlug: revision.manifest.metadata.slug,
-      template: projectTemplate,
-      manifest: revision.manifest,
-    });
-    const templateFiles = await readTemplateFilesAsync(template.projectPath, template.createdFiles);
-    assertNoPathCollisions(
-      templateFiles.map(({ relativePath }) => relativePath),
-      generatedFiles.map(({ relativePath }) => relativePath),
-    );
-    const applicationFiles = await appendLockfileAsync(generatedFiles, input.resolveLockfileAsync);
-    await materializationFileSystem.writeFilesAsync(targetDirectory, [
-      ...templateFiles,
-      ...applicationFiles,
-    ]);
-    return createMaterializationResult(
-      project,
-      revision,
-      targetDirectory,
-      templateFiles,
-      applicationFiles,
-    );
-  } finally {
-    await rm(stagingDirectory, { recursive: true, force: true });
-  }
+  const contentFiles = await readProjectContentFilesAsync({
+    applicationDirectory: input.applicationDirectory,
+    configuredTemplate: input.template,
+    project,
+    revision,
+    targetDirectory,
+  });
+  assertNoPathCollisions(
+    contentFiles.map(({ relativePath }) => relativePath),
+    generatedFiles.map(({ relativePath }) => relativePath),
+  );
+  const applicationFiles = await appendLockfileAsync(generatedFiles, input.resolveLockfileAsync);
+  await materializationFileSystem.writeFilesAsync(targetDirectory, [
+    ...contentFiles,
+    ...applicationFiles,
+  ]);
+  return createMaterializationResult(
+    project,
+    revision,
+    targetDirectory,
+    contentFiles,
+    applicationFiles,
+  );
 }
 
 /*** Complete the generated files with the lockfile of their final package manifest. */
@@ -145,28 +141,7 @@ async function appendLockfileAsync(
   return [...files, { relativePath: 'bun.lock', source }];
 }
 
-/*** Select persisted provenance when available, otherwise retain the verified legacy selector path. */
-function selectProjectTemplate(
-  project: Project,
-  configuredTemplate: ProjectTemplateSelection | undefined,
-): ProjectTemplateSelection {
-  const { template } = project;
-  if (template === undefined) {
-    if (configuredTemplate === undefined) {
-      throw new Error(`Project '${project.id}' has no verified template provenance.`);
-    }
-    return configuredTemplate;
-  }
-  if (
-    configuredTemplate !== undefined &&
-    (configuredTemplate.category !== template.category || configuredTemplate.slug !== template.slug)
-  ) {
-    throw new Error(`Project '${project.id}' template provenance conflicts with the materializer.`);
-  }
-  return { category: template.category, slug: template.slug };
-}
-
-/*** Produce every Runtime- and Navigator-owned file before Template or target filesystem writes. */
+/*** Produce every Runtime- and Navigator-owned file before content or target filesystem writes. */
 function createGeneratedFiles(
   manifest: AppManifest,
   projectId: string,
@@ -238,14 +213,14 @@ function createMaterializationResult(
   project: Project,
   revision: ProjectManifestRevision,
   targetDirectory: string,
-  templateFiles: readonly MaterializedFile[],
+  contentFiles: readonly MaterializedFile[],
   generatedFiles: readonly MaterializedFile[],
 ): ExpoProjectMaterializationResult {
   return {
     projectId: project.id,
     revisionId: revision.id,
     targetDirectory,
-    files: [...templateFiles, ...generatedFiles]
+    files: [...contentFiles, ...generatedFiles]
       .map(({ relativePath }) => relativePath)
       .sort((left, right) => left.localeCompare(right)),
   };
@@ -253,7 +228,6 @@ function createMaterializationResult(
 
 /*** Narrow the released owner API boundary so optional peer implementations cannot leak into Projects. */
 const ownerApis = {
-  materializeTemplateRevision: materializeTemplateRevision,
   resolveExpoRuntimePlan: resolveExpoRuntimePlan as unknown as (
     manifest: Pick<AppManifest, 'screens'>,
   ) => RuntimePlan,
@@ -278,7 +252,6 @@ type RuntimePlan = Readonly<{
 /*** Reject unavailable owner emitters rather than reproducing their source in Projects. */
 function assertReleasedOwnerApis(): void {
   if (
-    typeof ownerApis.materializeTemplateRevision !== 'function' ||
     typeof ownerApis.resolveExpoRuntimePlan !== 'function' ||
     typeof ownerApis.resolveExpoRuntimeGeneratedAppSources !== 'function' ||
     typeof ownerApis.resolveExpoRuntimeGeneratedAppScaffold !== 'function'
@@ -300,19 +273,6 @@ function assertNoErrors(
   }
 }
 
-/*** Read exactly the files reported by Templates while keeping every path inside its staging project. */
-async function readTemplateFilesAsync(
-  projectPath: string,
-  files: readonly string[],
-): Promise<readonly MaterializedFile[]> {
-  return Promise.all(
-    files.map(async (relativePath) => ({
-      relativePath: materializationFileSystem.assertSafeRelativePath(projectPath, relativePath),
-      source: await readFile(resolve(projectPath, relativePath)),
-    })),
-  );
-}
-
 /*** Reject duplicate paths emitted by one owner before any write can begin. */
 function assertUniqueRelativePaths(
   files: readonly MaterializedFile[],
@@ -325,11 +285,11 @@ function assertUniqueRelativePaths(
 
 /*** Reject a collision across owner outputs instead of silently selecting one producer. */
 function assertNoPathCollisions(
-  templatePaths: readonly string[],
+  contentPaths: readonly string[],
   generatedPaths: readonly string[],
 ): void {
-  const templatePathSet = new Set(templatePaths);
-  const collision = generatedPaths.find((path) => templatePathSet.has(path));
+  const contentPathSet = new Set(contentPaths);
+  const collision = generatedPaths.find((path) => contentPathSet.has(path));
   if (collision !== undefined) {
     throw new Error(`Owner outputs collide at generated file path: ${collision}`);
   }
