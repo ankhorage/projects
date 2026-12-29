@@ -3,6 +3,7 @@ import { mapBafuNawaTrendMeasurement } from '@ankhorage/data-sources';
 import { describe, expect, test } from 'bun:test';
 
 import { createUwmEnvironmentalSourceOperations } from '../src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.js';
+import { createUwmEnvironmentalRecordOperation } from '../src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.js';
 import { createUwmNawaRecordOperation } from '../src/features/trusted-uwm-host/composition/createUwmNawaRecordOperation.js';
 import type { UwmCaller } from '../src/types/uwm.js';
 import type { UwmHostContext } from '../src/types/uwmHost.js';
@@ -153,11 +154,24 @@ describe('trusted UWM environmental source retrieval', () => {
             arrayBuffer: async (maxBytes) => {
               bounds.push(maxBytes);
               return new TextEncoder().encode(
-                ['station_abbr;reference_timestamp;tre200s0', 'BER;26.12.2026 00:00;0'].join(
-                  '\r\n',
-                ),
+                url.endsWith('parameters.csv')
+                  ? 'parameter_shortname;parameter_description_en;parameter_unit\r\ntre200s0;Temperature;degC'
+                  : 'station_abbr;reference_timestamp;tre200s0\r\nBER;26.12.2026 00:00;0',
               ).buffer;
             },
+          };
+        if (url.endsWith('/ch.meteoschweiz.ogd-smn'))
+          return {
+            status: 200,
+            text: async () =>
+              JSON.stringify({
+                id: 'ch.meteoschweiz.ogd-smn',
+                assets: {
+                  'ogd-smn_parameters.csv': {
+                    href: 'https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/ogd-smn_parameters.csv',
+                  },
+                },
+              }),
           };
         return {
           status: 200,
@@ -196,7 +210,7 @@ describe('trusted UWM environmental source retrieval', () => {
               readings: [
                 {
                   referenceTime: '2026-12-26T00:00:00.000Z',
-                  values: [{ status: 'measured', value: 0 }],
+                  values: [{ status: 'measured', value: 0, unit: 'degC' }],
                 },
               ],
             },
@@ -204,9 +218,11 @@ describe('trusted UWM environmental source retrieval', () => {
         ],
       },
     });
-    expect(bounds).toEqual([8 * 1024 * 1024]);
+    expect(bounds).toEqual([8 * 1024 * 1024, 8 * 1024 * 1024]);
     expect(urls).toEqual([
       'https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-smn/items/ber',
+      'https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-smn',
+      'https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/ogd-smn_parameters.csv',
       `https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/ber/${assetId}`,
     ]);
   });
@@ -285,7 +301,18 @@ describe('trusted UWM environmental source retrieval', () => {
         }
         const body = url.endsWith('/datasets/1401')
           ? { id: 1401, title: 'Measurements', origin: 'measurement' }
-          : { id: 7, datasets_id: 1401, filetype: 'json' };
+          : url.endsWith('/datasetparameters/1401')
+            ? [
+                { id: 1, datasets_id: 1401, axis: 'x', parseparameter: 'time' },
+                {
+                  id: 2,
+                  datasets_id: 1401,
+                  axis: 'y',
+                  parseparameter: 'temperature',
+                  unit: 'degC',
+                },
+              ]
+            : { id: 7, datasets_id: 1401, filetype: 'json' };
         return { status: 200, text: async () => JSON.stringify(body) };
       },
     });
@@ -305,6 +332,7 @@ describe('trusted UWM environmental source retrieval', () => {
       'https://api.datalakes-eawag.ch/datasets/1401',
       'https://api.datalakes-eawag.ch/files/recent/1401',
       'https://api.datalakes-eawag.ch/download/7',
+      'https://api.datalakes-eawag.ch/datasetparameters/1401',
     ]);
   });
 
@@ -385,6 +413,238 @@ describe('trusted UWM environmental source retrieval', () => {
     });
   });
 });
+
+describe('trusted UWM environmental recording', () => {
+  test('records BAFU parsed JSON values with source coordinates', async () => {
+    const { context, calls } = recordContext({
+      kind: 'measurement-results',
+      data: {
+        source: { title: 'BAFU', licence: 'open', url: 'https://example.test/bafu' },
+        observations: [
+          {
+            stationNo: '2009',
+            parameter: 'Q',
+            timestamp: '2026-12-28T12:00:00Z',
+            valueState: 'measured',
+            value: 0,
+            unit: { symbol: 'm3/s' },
+            validationStatus: 'validated',
+            rawValue: { representation: 'parsed-json', value: 0 },
+            sourceIdentity: {
+              table: 'data_10min_mean',
+              stationNo: '2009',
+              parameterName: 'Q',
+              timestamp: '2026-12-28T12:00:00Z',
+            },
+          },
+        ],
+      },
+    });
+    const result = await send(
+      createUwmEnvironmentalRecordOperation(context),
+      {
+        source: 'bafu-hydrology',
+        operation: 'data_10min_mean',
+        values: { stationNo: '2009', from: '2026-12-28T00:00:00Z', to: '2026-12-29T00:00:00Z' },
+      },
+      'projects.uwm.sources.record',
+    );
+    expect(result.status).toBe(201);
+    expect(calls.map(({ operationId }) => operationId)).toEqual([
+      'projects.uwm.sources.retrieve',
+      'projects.uwm.scientific-metadata.import',
+    ]);
+    expect(calls[1]?.body).toMatchObject({
+      records: [
+        { resource: 'source_dataset', record: { provider: 'bafu-hydrology' } },
+        { resource: 'location', record: { source_id: 'bafu-hydrology:2009' } },
+        {
+          resource: 'environmental_observation',
+          record: {
+            value: 0,
+            raw_value: '0',
+            provenance: {
+              raw_value: { representation: 'parsed-json', value: 0 },
+              identity_basis: 'source-coordinates',
+              validation_status: 'validated',
+            },
+          },
+        },
+      ],
+    });
+  });
+
+  test('records exact SwissMetNet CSV tokens and dictionary units', async () => {
+    const { context, calls } = recordContext({
+      kind: 'measurement-results',
+      data: {
+        file: { id: 'ogd-smn_ber_t_now.csv' },
+        granularity: 't',
+        referenceTimeMarks: 'interval-end',
+        readings: [
+          {
+            stationAbbreviation: 'ber',
+            referenceTime: '2026-12-28T12:00:00Z',
+            values: [
+              {
+                parameterId: 'tre200s0',
+                status: 'measured',
+                value: 2.5,
+                unit: 'degC',
+                rawValue: { representation: 'csv-field', value: ' 2.50 ' },
+              },
+            ],
+          },
+        ],
+      },
+    });
+    const result = await send(
+      createUwmEnvironmentalRecordOperation(context),
+      {
+        source: 'meteoswiss-stac',
+        operation: 'smn-readings',
+        values: {
+          stationId: 'ber',
+          assetId: 'ogd-smn_ber_t_now.csv',
+          from: '2026-12-28T00:00:00Z',
+          to: '2026-12-29T00:00:00Z',
+        },
+      },
+      'projects.uwm.sources.record',
+    );
+    expect(result.status).toBe(201);
+    expect(calls[1]?.body).toMatchObject({
+      records: [
+        { resource: 'source_dataset' },
+        { resource: 'location' },
+        {
+          resource: 'environmental_observation',
+          record: {
+            raw_value: ' 2.50 ',
+            value: 2.5,
+            unit: 'degC',
+            parameter: 'tre200s0',
+          },
+        },
+      ],
+    });
+  });
+
+  test('records only complete observed Datalakes rows with source sample metadata', async () => {
+    const row = {
+      sampleIndex: 3,
+      rawValue: 0,
+      value: { status: 'available', value: 0 },
+      variable: { axis: 'y', unit: 'degC', name: 'Temperature' },
+      site: { source: 'dataset', latitude: 47, longitude: 8 },
+      time: {
+        axis: 'x',
+        observedAt: '2026-12-28T12:00:00Z',
+        rawValue: 1798459200,
+        encoding: 'unix',
+      },
+      coordinates: [],
+      quality: [{ rawValue: 0 }],
+    };
+    const resultData = {
+      kind: 'dataset-series',
+      data: {
+        fileId: 7,
+        dataset: {
+          id: 1401,
+          title: 'Lake',
+          dataKind: 'observation',
+          position: { latitude: 47, longitude: 8 },
+        },
+        projection: { status: 'complete', rows: [row], issues: [] },
+      },
+    };
+    const { context, calls } = recordContext(resultData);
+    const selection = {
+      source: 'datalakes',
+      operation: 'file.get-recent-json',
+      values: { dataset_id: 1401 },
+    };
+    expect(
+      (
+        await send(
+          createUwmEnvironmentalRecordOperation(context),
+          selection,
+          'projects.uwm.sources.record',
+        )
+      ).status,
+    ).toBe(201);
+    expect(calls[1]?.body).toMatchObject({
+      records: [
+        { resource: 'source_dataset' },
+        { resource: 'location', record: { latitude: 47 } },
+        {
+          resource: 'environmental_observation',
+          record: {
+            value: 0,
+            provenance: { file_id: 7, sample_index: 3, quality: [{ rawValue: 0 }] },
+          },
+        },
+      ],
+    });
+    const model = recordContext({
+      ...resultData,
+      data: {
+        ...resultData.data,
+        dataset: { ...resultData.data.dataset, dataKind: 'model' },
+      },
+    });
+    expect(
+      (
+        await send(
+          createUwmEnvironmentalRecordOperation(model.context),
+          selection,
+          'projects.uwm.sources.record',
+        )
+      ).status,
+    ).toBe(422);
+    expect(model.calls).toHaveLength(1);
+    const ambiguous = recordContext({
+      ...resultData,
+      data: {
+        ...resultData.data,
+        projection: {
+          status: 'unresolved',
+          rows: [row],
+          issues: [{ reason: 'ambiguous-time-axis' }],
+        },
+      },
+    });
+    expect(
+      (
+        await send(
+          createUwmEnvironmentalRecordOperation(ambiguous.context),
+          selection,
+          'projects.uwm.sources.record',
+        )
+      ).status,
+    ).toBe(422);
+    expect(ambiguous.calls).toHaveLength(1);
+  });
+});
+
+/*** Capture the explicit read then metadata import calls at the recording boundary. */
+function recordContext(result: unknown) {
+  const calls: Array<{ operationId: string; body: unknown }> = [];
+  const context: UwmHostContext = {
+    fieldsOf: () => [],
+    hasOperation: () => true,
+    isGranted: () => true,
+    listOperationsWithField: () => [],
+    invokeAsync: async (_caller, request) => {
+      calls.push({ operationId: request.operationId, body: request.body });
+      return request.operationId === 'projects.uwm.sources.retrieve'
+        ? { status: 200, headers: {}, body: { data: { results: [result] } } }
+        : { status: 201, headers: {}, body: { data: { outcomes: [] } } };
+    },
+  };
+  return { calls, context };
+}
 
 /*** Invoke the unit boundary with only the request data used by this operation. */
 async function send(

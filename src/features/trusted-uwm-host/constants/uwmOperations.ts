@@ -8,6 +8,7 @@ export const UWM_HOST_OPERATIONS: Readonly<
     | 'effectBgiCompare'
     | 'effectCompare'
     | 'effectPredict'
+    | 'environmentalRecord'
     | 'environmentalRetrieve'
     | 'eventCandidates'
     | 'eventEvidence'
@@ -69,6 +70,12 @@ export const UWM_HOST_OPERATIONS: Readonly<
     intent: 'read',
     method: 'POST',
     path: '/sources/retrieve',
+  },
+  environmentalRecord: {
+    id: 'projects.uwm.sources.record',
+    intent: 'create',
+    method: 'POST',
+    path: '/sources/record',
   },
   nawaRecord: {
     id: 'projects.uwm.nawa-trend.record',

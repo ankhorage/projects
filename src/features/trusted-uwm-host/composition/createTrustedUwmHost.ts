@@ -14,6 +14,7 @@ import { withUwmServerGeneratedFields } from '../domain/withUwmServerGeneratedFi
 import { uwmResponse } from '../utils/uwmResponse.js';
 
 import { createUwmDispatch } from './createUwmDispatch.js';
+import { createUwmEnvironmentalRecordOperation } from './createUwmEnvironmentalRecordOperation.js';
 import { createUwmEnvironmentalSourceOperations } from './createUwmEnvironmentalSourceOperations.js';
 import { createUwmEventOperations } from './createUwmEventOperations.js';
 import { createUwmFileOperations } from './createUwmFileOperations.js';
@@ -50,6 +51,7 @@ export function createTrustedUwmHost(input: CreateTrustedUwmHostInput): TrustedU
     createUwmScienceOperations(context.host),
     createUwmScientificMetadataOperations(context.host),
     createUwmEnvironmentalSourceOperations(input.environmental),
+    createUwmEnvironmentalRecordOperation(context.host),
     createUwmNawaRecordOperation(context.host),
     createUwmRadarOperations(context.host, input.radar),
   );

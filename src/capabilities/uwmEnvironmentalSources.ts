@@ -3,6 +3,15 @@ import type { Capability } from '@ankhorage/contracts/capability';
 /*** Publish separately granted official-source discovery and retrieval. */
 export const UWM_ENVIRONMENTAL_SOURCE_CAPABILITIES = [
   {
+    id: 'projects.uwm.sources.record',
+    owner: '@ankhorage/projects',
+    access: ['write'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Reconcile official source observations',
+    description:
+      'Explicitly reconcile supported measured source rows through visible UWM entities.',
+  },
+  {
     id: 'projects.uwm.sources.retrieve',
     owner: '@ankhorage/projects',
     access: ['read'],

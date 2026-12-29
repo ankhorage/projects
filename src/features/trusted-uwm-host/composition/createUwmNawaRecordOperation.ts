@@ -4,24 +4,12 @@ import { UWM_SCIENTIFIC_EXCHANGE_PROFILE } from '@ankhorage/templates';
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { UwmRecord } from '../../../types/uwm.js';
+import type { UwmSourceRecordEntry } from '../../../types/uwmEnvironmental.js';
 import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
+import { retrieveUwmSourceForRecordAsync } from '../application/retrieveUwmSourceForRecordAsync.js';
 import { UWM_HOST_OPERATIONS } from '../constants/uwmOperations.js';
 import { uwmResponse } from '../utils/uwmResponse.js';
 
-type Entry = Readonly<{
-  identity: Readonly<{ fields: Readonly<Record<string, string>> }>;
-  record: UwmRecord;
-  resource: string;
-  relationships?: Readonly<
-    Record<
-      string,
-      Readonly<{
-        identity: Readonly<{ fields: Readonly<Record<string, string>> }>;
-        resource: string;
-      }>
-    >
-  >;
-}>;
 const MAXIMUM_OBSERVATIONS = 198;
 
 /*** Re-fetch an explicitly selected source and reconcile only supported measured NAWA rows. */
@@ -30,10 +18,7 @@ export function createUwmNawaRecordOperation(context: UwmHostContext): UwmHostHa
     [UWM_HOST_OPERATIONS.nawaRecord.id]: async (request, caller) => {
       if (!isRecord(request.body) || !canRecord(request.body))
         return uwmResponse(400, 'invalid_source_record_selection');
-      const retrieved = await context.invokeAsync(caller, {
-        operationId: UWM_HOST_OPERATIONS.environmentalRetrieve.id,
-        body: request.body,
-      });
+      const retrieved = await retrieveUwmSourceForRecordAsync(context, caller, request.body);
       if (retrieved.status !== 200) return retrieved;
       const rows = readNawaResults(retrieved.body);
       if (!rows) return uwmResponse(502, 'source_response_unsupported');
@@ -96,7 +81,7 @@ function readNawaResults(body: unknown): readonly UwmRecord[] | undefined {
 function createEntries(
   rows: readonly UwmRecord[],
   request: UwmRecord,
-): readonly Entry[] | undefined {
+): readonly UwmSourceRecordEntry[] | undefined {
   const values = isRecord(request.values) ? request.values : undefined;
   if (
     !values ||
@@ -108,7 +93,9 @@ function createEntries(
   const { stationId, from, to } = values;
   const observations = rows.map((row) => toObservationEntry(row, stationId, from, to));
   if (observations.some((entry) => entry === undefined)) return undefined;
-  const measurable = observations.filter((entry): entry is Entry => entry !== undefined);
+  const measurable = observations.filter(
+    (entry): entry is UwmSourceRecordEntry => entry !== undefined,
+  );
   const [first] = rows;
   if (
     !first ||
@@ -123,7 +110,7 @@ function createEntries(
 }
 
 /*** Preserve provider licence and title under one stable source-dataset identity. */
-function sourceEntry(attribution: UwmRecord): Entry {
+function sourceEntry(attribution: UwmRecord): UwmSourceRecordEntry {
   return {
     resource: 'source_dataset',
     identity: { fields: { provider: 'bafu-nawa-trend', source_id: 'bafu-nawa-trend' } },
@@ -138,7 +125,7 @@ function sourceEntry(attribution: UwmRecord): Entry {
 }
 
 /*** Resolve one NAWA sampling site by its provider-prefixed station identifier. */
-function siteEntry(stationId: string, rows: readonly UwmRecord[]): Entry {
+function siteEntry(stationId: string, rows: readonly UwmRecord[]): UwmSourceRecordEntry {
   const wire = rows.find(
     (row) => isRecord(row.wire) && typeof row.wire.stationName === 'string',
   )?.wire;
@@ -159,7 +146,7 @@ function toObservationEntry(
   stationId: string,
   from: string,
   to: string,
-): Entry | undefined {
+): undefined | UwmSourceRecordEntry {
   const source = readNawaMeasurement(row, stationId, from, to);
   if (!source) return undefined;
   const { wire, value, attribution } = source;

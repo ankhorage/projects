@@ -346,6 +346,21 @@
         "description": "Set visible model estimates beside comparable measurements."
       },
       {
+        "id": "projects.uwm.sources.record",
+        "owner": "@ankhorage/projects",
+        "access": [
+          "write"
+        ],
+        "binding": {
+          "kind": "action",
+          "bindableAs": [
+            "target"
+          ]
+        },
+        "label": "Reconcile official source observations",
+        "description": "Explicitly reconcile supported measured source rows through visible UWM entities."
+      },
+      {
         "id": "projects.uwm.sources.retrieve",
         "owner": "@ankhorage/projects",
         "access": [
@@ -1088,7 +1103,7 @@
     "@ankhorage/api-fastify": "^0.5.1",
     "@ankhorage/connection": "^0.3.0",
     "@ankhorage/contracts": "^31.7.0",
-    "@ankhorage/data-sources": "^2.15.0",
+    "@ankhorage/data-sources": "^2.17.0",
     "@ankhorage/db-fs": "^0.2.1",
     "@ankhorage/expo-runtime": "^11.7.0",
     "@ankhorage/flow": "^0.12.1",
@@ -1097,7 +1112,7 @@
     "@ankhorage/runtime": "^6.8.11",
     "@ankhorage/secrets": "^0.3.2",
     "@ankhorage/social": "^0.8.0",
-    "@ankhorage/templates": "^13.51.2",
+    "@ankhorage/templates": "^13.54.0",
     "@ankhorage/utility": "^1.15.0"
   },
   "devDependencies": {
