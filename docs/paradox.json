@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.13.0",
+      "value": "v2.14.0",
       "color": "cb3837"
     },
     {
@@ -1266,6 +1266,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/trusted-uwm-host/adapters/createUwmPrivateFiles.ts",
+        "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts",
         "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
         "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts",
         "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
@@ -1285,6 +1286,18 @@
       ],
       "exports": [
         "createTrustedUwmHost"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmHost.ts"
+      ],
+      "exports": [
+        "createUwmContextOperation"
       ]
     },
     {
@@ -3541,7 +3554,7 @@
       "modulePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -12778,7 +12791,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -12789,7 +12802,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 81,
+        "line": 83,
         "column": 1
       }
     },
@@ -12800,7 +12813,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
-        "line": 101,
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwmContextOperation",
+      "description": "Return only server-confirmed scope and roles with active declared grants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -17440,6 +17464,11 @@
       },
       {
         "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
         "toPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
       },
@@ -17492,6 +17521,21 @@
         "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
         "toPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts",
+        "toPath": "src/types/uwmHost.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/constants/uwmOperations.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts"
       },
       {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmDispatch.ts",
@@ -21075,14 +21119,8 @@
       },
       {
         "fromSymbol": "test/trustedUwmHost.test.ts",
-        "toSymbol": "createDeclaration",
-        "callExpression": "createDeclaration",
-        "sourcePath": "test/trustedUwmHost.test.ts"
-      },
-      {
-        "fromSymbol": "test/trustedUwmHost.test.ts",
-        "toSymbol": "composeUwmHostApiDefinition",
-        "callExpression": "composeUwmHostApiDefinition",
+        "toSymbol": "createFixture",
+        "callExpression": "createFixture",
         "sourcePath": "test/trustedUwmHost.test.ts"
       },
       {
@@ -21093,14 +21131,20 @@
       },
       {
         "fromSymbol": "test/trustedUwmHost.test.ts",
-        "toSymbol": "createFixture",
-        "callExpression": "createFixture",
+        "toSymbol": "send",
+        "callExpression": "fixture.send",
         "sourcePath": "test/trustedUwmHost.test.ts"
       },
       {
         "fromSymbol": "test/trustedUwmHost.test.ts",
-        "toSymbol": "send",
-        "callExpression": "fixture.send",
+        "toSymbol": "createDeclaration",
+        "callExpression": "createDeclaration",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "composeUwmHostApiDefinition",
+        "callExpression": "composeUwmHostApiDefinition",
         "sourcePath": "test/trustedUwmHost.test.ts"
       },
       {
@@ -27747,6 +27791,12 @@
       },
       {
         "fromSymbol": "createTrustedUwmHost",
+        "toSymbol": "createUwmContextOperation",
+        "callExpression": "createUwmContextOperation",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedUwmHost",
         "toSymbol": "createUwmFileOperations",
         "callExpression": "createUwmFileOperations",
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
@@ -27840,6 +27890,12 @@
         "toSymbol": "isBlank",
         "callExpression": "isBlank",
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts",
+        "toSymbol": "hasOperation",
+        "callExpression": "context.hasOperation",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmContextOperation.ts"
       },
       {
         "fromSymbol": "createUwmDispatch",

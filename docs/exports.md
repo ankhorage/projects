@@ -382,7 +382,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `function`
 Module: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts`
-Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:33:1`
+Source: `src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts:34:1`
 
 Compose the Urban Water Monitor database and host operations for one project scope. Every request
 is authenticated, matched against the scope and explicit role grants, restricted to visible

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.0
+
+### Minor Changes
+
+- 37f1dbc: Expose the authenticated Urban Water Monitor project, environment, and authorized roles through a declared Trusted Host read operation.
+
 ## 2.13.0
 
 ### Minor Changes
