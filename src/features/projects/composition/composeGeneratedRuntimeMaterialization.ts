@@ -22,6 +22,7 @@ export function composeGeneratedRuntimeMaterialization(
     readonly runtimeDependencies: Readonly<Record<string, string>>;
     readonly socialManager: boolean;
     readonly trustedUwmHost: boolean;
+    readonly socialManagerProduction?: boolean;
   }>,
 ): Readonly<{ navigatorBindings: NavigatorGenerationBindings; packageSource: string }> {
   assertNoConflictingRuntimeBindings(input.callerBindings, input.runtimeBindings);
@@ -30,7 +31,6 @@ export function composeGeneratedRuntimeMaterialization(
     devDependencies?: Readonly<Record<string, string>>;
     scripts?: Readonly<Record<string, string>>;
   }>;
-  const requiresProjects = input.socialManager || input.trustedUwmHost;
   return {
     navigatorBindings: {
       ...input.callerBindings,
@@ -42,11 +42,7 @@ export function composeGeneratedRuntimeMaterialization(
       {
         ...packageJson,
         packageManager: generatedPackageManager,
-        dependencies: {
-          ...packageJson.dependencies,
-          ...input.runtimeDependencies,
-          ...(requiresProjects ? { '@ankhorage/projects': generatedProjectsDependency } : {}),
-        },
+        dependencies: composeDependencies(packageJson.dependencies, input),
         devDependencies: {
           ...packageJson.devDependencies,
           ...generatedDevelopmentDependencies,
@@ -62,6 +58,30 @@ export function composeGeneratedRuntimeMaterialization(
       null,
       2,
     )}\n`,
+  };
+}
+
+/*** Include production transport only when the generated Social Manager server owns it. */
+function composeDependencies(
+  declared: Readonly<Record<string, string>>,
+  input: Readonly<{
+    runtimeDependencies: Readonly<Record<string, string>>;
+    socialManager: boolean;
+    trustedUwmHost: boolean;
+    socialManagerProduction?: boolean;
+  }>,
+): Readonly<Record<string, string>> {
+  return {
+    ...declared,
+    ...input.runtimeDependencies,
+    ...(input.socialManager || input.trustedUwmHost
+      ? {
+          '@ankhorage/projects': input.socialManagerProduction
+            ? '^2.16.0'
+            : generatedProjectsDependency,
+        }
+      : {}),
+    ...(input.socialManagerProduction ? { '@ankhorage/api-fastify': '^0.5.1' } : {}),
   };
 }
 

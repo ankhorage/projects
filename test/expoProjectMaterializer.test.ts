@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'bun:test';
@@ -668,6 +668,88 @@ describe('createExpoProjectMaterializer', () => {
     ).toContain(
       'target: {"apiId":"declared-social-manager-api","operationId":"projects.social.publications.invalidation"}',
     );
+  });
+
+  test('generates a production Social Manager host from server-only inputs', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
+      targetDirectory,
+      targetEnvironment: 'production',
+      socialManagerProductionServer: {
+        environment: 'production',
+        inputModuleSpecifier: './socialManagerProductionInput',
+        inputModuleSource: {
+          relativePath: 'src/server/socialManagerProductionInput.ts',
+          source:
+            'export const createSocialManagerProductionServerInput = () => { throw new Error("Configure server-only production inputs."); };',
+        },
+      },
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+    const socialManifest = createSocialManagerManifest();
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: {
+        ...createRevision(),
+        manifest: {
+          ...socialManifest,
+          infra: {
+            ...socialManifest.infra,
+            environments: {
+              ...socialManifest.infra.environments,
+              production: socialManifest.infra.environments.local!,
+            },
+          },
+        },
+      },
+    });
+    expect(result.files).toContain('src/server/socialManagerProductionInput.ts');
+    const source = await readFile(join(targetDirectory, 'src/server/socialManager.ts'), 'utf8');
+    expect(source).toContain(
+      'createTrustedSocialManagerProductionHost({ ...input.host, definition })',
+    );
+    expect(source).toContain('await host.registerFastifyAsync(server)');
+    expect(source).toContain('await worker.stop()');
+    expect(source).not.toContain('SOCIAL_MANAGER_DEVELOPMENT_TOKEN');
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as { dependencies: Record<string, string> };
+    expect(packageJson.dependencies['@ankhorage/api-fastify']).toMatch(/^\^0\.\d+\.\d+$/u);
+    expect(packageJson.dependencies['@ankhorage/projects']).toBe('^2.16.0');
+  });
+
+  test('rejects missing production Social Manager inputs before writing files', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
+      targetDirectory,
+      targetEnvironment: 'production',
+      template: { category: 'books_reading', slug: 'reader' },
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+    await expect(
+      materializer.materializeAsync({
+        project: createProject(),
+        revision: { ...createRevision(), manifest: createSocialManagerManifest() },
+      }),
+    ).rejects.toThrow(
+      "Social Manager production inputs are required for target environment 'production'.",
+    );
+    expect(await readdir(targetDirectory)).toEqual([]);
   });
 
   test('materializes the canonical trusted UWM host only from the complete Projects requirement set', async () => {
