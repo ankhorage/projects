@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.18.0
+
+### Minor Changes
+
+- 67bd036: Materialize the trusted host of a Minikube target with Neon Auth, and export `createTrustedZefixLocalHost` from `@ankhorage/projects/worker`. The Worker materialization is unchanged.
+
+  Require `@ankhorage/expo-runtime` `^11.9.1`, so that a generated `local` application sends database operations with the session.
+
 ## 2.17.0
 
 ### Minor Changes
