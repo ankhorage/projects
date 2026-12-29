@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createDatabaseRequestRateLimit as createDatabaseRequestRateLimit
+  participant participant_createTrustedZefixWorkerEntry as createTrustedZefixWorkerEntry
+  participant_createTrustedZefixWorkerEntry->>participant_createDatabaseRequestRateLimit: createDatabaseRequestRateLimit()
+  participant_createDatabaseRequestRateLimit-->>participant_createTrustedZefixWorkerEntry: return
