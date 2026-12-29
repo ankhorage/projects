@@ -66,7 +66,7 @@ describe('createTrustedZefixLocalHost', () => {
     const response = await createHost(probe).fetch(list('session'), ENV);
     expect(response.status).toBe(200);
     expect(response.headers.get('access-control-allow-origin')).toBe(ORIGIN);
-    expect(probe.reserved).toBe(1);
+    expect(probe.reserved).toBe(0);
   });
 
   test('answers preflights and exposes responses to the named origin only', async () => {
