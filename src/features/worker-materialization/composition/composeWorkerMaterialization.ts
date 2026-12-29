@@ -1,12 +1,15 @@
 import { APP_ENVIRONMENT_IDS, type AppEnvironmentId, type AppManifest } from '@ankhorage/contracts';
 
 import {
+  LOCAL_HOST_DATABASE_SOURCE_PATH,
+  LOCAL_HOST_ENTRY_SOURCE_PATH,
   WORKER_BUILT_ENTRY,
   WORKER_ENTRY_SOURCE_PATH,
   WORKER_WEB_DIRECTORY,
 } from '../constants/worker.js';
 
 import {
+  createLocalHostMaterializationFile,
   createWorkerDatabaseMaterializationFile,
   createWorkerMaterializationFile,
 } from './createWorkerMaterializationFile.js';
@@ -43,7 +46,16 @@ const LINDAS_ZEFIX_API_ID = 'lindas-zefix';
 const LINDAS_ZEFIX_DISCOVERY_ENDPOINT_ID = 'company-discovery';
 const LINDAS_ZEFIX_DISCOVERY_OPERATION_ID = 'company.discover';
 
-/*** Add the Worker entry and build scripts to a generated package when the target environment runs on Workers. */
+const LOCAL_HOST_DEPENDENCIES = {
+  ...WORKER_DEPENDENCIES,
+  '@ankhorage/projects': '^2.18.0',
+} as const;
+
+const LOCAL_HOST_SCRIPTS = {
+  'trusted-host:server': `bun ${LOCAL_HOST_ENTRY_SOURCE_PATH}`,
+} as const;
+
+/*** Add the trusted host of the target environment to a generated package: a Worker or a Minikube server. */
 export function applyWorkerMaterialization(
   manifest: AppManifest,
   projectId: string,
@@ -56,7 +68,7 @@ export function applyWorkerMaterialization(
     : { packageSource: composeWorkerPackageSource(packageSource, worker), files: worker.files };
 }
 
-/*** Generate the Worker entry and build scripts when the target environment deploys to Cloudflare Workers. */
+/*** Generate the trusted host that the runtime provider of the target environment needs. */
 function composeWorkerMaterialization(
   manifest: AppManifest,
   projectId: string,
@@ -64,6 +76,9 @@ function composeWorkerMaterialization(
 ): undefined | WorkerMaterialization {
   if (targetEnvironment === undefined) return undefined;
   const target = resolveTargetEnvironment(manifest, targetEnvironment);
+  if (target.deployment.runtime.provider === 'minikube') {
+    return composeLocalHostMaterialization(manifest, projectId, targetEnvironment);
+  }
   if (target.deployment.runtime.provider !== 'workers') return undefined;
   const scripts = createWorkerScripts(target.auth?.provider);
   // The trusted handler is composed only for declared Zefix operations or declared database operations.
@@ -90,6 +105,38 @@ function composeWorkerMaterialization(
     ],
     dependencies: WORKER_DEPENDENCIES,
     scripts,
+  };
+}
+
+/***
+ * Generate the Minikube server for declared trusted operations. It verifies Neon Auth sessions, so a
+ * target with another Auth provider, or without Auth, gets none.
+ */
+function composeLocalHostMaterialization(
+  manifest: AppManifest,
+  projectId: string,
+  targetEnvironment: string,
+): undefined | WorkerMaterialization {
+  const target = resolveTargetEnvironment(manifest, targetEnvironment);
+  if (target.auth?.provider !== 'neon') return undefined;
+  const operations = resolveExternalOperations(manifest);
+  const database = resolveWorkerDatabaseApis(manifest, target.database?.provider);
+  if (Object.keys(operations).length === 0 && database === undefined) return undefined;
+  return {
+    files: [
+      createLocalHostMaterializationFile({
+        appId: manifest.metadata.slug,
+        projectId,
+        environment: targetEnvironment,
+        operations,
+        ...(database === undefined ? {} : { database }),
+      }),
+      ...(database === undefined
+        ? []
+        : [createWorkerDatabaseMaterializationFile(database, LOCAL_HOST_DATABASE_SOURCE_PATH)]),
+    ],
+    dependencies: LOCAL_HOST_DEPENDENCIES,
+    scripts: LOCAL_HOST_SCRIPTS,
   };
 }
 

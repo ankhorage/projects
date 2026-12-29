@@ -29,3 +29,20 @@ Projects validates the target before writing, rejects owner diagnostics and outp
 uses exclusive file creation for every final file. It does not import Studio source or recreate an
 owner emitter. Hosts still provide the selected published template and the narrow Navigator module
 bindings that represent their screen/guard implementations.
+
+## Trusted host on Minikube
+
+A target environment with the `minikube` runtime, Neon Auth and declared Zefix, LINDAS or database
+operations gets `src/server/trustedHost.ts` and the `trusted-host:server` script. It serves the same
+operations as the Worker with the same authentication, subject allow-list and request budget, and
+also the declared database REST routes.
+
+The server process reads `DATABASE_URL`, `ANKH_AUTH_ALLOWED_SUBJECTS`, `ZEFIX_CREDENTIALS`,
+`NEON_AUTH_BASE_URL` and `NEON_AUTH_JWKS_URL`. None of them belongs in an `EXPO_PUBLIC_` variable.
+
+- `ANKH_HOST_HOSTNAME` and `ANKH_HOST_PORT` default to `127.0.0.1` and `3333`. A container has to
+  listen on `0.0.0.0`.
+- `ANKH_HOST_ALLOWED_ORIGINS` lists the exact browser origins of the application, for example
+  `http://localhost:8081`.
+- The application reaches the host through the public `EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL` and sends
+  the session of the signed-in user.

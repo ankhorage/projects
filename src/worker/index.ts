@@ -1,4 +1,5 @@
 /** Worker-safe entrypoint: only Fetch-standard trusted host composition, no filesystem or Node APIs. */
+export { createTrustedZefixLocalHost } from '../features/trusted-zefix-host/composition/createTrustedZefixLocalHost.js';
 export {
   createTrustedZefixWorkerEntry,
   type CreateTrustedZefixWorkerEntryInput,

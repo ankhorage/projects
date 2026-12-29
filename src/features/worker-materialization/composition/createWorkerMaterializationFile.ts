@@ -2,6 +2,7 @@ import { quoteJavaScriptString } from '@ankhorage/utility/string';
 
 import type { WorkerDatabaseApis } from '../../../types/trustedWorkerDatabase.js';
 import {
+  LOCAL_HOST_ENTRY_SOURCE_PATH,
   WORKER_DATABASE_SOURCE_PATH,
   WORKER_ENTRY_SOURCE_PATH,
   WORKER_WEB_DIRECTORY,
@@ -33,17 +34,52 @@ export function createWorkerMaterializationFile(
   };
 }
 
+/*** Render the self-hosted server entry with the same composition as the Worker entry. */
+export function createLocalHostMaterializationFile(
+  input: WorkerEntryInput,
+): WorkerMaterializationFile {
+  return {
+    relativePath: LOCAL_HOST_ENTRY_SOURCE_PATH,
+    source: `${renderHostImports('createTrustedZefixLocalHost', input.database)}
+
+// Server-only: run with Bun; every value below is read from the server process environment.
+// DATABASE_URL and ANKH_AUTH_ALLOWED_SUBJECTS are server secrets;${renderZefixCredentialsBinding(input.operations)}
+// NEON_AUTH_BASE_URL and NEON_AUTH_JWKS_URL come from the provisioned Neon Auth outputs.
+// ANKH_HOST_ALLOWED_ORIGINS names the browser origins of the application.
+const host = createTrustedZefixLocalHost(${renderHostInput(input)});
+
+export default {
+  hostname: process.env.ANKH_HOST_HOSTNAME ?? '127.0.0.1',
+  port: Number(process.env.ANKH_HOST_PORT ?? '3333'),
+  maxRequestBodySize: 1_048_576,
+  fetch: (request: Request): Promise<Response> => host.fetch(request, process.env),
+};
+`,
+  };
+}
+
+/*** Render the imports of one trusted host composition. */
+function renderHostImports(factory: string, database: undefined | WorkerDatabaseApis): string {
+  return `import { createNeonServerCallerAuthenticationPort } from '@ankhorage/auth-neon';
+import { ${database === undefined ? '' : 'createNeonPostgresAdapter, '}createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';
+import { ${factory} } from '@ankhorage/projects/worker';
+${database === undefined ? '' : "\nimport database from './database.js';"}`;
+}
+
 /*** Render the Worker module that delegates trusted API operations to the published host boundary. */
 function createWorkerEntrySource(input: WorkerEntryInput): string {
-  return `import { createNeonServerCallerAuthenticationPort } from '@ankhorage/auth-neon';
-import { ${input.database === undefined ? '' : 'createNeonPostgresAdapter, '}createNeonPostgresRequestBudget } from '@ankhorage/db-postgres';
-import { createTrustedZefixWorkerEntry } from '@ankhorage/projects/worker';
-${input.database === undefined ? '' : "\nimport database from './database.js';"}
+  return `${renderHostImports('createTrustedZefixWorkerEntry', input.database)}
 
 // Server-only: bundled to dist/worker/index.js, never into the public ${WORKER_WEB_DIRECTORY} assets.
 // DATABASE_URL and ANKH_AUTH_ALLOWED_SUBJECTS are Worker secret bindings;${renderZefixCredentialsBinding(input.operations)}
 // NEON_AUTH_BASE_URL and NEON_AUTH_JWKS_URL are bound from the provisioned Neon Auth outputs.
-export default createTrustedZefixWorkerEntry({
+export default createTrustedZefixWorkerEntry(${renderHostInput(input)});
+`;
+}
+
+/*** Render the one host input shared by the Worker entry and the self-hosted server. */
+function renderHostInput(input: WorkerEntryInput): string {
+  return `{
   appId: ${quoteJavaScriptString(input.appId)},
   projectId: ${quoteJavaScriptString(input.projectId)},
   environment: ${quoteJavaScriptString(input.environment)},
@@ -58,8 +94,7 @@ export default createTrustedZefixWorkerEntry({
       connectionString: env.DATABASE_URL ?? '',
       limit: ${WORKER_REQUEST_LIMIT},
     }),
-});
-`;
+}`;
 }
 
 /** Include the Zefix credential binding only when a declared operation can actually use it. */
@@ -95,9 +130,10 @@ function renderWorkerDatabase(database: undefined | WorkerDatabaseApis): string 
 /*** Render the declarative database plan as a bounded parsed literal outside executable Worker code. */
 export function createWorkerDatabaseMaterializationFile(
   database: WorkerDatabaseApis,
+  relativePath: string = WORKER_DATABASE_SOURCE_PATH,
 ): WorkerMaterializationFile {
   return {
-    relativePath: WORKER_DATABASE_SOURCE_PATH,
+    relativePath,
     source: createWorkerDatabaseSource(database),
   };
 }
