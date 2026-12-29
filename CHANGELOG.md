@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.13.0
+
+### Minor Changes
+
+- a3609fd: Reconcile confirmed BAFU Hydrology, SwissMetNet, and Datalakes observations from bounded official retrieval through explicit authorized UWM recording.
+
 ## 2.12.0
 
 ### Minor Changes
