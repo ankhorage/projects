@@ -26,15 +26,20 @@ export async function reconcileUwmScientificMetadataAsync(
   if (!records) return uwmResponse(400, 'invalid_metadata_import');
   const known = new Map<string, string>();
   const outcomes: unknown[] = [];
-  for (const entry of records) {
+  for (const [rowIndex, entry] of records.entries()) {
     const outcome = await reconcileRecordAsync(context, caller, entry, known);
-    outcomes.push(outcome);
+    outcomes.push({
+      ...outcome,
+      rowIndex,
+      ...('reason' in outcome ? { code: outcome.reason } : {}),
+    });
     if (outcome.status === 'created' || outcome.status === 'reconciled') continue;
-    outcomes.push(
-      ...records
-        .slice(outcomes.length)
-        .map(({ resource }) => ({ resource, status: 'unattempted' })),
-    );
+    const unattempted = records.slice(rowIndex + 1).map(({ resource }, offset) => ({
+      resource,
+      rowIndex: rowIndex + offset + 1,
+      status: 'unattempted',
+    }));
+    outcomes.push(...unattempted);
     return {
       status: outcome.status === 'conflict' ? 409 : outcome.status === 'unresolved' ? 422 : 500,
       body: { error: { code: 'metadata_import_incomplete' }, data: { outcomes } },

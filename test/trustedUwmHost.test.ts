@@ -4,6 +4,7 @@ import type {
   InternalRestApiDefinition,
 } from '@ankhorage/contracts/data';
 import type { DbAdapter, DbFieldDefinition, DbFilter, DbRecord } from '@ankhorage/contracts/db';
+import { projectRuntimeOperationFailureDetail } from '@ankhorage/runtime';
 import { UWM_SCIENTIFIC_EXCHANGE_PROFILE } from '@ankhorage/templates';
 import { parseCsv, readXlsxAsync, writeXlsxAsync } from '@ankhorage/utility/tabular';
 import { describe, expect, test } from 'bun:test';
@@ -81,6 +82,40 @@ describe('trusted Urban Water Monitor access control', () => {
           ],
         },
       ],
+    });
+    expect(operations?.['projects.uwm.scientific-metadata.import']?.failureDetail).toEqual({
+      codePath: 'error.code',
+      cases: [409, 422, 500].map((status) => ({
+        status,
+        code: 'metadata_import_incomplete',
+        details: [
+          {
+            name: 'outcomes',
+            path: 'data.outcomes',
+            type: 'outcome-array',
+            maxItems: 200,
+            statuses: [
+              'created',
+              'reconciled',
+              'conflict',
+              'unresolved',
+              'incomplete',
+              'unknown',
+              'unattempted',
+            ],
+            codes: [
+              'operation_unavailable',
+              'identity_body_mismatch',
+              'relationship_not_found',
+              'not_visible',
+              'ambiguous_identity',
+              'identity_conflict',
+              'write_unconfirmed',
+              'write_rejected',
+            ],
+          },
+        ],
+      })),
     });
   });
 
@@ -252,8 +287,8 @@ describe('trusted Urban Water Monitor files and exchange', () => {
         body: {
           data: {
             outcomes: [
-              expect.objectContaining({ status: 'created' }),
-              expect.objectContaining({ status: 'created' }),
+              expect.objectContaining({ rowIndex: 0, status: 'created' }),
+              expect.objectContaining({ rowIndex: 1, status: 'created' }),
             ],
           },
         },
@@ -264,7 +299,7 @@ describe('trusted Urban Water Monitor files and exchange', () => {
       const repeated = await importAsync(body);
       expect(
         (repeated.body as { data: { outcomes: readonly { status: string }[] } }).data.outcomes,
-      ).toContainEqual(expect.objectContaining({ status: 'reconciled' }));
+      ).toContainEqual(expect.objectContaining({ rowIndex: 0, status: 'reconciled' }));
       expect(fixture.tables.scientific_variables).toHaveLength(1);
 
       const [submitted] = body.records;
@@ -275,6 +310,71 @@ describe('trusted Urban Water Monitor files and exchange', () => {
       });
       expect(conflict.status).toBe(409);
       expect(fixture.tables.scientific_variables).toHaveLength(1);
+    },
+  );
+
+  test.each([
+    { status: 409, reason: 'identity_body_mismatch', change: 'identity' },
+    { status: 422, reason: 'operation_unavailable', change: 'resource' },
+    { status: 500, reason: 'write_rejected', change: 'write' },
+  ] as const)(
+    'projects actual metadata outcomes for HTTP $status',
+    async ({ status, reason, change }) => {
+      const fixture = createFixture({ failMetadataInsert: change === 'write' });
+      const envelope = metadataEnvelope();
+      const first = envelope.records[0];
+      const failed =
+        change === 'identity'
+          ? { ...first, identity: { fields: { canonical_id: 'mismatch' } } }
+          : change === 'resource'
+            ? { ...first, resource: 'unavailable' }
+            : {
+                ...first,
+                record: { canonical_id: 'urn:variable:new', name: 'New' },
+                identity: { fields: { canonical_id: 'urn:variable:new' } },
+              };
+      const response = await fixture.send('projects.uwm.scientific-metadata.import', {
+        body: { ...envelope, records: [failed, first] },
+      });
+      expect(response.status).toBe(status);
+      expect(response.body).toMatchObject({
+        error: { code: 'metadata_import_incomplete' },
+        data: {
+          outcomes: [
+            {
+              rowIndex: 0,
+              status: status === 409 ? 'conflict' : status === 422 ? 'unresolved' : 'incomplete',
+              reason,
+              code: reason,
+            },
+            { rowIndex: 1, status: 'unattempted' },
+          ],
+        },
+      });
+      const { definition } = createDeclaration();
+      const operation =
+        composeUwmHostApiDefinition(definition).endpoints.uwm_host?.operations[
+          'projects.uwm.scientific-metadata.import'
+        ];
+      if (!operation) throw new Error('Metadata import operation must be declared.');
+      const projected = projectRuntimeOperationFailureDetail({
+        operation,
+        status,
+        body: response.body,
+      });
+      expect(projected).toEqual({
+        outcomes: [
+          {
+            rowIndex: 0,
+            status: status === 409 ? 'conflict' : status === 422 ? 'unresolved' : 'incomplete',
+            code: reason,
+          },
+          { rowIndex: 1, status: 'unattempted' },
+        ],
+      });
+      expect(
+        projectRuntimeOperationFailureDetail({ operation, status: 400, body: response.body }),
+      ).toBeUndefined();
     },
   );
 
@@ -600,6 +700,7 @@ function createFixture(options: {
   access?: 'public' | 'signed';
   caller?: UwmCaller | undefined;
   failLabInsertAt?: number;
+  failMetadataInsert?: boolean;
   roleGrants?: CreateTrustedUwmHostInput['roleGrants'];
 }) {
   const tables: Record<string, DbRecord[]> = {
@@ -689,7 +790,12 @@ function createFixture(options: {
     scope,
     definition,
     dataSources,
-    adapter: createMemoryAdapter(tables, calls, options.failLabInsertAt),
+    adapter: createMemoryAdapter(
+      tables,
+      calls,
+      options.failLabInsertAt,
+      options.failMetadataInsert,
+    ),
     files: {
       bucket: 'private',
       adapter: {
@@ -889,6 +995,7 @@ function createMemoryAdapter(
   tables: Record<string, DbRecord[]>,
   calls: string[],
   failLabInsertAt: number | undefined,
+  failMetadataInsert: boolean | undefined,
 ): DbAdapter {
   const rows = (table: string) => (tables[table] ??= []);
   const matches = (row: DbRecord, filters: readonly DbFilter[] = []) =>
@@ -906,6 +1013,9 @@ function createMemoryAdapter(
     }),
     insert: async ({ table, values }: { table: string; values: DbRecord }) => {
       calls.push(`insert:${table}`);
+      if (table === 'scientific_variables' && failMetadataInsert) {
+        return { ok: false as const, error: { code: 'write_failed', message: 'not exposed' } };
+      }
       if (table === 'lab_results') {
         insertCounts.lab_results += 1;
         if (insertCounts.lab_results === failLabInsertAt) {

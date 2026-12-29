@@ -69,7 +69,10 @@ function createUwmHostOperationConfig(
                   id === UWM_HOST_OPERATIONS.radarRecord.id
                 ? { validationError: uwmValidationError(['invalid_radar_request']) }
                 : id === UWM_HOST_OPERATIONS.metadataImport.id
-                  ? { validationError: uwmValidationError(['invalid_metadata_import']) }
+                  ? {
+                      validationError: uwmValidationError(['invalid_metadata_import']),
+                      failureDetail: uwmMetadataImportFailureDetail(),
+                    }
                   : {}),
     ...(query === undefined
       ? {}
@@ -115,5 +118,42 @@ function uwmLabImportFailureDetail() {
         ],
       },
     ],
+  };
+}
+
+/*** Declare bounded caller-safe outcomes for each metadata import failure status. */
+function uwmMetadataImportFailureDetail(): NonNullable<DataOperationConfig['failureDetail']> {
+  const outcomes = {
+    name: 'outcomes',
+    path: 'data.outcomes',
+    type: 'outcome-array' as const,
+    maxItems: 200,
+    statuses: [
+      'created',
+      'reconciled',
+      'conflict',
+      'unresolved',
+      'incomplete',
+      'unknown',
+      'unattempted',
+    ],
+    codes: [
+      'operation_unavailable',
+      'identity_body_mismatch',
+      'relationship_not_found',
+      'not_visible',
+      'ambiguous_identity',
+      'identity_conflict',
+      'write_unconfirmed',
+      'write_rejected',
+    ],
+  };
+  return {
+    codePath: 'error.code',
+    cases: [409, 422, 500].map((status) => ({
+      status,
+      code: 'metadata_import_incomplete',
+      details: [outcomes],
+    })),
   };
 }
