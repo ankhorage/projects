@@ -112,8 +112,12 @@ async function materializeExpoProjectAsync(
     input.trustedUwmHost,
     input.socialManagerProductionServer,
     {
-      applicationCapabilityExecutor: input.applicationCapabilityExecutor,
-      sameOriginInternalApiIds: input.sameOriginInternalApiIds,
+      ...(input.applicationCapabilityExecutor === undefined
+        ? {}
+        : { applicationCapabilityExecutor: input.applicationCapabilityExecutor }),
+      ...(input.sameOriginInternalApiIds === undefined
+        ? {}
+        : { sameOriginInternalApiIds: input.sameOriginInternalApiIds }),
     },
   );
   const contentFiles = await readProjectContentFilesAsync({
@@ -158,7 +162,7 @@ function createGeneratedFiles(
   targetEnvironment: string | undefined,
   trustedUwmHost: CreateExpoProjectMaterializerInput['trustedUwmHost'],
   socialManagerProductionServer: CreateExpoProjectMaterializerInput['socialManagerProductionServer'],
-  hostExtensions: ForwardedHostExtensions,
+  hostExtensions: ExpoRuntimeGeneratedAppHostExtensions,
 ): readonly MaterializedFile[] {
   const { runtimePlan, runtime } = createRuntimeSources(manifest);
   const socialManager = createSocialManagerServerFiles(
@@ -304,12 +308,6 @@ function assertNoPathCollisions(
   }
 }
 type MaterializedFile = MaterializationFile;
-
-/** Opaque to Projects: the Expo Runtime scaffold generator validates and composes these values. */
-type ForwardedHostExtensions = Readonly<{
-  applicationCapabilityExecutor: unknown;
-  sameOriginInternalApiIds: unknown;
-}>;
 
 type RuntimeGeneratedSources = Readonly<{
   dependencies: Readonly<Record<string, string>>;
