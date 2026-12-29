@@ -10,7 +10,11 @@ import {
 } from '@ankhorage/expo-runtime/generated-app';
 import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
 import { createTemplateArtifact } from '@ankhorage/templates';
-import { createExpoProjectMaterializer, materializePlainExpoAppAsync } from '../src/index.js';
+import {
+  createExpoProjectMaterializer,
+  materializePlainExpoAppAsync,
+  UWM_HOST_OPERATIONS,
+} from '../src/index.js';
 import type { Project, ProjectManifestRevision, ProjectTemplateSelection } from '../src/index.js';
 
 const directories: string[] = [];
@@ -837,6 +841,18 @@ describe('createExpoProjectMaterializer', () => {
     await mkdir(targetDirectory);
     const manifest: AppManifest = {
       ...createManifest(),
+      infra: {
+        ...createManifest().infra,
+        apis: {
+          'urban-water-monitor': {
+            id: 'urban-water-monitor',
+            origin: 'internal',
+            protocol: 'rest',
+            basePath: '/api/urban-water-monitor',
+            endpoints: {},
+          },
+        },
+      },
       requires: {
         capabilities: uwmCapabilityRequirements.map((capability) => ({
           capability,
@@ -872,6 +888,15 @@ describe('createExpoProjectMaterializer', () => {
 
     expect(result.files).toContain('src/server/uwm.ts');
     expect(result.files).toContain('src/server/trustedUwmHostInput.ts');
+    const generatedManifest = await readFile(join(targetDirectory, 'src/ankh.manifest.ts'), 'utf8');
+    for (const { id } of Object.values(UWM_HOST_OPERATIONS)) {
+      expect(generatedManifest).toContain(id);
+    }
+    expect(generatedManifest).toContain('invalid_source_selection');
+    expect(generatedManifest).toContain('rejectedRows');
+    expect(generatedManifest).toContain('/sources/retrieve');
+    expect(generatedManifest).toContain('/context');
+    expect(JSON.stringify(manifest)).not.toContain('uwm_host');
     expect(await readFile(join(targetDirectory, 'src/server/uwm.ts'), 'utf8')).toContain(
       "createTrustedUwmHostInput } from './trustedUwmHostInput'",
     );
