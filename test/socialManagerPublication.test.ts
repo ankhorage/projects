@@ -612,6 +612,157 @@ test('exposes the approval decision apart from execution status in every run pro
   }
 });
 
+test('authorizes collaborator reads and resolution separately for one server-owned run', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'social-collaborator-'));
+  try {
+    const drafts = await createSocialManagerDraftStoreAsync(directory);
+    const draft = await drafts.createAsync(caller, {
+      title: 'Post',
+      text: 'Text',
+      mediaIds: [],
+      destinations: [{ connectionId: 'connection', targetId: 'page', text: 'Text', mediaIds: [] }],
+    });
+    const store = FileFlowRuntimeStore(join(directory, 'runtime.json'));
+    const fixture = fixtureProvider();
+    const runtime = createSocialManagerPublicationRuntime({
+      scope: caller,
+      drafts,
+      flow: {
+        store,
+        persistence: FileFlowPersistenceAdapter(join(directory, 'worker.json')),
+        clock: { now: () => new Date('2027-01-01T10:00:00.000Z') },
+        security: fixtureSecurity(store),
+      },
+      discovery: {
+        discoverAuthorizedTargetsAsync: () => Promise.resolve([descriptor]),
+        resolveAuthorizedTargetAsync: () => Promise.resolve(descriptor),
+      },
+      resolveBindingAsync: () =>
+        Promise.resolve({ connection, target, provider: fixture.provider }),
+      resolveMediaAsync: () => Promise.resolve([]),
+      mediaPreflight: { preflightAsync: () => Promise.resolve({ accepted: true }) },
+    });
+    const first = await runtime.scheduleAsync({
+      caller,
+      draftId: draft.id,
+      revision: 1,
+      destinationIndex: 0,
+      runAt: '2027-01-01T11:00:00.000Z',
+    });
+    const second = await runtime.scheduleAsync({
+      caller,
+      draftId: draft.id,
+      revision: 1,
+      destinationIndex: 0,
+      runAt: '2027-01-01T12:00:00.000Z',
+    });
+    const collaborator = { ...caller, actorId: 'approver' };
+    const decisions: unknown[] = [];
+    const operations = createSocialManagerPublicationOperations(
+      {
+        runtime,
+        decideAuthorizationAsync: (request) => {
+          decisions.push(request);
+          return Promise.resolve({
+            effect:
+              request.resource.id === first.run.id && request.action === 'social.publication.read'
+                ? 'allow'
+                : 'deny',
+          });
+        },
+      },
+      () => collaborator,
+      drafts,
+    );
+    const call = (operationId: string, runId: string, body?: unknown) =>
+      operations[operationId]?.handler({ params: { runId }, body } as never, {} as never);
+    expect(await call('projects.social.publications.execution.status', first.run.id)).toMatchObject(
+      { body: { id: first.run.id } },
+    );
+    expect(await call('projects.social.publications.approval.status', first.run.id)).toMatchObject({
+      body: { status: 'pending' },
+    });
+    expect(
+      await call('projects.social.publications.approval.resolve', first.run.id, { approved: true }),
+    ).toMatchObject({ status: 404 });
+    expect(
+      await call('projects.social.publications.execution.status', second.run.id),
+    ).toMatchObject({ status: 404 });
+    expect(await call('projects.social.publications.cancel', first.run.id)).toMatchObject({
+      status: 404,
+    });
+    expect(decisions).toContainEqual(
+      expect.objectContaining({
+        action: 'social.publication.resolve',
+        principal: {
+          id: collaborator.actorId,
+          attributes: {
+            tenantId: caller.tenantId,
+            projectId: caller.projectId,
+            environmentId: caller.environmentId,
+          },
+        },
+        resource: expect.objectContaining({
+          id: first.run.id,
+          attributes: expect.objectContaining({
+            ownerActorId: caller.actorId,
+            tenantId: caller.tenantId,
+            projectId: caller.projectId,
+            environmentId: caller.environmentId,
+            flowId: first.run.flow.id,
+            flowVersion: first.run.flow.version,
+          }),
+        }),
+      }),
+    );
+    expect(
+      (
+        await runtime.runtime.getApprovalAvailabilityAsync({
+          scope: caller,
+          flowId: first.run.flow.id,
+          flowVersion: first.run.flow.version,
+          runId: first.run.id,
+          approvalId: first.approvalId,
+        })
+      )?.status,
+    ).toBe('pending');
+    const resolveOperations = createSocialManagerPublicationOperations(
+      {
+        runtime,
+        decideAuthorizationAsync: (request) =>
+          Promise.resolve({
+            effect:
+              request.resource.id === first.run.id &&
+              request.action === 'social.publication.resolve'
+                ? 'allow'
+                : 'deny',
+          }),
+      },
+      () => collaborator,
+      drafts,
+    );
+    expect(
+      await resolveOperations['projects.social.publications.execution.status']?.handler(
+        { params: { runId: first.run.id } } as never,
+        {} as never,
+      ),
+    ).toMatchObject({ status: 404 });
+    expect(
+      await resolveOperations['projects.social.publications.approval.resolve']?.handler(
+        { params: { runId: first.run.id }, body: { approved: true, actorId: 'forged' } } as never,
+        {} as never,
+      ),
+    ).toMatchObject({ body: { status: 'approved' } });
+    expect(
+      await createSocialManagerPublicationOperations({ runtime }, () => collaborator, drafts)[
+        'projects.social.publications.approval.status'
+      ]?.handler({ params: { runId: first.run.id } } as never, {} as never),
+    ).toMatchObject({ status: 404 });
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 /*** Read post analytics capabilities through the public operations with one optional receipt source. */
 function createPostAnalyticsReader(
   drafts: SocialManagerDraftStore,

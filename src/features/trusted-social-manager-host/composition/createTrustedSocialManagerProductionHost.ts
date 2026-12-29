@@ -1,6 +1,10 @@
 import type { ApiRequest } from '@ankhorage/api';
 import type { AuthorizedTargetDescriptor, ManagedConnection } from '@ankhorage/connection';
 import type { ConnectionTargetDiscoveryPort } from '@ankhorage/connection';
+import type {
+  AuthorizationDecision,
+  AuthorizationDecisionRequest,
+} from '@ankhorage/contracts/authorization';
 import type { InternalRestApiDefinition } from '@ankhorage/contracts/data';
 import { startFlowWorkerAsync } from '@ankhorage/flow/server';
 import type {
@@ -53,6 +57,10 @@ export type CreateTrustedSocialManagerProductionHostInput = Readonly<{
       }>
     | undefined
   >;
+  /** Decide verified actor access to one immutable publication run. */
+  decidePublicationAuthorizationAsync?: (
+    request: AuthorizationDecisionRequest,
+  ) => Promise<AuthorizationDecision>;
 }>;
 
 /***
@@ -104,9 +112,20 @@ export function createTrustedSocialManagerProductionHost(
       resolveAccountAnalyticsBindingAsync: resolveAnalyticsBindingAsync,
       resolveMediaAsync,
     },
-    publication: { runtime },
+    publication: publicationHostDependencies(runtime, input.decidePublicationAuthorizationAsync),
   });
   return { ...host, startWorkerAsync: () => startFlowWorkerAsync({ runtime: runtime.runtime }) };
+}
+
+/*** Supply the optional trusted publication decision without passing an undefined port. */
+function publicationHostDependencies(
+  runtime: ReturnType<typeof createSocialManagerPublicationRuntime>,
+  decideAuthorizationAsync: CreateTrustedSocialManagerProductionHostInput['decidePublicationAuthorizationAsync'],
+) {
+  return {
+    runtime,
+    ...(decideAuthorizationAsync === undefined ? {} : { decideAuthorizationAsync }),
+  };
 }
 
 /*** Refuse unsupported live authorization providers before starting or completing OAuth. */
