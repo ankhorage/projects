@@ -73,6 +73,10 @@ export {
   findTrustedSocialManagerApiDefinition,
   type TrustedSocialManagerLocalServer,
 } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.js';
+export {
+  createTrustedSocialManagerProductionHost,
+  type CreateTrustedSocialManagerProductionHostInput,
+} from './features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.js';
 export { createTrustedUwmHost } from './features/trusted-uwm-host/composition/createTrustedUwmHost.js';
 export { UWM_FILE_UPLOAD_POLICY } from './features/trusted-uwm-host/constants/uwmHost.js';
 export { UWM_HOST_OPERATIONS } from './features/trusted-uwm-host/constants/uwmOperations.js';
