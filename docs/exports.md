@@ -398,7 +398,7 @@ records and executed by the canonical authorized API runtime.
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:237:1`
+Source: `src/types/uwm.ts:243:1`
 
 ### Members
 
@@ -1232,7 +1232,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:261:1`
+Source: `src/types/uwm.ts:267:1`
 
 ### Members
 
@@ -1409,7 +1409,7 @@ Source: `src/types/uwm.ts:65:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:179:1`
+Source: `src/types/uwm.ts:185:1`
 
 ### Members
 
@@ -1421,7 +1421,7 @@ Source: `src/types/uwm.ts:179:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:184:1`
+Source: `src/types/uwm.ts:190:1`
 
 ### Members
 
@@ -1449,7 +1449,7 @@ Source: `src/types/uwm.ts:75:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:123:1`
+Source: `src/types/uwm.ts:126:1`
 
 ### Members
 
@@ -1462,7 +1462,7 @@ Source: `src/types/uwm.ts:123:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:118:1`
+Source: `src/types/uwm.ts:121:1`
 
 ### Members
 
@@ -1474,7 +1474,7 @@ Source: `src/types/uwm.ts:118:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:107:1`
+Source: `src/types/uwm.ts:110:1`
 
 ### Members
 
@@ -1506,7 +1506,7 @@ Source: `src/types/uwm.ts:49:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:100:1`
+Source: `src/types/uwm.ts:103:1`
 
 ### Members
 
@@ -1520,7 +1520,7 @@ Source: `src/types/uwm.ts:100:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:135:1`
+Source: `src/types/uwm.ts:138:1`
 
 ### Members
 
@@ -1533,7 +1533,7 @@ Source: `src/types/uwm.ts:135:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:129:1`
+Source: `src/types/uwm.ts:132:1`
 
 ### Members
 
@@ -1546,7 +1546,7 @@ Source: `src/types/uwm.ts:129:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:190:1`
+Source: `src/types/uwm.ts:196:1`
 
 ### Members
 
@@ -1558,7 +1558,7 @@ Source: `src/types/uwm.ts:190:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:217:1`
+Source: `src/types/uwm.ts:223:1`
 
 ### Members
 
@@ -1578,7 +1578,7 @@ Source: `src/types/uwm.ts:217:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:208:1`
+Source: `src/types/uwm.ts:214:1`
 
 ### Members
 
@@ -1591,7 +1591,7 @@ Source: `src/types/uwm.ts:208:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:203:1`
+Source: `src/types/uwm.ts:209:1`
 
 ### Members
 
@@ -1607,7 +1607,7 @@ Source: `src/types/uwm.ts:203:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:195:1`
+Source: `src/types/uwm.ts:201:1`
 
 ### Members
 
@@ -1622,7 +1622,7 @@ Source: `src/types/uwm.ts:195:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:230:1`
+Source: `src/types/uwm.ts:236:1`
 
 ### Members
 
@@ -1654,7 +1654,7 @@ Source: `src/types/uwm.ts:33:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:141:1`
+Source: `src/types/uwm.ts:144:1`
 
 ### Members
 
@@ -1668,7 +1668,7 @@ Source: `src/types/uwm.ts:141:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:148:1`
+Source: `src/types/uwm.ts:151:1`
 
 ### Members
 
@@ -1681,7 +1681,7 @@ Source: `src/types/uwm.ts:148:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:154:1`
+Source: `src/types/uwm.ts:157:1`
 
 ### Members
 
@@ -1693,7 +1693,7 @@ Source: `src/types/uwm.ts:154:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:165:1`
+Source: `src/types/uwm.ts:168:1`
 
 ### Members
 
@@ -1708,7 +1708,7 @@ Source: `src/types/uwm.ts:165:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:173:1`
+Source: `src/types/uwm.ts:179:1`
 
 ### Members
 
@@ -1721,7 +1721,7 @@ Source: `src/types/uwm.ts:173:1`
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:159:1`
+Source: `src/types/uwm.ts:162:1`
 
 ### Members
 

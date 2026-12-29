@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.11.0",
+      "value": "v2.12.0",
       "color": "cb3837"
     },
     {
@@ -1422,6 +1422,7 @@
       "dependencies": [
         "src/features/trusted-uwm-host/constants/uwmOperations.ts",
         "src/features/trusted-uwm-host/domain/createUwmScientificMetadataEnvelope.ts",
+        "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
         "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
         "src/features/trusted-uwm-host/domain/uwmScientificMetadataProfileFields.ts",
         "src/features/trusted-uwm-host/utils/readUwmRows.ts",
@@ -3510,7 +3511,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 237,
+        "line": 243,
         "column": 1
       },
       "exportPaths": [
@@ -6159,7 +6160,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 261,
+        "line": 267,
         "column": 1
       },
       "exportPaths": [
@@ -6668,7 +6669,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 179,
+        "line": 185,
         "column": 1
       },
       "exportPaths": [
@@ -6700,7 +6701,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 184,
+        "line": 190,
         "column": 1
       },
       "exportPaths": [
@@ -6794,7 +6795,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 123,
+        "line": 126,
         "column": 1
       },
       "exportPaths": [
@@ -6831,7 +6832,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 118,
+        "line": 121,
         "column": 1
       },
       "exportPaths": [
@@ -6861,7 +6862,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 107,
+        "line": 110,
         "column": 1
       },
       "exportPaths": [
@@ -6977,7 +6978,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 100,
+        "line": 103,
         "column": 1
       },
       "exportPaths": [
@@ -7021,7 +7022,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 135,
+        "line": 138,
         "column": 1
       },
       "exportPaths": [
@@ -7058,7 +7059,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 129,
+        "line": 132,
         "column": 1
       },
       "exportPaths": [
@@ -7097,7 +7098,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 190,
+        "line": 196,
         "column": 1
       },
       "exportPaths": [
@@ -7127,7 +7128,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 217,
+        "line": 223,
         "column": 1
       },
       "exportPaths": [
@@ -7213,7 +7214,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 208,
+        "line": 214,
         "column": 1
       },
       "exportPaths": [
@@ -7250,7 +7251,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 203,
+        "line": 209,
         "column": 1
       },
       "exportPaths": [
@@ -7308,7 +7309,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 195,
+        "line": 201,
         "column": 1
       },
       "exportPaths": [
@@ -7359,7 +7360,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 230,
+        "line": 236,
         "column": 1
       },
       "exportPaths": [
@@ -7471,7 +7472,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 141,
+        "line": 144,
         "column": 1
       },
       "exportPaths": [
@@ -7515,7 +7516,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 148,
+        "line": 151,
         "column": 1
       },
       "exportPaths": [
@@ -7552,7 +7553,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 154,
+        "line": 157,
         "column": 1
       },
       "exportPaths": [
@@ -7582,7 +7583,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 165,
+        "line": 168,
         "column": 1
       },
       "exportPaths": [
@@ -7636,7 +7637,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 173,
+        "line": 179,
         "column": 1
       },
       "exportPaths": [
@@ -7676,7 +7677,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 159,
+        "line": 162,
         "column": 1
       },
       "exportPaths": [
@@ -13407,12 +13408,12 @@
     },
     {
       "name": "createUwmScientificMetadataOperations",
-      "description": "Exchange the published UWM profile without creating another scientific model.",
+      "description": "Exchange the published UWM profile without creating another scientific model.\nImport accepts the structured profile envelope or the canonical base64 upload body with\n`contentType: application/json` and an optional display name. Uploads retain the shared\n10 MiB decoded-byte limit and must contain a UTF-8 JSON profile envelope (at most 200 records).\nBoth inputs use the same profile validation, caller-scoped reconciliation and outcomes.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 36,
+        "line": 43,
         "column": 1
       }
     },
@@ -13423,7 +13424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 62,
+        "line": 69,
         "column": 1
       }
     },
@@ -13434,7 +13435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 86,
+        "line": 93,
         "column": 1
       }
     },
@@ -13445,7 +13446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 131,
+        "line": 138,
         "column": 1
       }
     },
@@ -13456,7 +13457,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 140,
+        "line": 147,
         "column": 1
       }
     },
@@ -13467,7 +13468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 151,
+        "line": 158,
         "column": 1
       }
     },
@@ -13478,7 +13479,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 176,
+        "line": 183,
         "column": 1
       }
     },
@@ -13489,7 +13490,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 190,
+        "line": 197,
         "column": 1
       }
     },
@@ -13500,7 +13501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 199,
+        "line": 206,
         "column": 1
       }
     },
@@ -13511,7 +13512,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
-        "line": 212,
+        "line": 219,
+        "column": 1
+      }
+    },
+    {
+      "name": "readImportBody",
+      "description": "Decode actual uploaded JSON bytes before the existing profile validator sees the envelope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "line": 224,
         "column": 1
       }
     },
@@ -17527,6 +17539,11 @@
       },
       {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/readUwmFileUpload.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
         "toPath": "src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
       },
@@ -20730,6 +20747,36 @@
         "fromSymbol": "test/trustedUwmHost.test.ts",
         "toSymbol": "publish",
         "callExpression": "publish",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "importAsync",
+        "toSymbol": "send",
+        "callExpression": "fixture.send",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "importAsync",
+        "toSymbol": "jsonUpload",
+        "callExpression": "jsonUpload",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "importAsync",
+        "callExpression": "importAsync",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "metadataEnvelope",
+        "callExpression": "metadataEnvelope",
+        "sourcePath": "test/trustedUwmHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedUwmHost.test.ts",
+        "toSymbol": "jsonUpload",
+        "callExpression": "jsonUpload",
         "sourcePath": "test/trustedUwmHost.test.ts"
       },
       {
@@ -28401,6 +28448,12 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
       },
       {
+        "fromSymbol": "[UWM_HOST_OPERATIONS.metadataImport.id]",
+        "toSymbol": "readImportBody",
+        "callExpression": "readImportBody",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
         "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts",
         "toSymbol": "readResourceAsync",
         "callExpression": "readResourceAsync",
@@ -28476,6 +28529,18 @@
         "fromSymbol": "readScope",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "readImportBody",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
+      },
+      {
+        "fromSymbol": "readImportBody",
+        "toSymbol": "readUwmFileUpload",
+        "callExpression": "readUwmFileUpload",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmScientificMetadataOperations.ts"
       },
       {
