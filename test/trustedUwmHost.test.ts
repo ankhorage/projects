@@ -4,6 +4,7 @@ import type {
   InternalRestApiDefinition,
 } from '@ankhorage/contracts/data';
 import type { DbAdapter, DbFieldDefinition, DbFilter, DbRecord } from '@ankhorage/contracts/db';
+import { UWM_SCIENTIFIC_EXCHANGE_PROFILE } from '@ankhorage/templates';
 import { parseCsv, readXlsxAsync, writeXlsxAsync } from '@ankhorage/utility/tabular';
 import { describe, expect, test } from 'bun:test';
 
@@ -162,76 +163,187 @@ describe('trusted Urban Water Monitor access control', () => {
 });
 
 describe('trusted Urban Water Monitor files and exchange', () => {
-  test('exchanges the published profile and reconciles identified metadata without duplicates', async () => {
-    const fixture = createFixture({});
-    const exchange = await fixture.send('projects.uwm.scientific-metadata.exchange', {
-      query: {
-        profile: 'uwm-scientific-metadata',
-        version: '1.0.0',
-        dataset_id: 'dataset-visible',
-        site_id: 'site-visible',
-        time_start: '2026-01-01T00:00:00Z',
-        time_end: '2026-12-31T23:59:59Z',
-      },
-    });
-    expect(exchange.status).toBe(200);
-    const data = (
-      exchange.body as {
-        data: { categories: { what: readonly { resource: string }[] }; profile: unknown };
-      }
-    ).data;
-    expect(data.profile).toMatchObject({ id: 'uwm-scientific-metadata', version: '1.0.0' });
-    expect(data.categories.what).toContainEqual(
-      expect.objectContaining({ resource: 'scientific_variable' }),
-    );
-
-    const body = (exchange.body as { data: { envelope: UwmScientificMetadataImportRequest } }).data
-      .envelope;
-    expect(body).toMatchObject({
-      profile: { profile: 'uwm-scientific-metadata', version: '1.0.0' },
-      records: [
-        {
-          resource: 'scientific_variable',
-          identity: { fields: { canonical_id: 'urn:variable:temperature' } },
-          record: {
-            canonical_id: 'urn:variable:temperature',
-            name: 'Temperature',
-            domain: 'physical',
-            default_unit: 'degC',
-            sample_medium: 'water',
-          },
+  test.each(['structured', 'upload'])(
+    'exchanges and reconciles %s metadata without duplicates',
+    async (input) => {
+      const fixture = createFixture({});
+      const importAsync = (body: unknown) =>
+        fixture.send('projects.uwm.scientific-metadata.import', {
+          body: input === 'upload' ? jsonUpload(body) : body,
+        });
+      const exchange = await fixture.send('projects.uwm.scientific-metadata.exchange', {
+        query: {
+          profile: 'uwm-scientific-metadata',
+          version: '1.0.0',
+          dataset_id: 'dataset-visible',
+          site_id: 'site-visible',
+          time_start: '2026-01-01T00:00:00Z',
+          time_end: '2026-12-31T23:59:59Z',
         },
-        {
-          resource: 'variable_identifier',
-          relationships: {
-            variable_id: {
-              resource: 'scientific_variable',
-              identity: { fields: { canonical_id: 'urn:variable:temperature' } },
+      });
+      expect(exchange.status).toBe(200);
+      const data = (
+        exchange.body as {
+          data: { categories: { what: readonly { resource: string }[] }; profile: unknown };
+        }
+      ).data;
+      expect(data.profile).toMatchObject({ id: 'uwm-scientific-metadata', version: '1.0.0' });
+      expect(data.categories.what).toContainEqual(
+        expect.objectContaining({ resource: 'scientific_variable' }),
+      );
+
+      const body = (exchange.body as { data: { envelope: UwmScientificMetadataImportRequest } })
+        .data.envelope;
+      expect(body).toMatchObject({
+        profile: { profile: 'uwm-scientific-metadata', version: '1.0.0' },
+        records: [
+          {
+            resource: 'scientific_variable',
+            identity: { fields: { canonical_id: 'urn:variable:temperature' } },
+            record: {
+              canonical_id: 'urn:variable:temperature',
+              name: 'Temperature',
+              domain: 'physical',
+              default_unit: 'degC',
+              sample_medium: 'water',
             },
           },
+          {
+            resource: 'variable_identifier',
+            relationships: {
+              variable_id: {
+                resource: 'scientific_variable',
+                identity: { fields: { canonical_id: 'urn:variable:temperature' } },
+              },
+            },
+          },
+        ],
+      });
+      fixture.tables.scientific_variables?.splice(0);
+      fixture.tables.variable_identifiers?.splice(0);
+      const imported = await importAsync(body);
+      expect(imported).toMatchObject({
+        status: 201,
+        body: {
+          data: {
+            outcomes: [
+              expect.objectContaining({ status: 'created' }),
+              expect.objectContaining({ status: 'created' }),
+            ],
+          },
         },
-      ],
-    });
-    expect((await fixture.send('projects.uwm.scientific-metadata.import', { body })).status).toBe(
-      201,
-    );
-    const repeated = await fixture.send('projects.uwm.scientific-metadata.import', { body });
-    expect(
-      (repeated.body as { data: { outcomes: readonly { status: string }[] } }).data.outcomes,
-    ).toContainEqual(expect.objectContaining({ status: 'reconciled' }));
-    expect(fixture.tables.scientific_variables).toHaveLength(1);
+      });
+      expect(fixture.tables.variable_identifiers?.[0]?.variable_id).toBe(
+        fixture.tables.scientific_variables?.[0]?.id,
+      );
+      const repeated = await importAsync(body);
+      expect(
+        (repeated.body as { data: { outcomes: readonly { status: string }[] } }).data.outcomes,
+      ).toContainEqual(expect.objectContaining({ status: 'reconciled' }));
+      expect(fixture.tables.scientific_variables).toHaveLength(1);
 
-    const [submitted] = body.records;
-    if (!submitted) throw new Error('The metadata import fixture must contain one record.');
-    const conflict = await fixture.send('projects.uwm.scientific-metadata.import', {
-      body: {
+      const [submitted] = body.records;
+      if (!submitted) throw new Error('The metadata import fixture must contain one record.');
+      const conflict = await importAsync({
         ...body,
         records: [{ ...submitted, record: { ...submitted.record, name: 'Changed' } }],
-      },
-    });
-    expect(conflict.status).toBe(409);
-    expect(fixture.tables.scientific_variables).toHaveLength(1);
+      });
+      expect(conflict.status).toBe(409);
+      expect(fixture.tables.scientific_variables).toHaveLength(1);
+    },
+  );
+
+  test('validates received JSON and upload bounds before any entity access', async () => {
+    const envelope = metadataEnvelope();
+    const upload = jsonUpload(envelope);
+    for (const body of [
+      { ...upload, base64: '' },
+      { ...upload, base64: `${upload.base64}\n` },
+      { ...upload, base64: Buffer.from([0xff]).toString('base64') },
+      { ...upload, base64: Buffer.from('{').toString('base64') },
+      { ...upload, base64: Buffer.alloc(10 * 1024 * 1024 + 1, 32).toString('base64') },
+      { ...upload, contentType: 'text/csv' },
+      { ...upload, name: 'invalid\nname.json' },
+      { contentType: 'application/json', uri: 'file:///metadata.json' },
+      jsonUpload(null),
+      jsonUpload([]),
+      jsonUpload({ ...envelope, profile: { ...envelope.profile, version: 'unsupported' } }),
+      jsonUpload({ ...envelope, profile: { ...envelope.profile, profile: 'other' } }),
+      jsonUpload({ ...envelope, records: Array.from({ length: 201 }, () => envelope.records[0]) }),
+      jsonUpload({ ...envelope, records: [{ resource: 'scientific_variable', record: {} }] }),
+      { ...envelope, ...upload, base64: Buffer.from('{}').toString('base64') },
+    ]) {
+      const fixture = createFixture({});
+      const response = await fixture.send('projects.uwm.scientific-metadata.import', { body });
+      expect(response).toMatchObject({
+        status: 400,
+        body: { error: { code: 'invalid_metadata_import' } },
+      });
+      expect(fixture.calls).toEqual([]);
+      expect(fixture.uploads).toEqual([]);
+    }
   });
+
+  test('preserves caller scope and grants for uploaded metadata', async () => {
+    for (const caller of [
+      undefined,
+      { ...scientist, projectId: 'other' },
+      { ...scientist, tenantId: 'other' },
+      { ...scientist, environmentId: 'other' },
+      { ...scientist, roles: ['citizen_scientist'] },
+    ]) {
+      const fixture = createFixture({ caller });
+      const response = await fixture.send('projects.uwm.scientific-metadata.import', {
+        body: jsonUpload(metadataEnvelope()),
+      });
+      expect(response.status).toBe(403);
+      expect(fixture.calls).toEqual([]);
+    }
+  });
+
+  test.each(['structured', 'upload'])(
+    'preserves identity and invisible relationship outcomes for %s',
+    async (input) => {
+      const envelope = metadataEnvelope();
+      for (const [entry, reason, status] of [
+        [
+          { ...envelope.records[0], identity: { fields: { canonical_id: 'mismatch' } } },
+          'identity_body_mismatch',
+          409,
+        ],
+        [
+          {
+            ...envelope.records[0],
+            relationships: {
+              sample_id: { resource: 'sample', identity: { fields: { qr_code: 'S-2' } } },
+            },
+          },
+          'relationship_not_found',
+          422,
+        ],
+        [{ ...envelope.records[0], resource: 'unavailable' }, 'operation_unavailable', 422],
+      ] as const) {
+        const fixture = createFixture({});
+        const body = { ...envelope, records: [entry, ...envelope.records] };
+        const response = await fixture.send('projects.uwm.scientific-metadata.import', {
+          body: input === 'upload' ? jsonUpload(body) : body,
+        });
+        expect(response).toMatchObject({
+          status,
+          body: {
+            data: {
+              outcomes: [
+                expect.objectContaining({ reason }),
+                expect.objectContaining({ status: 'unattempted' }),
+              ],
+            },
+          },
+        });
+        expect(fixture.tables.scientific_variables).toHaveLength(1);
+        expect(fixture.uploads).toEqual([]);
+      }
+    },
+  );
 
   test('stores private bytes and signs them only through a visible record', async () => {
     const fixture = createFixture({});
@@ -430,6 +542,30 @@ describe('trusted Urban Water Monitor event operations', () => {
     expect(invalid.status).toBe(400);
   });
 });
+
+function jsonUpload(value: unknown) {
+  return {
+    contentType: 'application/json',
+    name: 'metadata.json',
+    base64: Buffer.from(JSON.stringify(value)).toString('base64'),
+  };
+}
+
+function metadataEnvelope() {
+  return {
+    profile: {
+      profile: UWM_SCIENTIFIC_EXCHANGE_PROFILE.id,
+      version: UWM_SCIENTIFIC_EXCHANGE_PROFILE.version,
+    },
+    records: [
+      {
+        resource: 'scientific_variable',
+        identity: { fields: { canonical_id: 'urn:variable:temperature' } },
+        record: { canonical_id: 'urn:variable:temperature', name: 'Temperature' },
+      },
+    ],
+  };
+}
 
 function csvUpload(csv: string) {
   return { contentType: 'text/csv', base64: Buffer.from(csv).toString('base64') };
