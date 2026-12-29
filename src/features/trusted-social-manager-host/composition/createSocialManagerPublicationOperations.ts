@@ -1,4 +1,8 @@
 import type { ApiHandler } from '@ankhorage/api';
+import type {
+  AuthorizationDecision,
+  AuthorizationDecisionRequest,
+} from '@ankhorage/contracts/authorization';
 import type { FlowRunSnapshot } from '@ankhorage/contracts/flow';
 import { isRecord } from '@ankhorage/utility/object';
 
@@ -9,6 +13,7 @@ import {
   listSocialManagerContentPublicationsAsync,
   type SocialManagerContentPublication,
 } from '../application/listSocialManagerContentPublicationsAsync.js';
+import { readAuthorizedSocialManagerPublicationAsync } from '../application/readAuthorizedSocialManagerPublicationAsync.js';
 import { readSocialManagerApprovalAsync } from '../application/readSocialManagerApprovalAsync.js';
 import { readSocialManagerCalendarEventAsync } from '../application/readSocialManagerCalendarEventAsync.js';
 import { readSocialManagerPublicationOwnerAsync } from '../application/readSocialManagerPublicationOwnerAsync.js';
@@ -22,7 +27,12 @@ type PublicationOperation = Readonly<{
   method: 'DELETE' | 'GET' | 'POST';
 }>;
 
-export type SocialManagerPublicationHostDependencies = Readonly<{ runtime: PublicationRuntime }>;
+export type SocialManagerPublicationHostDependencies = Readonly<{
+  runtime: PublicationRuntime;
+  decideAuthorizationAsync?: (
+    request: AuthorizationDecisionRequest,
+  ) => Promise<AuthorizationDecision>;
+}>;
 
 /*** Bind protected Flow publication lifecycle operations to the authenticated caller. */
 export function createSocialManagerPublicationOperations(
@@ -47,13 +57,13 @@ export function createSocialManagerPublicationOperations(
       cancelPublicationAsync(input.runtime, callerOf(request), request.params.runId),
     ),
     'projects.social.publications.execution.status': readOperation((request) =>
-      readPublicationAsync(input.runtime, callerOf(request), request.params.runId),
+      readPublicationAsync(input, callerOf(request), request.params.runId),
     ),
     'projects.social.publications.approval.status': readOperation((request) =>
-      readApprovalAsync(input.runtime, callerOf(request), request.params.runId),
+      readApprovalAsync(input, callerOf(request), request.params.runId),
     ),
     'projects.social.publications.approval.resolve': updateOperation((request) =>
-      resolveApprovalAsync(input.runtime, callerOf(request), request.params.runId, request.body),
+      resolveApprovalAsync(input, callerOf(request), request.params.runId, request.body),
     ),
     'projects.social.publications.scheduled.list': readOperation((request) =>
       listPublicationsAsync(input.runtime, callerOf(request), drafts, true),
@@ -96,47 +106,54 @@ async function cancelPublicationAsync(
     caller && runId ? await readCallerPublicationAsync(runtime, caller, runId) : undefined;
   if (!caller || !run) return missingResponse();
   const cancelled = await runtime.runtime.cancelRunAsync(scopeOf(caller), run.id);
-  return cancelled
-    ? { body: await projectRunAsync(runtime, caller, cancelled) }
-    : missingResponse();
+  if (!cancelled) return missingResponse();
+  return { body: await projectRunAsync(runtime, caller, cancelled) };
 }
 
 /*** Project one caller-owned Social publication execution without exposing Flow node configuration. */
 async function readPublicationAsync(
-  runtime: PublicationRuntime,
+  input: SocialManagerPublicationHostDependencies,
   caller: SocialManagerCaller | undefined,
   runId: string | undefined,
 ) {
   const run =
-    caller && runId ? await readCallerPublicationAsync(runtime, caller, runId) : undefined;
-  return caller && run ? { body: await projectRunAsync(runtime, caller, run) } : missingResponse();
+    caller && runId
+      ? await readAuthorizedSocialManagerPublicationAsync(input, caller, runId, 'read')
+      : undefined;
+  return caller && run
+    ? { body: await projectRunAsync(input.runtime, caller, run) }
+    : missingResponse();
 }
 
 /*** Read approval availability only after resolving the caller-owned durable publication run. */
 async function readApprovalAsync(
-  runtime: PublicationRuntime,
+  input: SocialManagerPublicationHostDependencies,
   caller: SocialManagerCaller | undefined,
   runId: string | undefined,
 ) {
   const run =
-    caller && runId ? await readCallerPublicationAsync(runtime, caller, runId) : undefined;
+    caller && runId
+      ? await readAuthorizedSocialManagerPublicationAsync(input, caller, runId, 'read')
+      : undefined;
   if (!caller || !run) return missingResponse();
-  const approval = await readSocialManagerApprovalAsync(runtime, caller, run);
+  const approval = await readSocialManagerApprovalAsync(input.runtime, caller, run);
   return approval ? { body: approval } : missingResponse();
 }
 
 /*** Resolve the exact pending approval as the authenticated actor, never an actor supplied by JSON. */
 async function resolveApprovalAsync(
-  runtime: PublicationRuntime,
+  input: SocialManagerPublicationHostDependencies,
   caller: SocialManagerCaller | undefined,
   runId: string | undefined,
   body: unknown,
 ) {
   const run =
-    caller && runId ? await readCallerPublicationAsync(runtime, caller, runId) : undefined;
+    caller && runId
+      ? await readAuthorizedSocialManagerPublicationAsync(input, caller, runId, 'resolve')
+      : undefined;
   const approved = isRecord(body) && typeof body.approved === 'boolean' ? body.approved : undefined;
   if (!caller || !run || approved === undefined) return missingResponse();
-  const approval = await runtime.runtime.resolveApprovalAsync({
+  const approval = await input.runtime.runtime.resolveApprovalAsync({
     scope: scopeOf(caller),
     actorId: caller.actorId,
     approvalId: `social-approval:${run.id}`,
