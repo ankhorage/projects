@@ -52,7 +52,19 @@ describe('createTrustedZefixWorkerEntry database REST routes', () => {
       ENV,
     );
     expect(response.status).toBe(200);
-    expect(probe.reserved).toBe(1);
+    expect(probe.reserved).toBe(0);
+  });
+
+  test('serves more than ten parallel operations without spending the provider budget', async () => {
+    const probe = { reserved: 0 };
+    const entry = createEntry(probe);
+    const responses = await Promise.all(
+      Array.from({ length: 12 }, () =>
+        entry.fetch(new Request(ROUTE, { headers: AUTHORIZED }), ENV),
+      ),
+    );
+    expect(responses.map(({ status }) => status)).toEqual(Array.from({ length: 12 }, () => 200));
+    expect(probe.reserved).toBe(0);
   });
 
   test('keeps authentication in front of the route', async () => {

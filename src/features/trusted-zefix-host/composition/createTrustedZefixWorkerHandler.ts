@@ -16,6 +16,7 @@ import { createRuntimeApiCapabilityExecutor } from '@ankhorage/runtime/api-capab
 
 import type { TrustedWorkerDatabaseComposition } from '../../../types/trustedWorkerDatabase.js';
 
+import { createDatabaseRequestRateLimit } from './createDatabaseRequestRateLimit.js';
 import {
   createWorkerDatabaseOperations,
   type WorkerDatabaseOperation,
@@ -44,10 +45,12 @@ export type CreateTrustedZefixWorkerHandlerInput = Readonly<{
   /** The application allowlist: broker operation ids permitted to reach each Zefix operation. */
   operations: Readonly<Record<string, TrustedWorkerExternalOperation>>;
   projectId: string;
-  /** Durable atomic admission, for example the PostgreSQL request budget. */
+  /** Durable atomic admission of external provider operations, for example on PostgreSQL. */
   requestBudget: PersistentExternalRequestBudgetPort;
   /** Declared database operations executed generically through the configured `DbAdapter`. */
   database?: TrustedWorkerDatabaseComposition;
+  /** Admission of declared database operations; defaults to an in-memory rate limit of this handler. */
+  databaseRequestRateLimit?: PersistentExternalRequestBudgetPort;
   fetch?: TrustedZefixWorkerFetch;
   /** Verify the caller session, for example with Neon Auth; never trust caller-supplied identity. */
   authenticateCallerAsync: (request: Request) => Promise<unknown>;
@@ -86,11 +89,16 @@ export function createTrustedZefixWorkerHandler(
     projectId: input.projectId,
     database: input.database,
   });
+  const requestBudget = separateDatabaseAdmission(
+    operations,
+    input.requestBudget,
+    input.databaseRequestRateLimit ?? createDatabaseRequestRateLimit(),
+  );
   return createWorkerTrustedApiHandler<WorkerExecutionContext>({
     scope: { appId: input.appId, projectId: input.projectId, environment: input.environment },
     authenticateCallerAsync: input.authenticateCallerAsync,
     broker: {
-      requestBudget: input.requestBudget,
+      requestBudget,
       authorizeAsync: async ({ context, request }) =>
         input
           .authorizeCallerAsync({
@@ -113,20 +121,46 @@ export function createTrustedZefixWorkerHandler(
   });
 }
 
+/***
+ * Spend the external provider budget only on external operations. The broker reserves after it has
+ * authorized and resolved an operation, so every other reservation is a declared database operation.
+ */
+function separateDatabaseAdmission(
+  operations: ReadonlyMap<string, TrustedWorkerExternalOperation>,
+  external: PersistentExternalRequestBudgetPort,
+  database: PersistentExternalRequestBudgetPort,
+): PersistentExternalRequestBudgetPort {
+  return {
+    reserveAsync: (input) =>
+      (resolveExternalOperation(operations, input.operation) === undefined
+        ? database
+        : external
+      ).reserveAsync(input),
+  };
+}
+
+/*** A Zefix id claims only the exact zefix API and its canonical endpoint. */
+function resolveExternalOperation(
+  operations: ReadonlyMap<string, TrustedWorkerExternalOperation>,
+  identity: Readonly<{ apiId: string; endpointId: string; operationId: string }>,
+): TrustedWorkerExternalOperation | undefined {
+  const external = operations.get(identity.operationId);
+  return external !== undefined &&
+    identity.apiId === canonicalApiId(external) &&
+    identity.endpointId === canonicalEndpointId(external)
+    ? external
+    : undefined;
+}
+
 /*** Admit allowlisted Zefix operations or declared database operations bound to their own canonical ids. */
 function resolveOperation(
   operations: ReadonlyMap<string, TrustedWorkerExternalOperation>,
   database: ReturnType<typeof createWorkerDatabaseOperations>,
   request: Readonly<{ apiId: string; endpointId: string; operationId: string }>,
 ): TrustedExternalApiResolvedOperation<WorkerExecutionContext> | undefined {
-  const external = operations.get(request.operationId);
-  // A Zefix id claims only the exact zefix API and its canonical endpoint; every other
-  // api/endpoint/operation identity falls through to the declared database operations.
-  if (
-    external !== undefined &&
-    request.apiId === canonicalApiId(external) &&
-    request.endpointId === canonicalEndpointId(external)
-  ) {
+  // Every other api/endpoint/operation identity falls through to the declared database operations.
+  const external = resolveExternalOperation(operations, request);
+  if (external !== undefined) {
     return {
       executionContext: isLindasZefixOperation(external)
         ? { kind: 'lindas-zefix', operation: external }

@@ -3,6 +3,7 @@ import type { DataSourceRegistry, InternalRestApiDefinition } from '@ankhorage/c
 
 import type { TrustedWorkerDatabaseAdapter } from '../../../types/trustedWorkerDatabase.js';
 
+import { createDatabaseRequestRateLimit } from './createDatabaseRequestRateLimit.js';
 import {
   createTrustedZefixWorkerHandler,
   type TrustedZefixWorkerCredentials,
@@ -48,7 +49,7 @@ export type CreateTrustedZefixWorkerEntryInput = Readonly<{
   createCallerAuthentication: (
     env: TrustedZefixWorkerEnvironment,
   ) => TrustedZefixWorkerCallerAuthentication;
-  /** Build the durable budget from the Worker bindings, for example on Neon PostgreSQL. */
+  /** Build the durable external provider budget, for example on Neon PostgreSQL. */
   createRequestBudget: (env: TrustedZefixWorkerEnvironment) => TrustedZefixWorkerRequestBudget;
 }>;
 
@@ -71,6 +72,8 @@ export function createTrustedZefixWorkerEntry(
   }
   // The budget table is created at most once per isolate; a failure is retried, never skipped.
   const schema = { ready: false };
+  // Database admissions outlive requests, so the rate limit belongs to the entry, not to a handler.
+  const databaseRequestRateLimit = createDatabaseRequestRateLimit();
   return {
     fetch: async (request, env) => {
       const translated = await toTrustedBrokerRequestAsync(request, input.database?.apis ?? []);
@@ -87,7 +90,11 @@ export function createTrustedZefixWorkerEntry(
           await budget.ensureSchemaAsync();
           schema.ready = true;
         }
-        return await createRequestHandler(input, env, budget, adapter)(translated);
+        return await createRequestHandler(input, env, {
+          requestBudget: budget,
+          databaseRequestRateLimit,
+          adapter,
+        })(translated);
       } catch {
         return unavailable();
       } finally {
@@ -127,9 +134,13 @@ function createDatabaseAdapter(
 function createRequestHandler(
   input: CreateTrustedZefixWorkerEntryInput,
   env: TrustedZefixWorkerEnvironment,
-  requestBudget: TrustedZefixWorkerRequestBudget,
-  adapter: TrustedWorkerDatabaseAdapter | undefined,
+  ports: Readonly<{
+    adapter: TrustedWorkerDatabaseAdapter | undefined;
+    databaseRequestRateLimit: PersistentExternalRequestBudgetPort;
+    requestBudget: TrustedZefixWorkerRequestBudget;
+  }>,
 ): (request: Request) => Promise<Response> {
+  const { adapter, databaseRequestRateLimit, requestBudget } = ports;
   const authentication = input.createCallerAuthentication(env);
   const allowedSubjects = parseAllowedSubjects(env.ANKH_AUTH_ALLOWED_SUBJECTS);
   return createTrustedZefixWorkerHandler({
@@ -138,6 +149,7 @@ function createRequestHandler(
     environment: input.environment,
     operations: input.operations,
     requestBudget,
+    databaseRequestRateLimit,
     ...(input.database === undefined || adapter === undefined
       ? {}
       : {
