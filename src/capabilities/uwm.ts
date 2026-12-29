@@ -3,6 +3,14 @@ import type { Capability } from '@ankhorage/contracts/capability';
 /*** Publish the canonical descriptors for trusted Urban Water Monitor operations. */
 export const UWM_CAPABILITIES = [
   {
+    id: 'projects.uwm.context.read',
+    owner: '@ankhorage/projects',
+    access: ['read'],
+    binding: { kind: 'action', bindableAs: ['target'] },
+    label: 'Read monitoring context',
+    description: 'Read the authenticated caller’s project scope and authorized roles.',
+  },
+  {
     id: 'projects.uwm.files.upload',
     owner: '@ankhorage/projects',
     access: ['write'],

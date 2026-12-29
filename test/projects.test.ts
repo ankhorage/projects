@@ -44,6 +44,7 @@ describe('projects', () => {
       'projects.zefix.search',
       'projects.zefix.get-by-uid',
       'projects.zefix.legal-forms.list',
+      'projects.uwm.context.read',
       'projects.uwm.files.upload',
       'projects.uwm.files.download',
       'projects.uwm.lab.import',

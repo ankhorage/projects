@@ -13,6 +13,7 @@ import { composeUwmHostApiDefinition } from '../domain/composeUwmHostApiDefiniti
 import { withUwmServerGeneratedFields } from '../domain/withUwmServerGeneratedFields.js';
 import { uwmResponse } from '../utils/uwmResponse.js';
 
+import { createUwmContextOperation } from './createUwmContextOperation.js';
 import { createUwmDispatch } from './createUwmDispatch.js';
 import { createUwmEnvironmentalRecordOperation } from './createUwmEnvironmentalRecordOperation.js';
 import { createUwmEnvironmentalSourceOperations } from './createUwmEnvironmentalSourceOperations.js';
@@ -44,6 +45,7 @@ export function createTrustedUwmHost(input: CreateTrustedUwmHostInput): TrustedU
   );
   Object.assign(
     handlers,
+    createUwmContextOperation(input, context.host),
     createUwmFileOperations(context.host, files),
     createUwmLabImportOperation(context.host, files),
     createUwmScienceExportOperation(context.host),
