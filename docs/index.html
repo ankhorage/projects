@@ -650,7 +650,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts">
       src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts
-      <small>4 functions</small>
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-uwm-host/domain/createUwmScienceTable.ts">
@@ -12813,12 +12813,16 @@ Both inputs use the same profile validation, caller-scoped reconciliation and ou
     <p>Declare one host operation, including caller-safe validation and failure projections.</p>
 </article><article class="item" data-search="uwmValidationError src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts Declare the exact HTTP 400 error codes callers may surface from a host response.">
     <h3>uwmValidationError</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:93:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:96:1</code></p>
     <p>Declare the exact HTTP 400 error codes callers may surface from a host response.</p>
 </article><article class="item" data-search="uwmLabImportFailureDetail src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts Declare the exact numeric failure details safe for a laboratory import caller to receive.">
     <h3>uwmLabImportFailureDetail</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:98:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:101:1</code></p>
     <p>Declare the exact numeric failure details safe for a laboratory import caller to receive.</p>
+</article><article class="item" data-search="uwmMetadataImportFailureDetail src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts Declare bounded caller-safe outcomes for each metadata import failure status.">
+    <h3>uwmMetadataImportFailureDetail</h3>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts:125:1</code></p>
+    <p>Declare bounded caller-safe outcomes for each metadata import failure status.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-uwm-host-domain-createuwmsciencetable-ts" class="view" data-view="src/features/trusted-uwm-host/domain/createUwmScienceTable.ts" hidden>
@@ -12983,67 +12987,67 @@ zero and text such as qualifiers is kept as reported; nothing is guessed.</p>
     <p>Reconcile the bounded profile envelope through only visible declared entity operations.</p>
 </article><article class="item" data-search="reconcileRecordAsync src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Resolve relationships, reuse an equal record, or create exactly one visible record.">
     <h3>reconcileRecordAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:47:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:52:1</code></p>
     <p>Resolve relationships, reuse an equal record, or create exactly one visible record.</p>
 </article><article class="item" data-search="canReconcile src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Require both declared operations and grants before reading or writing metadata.">
     <h3>canReconcile</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:64:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:69:1</code></p>
     <p>Require both declared operations and grants before reading or writing metadata.</p>
 </article><article class="item" data-search="hasMatchingIdentity src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Require each portable identity field to agree with the submitted record.">
     <h3>hasMatchingIdentity</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:74:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:79:1</code></p>
     <p>Require each portable identity field to agree with the submitted record.</p>
 </article><article class="item" data-search="reconcileResolvedRecordAsync src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Reconcile a record after its identity and relationship body have been resolved.">
     <h3>reconcileResolvedRecordAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:81:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:86:1</code></p>
     <p>Reconcile a record after its identity and relationship body have been resolved.</p>
 </article><article class="item" data-search="resolveRelationshipsAsync src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Resolve each relationship through an earlier created record or a caller-visible list.">
     <h3>resolveRelationshipsAsync</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:122:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:127:1</code></p>
     <p>Resolve each relationship through an earlier created record or a caller-visible list.</p>
 </article><article class="item" data-search="readImport src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Parse only the exact published profile and bounded explicitly identified records.">
     <h3>readImport</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:152:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:157:1</code></p>
     <p>Parse only the exact published profile and bounded explicitly identified records.</p>
 </article><article class="item" data-search="readEntry src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Reject anonymous records before a declared operation executes.">
     <h3>readEntry</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:164:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:169:1</code></p>
     <p>Reject anonymous records before a declared operation executes.</p>
 </article><article class="item" data-search="readIdentity src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Read a non-empty provider identity.">
     <h3>readIdentity</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:174:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:179:1</code></p>
     <p>Read a non-empty provider identity.</p>
 </article><article class="item" data-search="readRelationships src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Read relationship identities without accepting foreign internal IDs.">
     <h3>readRelationships</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:185:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:190:1</code></p>
     <p>Read relationship identities without accepting foreign internal IDs.</p>
 </article><article class="item" data-search="matchesIdentity src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Compare the submitted stable identity exactly.">
     <h3>matchesIdentity</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:203:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:208:1</code></p>
     <p>Compare the submitted stable identity exactly.</p>
 </article><article class="item" data-search="outcome src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Preserve an explicit incomplete outcome.">
     <h3>outcome</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:207:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:212:1</code></p>
     <p>Preserve an explicit incomplete outcome.</p>
 </article><article class="item" data-search="key src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Build a deterministic identity key for one reconciliation pass.">
     <h3>key</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:216:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:221:1</code></p>
     <p>Build a deterministic identity key for one reconciliation pass.</p>
 </article><article class="item" data-search="createdId src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Read only a server-confirmed generated ID.">
     <h3>createdId</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:220:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:225:1</code></p>
     <p>Read only a server-confirmed generated ID.</p>
 </article><article class="item" data-search="matchesProfile src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Require the exact published profile version.">
     <h3>matchesProfile</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:229:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:234:1</code></p>
     <p>Require the exact published profile version.</p>
 </article><article class="item" data-search="profileReference src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts State profile provenance without external-standard claims.">
     <h3>profileReference</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:237:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:242:1</code></p>
     <p>State profile provenance without external-standard claims.</p>
 </article><article class="item" data-search="valueOf src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts Read one own record value without permitting inherited properties.">
     <h3>valueOf</h3>
-    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:246:1</code></p>
+    <p class="muted"><code>src/features/trusted-uwm-host/domain/reconcileUwmScientificMetadataAsync.ts:251:1</code></p>
     <p>Read one own record value without permitting inherited properties.</p>
 </article>
     </section>

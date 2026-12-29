@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.15.0
+
+### Minor Changes
+
+- 2f53ada: Expose every scientific metadata import outcome through the declared Runtime failure detail, preserving stable input row indexes and the existing HTTP response semantics.
+
 ## 2.14.0
 
 ### Minor Changes
