@@ -101,7 +101,7 @@ describe('Worker database operations', () => {
       ENV,
     );
     expect(created.status).toBe(201);
-    expect(probe).toEqual({ adapters: 1, closed: 1, reserved: 1 });
+    expect(probe).toEqual({ adapters: 1, closed: 1, reserved: 0 });
     expect(created.headers.get('cache-control')).toBe('no-store');
   });
 
@@ -112,7 +112,7 @@ describe('Worker database operations', () => {
     const listed = await entry.fetch(call('notes.list'), ENV);
     expect(listed.status).toBe(200);
     expect(JSON.stringify(await listed.json())).toContain('First');
-    expect(probe).toEqual({ adapters: 2, closed: 2, reserved: 2 });
+    expect(probe).toEqual({ adapters: 2, closed: 2, reserved: 0 });
   });
 
   test('denies unauthenticated and non-allow-listed callers before any database access', async () => {
@@ -183,7 +183,7 @@ describe('Worker database operations', () => {
     });
 
     expect((await entry.fetch(call('company.search'), ENV)).status).toBe(200);
-    expect(probe.reserved).toBe(1);
+    expect(probe.reserved).toBe(0);
     const zefixIdentity = new Request(
       'https://app.example/api/runtime/external/other/company-search/company.search',
       {

@@ -1365,7 +1365,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 65,
+      "line": 66,
       "column": 1
     },
     "exportPaths": [
@@ -1406,7 +1406,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 40,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -1428,7 +1428,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-      "line": 75,
+      "line": 78,
       "column": 1
     },
     "exportPaths": [
@@ -1440,11 +1440,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedWorkerExternalOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>",
+        "label": "(input: Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedWorkerExternalOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; databaseRequestRateLimit?: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>) => (request: Request) => Promise<Response>",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedWorkerExternalOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>",
+            "type": "Readonly<{ appId: string; environment: string; operations: Readonly<Record<string, TrustedWorkerExternalOperation>>; projectId: string; requestBudget: PersistentExternalRequestBudgetPort; database?: TrustedWorkerDatabaseComposition; databaseRequestRateLimit?: PersistentExternalRequestBudgetPort; fetch?: TrustedZefixWorkerFetch; authenticateCallerAsync: (request: Request) => Promise<unknown>; authorizeCallerAsync: (input: Readonly<{ appId: string; caller: unknown; environment: string; operationId: string; projectId: string; }>) => Promise<boolean>; resolveCredentialsAsync: () => Promise<TrustedZefixWorkerCredentials | undefined>; }>",
             "required": true,
             "description": null
           }
@@ -1467,7 +1467,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-      "line": 41,
+      "line": 42,
       "column": 1
     },
     "exportPaths": [
@@ -3945,7 +3945,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 20,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -3975,7 +3975,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-      "line": 33,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -3997,7 +3997,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 56,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -4029,7 +4029,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -4051,7 +4051,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
-      "line": 36,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -4073,7 +4073,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 27,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [

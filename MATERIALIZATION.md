@@ -53,14 +53,18 @@ generator, which validates them and composes the generated shell. The executor i
 The `workers` trusted host serves every declared database operation on its REST route, as the
 generated client addresses it, and on the broker route
 `/api/runtime/external/{apiId}/{endpointId}/{operationId}`. Both pass the same authentication,
-subject allow-list and request budget.
+subject allow-list and database rate limit.
+
+Database operations do not spend the durable request budget, which covers only external provider
+operations. Each API is admitted 120 database operations per sliding minute. The limit is held in
+memory, so a Worker enforces it per isolate, not globally.
 
 ## Trusted host on Minikube
 
 A target environment with the `minikube` runtime, Neon Auth and declared Zefix, LINDAS or database
 operations gets `src/server/trustedHost.ts` and the `trusted-host:server` script. It serves the same
 operations as the Worker, including the declared database REST routes, with the same
-authentication, subject allow-list and request budget.
+authentication, subject allow-list, external request budget and database rate limit.
 
 The server process reads `DATABASE_URL`, `ANKH_AUTH_ALLOWED_SUBJECTS`, `ZEFIX_CREDENTIALS`,
 `NEON_AUTH_BASE_URL` and `NEON_AUTH_JWKS_URL`. None of them belongs in an `EXPO_PUBLIC_` variable.
