@@ -41,12 +41,19 @@ directory, under Expo Runtime's `assets/images/` path rule.
 Without `applicationDirectory`, the verified template provenance requirements apply unchanged. A
 materializer with `applicationDirectory` rejects a project or input that also names a template.
 
+## Trusted Worker database routes
+
+The `workers` trusted host serves every declared database operation on its REST route, as the
+generated client addresses it, and on the broker route
+`/api/runtime/external/{apiId}/{endpointId}/{operationId}`. Both pass the same authentication,
+subject allow-list and request budget.
+
 ## Trusted host on Minikube
 
 A target environment with the `minikube` runtime, Neon Auth and declared Zefix, LINDAS or database
 operations gets `src/server/trustedHost.ts` and the `trusted-host:server` script. It serves the same
-operations as the Worker with the same authentication, subject allow-list and request budget, and
-also the declared database REST routes.
+operations as the Worker, including the declared database REST routes, with the same
+authentication, subject allow-list and request budget.
 
 The server process reads `DATABASE_URL`, `ANKH_AUTH_ALLOWED_SUBJECTS`, `ZEFIX_CREDENTIALS`,
 `NEON_AUTH_BASE_URL` and `NEON_AUTH_JWKS_URL`. None of them belongs in an `EXPO_PUBLIC_` variable.
