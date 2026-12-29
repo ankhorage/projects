@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.17.0
+
+### Minor Changes
+
+- 8ae2ce0: Allow explicitly authorized collaborators to read and resolve individual publication runs through a trusted resource decision port.
+- 2cabf74: Materialize the production Social Manager Trusted Host server from explicit server-only inputs for non-local environments while retaining the local development server.
+
 ## 2.16.0
 
 ### Minor Changes

@@ -40,7 +40,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:75:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:81:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -54,7 +54,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:42:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:46:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -64,6 +64,7 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 | --- | --- | --- | --- | --- |
 | navigator | property | `NavigatorMaterializationInput` | yes |  |
 | resolveLockfileAsync | property | `(packageSource: string) => Promise<string>` | no |  |
+| socialManagerProductionServer | property | `SocialManagerProductionServerMaterialization` | no |  |
 | targetDirectory | property | `string` | yes |  |
 | targetEnvironment | property | `string` | no |  |
 | template | property | `Readonly<{ category: import("@ankhorage/contracts").AppCategory; slug: string; }>` | no |  |
@@ -382,7 +383,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `function`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts:63:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts:71:1`
 
 Wire the trusted production host to Connection's delegated authorization, current target
 discovery, Social provider ports, and one durable Flow runtime shared with its worker.
@@ -390,15 +391,15 @@ The embedding server owns OAuth protocol verification, credentials, grants, and 
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; connection: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>) => Readonly<{ composition: import("@ankhorage/api").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import("fastify").FastifyInstance, options?: import("@ankhorage/api-fastify").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import("../../../types/socialManagerPublication.js").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
-  - input: `Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; connection: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>`
+- `(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; connection: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; decidePublicationAuthorizationAsync?: (request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>; }>) => Readonly<{ composition: import("@ankhorage/api").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import("fastify").FastifyInstance, options?: import("@ankhorage/api-fastify").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import("../../../types/socialManagerPublication.js").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+  - input: `Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; connection: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; decidePublicationAuthorizationAsync?: (request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>; }>`
   - returns: `Readonly<{ composition: import("@ankhorage/api").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import("fastify").FastifyInstance, options?: import("@ankhorage/api-fastify").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import("../../../types/socialManagerPublication.js").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
 
 ## CreateTrustedSocialManagerProductionHostInput
 
 Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts`
-Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts:34:1`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts:38:1`
 
 ## createTrustedUwmHost
 
@@ -517,7 +518,7 @@ Derive the canonical path-safe project identity from a project name.
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:58:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:64:1`
 
 ### Members
 
@@ -532,7 +533,7 @@ Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:58:1
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:65:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:71:1`
 
 ### Members
 

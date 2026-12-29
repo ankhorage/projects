@@ -106,7 +106,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 75,
+      "line": 81,
       "column": 1
     },
     "exportPaths": [
@@ -145,7 +145,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 42,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -167,6 +167,13 @@
         "name": "resolveLockfileAsync",
         "kind": "property",
         "type": "(packageSource: string) => Promise<string>",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "socialManagerProductionServer",
+        "kind": "property",
+        "type": "SocialManagerProductionServerMaterialization",
         "required": false,
         "description": null
       },
@@ -1075,7 +1082,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-      "line": 63,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
@@ -1091,11 +1098,11 @@
     ],
     "signatures": [
       {
-        "label": "(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput[\"authorizeCallerAsync\"]; connection: Pick<Connection, \"authorization\" | \"healthAsync\" | \"now\" | \"revocation\">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, \"connection\" | \"drafts\" | \"media\">; publication: Pick<SocialManagerPublicationDependencies, \"flow\">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>) => Readonly<{ composition: import(\"@ankhorage/api\").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import(\"fastify\").FastifyInstance, options?: import(\"@ankhorage/api-fastify\").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import(\"../../../types/socialManagerPublication.js\").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+        "label": "(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput[\"authorizeCallerAsync\"]; connection: Pick<Connection, \"authorization\" | \"healthAsync\" | \"now\" | \"revocation\">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, \"connection\" | \"drafts\" | \"media\">; publication: Pick<SocialManagerPublicationDependencies, \"flow\">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; decidePublicationAuthorizationAsync?: (request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>; }>) => Readonly<{ composition: import(\"@ankhorage/api\").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import(\"fastify\").FastifyInstance, options?: import(\"@ankhorage/api-fastify\").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import(\"../../../types/socialManagerPublication.js\").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
         "parameters": [
           {
             "name": "input",
-            "type": "Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput[\"authorizeCallerAsync\"]; connection: Pick<Connection, \"authorization\" | \"healthAsync\" | \"now\" | \"revocation\">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, \"connection\" | \"drafts\" | \"media\">; publication: Pick<SocialManagerPublicationDependencies, \"flow\">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>",
+            "type": "Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput[\"authorizeCallerAsync\"]; connection: Pick<Connection, \"authorization\" | \"healthAsync\" | \"now\" | \"revocation\">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, \"connection\" | \"drafts\" | \"media\">; publication: Pick<SocialManagerPublicationDependencies, \"flow\">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; decidePublicationAuthorizationAsync?: (request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>; }>",
             "required": true,
             "description": null
           }
@@ -1118,7 +1125,7 @@
     "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-      "line": 34,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -1511,7 +1518,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 58,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -1562,7 +1569,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 65,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
