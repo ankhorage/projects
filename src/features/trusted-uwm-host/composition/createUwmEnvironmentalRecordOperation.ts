@@ -4,8 +4,12 @@ import { UWM_SCIENTIFIC_EXCHANGE_PROFILE } from '@ankhorage/templates';
 import { isRecord } from '@ankhorage/utility/object';
 
 import type { UwmRecord } from '../../../types/uwm.js';
-import type { UwmEnvironmentalRecordRows } from '../../../types/uwmEnvironmental.js';
+import type {
+  UwmEnvironmentalRecordRows,
+  UwmSourceRecordEntry,
+} from '../../../types/uwmEnvironmental.js';
 import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
+import { retrieveUwmSourceForRecordAsync } from '../application/retrieveUwmSourceForRecordAsync.js';
 import { UWM_HOST_OPERATIONS } from '../constants/uwmOperations.js';
 import { uwmResponse } from '../utils/uwmResponse.js';
 
@@ -13,20 +17,6 @@ import { readUwmBafuRecordRows } from './readUwmBafuRecordRows.js';
 import { readUwmDatalakesRecordRows } from './readUwmDatalakesRecordRows.js';
 import { readUwmSmnRecordRows } from './readUwmSmnRecordRows.js';
 
-type Entry = Readonly<{
-  identity: Readonly<{ fields: Readonly<Record<string, string>> }>;
-  record: UwmRecord;
-  resource: string;
-  relationships?: Readonly<
-    Record<
-      string,
-      Readonly<{
-        identity: Readonly<{ fields: Readonly<Record<string, string>> }>;
-        resource: string;
-      }>
-    >
-  >;
-}>;
 const MAXIMUM_OBSERVATIONS = 198;
 
 /*** Re-fetch a caller-selected provider window and explicitly reconcile confirmed observations. */
@@ -35,10 +25,7 @@ export function createUwmEnvironmentalRecordOperation(context: UwmHostContext): 
     [UWM_HOST_OPERATIONS.environmentalRecord.id]: async (request, caller) => {
       if (!isRecord(request.body) || !supportedSelection(request.body))
         return uwmResponse(400, 'invalid_source_record_selection');
-      const retrieved = await context.invokeAsync(caller, {
-        operationId: UWM_HOST_OPERATIONS.environmentalRetrieve.id,
-        body: request.body,
-      });
+      const retrieved = await retrieveUwmSourceForRecordAsync(context, caller, request.body);
       if (retrieved.status !== 200) return retrieved;
       const result = readResult(retrieved.body);
       if (!result) return uwmResponse(502, 'source_response_unsupported');
@@ -95,7 +82,7 @@ function readRows(selection: UwmRecord, result: UwmRecord) {
 }
 
 /*** Resolve stable local keys from source coordinates without claiming provider record IDs. */
-function createEntries(rows: UwmEnvironmentalRecordRows): readonly Entry[] {
+function createEntries(rows: UwmEnvironmentalRecordRows): readonly UwmSourceRecordEntry[] {
   const { source, site } = rows;
   const siteId = `${source}:${site}`;
   return [
@@ -114,7 +101,7 @@ function createEntries(rows: UwmEnvironmentalRecordRows): readonly Entry[] {
       identity: { fields: { source_id: siteId } },
       record: { source_id: siteId, name: site, kind: 'sampling_point', ...rows.siteMetadata },
     },
-    ...rows.observations.map(({ coordinates, record }): Entry => {
+    ...rows.observations.map(({ coordinates, record }): UwmSourceRecordEntry => {
       const id = createHash('sha256').update(JSON.stringify(coordinates)).digest('hex');
       return {
         resource: 'environmental_observation',
