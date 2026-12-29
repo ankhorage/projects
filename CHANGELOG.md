@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.19.0
+
+### Minor Changes
+
+- b9510fa: `createExpoProjectMaterializer` accepts `applicationDirectory` to materialize an application's own
+  AppManifest and its bundled assets without catalog-template provenance.
+
 ## 2.18.0
 
 ### Minor Changes

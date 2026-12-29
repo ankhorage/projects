@@ -40,7 +40,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:81:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:83:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -54,7 +54,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:46:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:43:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -62,6 +62,7 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| applicationDirectory | property | `string` | no |  |
 | navigator | property | `NavigatorMaterializationInput` | yes |  |
 | resolveLockfileAsync | property | `(packageSource: string) => Promise<string>` | no |  |
 | socialManagerProductionServer | property | `SocialManagerProductionServerMaterialization` | no |  |
@@ -518,7 +519,7 @@ Derive the canonical path-safe project identity from a project name.
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:64:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:66:1`
 
 ### Members
 
@@ -533,7 +534,7 @@ Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:64:1
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:71:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:73:1`
 
 ### Members
 

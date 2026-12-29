@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.18.0",
+      "value": "v2.19.0",
       "color": "cb3837"
     },
     {
@@ -247,6 +247,7 @@
         "src/features/projects/composition/createScaffoldMaterializationFiles.ts",
         "src/features/projects/composition/createSocialManagerServerFiles.ts",
         "src/features/projects/composition/createTrustedUwmHostServerFiles.ts",
+        "src/features/projects/composition/readProjectContentFilesAsync.ts",
         "src/features/projects/composition/resolveBunLockfileAsync.ts",
         "src/features/projects/composition/resolvePackageSource.ts",
         "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
@@ -360,6 +361,28 @@
         "materializePlainExpoAppAsync",
         "MaterializePlainExpoAppInput",
         "PlainExpoAppMaterializationResult"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/composition/createMaterializationFileSystem.ts"
+      ],
+      "exports": [
+        "readApplicationOwnedFilesAsync"
+      ]
+    },
+    {
+      "path": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "src/features/projects/composition/readApplicationOwnedFilesAsync.ts",
+        "src/types/projects.ts"
+      ],
+      "exports": [
+        "readProjectContentFilesAsync"
       ]
     },
     {
@@ -2201,6 +2224,15 @@
       ]
     },
     {
+      "path": "test/applicationOwnedMaterialization.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts",
+        "test/support/createManifest.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/composeGeneratedRuntimeMaterialization.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -2672,7 +2704,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 81,
+        "line": 83,
         "column": 1
       },
       "exportPaths": [
@@ -2711,7 +2743,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 46,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -2722,6 +2754,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "applicationDirectory",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
         {
           "name": "navigator",
           "kind": "property",
@@ -4084,7 +4123,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 64,
+        "line": 66,
         "column": 1
       },
       "exportPaths": [
@@ -4135,7 +4174,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 71,
+        "line": 73,
         "column": 1
       },
       "exportPaths": [
@@ -8418,18 +8457,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 81,
+        "line": 83,
         "column": 1
       }
     },
     {
       "name": "materializeExpoProjectAsync",
-      "description": "Coordinate owner plans and Template output into one prevalidated caller-owned Expo target.",
+      "description": "Coordinate owner plans and application or Template content into one prevalidated caller-owned Expo target.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 91,
+        "line": 93,
         "column": 1
       }
     },
@@ -8440,29 +8479,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 140,
-        "column": 1
-      }
-    },
-    {
-      "name": "selectProjectTemplate",
-      "description": "Select persisted provenance when available, otherwise retain the verified legacy selector path.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 149,
+        "line": 136,
         "column": 1
       }
     },
     {
       "name": "createGeneratedFiles",
-      "description": "Produce every Runtime- and Navigator-owned file before Template or target filesystem writes.",
+      "description": "Produce every Runtime- and Navigator-owned file before content or target filesystem writes.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 170,
+        "line": 145,
         "column": 1
       }
     },
@@ -8473,7 +8501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 222,
+        "line": 197,
         "column": 1
       }
     },
@@ -8484,7 +8512,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 237,
+        "line": 212,
         "column": 1
       }
     },
@@ -8495,7 +8523,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 279,
+        "line": 253,
         "column": 1
       }
     },
@@ -8506,18 +8534,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 291,
-        "column": 1
-      }
-    },
-    {
-      "name": "readTemplateFilesAsync",
-      "description": "Read exactly the files reported by Templates while keeping every path inside its staging project.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 304,
+        "line": 264,
         "column": 1
       }
     },
@@ -8528,7 +8545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 317,
+        "line": 277,
         "column": 1
       }
     },
@@ -8539,7 +8556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 327,
+        "line": 287,
         "column": 1
       }
     },
@@ -9013,6 +9030,61 @@
       "sourceLocation": {
         "filePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
         "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "readApplicationOwnedFilesAsync",
+      "description": "Collect the files an application owns itself: its canonical manifest and the bundled media that\nthe manifest declares. Nothing else is read from the application directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "readApplicationAssetAsync",
+      "description": "Read one declared asset as a regular file that stays inside the application directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "readProjectContentFilesAsync",
+      "description": "Source manifest and asset files from their single owner: the application or a verified Template.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectProjectTemplate",
+      "description": "Select persisted provenance when available, otherwise retain the verified legacy selector path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "readTemplateFilesAsync",
+      "description": "Read exactly the files reported by Templates while keeping every path inside its staging project.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "line": 76,
         "column": 1
       }
     },
@@ -16333,6 +16405,16 @@
         "sourcePath": "src/index.ts"
       },
       {
+        "fromPath": "test/applicationOwnedMaterialization.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromPath": "test/applicationOwnedMaterialization.test.ts",
+        "toPath": "test/support/createManifest.ts",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
         "fromPath": "test/composeGeneratedRuntimeMaterialization.test.ts",
         "toPath": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
         "sourcePath": "test/composeGeneratedRuntimeMaterialization.test.ts"
@@ -16934,6 +17016,11 @@
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/projects/composition/resolveBunLockfileAsync.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
@@ -16991,6 +17078,26 @@
         "fromPath": "src/features/projects/composition/materializePlainExpoAppAsync.ts",
         "toPath": "src/features/projects/composition/createMaterializationFileSystem.ts",
         "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts",
+        "toPath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "sourcePath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "toPath": "src/types/projects.ts",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "toPath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "toPath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
       },
       {
         "fromPath": "src/features/projects/domain/collectProjectAssetReferences.ts",
@@ -18779,6 +18886,138 @@
       }
     ],
     "calls": [
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "createWorkspaceAsync",
+        "callExpression": "createWorkspaceAsync",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "createManifestWithLogo",
+        "callExpression": "createManifestWithLogo",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "materializeAsync",
+        "callExpression": "materializeAsync",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "symlink",
+        "callExpression": "symlink",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/applicationOwnedMaterialization.test.ts",
+        "toSymbol": "createOwnManifest",
+        "callExpression": "createOwnManifest",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "createWorkspaceAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "createWorkspaceAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "createWorkspaceAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "createWorkspaceAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "createOwnManifest",
+        "toSymbol": "createManifest",
+        "callExpression": "createManifest",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "createManifestWithLogo",
+        "toSymbol": "createOwnManifest",
+        "callExpression": "createOwnManifest",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "materializeAsync",
+        "callExpression": "createExpoProjectMaterializer({\n    applicationDirectory: workspace.application,\n    navigator: {\n      bindings: { screens: {}, guards: {} },\n      platform: 'web',\n      expoRouterVersion: '58.0.35',\n    },\n    resolveLockfileAsync: () => Promise.resolve('{}\\n'),\n    targetDirectory: workspace.target,\n  }).materializeAsync",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "createExpoProjectMaterializer",
+        "callExpression": "createExpoProjectMaterializer",
+        "sourcePath": "test/applicationOwnedMaterialization.test.ts"
+      },
       {
         "fromSymbol": "test/composeGeneratedRuntimeMaterialization.test.ts",
         "toSymbol": "describe",
@@ -23389,32 +23628,8 @@
       },
       {
         "fromSymbol": "materializeExpoProjectAsync",
-        "toSymbol": "selectProjectTemplate",
-        "callExpression": "selectProjectTemplate",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "materializeExpoProjectAsync",
-        "toSymbol": "mkdtemp",
-        "callExpression": "mkdtemp",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "materializeExpoProjectAsync",
-        "toSymbol": "dirname",
-        "callExpression": "dirname",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "materializeExpoProjectAsync",
-        "toSymbol": "materializeTemplateRevision",
-        "callExpression": "ownerApis.materializeTemplateRevision",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "materializeExpoProjectAsync",
-        "toSymbol": "readTemplateFilesAsync",
-        "callExpression": "readTemplateFilesAsync",
+        "toSymbol": "readProjectContentFilesAsync",
+        "callExpression": "readProjectContentFilesAsync",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -23439,12 +23654,6 @@
         "fromSymbol": "materializeExpoProjectAsync",
         "toSymbol": "createMaterializationResult",
         "callExpression": "createMaterializationResult",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "materializeExpoProjectAsync",
-        "toSymbol": "rm",
-        "callExpression": "rm",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -23553,24 +23762,6 @@
         "fromSymbol": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toSymbol": "createMaterializationFileSystem",
         "callExpression": "createMaterializationFileSystem",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "toSymbol": "assertSafeRelativePath",
-        "callExpression": "materializationFileSystem.assertSafeRelativePath",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "toSymbol": "readFile",
-        "callExpression": "readFile",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "toSymbol": "resolve",
-        "callExpression": "resolve",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -24028,6 +24219,96 @@
         "toSymbol": "createMaterializationFileSystem",
         "callExpression": "createMaterializationFileSystem",
         "sourcePath": "src/features/projects/composition/materializePlainExpoAppAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts",
+        "toSymbol": "readApplicationAssetAsync",
+        "callExpression": "readApplicationAssetAsync",
+        "sourcePath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readApplicationAssetAsync",
+        "toSymbol": "resolveFileSystemPathWithinRoot",
+        "callExpression": "resolveFileSystemPathWithinRoot",
+        "sourcePath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readApplicationAssetAsync",
+        "toSymbol": "lstat",
+        "callExpression": "lstat",
+        "sourcePath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readApplicationAssetAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/projects/composition/readApplicationOwnedFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readProjectContentFilesAsync",
+        "toSymbol": "readApplicationOwnedFilesAsync",
+        "callExpression": "readApplicationOwnedFilesAsync",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readProjectContentFilesAsync",
+        "toSymbol": "selectProjectTemplate",
+        "callExpression": "selectProjectTemplate",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readProjectContentFilesAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readProjectContentFilesAsync",
+        "toSymbol": "dirname",
+        "callExpression": "dirname",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readProjectContentFilesAsync",
+        "toSymbol": "materializeTemplateRevision",
+        "callExpression": "materializeTemplateRevision",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readProjectContentFilesAsync",
+        "toSymbol": "readTemplateFilesAsync",
+        "callExpression": "readTemplateFilesAsync",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readProjectContentFilesAsync",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "readTemplateFilesAsync",
+        "toSymbol": "createMaterializationFileSystem",
+        "callExpression": "createMaterializationFileSystem",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "toSymbol": "assertSafeRelativePath",
+        "callExpression": "fileSystem.assertSafeRelativePath",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/projects/composition/readProjectContentFilesAsync.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/projects/composition/readProjectContentFilesAsync.ts"
       },
       {
         "fromSymbol": "resolveBunLockfileAsync",
