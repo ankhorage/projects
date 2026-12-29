@@ -11,6 +11,7 @@ import type {
   ProjectManifestRevision,
   ProjectTemplateSelection,
 } from '../../../types/projects.js';
+import { composeUwmHostApiDefinition } from '../../trusted-uwm-host/domain/composeUwmHostApiDefinition.js';
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 
 import {
@@ -100,11 +101,10 @@ async function materializeExpoProjectAsync(
     input.targetDirectory,
   );
   const generatedFiles = createGeneratedFiles(
-    revision.manifest,
+    prepareUwmMaterialization(revision.manifest, input.targetEnvironment, input.trustedUwmHost),
     project.id,
     input.navigator,
     input.targetEnvironment,
-    input.trustedUwmHost,
     input.socialManagerProductionServer,
   );
   const contentFiles = await readProjectContentFilesAsync({
@@ -143,22 +143,21 @@ async function appendLockfileAsync(
 
 /*** Produce every Runtime- and Navigator-owned file before content or target filesystem writes. */
 function createGeneratedFiles(
-  manifest: AppManifest,
+  preparedUwm: ReturnType<typeof prepareUwmMaterialization>,
   projectId: string,
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
   targetEnvironment: string | undefined,
-  trustedUwmHost: CreateExpoProjectMaterializerInput['trustedUwmHost'],
   socialManagerProductionServer: CreateExpoProjectMaterializerInput['socialManagerProductionServer'],
 ): readonly MaterializedFile[] {
-  const { runtimePlan, runtime } = createRuntimeSources(manifest);
+  const { generatedManifest, uwm } = preparedUwm;
+  const { runtimePlan, runtime } = createRuntimeSources(generatedManifest);
   const socialManager = createSocialManagerServerFiles(
-    manifest,
+    generatedManifest,
     targetEnvironment,
     socialManagerProductionServer,
   );
-  const uwm = createTrustedUwmHostServerFiles(manifest, targetEnvironment, trustedUwmHost);
   const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
-    manifest,
+    generatedManifest,
     runtimePlan,
     socialManager.scaffoldOptions,
   );
@@ -172,18 +171,18 @@ function createGeneratedFiles(
     trustedUwmHost: uwm.length > 0,
   });
   const navigator = createNavigatorMaterializationFiles(
-    manifest,
+    generatedManifest,
     navigatorInput,
     navigatorBindings,
   );
   const source = addNavigatorDependencies(packageSource, navigator.dependencies);
-  const app = applyWorkerMaterialization(manifest, projectId, source, targetEnvironment);
+  const app = applyWorkerMaterialization(generatedManifest, projectId, source, targetEnvironment);
   const files = [
     ...createScaffoldMaterializationFiles(scaffold.files, app.packageSource),
     ...runtime.files,
     {
       relativePath: 'src/ankh.manifest.ts',
-      source: createManifestSource(manifest),
+      source: createManifestSource(generatedManifest),
     },
     ...app.files,
     ...navigator.files,
@@ -191,6 +190,33 @@ function createGeneratedFiles(
     ...uwm,
   ];
   return assertUniqueRelativePaths(files);
+}
+
+/*** Prepare the trusted host files and their matching client-visible declarations. */
+function prepareUwmMaterialization(
+  manifest: AppManifest,
+  targetEnvironment: string | undefined,
+  trustedUwmHost: CreateExpoProjectMaterializerInput['trustedUwmHost'],
+) {
+  const uwm = createTrustedUwmHostServerFiles(manifest, targetEnvironment, trustedUwmHost);
+  const generatedManifest = uwm.length > 0 ? composeUwmMaterializationManifest(manifest) : manifest;
+  return { generatedManifest, uwm };
+}
+
+/*** Compose the trusted UWM declarations into the generated manifest without changing its revision. */
+function composeUwmMaterializationManifest(manifest: AppManifest): AppManifest {
+  const api = manifest.infra.apis?.['urban-water-monitor'];
+  if (api?.origin !== 'internal') {
+    throw new Error('Trusted UWM host requires the internal urban-water-monitor API.');
+  }
+  const definition = composeUwmHostApiDefinition(api);
+  return {
+    ...manifest,
+    infra: {
+      ...manifest.infra,
+      apis: { ...manifest.infra.apis, [definition.id]: definition },
+    },
+  };
 }
 
 /*** Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files. */
