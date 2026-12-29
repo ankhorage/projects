@@ -1,6 +1,7 @@
 import type { AppManifest } from '@ankhorage/contracts';
 import type { NavigatorGenerationBindings } from '@ankhorage/contracts/navigator';
 import {
+  type ExpoRuntimeGeneratedAppHostExtensions,
   resolveExpoRuntimeGeneratedAppScaffold,
   resolveExpoRuntimeGeneratedAppSources,
 } from '@ankhorage/expo-runtime/generated-app';
@@ -43,11 +44,15 @@ import { resolvePackageSource } from './resolvePackageSource.js';
 export interface CreateExpoProjectMaterializerInput {
   readonly navigator: NavigatorMaterializationInput;
   readonly targetDirectory: string;
+  /** Expo Runtime host extension: static import of the application-owned capability executor. */
+  readonly applicationCapabilityExecutor?: ExpoRuntimeGeneratedAppHostExtensions['applicationCapabilityExecutor'];
   /**
    * Root of the application that owns the revision's manifest and its bundled assets. Selects
    * materialization without a catalog Template, so it cannot be combined with template provenance.
    */
   readonly applicationDirectory?: string;
+  /** Expo Runtime host extension: declared internal APIs that the page's own origin serves. */
+  readonly sameOriginInternalApiIds?: ExpoRuntimeGeneratedAppHostExtensions['sameOriginInternalApiIds'];
   /** Explicit server-only Social Manager production inputs for the selected environment. */
   readonly socialManagerProductionServer?: SocialManagerProductionServerMaterialization;
   /** Manifest environment this build targets; Worker hosting is generated only when it runs on Workers. */
@@ -106,6 +111,10 @@ async function materializeExpoProjectAsync(
     input.targetEnvironment,
     input.trustedUwmHost,
     input.socialManagerProductionServer,
+    {
+      applicationCapabilityExecutor: input.applicationCapabilityExecutor,
+      sameOriginInternalApiIds: input.sameOriginInternalApiIds,
+    },
   );
   const contentFiles = await readProjectContentFilesAsync({
     applicationDirectory: input.applicationDirectory,
@@ -149,6 +158,7 @@ function createGeneratedFiles(
   targetEnvironment: string | undefined,
   trustedUwmHost: CreateExpoProjectMaterializerInput['trustedUwmHost'],
   socialManagerProductionServer: CreateExpoProjectMaterializerInput['socialManagerProductionServer'],
+  hostExtensions: ForwardedHostExtensions,
 ): readonly MaterializedFile[] {
   const { runtimePlan, runtime } = createRuntimeSources(manifest);
   const socialManager = createSocialManagerServerFiles(
@@ -157,11 +167,10 @@ function createGeneratedFiles(
     socialManagerProductionServer,
   );
   const uwm = createTrustedUwmHostServerFiles(manifest, targetEnvironment, trustedUwmHost);
-  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
-    manifest,
-    runtimePlan,
-    socialManager.scaffoldOptions,
-  );
+  const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(manifest, runtimePlan, {
+    ...socialManager.scaffoldOptions,
+    ...hostExtensions,
+  });
   const { navigatorBindings, packageSource } = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
     packageSource: resolvePackageSource(scaffold.files),
@@ -295,6 +304,12 @@ function assertNoPathCollisions(
   }
 }
 type MaterializedFile = MaterializationFile;
+
+/** Opaque to Projects: the Expo Runtime scaffold generator validates and composes these values. */
+type ForwardedHostExtensions = Readonly<{
+  applicationCapabilityExecutor: unknown;
+  sameOriginInternalApiIds: unknown;
+}>;
 
 type RuntimeGeneratedSources = Readonly<{
   dependencies: Readonly<Record<string, string>>;
