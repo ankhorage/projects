@@ -1,0 +1,133 @@
+import { createHash } from 'node:crypto';
+
+import { UWM_SCIENTIFIC_EXCHANGE_PROFILE } from '@ankhorage/templates';
+import { isRecord } from '@ankhorage/utility/object';
+
+import type { UwmRecord } from '../../../types/uwm.js';
+import type { UwmEnvironmentalRecordRows } from '../../../types/uwmEnvironmental.js';
+import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
+import { UWM_HOST_OPERATIONS } from '../constants/uwmOperations.js';
+import { uwmResponse } from '../utils/uwmResponse.js';
+
+import { readUwmBafuRecordRows } from './readUwmBafuRecordRows.js';
+import { readUwmDatalakesRecordRows } from './readUwmDatalakesRecordRows.js';
+import { readUwmSmnRecordRows } from './readUwmSmnRecordRows.js';
+
+type Entry = Readonly<{
+  identity: Readonly<{ fields: Readonly<Record<string, string>> }>;
+  record: UwmRecord;
+  resource: string;
+  relationships?: Readonly<
+    Record<
+      string,
+      Readonly<{
+        identity: Readonly<{ fields: Readonly<Record<string, string>> }>;
+        resource: string;
+      }>
+    >
+  >;
+}>;
+const MAXIMUM_OBSERVATIONS = 198;
+
+/*** Re-fetch a caller-selected provider window and explicitly reconcile confirmed observations. */
+export function createUwmEnvironmentalRecordOperation(context: UwmHostContext): UwmHostHandlers {
+  return {
+    [UWM_HOST_OPERATIONS.environmentalRecord.id]: async (request, caller) => {
+      if (!isRecord(request.body) || !supportedSelection(request.body))
+        return uwmResponse(400, 'invalid_source_record_selection');
+      const retrieved = await context.invokeAsync(caller, {
+        operationId: UWM_HOST_OPERATIONS.environmentalRetrieve.id,
+        body: request.body,
+      });
+      if (retrieved.status !== 200) return retrieved;
+      const result = readResult(retrieved.body);
+      if (!result) return uwmResponse(502, 'source_response_unsupported');
+      const rows = readRows(request.body, result);
+      if (!rows) return uwmResponse(422, 'source_record_unconfirmed');
+      const identities = rows.observations.map(({ coordinates }) => JSON.stringify(coordinates));
+      if (new Set(identities).size !== identities.length)
+        return uwmResponse(422, 'source_record_unconfirmed');
+      if (rows.observations.length === 0)
+        return { status: 200, body: { data: { recorded: 0, status: 'missing' } } };
+      if (rows.observations.length > MAXIMUM_OBSERVATIONS)
+        return uwmResponse(422, 'source_selection_too_large');
+      return context.invokeAsync(caller, {
+        operationId: UWM_HOST_OPERATIONS.metadataImport.id,
+        body: {
+          profile: {
+            profile: UWM_SCIENTIFIC_EXCHANGE_PROFILE.id,
+            version: UWM_SCIENTIFIC_EXCHANGE_PROFILE.version,
+          },
+          records: createEntries(rows),
+        },
+      });
+    },
+  };
+}
+
+/*** Limit recording to the three supported, bounded retrieval operations. */
+function supportedSelection(body: UwmRecord) {
+  return (
+    isRecord(body.values) &&
+    ((body.source === 'bafu-hydrology' &&
+      ['data_10min_mean', 'live'].includes(String(body.operation))) ||
+      (body.source === 'meteoswiss-stac' && body.operation === 'smn-readings') ||
+      (body.source === 'datalakes' && body.operation === 'file.get-recent-json'))
+  );
+}
+
+/*** Accept exactly one classified provider result from the trusted retrieval path. */
+function readResult(body: unknown): undefined | UwmRecord {
+  if (!isRecord(body) || !isRecord(body.data) || !Array.isArray(body.data.results))
+    return undefined;
+  const [result] = body.data.results as unknown[];
+  return body.data.results.length === 1 && isRecord(result) && isRecord(result.data)
+    ? result
+    : undefined;
+}
+
+/*** Read only the provider projection selected for explicit recording. */
+function readRows(selection: UwmRecord, result: UwmRecord) {
+  if (selection.source === 'bafu-hydrology') return readUwmBafuRecordRows(selection, result);
+  if (selection.source === 'meteoswiss-stac') return readUwmSmnRecordRows(selection, result);
+  if (selection.source === 'datalakes') return readUwmDatalakesRecordRows(selection, result);
+  return undefined;
+}
+
+/*** Resolve stable local keys from source coordinates without claiming provider record IDs. */
+function createEntries(rows: UwmEnvironmentalRecordRows): readonly Entry[] {
+  const { source, site } = rows;
+  const siteId = `${source}:${site}`;
+  return [
+    {
+      resource: 'source_dataset',
+      identity: { fields: { provider: source, source_id: source } },
+      record: {
+        provider: source,
+        source_id: source,
+        name: rows.sourceName,
+        ...rows.sourceMetadata,
+      },
+    },
+    {
+      resource: 'location',
+      identity: { fields: { source_id: siteId } },
+      record: { source_id: siteId, name: site, kind: 'sampling_point', ...rows.siteMetadata },
+    },
+    ...rows.observations.map(({ coordinates, record }): Entry => {
+      const id = createHash('sha256').update(JSON.stringify(coordinates)).digest('hex');
+      return {
+        resource: 'environmental_observation',
+        identity: { fields: { source_record_id: id } },
+        record: { ...record, source_record_id: id },
+        relationships: {
+          source_dataset_id: {
+            resource: 'source_dataset',
+            identity: { fields: { provider: source, source_id: source } },
+          },
+          location_id: { resource: 'location', identity: { fields: { source_id: siteId } } },
+        },
+      };
+    }),
+  ];
+}

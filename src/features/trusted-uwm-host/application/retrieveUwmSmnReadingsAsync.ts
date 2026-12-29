@@ -2,9 +2,12 @@ import type { ApiHandlerResponse } from '@ankhorage/api';
 import {
   createMeteoSwissSmnFileRequest,
   createMeteoSwissStacApi,
+  mapMeteoSwissParametersCsv,
+  mapMeteoSwissSmnMetadataResult,
   mapMeteoSwissSmnReadingsCsv,
   mapMeteoSwissSmnStationsResult,
   type MeteoSwissAsset,
+  type MeteoSwissParameter,
   testEndpoint,
 } from '@ankhorage/data-sources';
 
@@ -25,7 +28,9 @@ export async function retrieveUwmSmnReadingsAsync(
   if (!query) return uwmResponse(400, 'invalid_source_selection');
   const discovered = await findAssetAsync(provider, query);
   if ('response' in discovered) return discovered.response;
-  const result = await readAssetAsync(provider, discovered.asset, query);
+  const parameters = await readParametersAsync(provider);
+  if ('status' in parameters) return parameters;
+  const result = await readAssetAsync(provider, discovered.asset, query, parameters);
   if ('status' in result) return result;
   return {
     status: 200,
@@ -44,6 +49,42 @@ export async function retrieveUwmSmnReadingsAsync(
       },
     },
   };
+}
+
+/*** Read the collection's published parameter dictionary for units and descriptions. */
+async function readParametersAsync(provider: Provider) {
+  const collection = await testEndpoint({
+    api: createMeteoSwissStacApi(),
+    endpointId: 'smn-collection',
+    operationId: 'smn-collection.get',
+    values: {},
+    fetch: provider.fetch,
+  });
+  const metadata = mapMeteoSwissSmnMetadataResult(collection.ok ? collection.data : undefined);
+  const assets = metadata?.assets.filter((asset) => /parameters.*\.csv$/.test(asset.id));
+  if (!collection.ok || assets?.length !== 1)
+    return uwmResponse(502, 'source_metadata_unavailable');
+  const [asset] = assets;
+  if (!asset) return uwmResponse(502, 'source_metadata_unavailable');
+  const request = (() => {
+    try {
+      return createMeteoSwissSmnFileRequest(asset);
+    } catch {
+      return undefined;
+    }
+  })();
+  if (!request) return uwmResponse(502, 'source_metadata_unavailable');
+  const file = await testEndpoint({
+    ...request,
+    responseType: 'binary',
+    maxResponseBytes: MAX_CSV_BYTES,
+    fetch: provider.fetch,
+  });
+  const parameters =
+    file.ok && file.data
+      ? mapMeteoSwissParametersCsv(new TextDecoder('windows-1252').decode(file.data.bytes))
+      : undefined;
+  return parameters ?? uwmResponse(502, 'source_metadata_unavailable');
 }
 
 /*** Bound an identified station CSV to a one-day UTC interval. */
@@ -89,7 +130,12 @@ async function findAssetAsync(
 }
 
 /*** Decode at most eight megabytes as the provider's Windows-1252 CSV. */
-async function readAssetAsync(provider: Provider, asset: MeteoSwissAsset, query: SmnSelection) {
+async function readAssetAsync(
+  provider: Provider,
+  asset: MeteoSwissAsset,
+  query: SmnSelection,
+  parameters: readonly MeteoSwissParameter[],
+) {
   const request = (() => {
     try {
       return createMeteoSwissSmnFileRequest(asset);
@@ -108,6 +154,7 @@ async function readAssetAsync(provider: Provider, asset: MeteoSwissAsset, query:
   const mapped = mapMeteoSwissSmnReadingsCsv({
     asset,
     csv: new TextDecoder('windows-1252').decode(file.data.bytes),
+    parameters,
     ...(file.data.response.headers ? { headers: file.data.response.headers } : {}),
   });
   if (!mapped) return uwmResponse(502, 'source_response_unsupported');

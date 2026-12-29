@@ -55,7 +55,8 @@ function createUwmHostOperationConfig(
       ? { validationError: uwmValidationError(['invalid_file']) }
       : id === UWM_HOST_OPERATIONS.environmentalRetrieve.id
         ? { validationError: uwmValidationError(['invalid_source_selection']) }
-        : id === UWM_HOST_OPERATIONS.nawaRecord.id
+        : id === UWM_HOST_OPERATIONS.nawaRecord.id ||
+            id === UWM_HOST_OPERATIONS.environmentalRecord.id
           ? { validationError: uwmValidationError(['invalid_source_record_selection']) }
           : id === UWM_HOST_OPERATIONS.labImport.id
             ? {

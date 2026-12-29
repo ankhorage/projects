@@ -5,6 +5,7 @@ import {
   type DatalakesDownload,
   mapDatalakesDatasetResult,
   mapDatalakesObservationResult,
+  mapDatalakesVariableResult,
   testEndpoint,
 } from '@ankhorage/data-sources';
 import { isRecord } from '@ankhorage/utility/object';
@@ -39,9 +40,12 @@ export async function retrieveUwmDatalakesFileAsync(
   if (!downloaded.ok || !downloaded.data) return uwmResponse(502, 'source_file_unavailable');
   const parsed = readDownload(downloaded.data.bytes);
   if (!parsed) return uwmResponse(502, 'source_response_unsupported');
+  const variables = await readVariablesAsync(provider, dataset_id);
+  if ('status' in variables) return variables;
   const mapped = mapDatalakesObservationResult({
     dataset: resolved.dataset,
     download: parsed,
+    variables,
     asOf: new Date().toISOString(),
   });
   if (!mapped) return uwmResponse(502, 'source_response_unsupported');
@@ -56,6 +60,25 @@ export async function retrieveUwmDatalakesFileAsync(
       },
     },
   };
+}
+
+/*** Resolve published variables before projecting the downloaded data. */
+async function readVariablesAsync(provider: Provider, dataset_id: number) {
+  const variablesResponse = await testEndpoint({
+    api: createDatalakesApi(),
+    endpointId: 'dataset-parameters',
+    operationId: 'dataset-parameter.list',
+    values: { dataset_id },
+    fetch: provider.fetch,
+  });
+  if (!variablesResponse.ok || !Array.isArray(variablesResponse.data))
+    return uwmResponse(502, 'source_metadata_unavailable');
+  const variables = variablesResponse.data.map((wire) =>
+    isRecord(wire) ? mapDatalakesVariableResult(wire) : undefined,
+  );
+  if (variables.some((variable) => variable === undefined))
+    return uwmResponse(502, 'source_response_unsupported');
+  return variables.filter((variable) => variable !== undefined);
 }
 
 /*** Resolve one recent JSON file and its dataset without trusting a client file URL. */
