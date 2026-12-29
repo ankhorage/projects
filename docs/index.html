@@ -809,7 +809,7 @@
       <div class="summary">
         <div><strong>149</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>205</strong><span class="muted">modules</span></div>
+        <div><strong>206</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1667,6 +1667,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/hostExtensionMaterialization.test.ts src/index.ts test/support/createManifest.ts">
+    <h3>test/hostExtensionMaterialization.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/index.ts</code>, <code>test/support/createManifest.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/listSocialManagerContentRowsAsync.test.ts src/index.ts">
     <h3>test/listSocialManagerContentRowsAsync.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1967,7 +1972,7 @@ complete mutable state is proven to be an ancestor of the source.</p>
               <article class="item" id="symbol-createexpoprojectmaterializer" data-search="createExpoProjectMaterializer  function src/features/projects/composition/createExpoProjectMaterializer.ts Create the public, caller-targeted Expo materializer for stored immutable project revisions. CreateExpoProjectMaterializerInput ExpoProjectMaterializer (input: CreateExpoProjectMaterializerInput) =&gt; ExpoProjectMaterializer">
     <h4>createExpoProjectMaterializer</h4>
     
-    <p class="muted">function • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:84:1</code></p>
+    <p class="muted">function • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:89:1</code></p>
     <p>Create the public, caller-targeted Expo materializer for stored immutable project revisions.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1992,7 +1997,7 @@ complete mutable state is proven to be an ancestor of the source.</p>
   </article><article class="item" id="symbol-createexpoprojectmaterializerinput" data-search="CreateExpoProjectMaterializerInput  type src/features/projects/composition/createExpoProjectMaterializer.ts Inputs fixed by the host before materializing one immutable Projects revision. TrustedUwmHostServerMaterialization">
     <h4>CreateExpoProjectMaterializerInput</h4>
     
-    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:44:1</code></p>
+    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:45:1</code></p>
     <p>Inputs fixed by the host before materializing one immutable Projects revision.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2002,6 +2007,12 @@ complete mutable state is proven to be an ancestor of the source.</p>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
     <tbody>
       <tr>
+            <td><code>applicationCapabilityExecutor</code></td>
+            <td>property</td>
+            <td><code>import(&quot;@ankhorage/expo-runtime/generated-app&quot;).ExpoRuntimeGeneratedAppCapabilityExecutorEntry | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>applicationDirectory</code></td>
             <td>property</td>
             <td><code>string</code></td>
@@ -2017,6 +2028,12 @@ complete mutable state is proven to be an ancestor of the source.</p>
             <td><code>resolveLockfileAsync</code></td>
             <td>property</td>
             <td><code>(packageSource: string) =&gt; Promise&lt;string&gt;</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>sameOriginInternalApiIds</code></td>
+            <td>property</td>
+            <td><code>readonly string[] | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -2055,7 +2072,7 @@ complete mutable state is proven to be an ancestor of the source.</p>
   </article><article class="item" id="symbol-expoprojectmaterializationresult" data-search="ExpoProjectMaterializationResult  type src/features/projects/composition/createExpoProjectMaterializer.ts ">
     <h4>ExpoProjectMaterializationResult</h4>
     
-    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:67:1</code></p>
+    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:72:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2094,7 +2111,7 @@ complete mutable state is proven to be an ancestor of the source.</p>
   </article><article class="item" id="symbol-expoprojectmaterializer" data-search="ExpoProjectMaterializer  type src/features/projects/composition/createExpoProjectMaterializer.ts  ExpoProjectMaterializationResult Project ProjectManifestRevision">
     <h4>ExpoProjectMaterializer</h4>
     
-    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:74:1</code></p>
+    <p class="muted">type • <code>src/features/projects/composition/createExpoProjectMaterializer.ts:79:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -6331,6 +6348,10 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_expoProjectMaterializer_test_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
+  module_test_hostExtensionMaterialization_test_ts[&quot;test/hostExtensionMaterialization.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_hostExtensionMaterialization_test_ts
+  module_test_hostExtensionMaterialization_test_ts --&gt; module_src_index_ts
+  module_test_hostExtensionMaterialization_test_ts --&gt; module_test_support_createManifest_ts
   module_test_listSocialManagerContentRowsAsync_test_ts[&quot;test/listSocialManagerContentRowsAsync.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_listSocialManagerContentRowsAsync_test_ts
   module_test_listSocialManagerContentRowsAsync_test_ts --&gt; module_src_index_ts
@@ -7248,6 +7269,10 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_expoProjectMaterializer_test_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
+  module_test_hostExtensionMaterialization_test_ts[&quot;test/hostExtensionMaterialization.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_hostExtensionMaterialization_test_ts
+  module_test_hostExtensionMaterialization_test_ts --&gt; module_src_index_ts
+  module_test_hostExtensionMaterialization_test_ts --&gt; module_test_support_createManifest_ts
   module_test_listSocialManagerContentRowsAsync_test_ts[&quot;test/listSocialManagerContentRowsAsync.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_listSocialManagerContentRowsAsync_test_ts
   module_test_listSocialManagerContentRowsAsync_test_ts --&gt; module_src_index_ts
@@ -7570,6 +7595,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_databaseRequestRateLimit_test_ts[&quot;test/databaseRequestRateLimit.test.ts&quot;]
   module_test_deriveProjectIdentity_test_ts[&quot;test/deriveProjectIdentity.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
+  module_test_hostExtensionMaterialization_test_ts[&quot;test/hostExtensionMaterialization.test.ts&quot;]
   module_test_listSocialManagerContentRowsAsync_test_ts[&quot;test/listSocialManagerContentRowsAsync.test.ts&quot;]
   module_test_materializationLockfile_test_ts[&quot;test/materializationLockfile.test.ts&quot;]
   module_test_migrateProjectFilesToDb_test_ts[&quot;test/migrateProjectFilesToDb.test.ts&quot;]
@@ -8032,6 +8058,8 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_databaseRequestRateLimit_test_ts --&gt; module_src_features_trusted_zefix_host_composition_createDatabaseRequestRateLimit_ts
   module_test_deriveProjectIdentity_test_ts --&gt; module_src_index_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
+  module_test_hostExtensionMaterialization_test_ts --&gt; module_src_index_ts
+  module_test_hostExtensionMaterialization_test_ts --&gt; module_test_support_createManifest_ts
   module_test_listSocialManagerContentRowsAsync_test_ts --&gt; module_src_index_ts
   module_test_materializationLockfile_test_ts --&gt; module_src_index_ts
   module_test_migrateProjectFilesToDb_test_ts --&gt; module_src_index_ts
@@ -8280,6 +8308,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_databaseRequestRateLimit_test_ts[&quot;test/databaseRequestRateLimit.test.ts&quot;]
   module_test_deriveProjectIdentity_test_ts[&quot;test/deriveProjectIdentity.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
+  module_test_hostExtensionMaterialization_test_ts[&quot;test/hostExtensionMaterialization.test.ts&quot;]
   module_test_listSocialManagerContentRowsAsync_test_ts[&quot;test/listSocialManagerContentRowsAsync.test.ts&quot;]
   module_test_materializationLockfile_test_ts[&quot;test/materializationLockfile.test.ts&quot;]
   module_test_migrateProjectFilesToDb_test_ts[&quot;test/migrateProjectFilesToDb.test.ts&quot;]
@@ -8742,6 +8771,8 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_databaseRequestRateLimit_test_ts --&gt; module_src_features_trusted_zefix_host_composition_createDatabaseRequestRateLimit_ts
   module_test_deriveProjectIdentity_test_ts --&gt; module_src_index_ts
   module_test_expoProjectMaterializer_test_ts --&gt; module_src_index_ts
+  module_test_hostExtensionMaterialization_test_ts --&gt; module_src_index_ts
+  module_test_hostExtensionMaterialization_test_ts --&gt; module_test_support_createManifest_ts
   module_test_listSocialManagerContentRowsAsync_test_ts --&gt; module_src_index_ts
   module_test_materializationLockfile_test_ts --&gt; module_src_index_ts
   module_test_migrateProjectFilesToDb_test_ts --&gt; module_src_index_ts
@@ -8992,6 +9023,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_databaseRequestRateLimit_test_ts[&quot;test/databaseRequestRateLimit.test.ts&quot;]
   module_test_deriveProjectIdentity_test_ts[&quot;test/deriveProjectIdentity.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
+  module_test_hostExtensionMaterialization_test_ts[&quot;test/hostExtensionMaterialization.test.ts&quot;]
   module_test_listSocialManagerContentRowsAsync_test_ts[&quot;test/listSocialManagerContentRowsAsync.test.ts&quot;]
   module_test_materializationLockfile_test_ts[&quot;test/materializationLockfile.test.ts&quot;]
   module_test_migrateProjectFilesToDb_test_ts[&quot;test/migrateProjectFilesToDb.test.ts&quot;]
@@ -9613,6 +9645,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_databaseRequestRateLimit_test_ts[&quot;test/databaseRequestRateLimit.test.ts&quot;]
   module_test_deriveProjectIdentity_test_ts[&quot;test/deriveProjectIdentity.test.ts&quot;]
   module_test_expoProjectMaterializer_test_ts[&quot;test/expoProjectMaterializer.test.ts&quot;]
+  module_test_hostExtensionMaterialization_test_ts[&quot;test/hostExtensionMaterialization.test.ts&quot;]
   module_test_listSocialManagerContentRowsAsync_test_ts[&quot;test/listSocialManagerContentRowsAsync.test.ts&quot;]
   module_test_materializationLockfile_test_ts[&quot;test/materializationLockfile.test.ts&quot;]
   module_test_migrateProjectFilesToDb_test_ts[&quot;test/migrateProjectFilesToDb.test.ts&quot;]
@@ -10669,51 +10702,51 @@ complete mutable state is proven to be an ancestor of the source.</p>
       <h2>src/features/projects/composition/createExpoProjectMaterializer.ts</h2>
       <article class="item" data-search="createExpoProjectMaterializer src/features/projects/composition/createExpoProjectMaterializer.ts Create the public, caller-targeted Expo materializer for stored immutable project revisions.">
     <h3>createExpoProjectMaterializer</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:84:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:89:1</code></p>
     <p>Create the public, caller-targeted Expo materializer for stored immutable project revisions.</p>
 </article><article class="item" data-search="materializeExpoProjectAsync src/features/projects/composition/createExpoProjectMaterializer.ts Coordinate owner plans and application or Template content into one prevalidated caller-owned Expo target.">
     <h3>materializeExpoProjectAsync</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:94:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:99:1</code></p>
     <p>Coordinate owner plans and application or Template content into one prevalidated caller-owned Expo target.</p>
 </article><article class="item" data-search="appendLockfileAsync src/features/projects/composition/createExpoProjectMaterializer.ts Complete the generated files with the lockfile of their final package manifest.">
     <h3>appendLockfileAsync</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:136:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:149:1</code></p>
     <p>Complete the generated files with the lockfile of their final package manifest.</p>
 </article><article class="item" data-search="createGeneratedFiles src/features/projects/composition/createExpoProjectMaterializer.ts Produce every Runtime- and Navigator-owned file before content or target filesystem writes.">
     <h3>createGeneratedFiles</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:145:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:158:1</code></p>
     <p>Produce every Runtime- and Navigator-owned file before content or target filesystem writes.</p>
 </article><article class="item" data-search="prepareUwmMaterialization src/features/projects/composition/createExpoProjectMaterializer.ts Prepare the trusted host files and their matching client-visible declarations.">
     <h3>prepareUwmMaterialization</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:196:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:208:1</code></p>
     <p>Prepare the trusted host files and their matching client-visible declarations.</p>
 </article><article class="item" data-search="composeUwmMaterializationManifest src/features/projects/composition/createExpoProjectMaterializer.ts Compose the trusted UWM declarations into the generated manifest without changing its revision.">
     <h3>composeUwmMaterializationManifest</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:207:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:219:1</code></p>
     <p>Compose the trusted UWM declarations into the generated manifest without changing its revision.</p>
 </article><article class="item" data-search="createRuntimeSources src/features/projects/composition/createExpoProjectMaterializer.ts Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files.">
     <h3>createRuntimeSources</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:223:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:235:1</code></p>
     <p>Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files.</p>
 </article><article class="item" data-search="createMaterializationResult src/features/projects/composition/createExpoProjectMaterializer.ts Return the stable public materialization identity and complete sorted generated-file inventory.">
     <h3>createMaterializationResult</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:238:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:255:1</code></p>
     <p>Return the stable public materialization identity and complete sorted generated-file inventory.</p>
 </article><article class="item" data-search="assertReleasedOwnerApis src/features/projects/composition/createExpoProjectMaterializer.ts Reject unavailable owner emitters rather than reproducing their source in Projects.">
     <h3>assertReleasedOwnerApis</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:279:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:296:1</code></p>
     <p>Reject unavailable owner emitters rather than reproducing their source in Projects.</p>
 </article><article class="item" data-search="assertNoErrors src/features/projects/composition/createExpoProjectMaterializer.ts Reject owner diagnostics that make a generated application invalid before filesystem side effects.">
     <h3>assertNoErrors</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:290:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:307:1</code></p>
     <p>Reject owner diagnostics that make a generated application invalid before filesystem side effects.</p>
 </article><article class="item" data-search="assertUniqueRelativePaths src/features/projects/composition/createExpoProjectMaterializer.ts Reject duplicate paths emitted by one owner before any write can begin.">
     <h3>assertUniqueRelativePaths</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:303:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:320:1</code></p>
     <p>Reject duplicate paths emitted by one owner before any write can begin.</p>
 </article><article class="item" data-search="assertNoPathCollisions src/features/projects/composition/createExpoProjectMaterializer.ts Reject a collision across owner outputs instead of silently selecting one producer.">
     <h3>assertNoPathCollisions</h3>
-    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:313:1</code></p>
+    <p class="muted"><code>src/features/projects/composition/createExpoProjectMaterializer.ts:330:1</code></p>
     <p>Reject a collision across owner outputs instead of silently selecting one producer.</p>
 </article>
     </section>

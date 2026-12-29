@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.20.0
+
+### Minor Changes
+
+- 1ce287c: `createExpoProjectMaterializer` accepts Expo Runtime's optional `sameOriginInternalApiIds` and
+  `applicationCapabilityExecutor` host extensions and forwards them to the generated app scaffold.
+  Requires `@ankhorage/expo-runtime` 11.10.2.
+
 ## 2.19.4
 
 ### Patch Changes

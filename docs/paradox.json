@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.19.4",
+      "value": "v2.20.0",
       "color": "cb3837"
     },
     {
@@ -2294,6 +2294,15 @@
       "exports": []
     },
     {
+      "path": "test/hostExtensionMaterialization.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts",
+        "test/support/createManifest.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "test/listSocialManagerContentRowsAsync.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -2735,7 +2744,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 84,
+        "line": 89,
         "column": 1
       },
       "exportPaths": [
@@ -2774,7 +2783,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 44,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -2785,6 +2794,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "applicationCapabilityExecutor",
+          "kind": "property",
+          "type": "import(\"@ankhorage/expo-runtime/generated-app\").ExpoRuntimeGeneratedAppCapabilityExecutorEntry | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "applicationDirectory",
           "kind": "property",
@@ -2803,6 +2819,13 @@
           "name": "resolveLockfileAsync",
           "kind": "property",
           "type": "(packageSource: string) => Promise<string>",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sameOriginInternalApiIds",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
           "required": false,
           "description": null
         },
@@ -4154,7 +4177,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 67,
+        "line": 72,
         "column": 1
       },
       "exportPaths": [
@@ -4205,7 +4228,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 74,
+        "line": 79,
         "column": 1
       },
       "exportPaths": [
@@ -8488,7 +8511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 84,
+        "line": 89,
         "column": 1
       }
     },
@@ -8499,7 +8522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 94,
+        "line": 99,
         "column": 1
       }
     },
@@ -8510,7 +8533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 136,
+        "line": 149,
         "column": 1
       }
     },
@@ -8521,7 +8544,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 145,
+        "line": 158,
         "column": 1
       }
     },
@@ -8532,7 +8555,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 196,
+        "line": 208,
         "column": 1
       }
     },
@@ -8543,7 +8566,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 207,
+        "line": 219,
         "column": 1
       }
     },
@@ -8554,7 +8577,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 223,
+        "line": 235,
         "column": 1
       }
     },
@@ -8565,7 +8588,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 238,
+        "line": 255,
         "column": 1
       }
     },
@@ -8576,7 +8599,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 279,
+        "line": 296,
         "column": 1
       }
     },
@@ -8587,7 +8610,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 290,
+        "line": 307,
         "column": 1
       }
     },
@@ -8598,7 +8621,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 303,
+        "line": 320,
         "column": 1
       }
     },
@@ -8609,7 +8632,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 313,
+        "line": 330,
         "column": 1
       }
     },
@@ -16547,6 +16570,16 @@
         "sourcePath": "test/expoProjectMaterializer.test.ts"
       },
       {
+        "fromPath": "test/hostExtensionMaterialization.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromPath": "test/hostExtensionMaterialization.test.ts",
+        "toPath": "test/support/createManifest.ts",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
         "fromPath": "test/listSocialManagerContentRowsAsync.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/listSocialManagerContentRowsAsync.test.ts"
@@ -19633,6 +19666,96 @@
         "toSymbol": "tmpdir",
         "callExpression": "tmpdir",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/hostExtensionMaterialization.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/hostExtensionMaterialization.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/hostExtensionMaterialization.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/hostExtensionMaterialization.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/hostExtensionMaterialization.test.ts",
+        "toSymbol": "materializeAsync",
+        "callExpression": "materializeAsync",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/hostExtensionMaterialization.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "createInternalApiManifest",
+        "toSymbol": "createManifest",
+        "callExpression": "createManifest",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "createInternalApiManifest",
+        "callExpression": "createInternalApiManifest",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "materializeAsync",
+        "callExpression": "createExpoProjectMaterializer({\n    ...extensions,\n    applicationDirectory: root,\n    navigator: {\n      bindings: { screens: {}, guards: {} },\n      platform: 'web',\n      expoRouterVersion: '58.0.35',\n    },\n    resolveLockfileAsync: () => Promise.resolve('{}\\n'),\n    targetDirectory: join(root, 'target'),\n  }).materializeAsync",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "createExpoProjectMaterializer",
+        "callExpression": "createExpoProjectMaterializer",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "test/hostExtensionMaterialization.test.ts"
       },
       {
         "fromSymbol": "test/listSocialManagerContentRowsAsync.test.ts",
@@ -23938,20 +24061,14 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "createRuntimeSources",
-        "callExpression": "createRuntimeSources",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedFiles",
         "toSymbol": "createSocialManagerServerFiles",
         "callExpression": "createSocialManagerServerFiles",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
-        "callExpression": "ownerApis.resolveExpoRuntimeGeneratedAppScaffold",
+        "toSymbol": "createRuntimeSources",
+        "callExpression": "createRuntimeSources",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -24036,6 +24153,12 @@
         "fromSymbol": "createRuntimeSources",
         "toSymbol": "resolveExpoRuntimeGeneratedAppSources",
         "callExpression": "ownerApis.resolveExpoRuntimeGeneratedAppSources",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeSources",
+        "toSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "callExpression": "ownerApis.resolveExpoRuntimeGeneratedAppScaffold",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -32509,6 +32632,11 @@
       {
         "fromSymbol": "CreateExpoProjectMaterializerInput",
         "toType": "AppCategory",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "CreateExpoProjectMaterializerInput",
+        "toType": "ExpoRuntimeGeneratedAppCapabilityExecutorEntry",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {

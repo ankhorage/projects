@@ -106,7 +106,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 84,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [
@@ -145,7 +145,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 44,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -156,6 +156,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "applicationCapabilityExecutor",
+        "kind": "property",
+        "type": "import(\"@ankhorage/expo-runtime/generated-app\").ExpoRuntimeGeneratedAppCapabilityExecutorEntry | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "applicationDirectory",
         "kind": "property",
@@ -174,6 +181,13 @@
         "name": "resolveLockfileAsync",
         "kind": "property",
         "type": "(packageSource: string) => Promise<string>",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sameOriginInternalApiIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
         "required": false,
         "description": null
       },
@@ -1525,7 +1539,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 67,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -1576,7 +1590,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 74,
+      "line": 79,
       "column": 1
     },
     "exportPaths": [
