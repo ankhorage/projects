@@ -168,7 +168,7 @@ function createGeneratedFiles(
     runtimeBindings: runtime.navigatorBindings,
     runtimeDependencies: runtime.dependencies,
     socialManager: socialManager.files.length > 0,
-    socialManagerProduction: socialManager.files.length > 0 && targetEnvironment !== 'local',
+    socialManagerProduction: socialManager.production,
     trustedUwmHost: uwm.length > 0,
   });
   const navigator = createNavigatorMaterializationFiles(

@@ -16,16 +16,23 @@ export function createSocialManagerServerFiles(
 ): Readonly<{
   apiId: string | undefined;
   files: readonly Readonly<{ relativePath: string; source: string }>[];
+  production: boolean;
   scaffoldOptions: Readonly<{
     environment?: string;
     operationInvalidationSubscription?: Readonly<{ apiId: string; operationId: string }>;
   }>;
 }> {
   const apiId = findSocialManagerApiId(manifest);
-  const serverFiles = createServerFiles(apiId, environment, production);
+  const serverFiles = createServerFiles(
+    apiId,
+    environment,
+    environment === 'local' && manifest.infra.environments.local.auth !== undefined,
+    production,
+  );
   return {
     apiId,
     files: serverFiles,
+    production: apiId !== undefined && (environment !== 'local' || production !== undefined),
     scaffoldOptions: {
       ...(environment === undefined ? {} : { environment }),
       ...(apiId === undefined
@@ -44,6 +51,7 @@ export function createSocialManagerServerFiles(
 function createServerFiles(
   apiId: string | undefined,
   environment: string | undefined,
+  authenticated: boolean,
   production: SocialManagerProductionServerMaterialization | undefined,
 ): readonly Readonly<{ relativePath: string; source: string }>[] {
   if (apiId === undefined) {
@@ -51,7 +59,7 @@ function createServerFiles(
       throw new Error('Social Manager production inputs require a declared Social Manager API.');
     return [];
   }
-  if (environment === 'local') {
+  if (environment === 'local' && !authenticated) {
     if (production)
       throw new Error('Social Manager production inputs cannot target a local environment.');
     return [{ relativePath: 'src/server/socialManager.ts', source: createLocalServerSource() }];
