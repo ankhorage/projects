@@ -5,6 +5,7 @@ import type { UwmCaller, UwmRecord } from '../../../types/uwm.js';
 import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
 import { UWM_HOST_OPERATIONS } from '../constants/uwmOperations.js';
 import { createUwmScientificMetadataEnvelope } from '../domain/createUwmScientificMetadataEnvelope.js';
+import { readUwmFileUpload } from '../domain/readUwmFileUpload.js';
 import { reconcileUwmScientificMetadataAsync } from '../domain/reconcileUwmScientificMetadataAsync.js';
 import { uwmScientificMetadataProfileFields } from '../domain/uwmScientificMetadataProfileFields.js';
 import { readUwmRows } from '../utils/readUwmRows.js';
@@ -32,7 +33,13 @@ const CATEGORY_RESOURCES = {
   ],
 } as const;
 
-/*** Exchange the published UWM profile without creating another scientific model. */
+/***
+ * Exchange the published UWM profile without creating another scientific model.
+ * Import accepts the structured profile envelope or the canonical base64 upload body with
+ * `contentType: application/json` and an optional display name. Uploads retain the shared
+ * 10 MiB decoded-byte limit and must contain a UTF-8 JSON profile envelope (at most 200 records).
+ * Both inputs use the same profile validation, caller-scoped reconciliation and outcomes.
+ */
 export function createUwmScientificMetadataOperations(context: UwmHostContext): UwmHostHandlers {
   return {
     [UWM_HOST_OPERATIONS.metadataExchange.id]: async (request, caller) => {
@@ -54,7 +61,7 @@ export function createUwmScientificMetadataOperations(context: UwmHostContext): 
       };
     },
     [UWM_HOST_OPERATIONS.metadataImport.id]: async (request, caller) =>
-      reconcileUwmScientificMetadataAsync(context, caller, request.body),
+      reconcileUwmScientificMetadataAsync(context, caller, readImportBody(request.body)),
   };
 }
 
@@ -211,4 +218,17 @@ function readScope(value: unknown): Readonly<Record<string, string>> | undefined
 /*** Read one own record value without permitting inherited properties. */
 function valueOf(record: Record<string, unknown>, field: string): unknown {
   return Object.entries(record).find(([name]) => name === field)?.[1];
+}
+
+/*** Decode actual uploaded JSON bytes before the existing profile validator sees the envelope. */
+function readImportBody(value: unknown): unknown {
+  if (!isRecord(value) || (!Object.hasOwn(value, 'base64') && !Object.hasOwn(value, 'contentType')))
+    return value;
+  const upload = readUwmFileUpload(value);
+  if (upload?.contentType !== 'application/json') return undefined;
+  try {
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(upload.bytes));
+  } catch {
+    return undefined;
+  }
 }

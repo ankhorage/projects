@@ -96,7 +96,10 @@ export interface UwmEventRules {
   ): readonly unknown[];
 }
 
-/** Request body of `projects.uwm.files.upload` and `projects.uwm.lab.import`. */
+/**
+ * Upload body of `projects.uwm.files.upload`, `projects.uwm.lab.import` and
+ * `projects.uwm.scientific-metadata.import` (UTF-8 application/json profile envelope only).
+ */
 export interface UwmFileUploadRequest {
   readonly base64: string;
   readonly contentType: string;
@@ -169,7 +172,10 @@ export interface UwmScientificMetadataImportRecord {
   readonly relationships?: Readonly<Record<string, UwmScientificMetadataRelationship>>;
 }
 
-/** Request body of `projects.uwm.scientific-metadata.import`. */
+/**
+ * Structured body of `projects.uwm.scientific-metadata.import`, also accepted as the JSON
+ * content of a UwmFileUploadRequest. The profile and records are validated after decoding.
+ */
 export interface UwmScientificMetadataImportRequest {
   readonly profile: UwmScientificMetadataExchangeRequest;
   readonly records: readonly UwmScientificMetadataImportRecord[];

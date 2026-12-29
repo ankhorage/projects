@@ -45,7 +45,7 @@ All routes are below `<basePath>/host`. Successful JSON responses carry `data`.
 | `projects.uwm.lab.import`                   | `POST /lab-imports`             | the upload body, CSV or XLSX           |
 | `projects.uwm.science.export`               | `GET /exports`                  | `resource`, `format`, `representation` |
 | `projects.uwm.scientific-metadata.exchange` | `GET /scientific-metadata`      | `profile`, `version`                   |
-| `projects.uwm.scientific-metadata.import`   | `POST /scientific-metadata`     | profile and identified entity records  |
+| `projects.uwm.scientific-metadata.import`   | `POST /scientific-metadata`     | profile envelope or JSON upload body   |
 | `projects.uwm.events.candidates`            | `POST /event-candidates`        | `{ rules }`                            |
 | `projects.uwm.events.evidence`              | `POST /event-evidence`          | `{ eventId, window }`                  |
 | `projects.uwm.measurements.compare`         | `POST /measurement-comparisons` | `{ eventId? }`                         |
@@ -66,7 +66,14 @@ for a download, and the list operations of the records an event operation reads.
   records in the draft's `what`, `where`, `how`, `log`, and `find_it` categories and reports each
   profile field as complete, missing, unknown, or not applicable; an unavailable entity operation
   remains unavailable rather than being represented as absent metadata.
-- **Scientific metadata reconciliation** is limited to 200 explicitly identified records. It reads
+- **Scientific metadata reconciliation** accepts the existing `{ profile, records }` envelope or
+  the canonical `{ contentType: 'application/json', base64, name? }` upload body. The Runtime
+  serializes the uploader file descriptor into this body; the host does not read file paths or URIs.
+  Uploaded bytes must be canonical base64, at most 10 MiB decoded, and valid UTF-8 JSON containing
+  the same envelope. The actual decoded `profile` must identify the published profile and version;
+  descriptor fields cannot supply or override it. Invalid uploads or envelopes return HTTP 400
+  with `invalid_metadata_import`, before entity access. Both inputs are limited to 200 explicitly
+  identified records and produce the same reconciliation response. Reconciliation reads
   and creates only through the declared entity operations authorized for the caller, resolves
   relationships from visible provider-scoped identities, preserves existing records on an identity
   conflict, and reports unresolved and partial outcomes without claiming a complete import.
