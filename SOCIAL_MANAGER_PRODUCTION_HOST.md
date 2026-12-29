@@ -11,3 +11,7 @@ The embedding server must supply:
 - A durable Flow runtime store and worker persistence, plus a production `FlowSecurityPort` backed by exact actor grants, approval and operation-claim persistence, audit, rate limiting, and a trusted secret store. The same runtime must serve HTTP and worker operations.
 
 OAuth application credentials, provider access approvals, provider-host URLs, secret-store configuration, and deployment topology are environment-specific. Supply them only through trusted server configuration. The production composition does not supply local authorization fixtures, development tokens, permissive grants, or browser-visible credentials.
+
+## Generated server
+
+When materializing a Social Manager API for a non-local `targetEnvironment`, pass `socialManagerProductionServer` to `createExpoProjectMaterializer`. Its `environment` must equal the target, and `inputModuleSource` and `inputModuleSpecifier` must identify a deployment-owned server-only module. That module exports `createSocialManagerProductionServerInput({ manifest, targetEnvironment })` and returns `{ host, hostname, port }`. The `host` value implements `CreateTrustedSocialManagerProductionHostInput`; `hostname` and `port` are required listener configuration. The generated entrypoint checks the app, project, environment, API definition, and listener port before starting the production host and its Flow worker. Production materialization fails without the module. The module must obtain real authorization, persistence, provider, and Flow ports from the deployment environment.

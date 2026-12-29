@@ -30,7 +30,11 @@ import {
   createNavigatorMaterializationFiles,
   type NavigatorMaterializationInput,
 } from './createNavigatorMaterializationFiles.js';
-import { createSocialManagerServerFiles } from './createSocialManagerServerFiles.js';
+import { createScaffoldMaterializationFiles } from './createScaffoldMaterializationFiles.js';
+import {
+  createSocialManagerServerFiles,
+  type SocialManagerProductionServerMaterialization,
+} from './createSocialManagerServerFiles.js';
 import {
   createTrustedUwmHostServerFiles,
   type TrustedUwmHostServerMaterialization,
@@ -42,6 +46,8 @@ import { resolvePackageSource } from './resolvePackageSource.js';
 export interface CreateExpoProjectMaterializerInput {
   readonly navigator: NavigatorMaterializationInput;
   readonly targetDirectory: string;
+  /** Explicit server-only Social Manager production inputs for the selected environment. */
+  readonly socialManagerProductionServer?: SocialManagerProductionServerMaterialization;
   /** Manifest environment this build targets; Worker hosting is generated only when it runs on Workers. */
   readonly targetEnvironment?: string;
   /** Retained only to validate legacy callers against the Project-owned selector. */
@@ -97,6 +103,7 @@ async function materializeExpoProjectAsync(
     input.navigator,
     input.targetEnvironment,
     input.trustedUwmHost,
+    input.socialManagerProductionServer,
   );
   const projectTemplate = selectProjectTemplate(project, input.template);
   const stagingDirectory = await mkdtemp(`${dirname(targetDirectory)}/.ankhorage-projects-`);
@@ -166,11 +173,14 @@ function createGeneratedFiles(
   navigatorInput: CreateExpoProjectMaterializerInput['navigator'],
   targetEnvironment: string | undefined,
   trustedUwmHost: CreateExpoProjectMaterializerInput['trustedUwmHost'],
+  socialManagerProductionServer: CreateExpoProjectMaterializerInput['socialManagerProductionServer'],
 ): readonly MaterializedFile[] {
-  const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
-  assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
-  const runtime = createRuntimeSources(manifest, runtimePlan);
-  const socialManager = createSocialManagerServerFiles(manifest, targetEnvironment);
+  const { runtimePlan, runtime } = createRuntimeSources(manifest);
+  const socialManager = createSocialManagerServerFiles(
+    manifest,
+    targetEnvironment,
+    socialManagerProductionServer,
+  );
   const uwm = createTrustedUwmHostServerFiles(manifest, targetEnvironment, trustedUwmHost);
   const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
     manifest,
@@ -183,6 +193,7 @@ function createGeneratedFiles(
     runtimeBindings: runtime.navigatorBindings,
     runtimeDependencies: runtime.dependencies,
     socialManager: socialManager.files.length > 0,
+    socialManagerProduction: socialManager.files.length > 0 && targetEnvironment !== 'local',
     trustedUwmHost: uwm.length > 0,
   });
   const navigator = createNavigatorMaterializationFiles(
@@ -194,10 +205,7 @@ function createGeneratedFiles(
   const app = applyWorkerMaterialization(manifest, projectId, source, targetEnvironment);
   const files = [
     ...createScaffoldMaterializationFiles(scaffold.files, app.packageSource),
-    ...runtime.files.map((file): MaterializedFile => ({
-      relativePath: file.relativePath,
-      source: file.source,
-    })),
+    ...runtime.files,
     {
       relativePath: 'src/ankh.manifest.ts',
       source: createManifestSource(manifest),
@@ -207,32 +215,22 @@ function createGeneratedFiles(
     ...socialManager.files,
     ...uwm,
   ];
-  assertUniqueRelativePaths(files.map(({ relativePath }) => relativePath));
-  return files;
-}
-
-/*** Replace only the scaffold package manifest with the fully composed generated application manifest. */
-function createScaffoldMaterializationFiles(
-  files: readonly Readonly<{ relativePath: string; source: string }>[],
-  packageSource: string,
-): readonly MaterializedFile[] {
-  return files.map((file) => ({
-    relativePath: file.relativePath,
-    source: file.relativePath === 'package.json' ? packageSource : file.source,
-  }));
+  return assertUniqueRelativePaths(files);
 }
 
 /*** Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files. */
-function createRuntimeSources(
-  manifest: AppManifest,
-  runtimePlan: RuntimePlan,
-): RuntimeGeneratedSources {
+function createRuntimeSources(manifest: AppManifest): Readonly<{
+  runtime: RuntimeGeneratedSources;
+  runtimePlan: RuntimePlan;
+}> {
+  const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
+  assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
   const runtime = ownerApis.resolveExpoRuntimeGeneratedAppSources(manifest, runtimePlan, {
     manifestModuleSpecifier: '../ankh.manifest',
     screenModuleSpecifier: '@/generated/runtimeManifestScreens',
   });
   assertNoErrors(runtime.diagnostics, 'Expo Runtime');
-  return runtime;
+  return { runtimePlan, runtime };
 }
 
 /*** Return the stable public materialization identity and complete sorted generated-file inventory. */
@@ -316,10 +314,13 @@ async function readTemplateFilesAsync(
 }
 
 /*** Reject duplicate paths emitted by one owner before any write can begin. */
-function assertUniqueRelativePaths(paths: readonly string[]): void {
-  if (new Set(paths).size !== paths.length) {
+function assertUniqueRelativePaths(
+  files: readonly MaterializedFile[],
+): readonly MaterializedFile[] {
+  if (new Set(files.map(({ relativePath }) => relativePath)).size !== files.length) {
     throw new Error('An owner emitted duplicate generated file paths.');
   }
+  return files;
 }
 
 /*** Reject a collision across owner outputs instead of silently selecting one producer. */
