@@ -4,6 +4,7 @@ import type { DataOperationIntent, DataOperationMethod } from '@ankhorage/contra
 export const UWM_HOST_OPERATIONS: Readonly<
   Record<
     | 'compare'
+    | 'contextRead'
     | 'download'
     | 'effectBgiCompare'
     | 'effectCompare'
@@ -31,6 +32,12 @@ export const UWM_HOST_OPERATIONS: Readonly<
     }>
   >
 > = Object.freeze({
+  contextRead: {
+    id: 'projects.uwm.context.read',
+    intent: 'read',
+    method: 'GET',
+    path: '/context',
+  },
   upload: { id: 'projects.uwm.files.upload', intent: 'create', method: 'POST', path: '/files' },
   download: {
     id: 'projects.uwm.files.download',

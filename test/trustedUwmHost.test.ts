@@ -24,6 +24,31 @@ const hiddenSampleId = '22222222-2222-4222-8222-222222222222';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 
 describe('trusted Urban Water Monitor access control', () => {
+  test('returns only authenticated scope and roles with declared grants', async () => {
+    const fixture = createFixture({
+      caller: { ...scientist, roles: ['research_team', 'unknown', 'research_team'] },
+      roleGrants: {
+        research_team: ['projects.uwm.context.read'],
+        unknown: ['missing.operation'],
+      },
+    });
+    expect((await fixture.send('projects.uwm.context.read')).body).toEqual({
+      data: { projectId: 'project-a', environmentId: 'local', roles: ['research_team'] },
+    });
+    expect(fixture.calls).toEqual([]);
+  });
+
+  test('denies context without authentication, exact scope, or operation grant', async () => {
+    for (const options of [
+      { caller: undefined },
+      { caller: { ...scientist, projectId: 'other' } },
+      { caller: scientist, roleGrants: { research_team: ['sample.list'] } },
+    ]) {
+      const fixture = createFixture(options);
+      expect((await fixture.send('projects.uwm.context.read')).status).toBe(403);
+    }
+  });
+
   test('declares exact host validation errors and preserves import failure details', () => {
     const { definition } = createDeclaration();
     const operations = composeUwmHostApiDefinition(definition).endpoints.uwm_host?.operations;
@@ -575,6 +600,7 @@ function createFixture(options: {
   access?: 'public' | 'signed';
   caller?: UwmCaller | undefined;
   failLabInsertAt?: number;
+  roleGrants?: CreateTrustedUwmHostInput['roleGrants'];
 }) {
   const tables: Record<string, DbRecord[]> = {
     samples: [
@@ -645,6 +671,7 @@ function createFixture(options: {
       Object.keys(declared),
     ),
     'projects.uwm.files.upload',
+    'projects.uwm.context.read',
     'projects.uwm.files.download',
     'projects.uwm.lab.import',
     'projects.uwm.science.export',
@@ -684,7 +711,7 @@ function createFixture(options: {
       },
     },
     eventRules: createRules(),
-    roleGrants: { research_team: operations },
+    roleGrants: options.roleGrants ?? { research_team: operations },
     isRecordVisibleAsync: async ({ record }) => record.hidden !== true,
     authenticateCallerAsync: async () => caller,
   };

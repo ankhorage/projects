@@ -28,6 +28,8 @@ Clients bind the operations declared by `composeUwmHostApiDefinition(definition)
 
 - A request needs an authenticated caller of exactly the configured scope and a role grant naming the
   operation. Nothing is granted by default and there is no wildcard.
+- `projects.uwm.context.read` returns the host-confirmed project and environment IDs and the
+  authenticated caller's roles with active declared grants. It returns no actor or tenant ID.
 - `isRecordVisibleAsync` decides every record read and write. Lists are filtered before paging.
 - Referenced records must be visible to the writer. A publication may only copy an approved source
   and may not change its `title` or `body`.
@@ -40,6 +42,7 @@ All routes are below `<basePath>/host`. Successful JSON responses carry `data`.
 
 | Operation id                                | Route                           | Input                                  |
 | ------------------------------------------- | ------------------------------- | -------------------------------------- |
+| `projects.uwm.context.read`                 | `GET /context`                  | none                                   |
 | `projects.uwm.files.upload`                 | `POST /files`                   | `{ contentType, base64, name? }`       |
 | `projects.uwm.files.download`               | `GET /files`                    | `uri`                                  |
 | `projects.uwm.lab.import`                   | `POST /lab-imports`             | the upload body, CSV or XLSX           |
