@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.19.4
+
+### Patch Changes
+
+- 7fd1b7a: Compose the canonical trusted UWM host operations into the generated Expo client manifest and Runtime sources without changing the persisted project revision.
+
 ## 2.19.3
 
 ### Patch Changes

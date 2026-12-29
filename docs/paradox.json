@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.19.3",
+      "value": "v2.19.4",
       "color": "cb3837"
     },
     {
@@ -250,6 +250,7 @@
         "src/features/projects/composition/readProjectContentFilesAsync.ts",
         "src/features/projects/composition/resolveBunLockfileAsync.ts",
         "src/features/projects/composition/resolvePackageSource.ts",
+        "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
         "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
         "src/types/projects.ts"
       ],
@@ -2734,7 +2735,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 83,
+        "line": 84,
         "column": 1
       },
       "exportPaths": [
@@ -2773,7 +2774,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -4153,7 +4154,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 66,
+        "line": 67,
         "column": 1
       },
       "exportPaths": [
@@ -4204,7 +4205,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 73,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -8487,7 +8488,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 83,
+        "line": 84,
         "column": 1
       }
     },
@@ -8498,7 +8499,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
       }
     },
@@ -8525,13 +8526,35 @@
       }
     },
     {
+      "name": "prepareUwmMaterialization",
+      "description": "Prepare the trusted host files and their matching client-visible declarations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "line": 196,
+        "column": 1
+      }
+    },
+    {
+      "name": "composeUwmMaterializationManifest",
+      "description": "Compose the trusted UWM declarations into the generated manifest without changing its revision.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "line": 207,
+        "column": 1
+      }
+    },
+    {
       "name": "createRuntimeSources",
       "description": "Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 197,
+        "line": 223,
         "column": 1
       }
     },
@@ -8542,7 +8565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 212,
+        "line": 238,
         "column": 1
       }
     },
@@ -8553,7 +8576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 253,
+        "line": 279,
         "column": 1
       }
     },
@@ -8564,7 +8587,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 264,
+        "line": 290,
         "column": 1
       }
     },
@@ -8575,7 +8598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 277,
+        "line": 303,
         "column": 1
       }
     },
@@ -8586,7 +8609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 287,
+        "line": 313,
         "column": 1
       }
     },
@@ -17075,6 +17098,11 @@
       },
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
@@ -23862,6 +23890,12 @@
       },
       {
         "fromSymbol": "materializeExpoProjectAsync",
+        "toSymbol": "prepareUwmMaterialization",
+        "callExpression": "prepareUwmMaterialization",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "materializeExpoProjectAsync",
         "toSymbol": "readProjectContentFilesAsync",
         "callExpression": "readProjectContentFilesAsync",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
@@ -23916,12 +23950,6 @@
       },
       {
         "fromSymbol": "createGeneratedFiles",
-        "toSymbol": "createTrustedUwmHostServerFiles",
-        "callExpression": "createTrustedUwmHostServerFiles",
-        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedFiles",
         "toSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "callExpression": "ownerApis.resolveExpoRuntimeGeneratedAppScaffold",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
@@ -23972,6 +24000,24 @@
         "fromSymbol": "createGeneratedFiles",
         "toSymbol": "assertUniqueRelativePaths",
         "callExpression": "assertUniqueRelativePaths",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "prepareUwmMaterialization",
+        "toSymbol": "createTrustedUwmHostServerFiles",
+        "callExpression": "createTrustedUwmHostServerFiles",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "prepareUwmMaterialization",
+        "toSymbol": "composeUwmMaterializationManifest",
+        "callExpression": "composeUwmMaterializationManifest",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "composeUwmMaterializationManifest",
+        "toSymbol": "composeUwmHostApiDefinition",
+        "callExpression": "composeUwmHostApiDefinition",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
