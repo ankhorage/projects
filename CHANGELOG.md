@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.16.0
+
+### Minor Changes
+
+- 79288c0: Add a trusted Social Manager production host composition for delegated provider authorization, current destination resolution, and durable Flow publication and worker operations.
+
 ## 2.15.0
 
 ### Minor Changes

@@ -1065,6 +1065,71 @@
     "structuredRows": []
   },
   {
+    "name": "createTrustedSocialManagerProductionHost",
+    "title": null,
+    "description": "Wire the trusted production host to Connection's delegated authorization, current target\ndiscovery, Social provider ports, and one durable Flow runtime shared with its worker.\nThe embedding server owns OAuth protocol verification, credentials, grants, and transports.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+      "line": 63,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CreateTrustedSocialManagerHostInput",
+      "SocialManagerCaller",
+      "SocialManagerPublicationDependencies",
+      "SocialManagerPublicationInvalidationSource",
+      "SocialManagerScope",
+      "TrustedSocialManagerFileSystemPersistence"
+    ],
+    "signatures": [
+      {
+        "label": "(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput[\"authorizeCallerAsync\"]; connection: Pick<Connection, \"authorization\" | \"healthAsync\" | \"now\" | \"revocation\">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, \"connection\" | \"drafts\" | \"media\">; publication: Pick<SocialManagerPublicationDependencies, \"flow\">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>) => Readonly<{ composition: import(\"@ankhorage/api\").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import(\"fastify\").FastifyInstance, options?: import(\"@ankhorage/api-fastify\").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import(\"../../../types/socialManagerPublication.js\").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput[\"authorizeCallerAsync\"]; connection: Pick<Connection, \"authorization\" | \"healthAsync\" | \"now\" | \"revocation\">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, \"connection\" | \"drafts\" | \"media\">; publication: Pick<SocialManagerPublicationDependencies, \"flow\">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Readonly<{ composition: import(\"@ankhorage/api\").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import(\"fastify\").FastifyInstance, options?: import(\"@ankhorage/api-fastify\").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import(\"../../../types/socialManagerPublication.js\").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateTrustedSocialManagerProductionHostInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+    "sourceLocation": {
+      "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+      "line": 34,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createTrustedUwmHost",
     "title": null,
     "description": "Compose the Urban Water Monitor database and host operations for one project scope. Every request\nis authenticated, matched against the scope and explicit role grants, restricted to visible\nrecords and executed by the canonical authorized API runtime.",

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.15.0",
+      "value": "v2.16.0",
       "color": "cb3837"
     },
     {
@@ -980,6 +980,24 @@
       ]
     },
     {
+      "path": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts",
+        "src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts",
+        "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
+        "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts",
+        "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+        "src/types/socialManager.ts",
+        "src/types/socialManagerAnalytics.ts",
+        "src/types/socialManagerPublication.ts"
+      ],
+      "exports": [
+        "createTrustedSocialManagerProductionHost",
+        "CreateTrustedSocialManagerProductionHostInput"
+      ]
+    },
+    {
       "path": "src/features/trusted-social-manager-host/composition/resolveSocialManagerAnalyticsBindingAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1830,6 +1848,8 @@
         "CreateTrustedSocialManagerHostInput",
         "createTrustedSocialManagerLocalServerAsync",
         "CreateTrustedSocialManagerLocalServerAsyncInput",
+        "createTrustedSocialManagerProductionHost",
+        "CreateTrustedSocialManagerProductionHostInput",
         "createTrustedUwmHost",
         "CreateTrustedUwmHostInput",
         "createTrustedZefixHost",
@@ -2407,6 +2427,14 @@
       "dependencies": [
         "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
         "src/features/trusted-social-manager-host/constants/mediaUpload.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/trustedSocialManagerProductionHost.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
       ],
       "exports": []
     },
@@ -3533,6 +3561,71 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
         "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createTrustedSocialManagerProductionHost",
+      "title": null,
+      "description": "Wire the trusted production host to Connection's delegated authorization, current target\ndiscovery, Social provider ports, and one durable Flow runtime shared with its worker.\nThe embedding server owns OAuth protocol verification, credentials, grants, and transports.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 63,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "CreateTrustedSocialManagerHostInput",
+        "SocialManagerCaller",
+        "SocialManagerPublicationDependencies",
+        "SocialManagerPublicationInvalidationSource",
+        "SocialManagerScope",
+        "TrustedSocialManagerFileSystemPersistence"
+      ],
+      "signatures": [
+        {
+          "label": "(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput[\"authorizeCallerAsync\"]; connection: Pick<Connection, \"authorization\" | \"healthAsync\" | \"now\" | \"revocation\">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, \"connection\" | \"drafts\" | \"media\">; publication: Pick<SocialManagerPublicationDependencies, \"flow\">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>) => Readonly<{ composition: import(\"@ankhorage/api\").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import(\"fastify\").FastifyInstance, options?: import(\"@ankhorage/api-fastify\").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import(\"../../../types/socialManagerPublication.js\").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput[\"authorizeCallerAsync\"]; connection: Pick<Connection, \"authorization\" | \"healthAsync\" | \"now\" | \"revocation\">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, \"connection\" | \"drafts\" | \"media\">; publication: Pick<SocialManagerPublicationDependencies, \"flow\">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Readonly<{ composition: import(\"@ankhorage/api\").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import(\"fastify\").FastifyInstance, options?: import(\"@ankhorage/api-fastify\").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import(\"../../../types/socialManagerPublication.js\").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CreateTrustedSocialManagerProductionHostInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -11960,6 +12053,116 @@
       }
     },
     {
+      "name": "createTrustedSocialManagerProductionHost",
+      "description": "Wire the trusted production host to Connection's delegated authorization, current target\ndiscovery, Social provider ports, and one durable Flow runtime shared with its worker.\nThe embedding server owns OAuth protocol verification, credentials, grants, and transports.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "supportedAuthorization",
+      "description": "Refuse unsupported live authorization providers before starting or completing OAuth.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPublicationBindingResolver",
+      "description": "Keep publication bound to the exact verified provider selected for analytics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMediaResolver",
+      "description": "Resolve immutable caller-owned media in stored order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBindingResolver",
+      "description": "Resolve the current provider against one caller-owned, provider-confirmed target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 158,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCapabilityResolver",
+      "description": "Resolve media capability through the same current authorization used by publication.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 185,
+        "column": 1
+      }
+    },
+    {
+      "name": "sameSocialTarget",
+      "description": "Require the preflight target to equal the verified provider binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 218,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSupportedProvider",
+      "description": "Admit only the live providers configured for this MVP.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 229,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesProvider",
+      "description": "Bind a Social adapter to the same provider as the durable Connection record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 234,
+        "column": 1
+      }
+    },
+    {
+      "name": "sameTarget",
+      "description": "Reject discovery responses that drift from the caller-owned recorded target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 241,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveSocialManagerAnalyticsBindingAsync",
       "description": "Resolve the analytics binding of one selected destination and verify that the authenticated caller\nowns its connected connection and that the destination is currently discovered on it.",
       "see": [],
@@ -15530,6 +15733,14 @@
     },
     {
       "kind": "export",
+      "name": "createTrustedSocialManagerProductionHost",
+      "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+      "symbolName": "createTrustedSocialManagerProductionHost",
+      "description": "Wire the trusted production host to Connection's delegated authorization, current target\ndiscovery, Social provider ports, and one durable Flow runtime shared with its worker.\nThe embedding server owns OAuth protocol verification, credentials, grants, and transports.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createTrustedUwmHost",
       "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
       "symbolName": "createTrustedUwmHost",
@@ -15741,6 +15952,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -16072,6 +16288,11 @@
         "fromPath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts",
         "toPath": "src/features/trusted-social-manager-host/constants/mediaUpload.ts",
         "sourcePath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts"
+      },
+      {
+        "fromPath": "test/trustedSocialManagerProductionHost.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
       },
       {
         "fromPath": "test/trustedUwmHost.test.ts",
@@ -17217,6 +17438,46 @@
         "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts",
         "toPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalHostAsync.ts",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toPath": "src/types/socialManager.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toPath": "src/types/socialManagerAnalytics.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toPath": "src/types/socialManagerPublication.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toPath": "src/features/trusted-social-manager-host/adapters/createSocialManagerMediaPreflight.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toPath": "src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toPath": "src/features/trusted-social-manager-host/application/createSocialManagerPublicationRuntime.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toPath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerHost.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
       },
       {
         "fromPath": "src/features/trusted-social-manager-host/composition/resolveSocialManagerAnalyticsBindingAsync.ts",
@@ -21115,6 +21376,90 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "test/trustedSocialManagerLocalServerRouterOptions.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "createTrustedSocialManagerFileSystemPersistenceAsync",
+        "callExpression": "createTrustedSocialManagerFileSystemPersistenceAsync",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "createAsync",
+        "callExpression": "persistence.drafts.createAsync",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "createTrustedSocialManagerProductionHost",
+        "callExpression": "createTrustedSocialManagerProductionHost",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "definition",
+        "callExpression": "definition",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "FileFlowRuntimeStore",
+        "callExpression": "FileFlowRuntimeStore",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "FileFlowPersistenceAdapter",
+        "callExpression": "FileFlowPersistenceAdapter",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerProductionHost.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
       },
       {
         "fromSymbol": "test/trustedUwmHost.test.ts",
@@ -26991,6 +27336,138 @@
         "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
       },
       {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toSymbol": "createBindingResolver",
+        "callExpression": "createBindingResolver",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toSymbol": "createPublicationBindingResolver",
+        "callExpression": "createPublicationBindingResolver",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toSymbol": "createMediaResolver",
+        "callExpression": "createMediaResolver",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toSymbol": "createSocialManagerPublicationRuntime",
+        "callExpression": "createSocialManagerPublicationRuntime",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toSymbol": "createSocialManagerMediaPreflight",
+        "callExpression": "createSocialManagerMediaPreflight",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toSymbol": "createCapabilityResolver",
+        "callExpression": "createCapabilityResolver",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toSymbol": "createTrustedSocialManagerHost",
+        "callExpression": "createTrustedSocialManagerHost",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toSymbol": "supportedAuthorization",
+        "callExpression": "supportedAuthorization",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "isReferencedAsync",
+        "toSymbol": "isMediaReferencedAsync",
+        "callExpression": "drafts.isMediaReferencedAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "startWorkerAsync",
+        "toSymbol": "startFlowWorkerAsync",
+        "callExpression": "startFlowWorkerAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "startAsync",
+        "toSymbol": "isSupportedProvider",
+        "callExpression": "isSupportedProvider",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "completeAsync",
+        "toSymbol": "isSupportedProvider",
+        "callExpression": "isSupportedProvider",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "resolveAsync",
+        "callExpression": "resolveAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "loadAsync",
+        "callExpression": "input.persistence.media.loadAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "loadCallerConnectionAsync",
+        "callExpression": "loadCallerConnectionAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "isSupportedProvider",
+        "callExpression": "isSupportedProvider",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "sameTarget",
+        "callExpression": "sameTarget",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "resolveProviderAsync",
+        "callExpression": "input.resolveProviderAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "matchesProvider",
+        "callExpression": "matchesProvider",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "listConnectionsAsync",
+        "callExpression": "connection.listConnectionsAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "resolveBindingAsync",
+        "callExpression": "resolveBindingAsync",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "toSymbol": "sameSocialTarget",
+        "callExpression": "sameSocialTarget",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
         "fromSymbol": "resolveSocialManagerAnalyticsBindingAsync",
         "toSymbol": "resolveAsync",
         "callExpression": "resolveAsync",
@@ -31452,6 +31929,106 @@
         "fromSymbol": "findTrustedSocialManagerApiDefinition",
         "toType": "InternalRestApiDefinition",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "ApiRequest",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "AuthorizedTargetDescriptor",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "ComposeAuthorizedApiRuntimeOptions",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "Connection",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "ConnectionTargetDiscoveryPort",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "CreateTrustedSocialManagerHostInput",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "FastifyInstance",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "InternalRestApiDefinition",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "ManagedConnection",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "Pick",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "Readonly",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "RegisterFastifyApiOptions",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "SocialAnalyticsAdapter",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "SocialManagerCaller",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "SocialManagerPublicationDependencies",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "SocialManagerPublicationInvalidationSource",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "SocialManagerScope",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "SocialProviderPort",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "SocialTargetRef",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
+      },
+      {
+        "fromSymbol": "createTrustedSocialManagerProductionHost",
+        "toType": "TrustedSocialManagerFileSystemPersistence",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts"
       },
       {
         "fromSymbol": "createTrustedUwmHost",

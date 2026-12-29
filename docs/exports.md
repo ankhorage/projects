@@ -378,6 +378,28 @@ Kind: `unknown`
 Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts`
 Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerLocalServerAsync.ts:12:1`
 
+## createTrustedSocialManagerProductionHost
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts:63:1`
+
+Wire the trusted production host to Connection's delegated authorization, current target
+discovery, Social provider ports, and one durable Flow runtime shared with its worker.
+The embedding server owns OAuth protocol verification, credentials, grants, and transports.
+
+### Signatures
+
+- `(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; connection: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>) => Readonly<{ composition: import("@ankhorage/api").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import("fastify").FastifyInstance, options?: import("@ankhorage/api-fastify").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import("../../../types/socialManagerPublication.js").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+  - input: `Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; connection: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; }>`
+  - returns: `Readonly<{ composition: import("@ankhorage/api").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import("fastify").FastifyInstance, options?: import("@ankhorage/api-fastify").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import("../../../types/socialManagerPublication.js").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+
+## CreateTrustedSocialManagerProductionHostInput
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts:34:1`
+
 ## createTrustedUwmHost
 
 Kind: `function`
