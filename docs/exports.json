@@ -1357,7 +1357,7 @@
   {
     "name": "createTrustedZefixWorkerEntry",
     "title": null,
-    "description": "Compose the deployable Worker entry from injected adapters and server-side bindings.",
+    "description": "Compose the deployable Worker entry from injected adapters and server-side bindings. Declared\ndatabase operations are served on their REST routes, as the generated client addresses them, and\non the broker route.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -1365,7 +1365,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 60,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -1406,7 +1406,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 39,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -3945,7 +3945,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -3997,7 +3997,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 55,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -4029,7 +4029,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -4073,7 +4073,7 @@
     "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
     "sourceLocation": {
       "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-      "line": 26,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [

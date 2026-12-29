@@ -465,9 +465,11 @@ Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:1
 
 Kind: `function`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:60:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:65:1`
 
-Compose the deployable Worker entry from injected adapters and server-side bindings.
+Compose the deployable Worker entry from injected adapters and server-side bindings. Declared
+database operations are served on their REST routes, as the generated client addresses them, and
+on the broker route.
 
 ### Signatures
 
@@ -479,7 +481,7 @@ Compose the deployable Worker entry from injected adapters and server-side bindi
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:39:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:40:1`
 
 ## createTrustedZefixWorkerHandler
 
@@ -1291,7 +1293,7 @@ Source: `src/features/trusted-zefix-host/composition/createTrustedZefixHost.ts:3
 
 Kind: `type`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:19:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:20:1`
 
 Provider-neutral caller verification port, structurally compatible with `@ankhorage/auth`.
 
@@ -1313,7 +1315,7 @@ Basic credentials resolved by the trusted host, for example from a Worker secret
 
 Kind: `type`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:55:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:56:1`
 
 A Cloudflare Worker module whose fetch handler resolves every binding server-side.
 
@@ -1327,7 +1329,7 @@ A Cloudflare Worker module whose fetch handler resolves every binding server-sid
 
 Kind: `unknown`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:16:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:17:1`
 
 Worker bindings; every value is resolved server-side and never reaches the client bundle.
 
@@ -1343,7 +1345,7 @@ Outbound transport that receives the reservation's abort signal and must not fol
 
 Kind: `type`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:26:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:27:1`
 
 Durable request budget with its explicit schema and connection lifecycle.
 

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.19.1",
+      "value": "v2.19.2",
       "color": "cb3837"
     },
     {
@@ -1765,6 +1765,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
         "src/features/trusted-zefix-host/composition/zefixOperations.ts",
         "src/types/trustedWorkerDatabase.ts"
       ],
@@ -2549,6 +2550,17 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts",
+        "src/worker/index.ts",
+        "test/support/createDatabaseApiManifest.ts",
+        "test/support/createMemoryDbAdapter.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
         "src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts",
         "src/worker/index.ts",
         "test/support/createDatabaseApiManifest.ts",
@@ -3955,7 +3967,7 @@
     {
       "name": "createTrustedZefixWorkerEntry",
       "title": null,
-      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings.",
+      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings. Declared\ndatabase operations are served on their REST routes, as the generated client addresses them, and\non the broker route.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -3963,7 +3975,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 60,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -4004,7 +4016,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -6543,7 +6555,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -6595,7 +6607,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 55,
+        "line": 56,
         "column": 1
       },
       "exportPaths": [
@@ -6627,7 +6639,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -6671,7 +6683,7 @@
       "modulePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -15041,12 +15053,12 @@
     },
     {
       "name": "createTrustedZefixWorkerEntry",
-      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings.",
+      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings. Declared\ndatabase operations are served on their REST routes, as the generated client addresses them, and\non the broker route.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 60,
+        "line": 65,
         "column": 1
       }
     },
@@ -15057,7 +15069,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 95,
+        "line": 102,
         "column": 1
       }
     },
@@ -15068,7 +15080,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 107,
+        "line": 114,
         "column": 1
       }
     },
@@ -15079,7 +15091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 120,
+        "line": 127,
         "column": 1
       }
     },
@@ -15090,7 +15102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 160,
+        "line": 167,
         "column": 1
       }
     },
@@ -15101,7 +15113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 166,
+        "line": 173,
         "column": 1
       }
     },
@@ -15112,7 +15124,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 171,
+        "line": 178,
         "column": 1
       }
     },
@@ -15123,7 +15135,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 183,
+        "line": 190,
         "column": 1
       }
     },
@@ -15134,7 +15146,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 193,
+        "line": 200,
         "column": 1
       }
     },
@@ -15145,7 +15157,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 207,
+        "line": 214,
         "column": 1
       }
     },
@@ -15156,7 +15168,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
-        "line": 214,
+        "line": 221,
         "column": 1
       }
     },
@@ -15371,12 +15383,12 @@
     },
     {
       "name": "toTrustedBrokerRequestAsync",
-      "description": "Translate a request on a declared database REST route into the canonical broker request, so both\nshapes pass the same authentication, authorization and request budget. Other requests are returned\nunchanged, and a body that is not JSON yields the `invalid_input` response.",
+      "description": "Translate a request on a declared database REST route into the canonical broker request, so both\nshapes pass the same authentication, authorization and request budget. Other requests are returned\nunchanged, and a body that is not JSON or exceeds the broker limit yields the `invalid_input` response.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
-        "line": 20,
+        "line": 23,
         "column": 1
       }
     },
@@ -15387,7 +15399,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
-        "line": 50,
+        "line": 53,
         "column": 1
       }
     },
@@ -15398,7 +15410,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
-        "line": 65,
+        "line": 68,
         "column": 1
       }
     },
@@ -15409,7 +15421,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
-        "line": 78,
+        "line": 81,
         "column": 1
       }
     },
@@ -15420,7 +15432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
-        "line": 83,
+        "line": 86,
         "column": 1
       }
     },
@@ -15431,7 +15443,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
-        "line": 102,
+        "line": 105,
         "column": 1
       }
     },
@@ -15442,18 +15454,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
-        "line": 111,
+        "line": 114,
         "column": 1
       }
     },
     {
       "name": "readJsonBodyAsync",
-      "description": "Read the optional JSON body; undefined reports a body that is not JSON.",
+      "description": "Read the optional JSON body; undefined reports a body that is too large or not JSON.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
-        "line": 121,
+        "line": 124,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBoundedTextAsync",
+      "description": "Count actual streamed bytes, independently of the caller-controlled Content-Length.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
+        "line": 138,
         "column": 1
       }
     },
@@ -16140,7 +16163,7 @@
       "name": "createTrustedZefixWorkerEntry",
       "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
       "symbolName": "createTrustedZefixWorkerEntry",
-      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings.",
+      "description": "Compose the deployable Worker entry from injected adapters and server-side bindings. Declared\ndatabase operations are served on their REST routes, as the generated client addresses them, and\non the broker route.",
       "isReadme": false
     },
     {
@@ -16738,6 +16761,26 @@
         "fromPath": "test/trustedZefixLocalHost.test.ts",
         "toPath": "test/support/createMemoryDbAdapter.ts",
         "sourcePath": "test/trustedZefixLocalHost.test.ts"
+      },
+      {
+        "fromPath": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toPath": "src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromPath": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toPath": "src/worker/index.ts",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromPath": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toPath": "test/support/createDatabaseApiManifest.ts",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromPath": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toPath": "test/support/createMemoryDbAdapter.ts",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
       },
       {
         "fromPath": "test/trustedZefixWorkerEntry.test.ts",
@@ -18817,6 +18860,11 @@
       {
         "fromPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
         "toPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts",
+        "toPath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
       },
       {
@@ -22647,6 +22695,60 @@
         "toSymbol": "materialize",
         "callExpression": "materialize",
         "sourcePath": "test/trustedZefixLocalHost.test.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "createTrustedZefixWorkerEntry",
+        "callExpression": "createTrustedZefixWorkerEntry",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "resolveWorkerDatabaseApis",
+        "callExpression": "resolveWorkerDatabaseApis",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "createDatabaseApiManifest",
+        "callExpression": "createDatabaseApiManifest",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromSymbol": "createAdapter",
+        "toSymbol": "createMemoryDbAdapter",
+        "callExpression": "createMemoryDbAdapter",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toSymbol": "fetch",
+        "callExpression": "createEntry(probe).fetch",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toSymbol": "createEntry",
+        "callExpression": "createEntry",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedZefixWorkerDatabaseRoutes.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedZefixWorkerDatabaseRoutes.test.ts"
       },
       {
         "fromSymbol": "createEntry",
@@ -31428,6 +31530,12 @@
       },
       {
         "fromSymbol": "fetch",
+        "toSymbol": "toTrustedBrokerRequestAsync",
+        "callExpression": "toTrustedBrokerRequestAsync",
+        "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
+      },
+      {
+        "fromSymbol": "fetch",
         "toSymbol": "createBudget",
         "callExpression": "createBudget",
         "sourcePath": "src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts"
@@ -31814,6 +31922,12 @@
         "fromSymbol": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts",
         "toSymbol": "decodeSegment",
         "callExpression": "decodeSegment",
+        "sourcePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts"
+      },
+      {
+        "fromSymbol": "readJsonBodyAsync",
+        "toSymbol": "readBoundedTextAsync",
+        "callExpression": "readBoundedTextAsync",
         "sourcePath": "src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts"
       },
       {

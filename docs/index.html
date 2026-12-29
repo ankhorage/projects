@@ -770,7 +770,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts">
       src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts
-      <small>8 functions</small>
+      <small>9 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/trusted-zefix-host/composition/zefixOperations.ts">
@@ -804,7 +804,7 @@
       <div class="summary">
         <div><strong>149</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>202</strong><span class="muted">modules</span></div>
+        <div><strong>203</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1517,10 +1517,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts</code>, <code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts</code></p>
     <p><strong>Exports:</strong> <code>createTrustedZefixLocalHost</code></p>
-  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts src/features/trusted-zefix-host/composition/zefixOperations.ts src/types/trustedWorkerDatabase.ts createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerDatabase TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget">
+  </article><article class="item" data-search="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts src/features/trusted-zefix-host/composition/zefixOperations.ts src/types/trustedWorkerDatabase.ts createTrustedZefixWorkerEntry CreateTrustedZefixWorkerEntryInput TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerDatabase TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget">
     <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</code>, <code>src/features/trusted-zefix-host/composition/zefixOperations.ts</code>, <code>src/types/trustedWorkerDatabase.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</code>, <code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts</code>, <code>src/features/trusted-zefix-host/composition/zefixOperations.ts</code>, <code>src/types/trustedWorkerDatabase.ts</code></p>
     <p><strong>Exports:</strong> <code>createTrustedZefixWorkerEntry</code>, <code>CreateTrustedZefixWorkerEntryInput</code>, <code>TrustedZefixWorkerCallerAuthentication</code>, <code>TrustedZefixWorkerDatabase</code>, <code>TrustedZefixWorkerEntry</code>, <code>TrustedZefixWorkerEnvironment</code>, <code>TrustedZefixWorkerRequestBudget</code></p>
   </article><article class="item" data-search="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts src/features/trusted-zefix-host/composition/createWorkerDatabaseOperations.ts src/features/trusted-zefix-host/composition/executeWorkerDatabaseOperationAsync.ts src/features/trusted-zefix-host/composition/zefixOperations.ts src/types/trustedWorkerDatabase.ts createTrustedZefixWorkerHandler CreateTrustedZefixWorkerHandlerInput TrustedZefixWorkerCredentials TrustedZefixWorkerFetch">
     <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts</h3>
@@ -1806,6 +1806,11 @@
     <h3>test/trustedZefixLocalHost.test.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/composition/composeWorkerMaterialization.ts</code>, <code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</code>, <code>src/worker/index.ts</code>, <code>test/support/createDatabaseApiManifest.ts</code>, <code>test/support/createMemoryDbAdapter.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="test/trustedZefixWorkerDatabaseRoutes.test.ts src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts src/worker/index.ts test/support/createDatabaseApiManifest.ts test/support/createMemoryDbAdapter.ts">
+    <h3>test/trustedZefixWorkerDatabaseRoutes.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/worker-materialization/composition/resolveWorkerDatabaseApis.ts</code>, <code>src/worker/index.ts</code>, <code>test/support/createDatabaseApiManifest.ts</code>, <code>test/support/createMemoryDbAdapter.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="test/trustedZefixWorkerEntry.test.ts src/worker/index.ts">
     <h3>test/trustedZefixWorkerEntry.test.ts</h3>
@@ -3266,11 +3271,13 @@ records and executed by the canonical authorized API runtime.</p>
             </section>
             <section>
               <h3>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts</h3>
-              <article class="item" id="symbol-createtrustedzefixworkerentry" data-search="createTrustedZefixWorkerEntry  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings. TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedWorkerExternalOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry">
+              <article class="item" id="symbol-createtrustedzefixworkerentry" data-search="createTrustedZefixWorkerEntry  function src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings. Declared&#10;database operations are served on their REST routes, as the generated client addresses them, and&#10;on the broker route. TrustedZefixWorkerCallerAuthentication TrustedZefixWorkerEntry TrustedZefixWorkerEnvironment TrustedZefixWorkerRequestBudget (input: Readonly&lt;{ appId: string; environment: string; operations: Readonly&lt;Record&lt;string, TrustedWorkerExternalOperation&gt;&gt;; projectId: string; database?: TrustedZefixWorkerDatabase; createCallerAuthentication: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerCallerAuthentication; createRequestBudget: (env: TrustedZefixWorkerEnvironment) =&gt; TrustedZefixWorkerRequestBudget; }&gt;) =&gt; TrustedZefixWorkerEntry">
     <h4>createTrustedZefixWorkerEntry</h4>
     
-    <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:60:1</code></p>
-    <p>Compose the deployable Worker entry from injected adapters and server-side bindings.</p>
+    <p class="muted">function • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:65:1</code></p>
+    <p>Compose the deployable Worker entry from injected adapters and server-side bindings. Declared
+database operations are served on their REST routes, as the generated client addresses them, and
+on the broker route.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">TrustedZefixWorkerCallerAuthentication</li><li class="chip">TrustedZefixWorkerEntry</li><li class="chip">TrustedZefixWorkerEnvironment</li><li class="chip">TrustedZefixWorkerRequestBudget</li></ul></div>
@@ -3294,7 +3301,7 @@ records and executed by the canonical authorized API runtime.</p>
   </article><article class="item" id="symbol-createtrustedzefixworkerentryinput" data-search="CreateTrustedZefixWorkerEntryInput  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts ">
     <h4>CreateTrustedZefixWorkerEntryInput</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:39:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:40:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3304,7 +3311,7 @@ records and executed by the canonical authorized API runtime.</p>
   </article><article class="item" id="symbol-trustedzefixworkercallerauthentication" data-search="TrustedZefixWorkerCallerAuthentication  type src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Provider-neutral caller verification port, structurally compatible with `@ankhorage/auth`.">
     <h4>TrustedZefixWorkerCallerAuthentication</h4>
     
-    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:19:1</code></p>
+    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:20:1</code></p>
     <p>Provider-neutral caller verification port, structurally compatible with `@ankhorage/auth`.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3325,7 +3332,7 @@ records and executed by the canonical authorized API runtime.</p>
   </article><article class="item" id="symbol-trustedzefixworkerentry" data-search="TrustedZefixWorkerEntry  type src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts A Cloudflare Worker module whose fetch handler resolves every binding server-side. TrustedZefixWorkerEnvironment">
     <h4>TrustedZefixWorkerEntry</h4>
     
-    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:55:1</code></p>
+    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:56:1</code></p>
     <p>A Cloudflare Worker module whose fetch handler resolves every binding server-side.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3346,7 +3353,7 @@ records and executed by the canonical authorized API runtime.</p>
   </article><article class="item" id="symbol-trustedzefixworkerenvironment" data-search="TrustedZefixWorkerEnvironment  unknown src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Worker bindings; every value is resolved server-side and never reaches the client bundle.">
     <h4>TrustedZefixWorkerEnvironment</h4>
     
-    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:16:1</code></p>
+    <p class="muted">unknown • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:17:1</code></p>
     <p>Worker bindings; every value is resolved server-side and never reaches the client bundle.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -3356,7 +3363,7 @@ records and executed by the canonical authorized API runtime.</p>
   </article><article class="item" id="symbol-trustedzefixworkerrequestbudget" data-search="TrustedZefixWorkerRequestBudget  type src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Durable request budget with its explicit schema and connection lifecycle.">
     <h4>TrustedZefixWorkerRequestBudget</h4>
     
-    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:26:1</code></p>
+    <p class="muted">type • <code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:27:1</code></p>
     <p>Durable request budget with its explicit schema and connection lifecycle.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -6221,6 +6228,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_toTrustedBrokerRequestAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts&quot;]
@@ -6422,6 +6430,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixLocalHost_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixLocalHost_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
   module_test_trustedZefixLocalHost_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts[&quot;test/trustedZefixWorkerDatabaseRoutes.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_trustedZefixWorkerDatabaseRoutes_test_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_src_worker_index_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedZefixWorkerEntry_test_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
@@ -7123,6 +7137,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts&quot;]
   package__ankhorage_projects -.-&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_toTrustedBrokerRequestAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts[&quot;src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts&quot;]
@@ -7324,6 +7339,12 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixLocalHost_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixLocalHost_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
   module_test_trustedZefixLocalHost_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts[&quot;test/trustedZefixWorkerDatabaseRoutes.test.ts&quot;]
+  package__ankhorage_projects -.-&gt; module_test_trustedZefixWorkerDatabaseRoutes_test_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_src_worker_index_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   package__ankhorage_projects -.-&gt; module_test_trustedZefixWorkerEntry_test_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
@@ -7547,6 +7568,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixLocalHost_test_ts[&quot;test/trustedZefixLocalHost.test.ts&quot;]
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts[&quot;test/trustedZefixWorkerDatabaseRoutes.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   module_test_uwmEnvironmentalSources_test_ts[&quot;test/uwmEnvironmentalSources.test.ts&quot;]
@@ -7944,6 +7966,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_zefix_host_composition_createTrustedZefixLocalHost_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixLocalHost_ts --&gt; module_src_features_trusted_zefix_host_composition_toTrustedBrokerRequestAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_toTrustedBrokerRequestAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
@@ -8032,6 +8055,10 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixLocalHost_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixLocalHost_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
   module_test_trustedZefixLocalHost_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_src_worker_index_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
   module_test_uwmEnvironmentalSources_test_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmEnvironmentalRecordOperation_ts
@@ -8245,6 +8272,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixLocalHost_test_ts[&quot;test/trustedZefixLocalHost.test.ts&quot;]
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts[&quot;test/trustedZefixWorkerDatabaseRoutes.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   module_test_uwmEnvironmentalSources_test_ts[&quot;test/uwmEnvironmentalSources.test.ts&quot;]
@@ -8642,6 +8670,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_src_features_trusted_zefix_host_composition_createTrustedZefixLocalHost_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixLocalHost_ts --&gt; module_src_features_trusted_zefix_host_composition_toTrustedBrokerRequestAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts
+  module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_toTrustedBrokerRequestAsync_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_features_trusted_zefix_host_composition_zefixOperations_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerEntry_ts --&gt; module_src_types_trustedWorkerDatabase_ts
   module_src_features_trusted_zefix_host_composition_createTrustedZefixWorkerHandler_ts --&gt; module_src_features_trusted_zefix_host_composition_createWorkerDatabaseOperations_ts
@@ -8730,6 +8759,10 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedZefixLocalHost_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixLocalHost_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
   module_test_trustedZefixLocalHost_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_src_features_worker_materialization_composition_resolveWorkerDatabaseApis_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_src_worker_index_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_test_support_createDatabaseApiManifest_ts
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts --&gt; module_test_support_createMemoryDbAdapter_ts
   module_test_trustedZefixWorkerEntry_test_ts --&gt; module_src_worker_index_ts
   module_test_trustedZefixWorkerHandler_test_ts --&gt; module_src_index_ts
   module_test_uwmEnvironmentalSources_test_ts --&gt; module_src_features_trusted_uwm_host_composition_createUwmEnvironmentalRecordOperation_ts
@@ -8945,6 +8978,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixLocalHost_test_ts[&quot;test/trustedZefixLocalHost.test.ts&quot;]
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts[&quot;test/trustedZefixWorkerDatabaseRoutes.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   module_test_uwmEnvironmentalSources_test_ts[&quot;test/uwmEnvironmentalSources.test.ts&quot;]
@@ -9563,6 +9597,7 @@ with status 400 and `invalid_local_time`, `invalid_time_zone`, `nonexistent_loca
   module_test_trustedWorkerDatabase_test_ts[&quot;test/trustedWorkerDatabase.test.ts&quot;]
   module_test_trustedZefixHost_test_ts[&quot;test/trustedZefixHost.test.ts&quot;]
   module_test_trustedZefixLocalHost_test_ts[&quot;test/trustedZefixLocalHost.test.ts&quot;]
+  module_test_trustedZefixWorkerDatabaseRoutes_test_ts[&quot;test/trustedZefixWorkerDatabaseRoutes.test.ts&quot;]
   module_test_trustedZefixWorkerEntry_test_ts[&quot;test/trustedZefixWorkerEntry.test.ts&quot;]
   module_test_trustedZefixWorkerHandler_test_ts[&quot;test/trustedZefixWorkerHandler.test.ts&quot;]
   module_test_uwmEnvironmentalSources_test_ts[&quot;test/uwmEnvironmentalSources.test.ts&quot;]
@@ -13610,49 +13645,51 @@ database REST routes. A browser on another origin must be named exactly in
   </section><section id="view-src-features-trusted-zefix-host-composition-createtrustedzefixworkerentry-ts" class="view" data-view="src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts" hidden>
     <section class="panel">
       <h2>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts</h2>
-      <article class="item" data-search="createTrustedZefixWorkerEntry src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings.">
+      <article class="item" data-search="createTrustedZefixWorkerEntry src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Compose the deployable Worker entry from injected adapters and server-side bindings. Declared&#10;database operations are served on their REST routes, as the generated client addresses them, and&#10;on the broker route.">
     <h3>createTrustedZefixWorkerEntry</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:60:1</code></p>
-    <p>Compose the deployable Worker entry from injected adapters and server-side bindings.</p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:65:1</code></p>
+    <p>Compose the deployable Worker entry from injected adapters and server-side bindings. Declared
+database operations are served on their REST routes, as the generated client addresses them, and
+on the broker route.</p>
 </article><article class="item" data-search="createBudget src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Create the budget, treating any construction failure as an unavailable host.">
     <h3>createBudget</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:95:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:102:1</code></p>
     <p>Create the budget, treating any construction failure as an unavailable host.</p>
 </article><article class="item" data-search="createDatabaseAdapter src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Create the request-scoped database adapter: undefined without declared operations, null when it cannot be built.">
     <h3>createDatabaseAdapter</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:107:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:114:1</code></p>
     <p>Create the request-scoped database adapter: undefined without declared operations, null when it cannot be built.</p>
 </article><article class="item" data-search="createRequestHandler src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Bind the shared trusted handler to this request&#39;s verified, allow-listed caller and secrets.">
     <h3>createRequestHandler</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:120:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:127:1</code></p>
     <p>Bind the shared trusted handler to this request&#39;s verified, allow-listed caller and secrets.</p>
 </article><article class="item" data-search="readBearerCredential src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Read the bearer credential from the Authorization header only.">
     <h3>readBearerCredential</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:160:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:167:1</code></p>
     <p>Read the bearer credential from the Authorization header only.</p>
 </article><article class="item" data-search="withCredential src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Keep the optional credential property absent rather than undefined.">
     <h3>withCredential</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:166:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:173:1</code></p>
     <p>Keep the optional credential property absent rather than undefined.</p>
 </article><article class="item" data-search="parseAllowedSubjects src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Parse the server-side subject allow-list: exactly two distinct subject IDs, otherwise nobody is allowed.">
     <h3>parseAllowedSubjects</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:171:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:178:1</code></p>
     <p>Parse the server-side subject allow-list: exactly two distinct subject IDs, otherwise nobody is allowed.</p>
 </article><article class="item" data-search="parseCredentials src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Parse the server-side Zefix Basic credentials; malformed values count as unavailable.">
     <h3>parseCredentials</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:183:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:190:1</code></p>
     <p>Parse the server-side Zefix Basic credentials; malformed values count as unavailable.</p>
 </article><article class="item" data-search="isCredentialRecord src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Narrow parsed JSON to non-empty Basic credentials.">
     <h3>isCredentialRecord</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:193:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:200:1</code></p>
     <p>Narrow parsed JSON to non-empty Basic credentials.</p>
 </article><article class="item" data-search="isCallerWithId src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Narrow the verified caller to an identity-bearing record.">
     <h3>isCallerWithId</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:207:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:214:1</code></p>
     <p>Narrow the verified caller to an identity-bearing record.</p>
 </article><article class="item" data-search="unavailable src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts Return the one caller-safe response for any host failure.">
     <h3>unavailable</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:214:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEntry.ts:221:1</code></p>
     <p>Return the one caller-safe response for any host failure.</p>
 </article>
     </section>
@@ -13750,40 +13787,44 @@ database REST routes. A browser on another origin must be named exactly in
   </section><section id="view-src-features-trusted-zefix-host-composition-totrustedbrokerrequestasync-ts" class="view" data-view="src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts</h2>
-      <article class="item" data-search="toTrustedBrokerRequestAsync src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Translate a request on a declared database REST route into the canonical broker request, so both&#10;shapes pass the same authentication, authorization and request budget. Other requests are returned&#10;unchanged, and a body that is not JSON yields the `invalid_input` response.">
+      <article class="item" data-search="toTrustedBrokerRequestAsync src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Translate a request on a declared database REST route into the canonical broker request, so both&#10;shapes pass the same authentication, authorization and request budget. Other requests are returned&#10;unchanged, and a body that is not JSON or exceeds the broker limit yields the `invalid_input` response.">
     <h3>toTrustedBrokerRequestAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:20:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:23:1</code></p>
     <p>Translate a request on a declared database REST route into the canonical broker request, so both
 shapes pass the same authentication, authorization and request budget. Other requests are returned
-unchanged, and a body that is not JSON yields the `invalid_input` response.</p>
+unchanged, and a body that is not JSON or exceeds the broker limit yields the `invalid_input` response.</p>
 </article><article class="item" data-search="matchRoute src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Find the declared route for a method and path; a literal segment wins over a parameter.">
     <h3>matchRoute</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:50:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:53:1</code></p>
     <p>Find the declared route for a method and path; a literal segment wins over a parameter.</p>
 </article><article class="item" data-search="toRoutes src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts List the routes exactly as the published API runtime resolves them.">
     <h3>toRoutes</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:65:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:68:1</code></p>
     <p>List the routes exactly as the published API runtime resolves them.</p>
 </article><article class="item" data-search="toSegments src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Ignore empty segments so that a declared trailing slash addresses the same route.">
     <h3>toSegments</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:78:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:81:1</code></p>
     <p>Ignore empty segments so that a declared trailing slash addresses the same route.</p>
 </article><article class="item" data-search="matchSegments src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Bind the route parameters of a path, or report that the path does not address the route.">
     <h3>matchSegments</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:83:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:86:1</code></p>
     <p>Bind the route parameters of a path, or report that the path does not address the route.</p>
 </article><article class="item" data-search="decodeSegment src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Decode one path segment; a malformed escape addresses nothing.">
     <h3>decodeSegment</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:102:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:105:1</code></p>
     <p>Decode one path segment; a malformed escape addresses nothing.</p>
 </article><article class="item" data-search="toQuery src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Keep a repeated query parameter as a list.">
     <h3>toQuery</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:111:1</code></p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:114:1</code></p>
     <p>Keep a repeated query parameter as a list.</p>
-</article><article class="item" data-search="readJsonBodyAsync src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Read the optional JSON body; undefined reports a body that is not JSON.">
+</article><article class="item" data-search="readJsonBodyAsync src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Read the optional JSON body; undefined reports a body that is too large or not JSON.">
     <h3>readJsonBodyAsync</h3>
-    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:121:1</code></p>
-    <p>Read the optional JSON body; undefined reports a body that is not JSON.</p>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:124:1</code></p>
+    <p>Read the optional JSON body; undefined reports a body that is too large or not JSON.</p>
+</article><article class="item" data-search="readBoundedTextAsync src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts Count actual streamed bytes, independently of the caller-controlled Content-Length.">
+    <h3>readBoundedTextAsync</h3>
+    <p class="muted"><code>src/features/trusted-zefix-host/composition/toTrustedBrokerRequestAsync.ts:138:1</code></p>
+    <p>Count actual streamed bytes, independently of the caller-controlled Content-Length.</p>
 </article>
     </section>
   </section><section id="view-src-features-trusted-zefix-host-composition-zefixoperations-ts" class="view" data-view="src/features/trusted-zefix-host/composition/zefixOperations.ts" hidden>
