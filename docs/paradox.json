@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.19.0",
+      "value": "v2.19.1",
       "color": "cb3837"
     },
     {
@@ -8930,7 +8930,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createSocialManagerServerFiles.ts",
-        "line": 44,
+        "line": 51,
         "column": 1
       }
     },
@@ -8941,7 +8941,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createSocialManagerServerFiles.ts",
-        "line": 80,
+        "line": 88,
         "column": 1
       }
     },
@@ -8952,7 +8952,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createSocialManagerServerFiles.ts",
-        "line": 85,
+        "line": 93,
         "column": 1
       }
     },
@@ -8963,7 +8963,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createSocialManagerServerFiles.ts",
-        "line": 122,
+        "line": 130,
         "column": 1
       }
     },
@@ -19358,6 +19358,36 @@
         "fromSymbol": "test/expoProjectMaterializer.test.ts",
         "toSymbol": "createSocialManagerManifest",
         "callExpression": "createSocialManagerManifest",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "materializeAsync",
+        "callExpression": "createExpoProjectMaterializer({\n        ...options,\n        ...(socialManagerProductionServer === undefined ? {} : { socialManagerProductionServer }),\n      }).materializeAsync",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "createExpoProjectMaterializer",
+        "callExpression": "createExpoProjectMaterializer",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "createProject",
+        "callExpression": "createProject",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "materializeAsync",
+        "toSymbol": "createRevision",
+        "callExpression": "createRevision",
+        "sourcePath": "test/expoProjectMaterializer.test.ts"
+      },
+      {
+        "fromSymbol": "test/expoProjectMaterializer.test.ts",
+        "toSymbol": "materializeAsync",
+        "callExpression": "materializeAsync",
         "sourcePath": "test/expoProjectMaterializer.test.ts"
       },
       {

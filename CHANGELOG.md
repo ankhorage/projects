@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.19.1
+
+### Patch Changes
+
+- 9c82668: Materialize the trusted Social Manager host for local targets with Auth when environment-matched server-only inputs are supplied.
+
 ## 2.19.0
 
 ### Minor Changes
