@@ -40,7 +40,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:89:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:97:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -54,7 +54,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:43:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:44:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -62,7 +62,9 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| applicationBindingContext | property | `import("@ankhorage/expo-runtime/generated-app").ExpoRuntimeGeneratedAppBindingContextEntry \| undefined` | no |  |
 | applicationCapabilityExecutor | property | `import("@ankhorage/expo-runtime/generated-app").ExpoRuntimeGeneratedAppCapabilityExecutorEntry \| undefined` | no |  |
+| applicationDependencies | property | `Readonly<Record<string, string>>` | no |  |
 | applicationDirectory | property | `string` | no |  |
 | componentRegistryEntries | property | `readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[]` | no |  |
 | navigator | property | `NavigatorMaterializationInput` | yes |  |
@@ -524,7 +526,7 @@ Derive the canonical path-safe project identity from a project name.
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:72:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:80:1`
 
 ### Members
 
@@ -539,7 +541,7 @@ Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:72:1
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:79:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:87:1`
 
 ### Members
 

@@ -106,7 +106,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 89,
+      "line": 97,
       "column": 1
     },
     "exportPaths": [
@@ -145,7 +145,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 43,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -157,9 +157,23 @@
     "signatures": [],
     "members": [
       {
+        "name": "applicationBindingContext",
+        "kind": "property",
+        "type": "import(\"@ankhorage/expo-runtime/generated-app\").ExpoRuntimeGeneratedAppBindingContextEntry | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "applicationCapabilityExecutor",
         "kind": "property",
         "type": "import(\"@ankhorage/expo-runtime/generated-app\").ExpoRuntimeGeneratedAppCapabilityExecutorEntry | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "applicationDependencies",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>>",
         "required": false,
         "description": null
       },
@@ -1546,7 +1560,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 72,
+      "line": 80,
       "column": 1
     },
     "exportPaths": [
@@ -1597,7 +1611,7 @@
     "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
     "sourceLocation": {
       "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-      "line": 79,
+      "line": 87,
       "column": 1
     },
     "exportPaths": [

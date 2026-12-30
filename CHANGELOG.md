@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.22.0
+
+### Minor Changes
+
+- ce7b69c: Forward the typed `applicationBindingContext` host extension of `createExpoProjectMaterializer` to
+  Expo Runtime 11.11.0, and add `applicationDependencies` to declare the packages of application-owned
+  modules in the generated package and its lockfile. Synchronize Ankhorage packages and managed files,
+  including Devtools 4.
+
 ## 2.21.1
 
 ### Patch Changes

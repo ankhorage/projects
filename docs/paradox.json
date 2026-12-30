@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.21.1",
+      "value": "v2.22.0",
       "color": "cb3837"
     },
     {
@@ -228,6 +228,17 @@
       ]
     },
     {
+      "path": "src/features/projects/composition/addApplicationDependencies.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "src/features/projects/composition/resolvePackageSource.ts"
+      ],
+      "exports": [
+        "addApplicationDependencies"
+      ]
+    },
+    {
       "path": "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -240,6 +251,7 @@
       "path": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/projects/composition/addApplicationDependencies.ts",
         "src/features/projects/composition/composeGeneratedRuntimeMaterialization.ts",
         "src/features/projects/composition/createManifestSource.ts",
         "src/features/projects/composition/createMaterializationFileSystem.ts",
@@ -2755,7 +2767,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 89,
+        "line": 97,
         "column": 1
       },
       "exportPaths": [
@@ -2794,7 +2806,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -2806,9 +2818,23 @@
       "signatures": [],
       "members": [
         {
+          "name": "applicationBindingContext",
+          "kind": "property",
+          "type": "import(\"@ankhorage/expo-runtime/generated-app\").ExpoRuntimeGeneratedAppBindingContextEntry | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "applicationCapabilityExecutor",
           "kind": "property",
           "type": "import(\"@ankhorage/expo-runtime/generated-app\").ExpoRuntimeGeneratedAppCapabilityExecutorEntry | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "applicationDependencies",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>>",
           "required": false,
           "description": null
         },
@@ -4195,7 +4221,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 72,
+        "line": 80,
         "column": 1
       },
       "exportPaths": [
@@ -4246,7 +4272,7 @@
       "modulePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 79,
+        "line": 87,
         "column": 1
       },
       "exportPaths": [
@@ -8479,6 +8505,28 @@
       }
     },
     {
+      "name": "addApplicationDependencies",
+      "description": "Declare application-owned packages in the generated manifest without replacing a generated range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/addApplicationDependencies.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertNoConflictingRanges",
+      "description": "Reject an application range that differs from the range the generated application already declares.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/addApplicationDependencies.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
       "name": "composeGeneratedRuntimeMaterialization",
       "description": "Compose generated Runtime dependencies and bindings with caller-owned Navigator extensions.",
       "see": [],
@@ -8529,7 +8577,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 89,
+        "line": 97,
         "column": 1
       }
     },
@@ -8540,7 +8588,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 99,
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectHostExtensions",
+      "description": "Select the Runtime host extensions that the host configured, leaving absent ones unset.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "line": 154,
         "column": 1
       }
     },
@@ -8551,7 +8610,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 150,
+        "line": 171,
         "column": 1
       }
     },
@@ -8562,7 +8621,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 159,
+        "line": 180,
         "column": 1
       }
     },
@@ -8573,7 +8632,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 211,
+        "line": 232,
         "column": 1
       }
     },
@@ -8584,7 +8643,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 233,
+        "line": 254,
         "column": 1
       }
     },
@@ -8595,7 +8654,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 278,
+        "line": 299,
         "column": 1
       }
     },
@@ -8606,7 +8665,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 289,
+        "line": 310,
         "column": 1
       }
     },
@@ -8617,7 +8676,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 302,
+        "line": 323,
         "column": 1
       }
     },
@@ -8628,7 +8687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
-        "line": 312,
+        "line": 333,
         "column": 1
       }
     },
@@ -17165,6 +17224,16 @@
         "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
       },
       {
+        "fromPath": "src/features/projects/composition/addApplicationDependencies.ts",
+        "toPath": "src/features/projects/composition/createMaterializationFileSystem.ts",
+        "sourcePath": "src/features/projects/composition/addApplicationDependencies.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/addApplicationDependencies.ts",
+        "toPath": "src/features/projects/composition/resolvePackageSource.ts",
+        "sourcePath": "src/features/projects/composition/addApplicationDependencies.ts"
+      },
+      {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/types/projects.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
@@ -17172,6 +17241,11 @@
       {
         "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
         "toPath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromPath": "src/features/projects/composition/createExpoProjectMaterializer.ts",
+        "toPath": "src/features/projects/composition/addApplicationDependencies.ts",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -19816,7 +19890,7 @@
       {
         "fromSymbol": "materializeAsync",
         "toSymbol": "materializeAsync",
-        "callExpression": "createExpoProjectMaterializer({\n    ...extensions,\n    applicationDirectory: root,\n    navigator: {\n      bindings: { screens: {}, guards: {} },\n      platform: 'web',\n      expoRouterVersion: '58.0.35',\n    },\n    resolveLockfileAsync: () => Promise.resolve('{}\\n'),\n    targetDirectory: join(root, 'target'),\n  }).materializeAsync",
+        "callExpression": "createExpoProjectMaterializer({\n    resolveLockfileAsync: () => Promise.resolve('{}\\n'),\n    ...extensions,\n    applicationDirectory: root,\n    navigator: {\n      bindings: { screens: {}, guards: {} },\n      platform: 'web',\n      expoRouterVersion: '58.0.35',\n    },\n    targetDirectory: join(root, 'target'),\n  }).materializeAsync",
         "sourcePath": "test/hostExtensionMaterialization.test.ts"
       },
       {
@@ -24050,6 +24124,18 @@
         "sourcePath": "src/features/projects/application/transferProjectAsync.ts"
       },
       {
+        "fromSymbol": "addApplicationDependencies",
+        "toSymbol": "resolvePackageSource",
+        "callExpression": "resolvePackageSource",
+        "sourcePath": "src/features/projects/composition/addApplicationDependencies.ts"
+      },
+      {
+        "fromSymbol": "addApplicationDependencies",
+        "toSymbol": "assertNoConflictingRanges",
+        "callExpression": "assertNoConflictingRanges",
+        "sourcePath": "src/features/projects/composition/addApplicationDependencies.ts"
+      },
+      {
         "fromSymbol": "composeGeneratedRuntimeMaterialization",
         "toSymbol": "assertNoConflictingRuntimeBindings",
         "callExpression": "assertNoConflictingRuntimeBindings",
@@ -24093,6 +24179,12 @@
       },
       {
         "fromSymbol": "materializeExpoProjectAsync",
+        "toSymbol": "selectHostExtensions",
+        "callExpression": "selectHostExtensions",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "materializeExpoProjectAsync",
         "toSymbol": "readProjectContentFilesAsync",
         "callExpression": "readProjectContentFilesAsync",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
@@ -24107,6 +24199,12 @@
         "fromSymbol": "materializeExpoProjectAsync",
         "toSymbol": "appendLockfileAsync",
         "callExpression": "appendLockfileAsync",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "materializeExpoProjectAsync",
+        "toSymbol": "addApplicationDependencies",
+        "callExpression": "addApplicationDependencies",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
@@ -32730,6 +32828,11 @@
       {
         "fromSymbol": "CreateExpoProjectMaterializerInput",
         "toType": "AppCategory",
+        "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
+      },
+      {
+        "fromSymbol": "CreateExpoProjectMaterializerInput",
+        "toType": "ExpoRuntimeGeneratedAppBindingContextEntry",
         "sourcePath": "src/features/projects/composition/createExpoProjectMaterializer.ts"
       },
       {
