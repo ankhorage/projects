@@ -111,7 +111,7 @@ describe('applyWorkerMaterialization with declared database operations', () => {
       devDependencies: Record<string, string>;
       scripts: Record<string, string>;
     };
-    expect(packageJson.dependencies['@ankhorage/db-postgres']).toMatch(/^\^0\.3\.\d+$/u);
+    expect(packageJson.dependencies['@ankhorage/db-postgres']).toMatch(/^\^0\.4\.\d+$/u);
     expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^2\.\d+\.\d+$/u);
     expect(Object.keys(packageJson.dependencies)).toEqual(
       [...Object.keys(packageJson.dependencies)].sort((left, right) =>
@@ -232,5 +232,46 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     'company.search': 'company.search',
     'legal-form.list': 'legal-form.list',
   },`);
+  });
+});
+
+describe('applyWorkerMaterialization external request budget', () => {
+  const render = (slug: string, environment: 'preview' | 'production'): string => {
+    const manifest = onWorkers(createDatabaseApiManifest());
+    const lindasZefix = createLindasZefixOpenDataApi();
+    const zefix = createZefixPublicRestApi();
+    const production = manifest.infra.environments.production!;
+    const result = applyWorkerMaterialization(
+      {
+        ...manifest,
+        metadata: { ...manifest.metadata, slug },
+        infra: {
+          ...manifest.infra,
+          apis: { [zefix.id]: zefix, [lindasZefix.id]: lindasZefix },
+          environments: { ...manifest.infra.environments, [environment]: production },
+        },
+      },
+      slug,
+      '{"dependencies":{}}',
+      environment,
+    );
+    return result.files[0]?.source ?? '';
+  };
+
+  test('configures the paced per-minute budget for Acquisition Production', () => {
+    expect(render('acquisition', 'production'))
+      .toContain(`      connectionString: env.DATABASE_URL ?? '',
+      limit: 30,
+      windowMs: 60_000,
+      minIntervalMs: 2_000,
+      timeoutMs: 15_000,
+    }),`);
+  });
+
+  test('keeps the lifetime budget for other applications and environments', () => {
+    for (const source of [render('acquisition', 'preview'), render('other-app', 'production')]) {
+      expect(source).toContain('      limit: 10,\n    }),');
+      expect(source).not.toContain('windowMs');
+    }
   });
 });

@@ -31,7 +31,7 @@ interface WorkerMaterialization {
 const WORKER_DEPENDENCIES = {
   '@ankhorage/auth': '^0.3.0',
   '@ankhorage/auth-neon': '^0.2.0',
-  '@ankhorage/db-postgres': '^0.3.1',
+  '@ankhorage/db-postgres': '^0.4.0',
   '@ankhorage/projects': '^2.19.3',
 } as const;
 

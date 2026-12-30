@@ -8,8 +8,16 @@ import {
   WORKER_WEB_DIRECTORY,
 } from '../constants/worker.js';
 
-/** Maximum requests per budget key admitted by the generated Worker. */
+/** Lifetime requests per budget key admitted by a generated Worker without a configured budget. */
 const WORKER_REQUEST_LIMIT = 10;
+
+/** Acquisition Production admits a paced number of requests per minute for each external API. */
+const ACQUISITION_PRODUCTION_REQUEST_BUDGET = [
+  'limit: 30',
+  'windowMs: 60_000',
+  'minIntervalMs: 2_000',
+  'timeoutMs: 15_000',
+] as const;
 
 interface WorkerMaterializationFile {
   readonly relativePath: string;
@@ -92,9 +100,21 @@ function renderHostInput(input: WorkerEntryInput): string {
   createRequestBudget: (env) =>
     createNeonPostgresRequestBudget({
       connectionString: env.DATABASE_URL ?? '',
-      limit: ${WORKER_REQUEST_LIMIT},
+${renderRequestBudget(input)}
     }),
 }`;
+}
+
+/***
+ * Render the external request budget of one application environment. The budget is shared by every
+ * allowed caller and kept separately per external API by the budget key.
+ */
+function renderRequestBudget({ appId, environment }: WorkerEntryInput): string {
+  const settings =
+    appId === 'acquisition' && environment === 'production'
+      ? ACQUISITION_PRODUCTION_REQUEST_BUDGET
+      : [`limit: ${WORKER_REQUEST_LIMIT}`];
+  return settings.map((setting) => `      ${setting},`).join('\n');
 }
 
 /** Include the Zefix credential binding only when a declared operation can actually use it. */
