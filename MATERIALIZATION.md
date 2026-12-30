@@ -43,14 +43,19 @@ materializer with `applicationDirectory` rejects a project or input that also na
 
 ## Host extensions
 
-The optional `sameOriginInternalApiIds` and `applicationCapabilityExecutor` inputs are Expo
-Runtime's generated-app host extensions. Projects passes them unchanged to the Runtime scaffold
+The optional `sameOriginInternalApiIds`, `applicationCapabilityExecutor` and
+`applicationBindingContext` inputs are Expo Runtime's generated-app host extensions. Projects passes them unchanged to the Runtime scaffold
 generator, which validates them and composes the generated shell. The executor is imported from its
 `moduleSpecifier`; Projects does not write that module into the target.
 
 The optional `componentRegistryEntries` input lists application-owned components. Projects passes it
 unchanged to the Runtime source generator, which validates the entries and composes the generated
 component registry. The application provides the imported modules, as for the executor.
+
+The optional `applicationDependencies` input maps the packages those modules import to their version
+ranges. Projects declares them in the generated `package.json` before resolving `bun.lock`, so no
+application import relies on a transitive dependency. A range that differs from a generated one fails
+materialization.
 
 ## Trusted Worker database routes
 

@@ -15,6 +15,7 @@ import type {
 } from '../../../types/projects.js';
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 
+import { addApplicationDependencies } from './addApplicationDependencies.js';
 import {
   addNavigatorDependencies,
   composeGeneratedRuntimeMaterialization,
@@ -43,8 +44,15 @@ import { resolvePackageSource } from './resolvePackageSource.js';
 export interface CreateExpoProjectMaterializerInput {
   readonly navigator: NavigatorMaterializationInput;
   readonly targetDirectory: string;
+  /** Expo Runtime host extension: static import and state paths of the application binding context. */
+  readonly applicationBindingContext?: ExpoRuntimeGeneratedAppHostExtensions['applicationBindingContext'];
   /** Expo Runtime host extension: static import of the application-owned capability executor. */
   readonly applicationCapabilityExecutor?: ExpoRuntimeGeneratedAppHostExtensions['applicationCapabilityExecutor'];
+  /**
+   * Packages that application-owned modules import, as package name to version range. Declared in the
+   * generated package and its lockfile; a range that differs from a generated one is rejected.
+   */
+  readonly applicationDependencies?: Readonly<Record<string, string>>;
   /**
    * Root of the application that owns the revision's manifest and its bundled assets. Selects
    * materialization without a catalog Template, so it cannot be combined with template provenance.
@@ -111,14 +119,7 @@ async function materializeExpoProjectAsync(
     input.navigator,
     input.targetEnvironment,
     input.socialManagerProductionServer,
-    {
-      ...(input.applicationCapabilityExecutor === undefined
-        ? {}
-        : { applicationCapabilityExecutor: input.applicationCapabilityExecutor }),
-      ...(input.sameOriginInternalApiIds === undefined
-        ? {}
-        : { sameOriginInternalApiIds: input.sameOriginInternalApiIds }),
-    },
+    selectHostExtensions(input),
     input.componentRegistryEntries,
   );
   const contentFiles = await readProjectContentFilesAsync({
@@ -132,7 +133,10 @@ async function materializeExpoProjectAsync(
     contentFiles.map(({ relativePath }) => relativePath),
     generatedFiles.map(({ relativePath }) => relativePath),
   );
-  const applicationFiles = await appendLockfileAsync(generatedFiles, input.resolveLockfileAsync);
+  const applicationFiles = await appendLockfileAsync(
+    addApplicationDependencies(generatedFiles, input.applicationDependencies),
+    input.resolveLockfileAsync,
+  );
   await materializationFileSystem.writeFilesAsync(targetDirectory, [
     ...contentFiles,
     ...applicationFiles,
@@ -144,6 +148,23 @@ async function materializeExpoProjectAsync(
     contentFiles,
     applicationFiles,
   );
+}
+
+/*** Select the Runtime host extensions that the host configured, leaving absent ones unset. */
+function selectHostExtensions(
+  input: CreateExpoProjectMaterializerInput,
+): ExpoRuntimeGeneratedAppHostExtensions {
+  return {
+    ...(input.applicationBindingContext === undefined
+      ? {}
+      : { applicationBindingContext: input.applicationBindingContext }),
+    ...(input.applicationCapabilityExecutor === undefined
+      ? {}
+      : { applicationCapabilityExecutor: input.applicationCapabilityExecutor }),
+    ...(input.sameOriginInternalApiIds === undefined
+      ? {}
+      : { sameOriginInternalApiIds: input.sameOriginInternalApiIds }),
+  };
 }
 
 /*** Complete the generated files with the lockfile of their final package manifest. */
