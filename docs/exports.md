@@ -492,7 +492,7 @@ Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerEnt
 
 Kind: `function`
 Module: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts`
-Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:78:1`
+Source: `src/features/trusted-zefix-host/composition/createTrustedZefixWorkerHandler.ts:75:1`
 
 Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports.
 
