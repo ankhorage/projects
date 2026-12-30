@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.21.0",
+      "value": "v2.21.1",
       "color": "cb3837"
     },
     {
@@ -15756,7 +15756,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 115,
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWorkerEntryInput",
+      "description": "Collect the host input of the target environment, including its declared request budget.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
+        "line": 136,
         "column": 1
       }
     },
@@ -15767,7 +15778,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 144,
+        "line": 155,
         "column": 1
       }
     },
@@ -15778,7 +15789,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 158,
+        "line": 169,
         "column": 1
       }
     },
@@ -15789,7 +15800,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 163,
+        "line": 174,
         "column": 1
       }
     },
@@ -15800,7 +15811,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 173,
+        "line": 184,
         "column": 1
       }
     },
@@ -15811,7 +15822,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 228,
+        "line": 239,
         "column": 1
       }
     },
@@ -15822,7 +15833,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 240,
+        "line": 251,
         "column": 1
       }
     },
@@ -15833,7 +15844,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 251,
+        "line": 262,
         "column": 1
       }
     },
@@ -15844,7 +15855,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 261,
+        "line": 272,
         "column": 1
       }
     },
@@ -15855,7 +15866,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts",
-        "line": 271,
+        "line": 282,
         "column": 1
       }
     },
@@ -15866,7 +15877,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 28,
+        "line": 30,
         "column": 1
       }
     },
@@ -15877,7 +15888,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 38,
+        "line": 40,
         "column": 1
       }
     },
@@ -15888,7 +15899,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 62,
+        "line": 64,
         "column": 1
       }
     },
@@ -15899,7 +15910,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 70,
+        "line": 72,
         "column": 1
       }
     },
@@ -15910,7 +15921,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 81,
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderRequestBudget",
+      "description": "Render the external request budget that the target environment declares. The budget is shared by\nevery allowed caller and kept separately per external API by the budget key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
+        "line": 106,
         "column": 1
       }
     },
@@ -15921,7 +15943,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 101,
+        "line": 117,
         "column": 1
       }
     },
@@ -15932,7 +15954,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 108,
+        "line": 124,
         "column": 1
       }
     },
@@ -15943,7 +15965,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 119,
+        "line": 135,
         "column": 1
       }
     },
@@ -15954,7 +15976,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 131,
+        "line": 147,
         "column": 1
       }
     },
@@ -15965,7 +15987,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 142,
+        "line": 158,
         "column": 1
       }
     },
@@ -15976,7 +15998,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts",
-        "line": 156,
+        "line": 172,
         "column": 1
       }
     },
@@ -19303,6 +19325,30 @@
         "fromSymbol": "test/composeWorkerMaterialization.test.ts",
         "toSymbol": "createZefixPublicRestApi",
         "callExpression": "createZefixPublicRestApi",
+        "sourcePath": "test/composeWorkerMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "onWorkers",
+        "callExpression": "onWorkers",
+        "sourcePath": "test/composeWorkerMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "createDatabaseApiManifest",
+        "callExpression": "createDatabaseApiManifest",
+        "sourcePath": "test/composeWorkerMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "render",
+        "toSymbol": "applyWorkerMaterialization",
+        "callExpression": "applyWorkerMaterialization",
+        "sourcePath": "test/composeWorkerMaterialization.test.ts"
+      },
+      {
+        "fromSymbol": "test/composeWorkerMaterialization.test.ts",
+        "toSymbol": "render",
+        "callExpression": "render",
         "sourcePath": "test/composeWorkerMaterialization.test.ts"
       },
       {
@@ -32429,6 +32475,12 @@
       },
       {
         "fromSymbol": "composeWorkerMaterialization",
+        "toSymbol": "createWorkerEntryInput",
+        "callExpression": "createWorkerEntryInput",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "composeWorkerMaterialization",
         "toSymbol": "createWorkerDatabaseMaterializationFile",
         "callExpression": "createWorkerDatabaseMaterializationFile",
         "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
@@ -32459,8 +32511,20 @@
       },
       {
         "fromSymbol": "composeLocalHostMaterialization",
+        "toSymbol": "createWorkerEntryInput",
+        "callExpression": "createWorkerEntryInput",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "composeLocalHostMaterialization",
         "toSymbol": "createWorkerDatabaseMaterializationFile",
         "callExpression": "createWorkerDatabaseMaterializationFile",
+        "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
+      },
+      {
+        "fromSymbol": "createWorkerEntryInput",
+        "toSymbol": "resolveTargetEnvironment",
+        "callExpression": "resolveTargetEnvironment",
         "sourcePath": "src/features/worker-materialization/composition/composeWorkerMaterialization.ts"
       },
       {
@@ -32557,6 +32621,12 @@
         "fromSymbol": "renderHostInput",
         "toSymbol": "renderWorkerDatabase",
         "callExpression": "renderWorkerDatabase",
+        "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
+      },
+      {
+        "fromSymbol": "renderHostInput",
+        "toSymbol": "renderRequestBudget",
+        "callExpression": "renderRequestBudget",
         "sourcePath": "src/features/worker-materialization/composition/createWorkerMaterializationFile.ts"
       },
       {
