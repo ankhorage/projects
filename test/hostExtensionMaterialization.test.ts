@@ -36,6 +36,41 @@ describe('host extension materialization', () => {
     expect(packageSource).toMatch(/"@ankhorage\/expo-runtime": "\^\d+\.\d+\.\d+"/u);
   });
 
+  test('forwards the application binding context to the generated Runtime shell', async () => {
+    const { shellSource } = await materializeAsync({
+      applicationBindingContext: {
+        exportName: 'resolveApplicationBindingContext',
+        moduleSpecifier: '@/application/bindingContext',
+        statePaths: ['palette.seed'],
+      },
+    });
+
+    expect(shellSource).toContain(
+      "import { resolveApplicationBindingContext as generatedApplicationBindingContext } from '@/application/bindingContext';",
+    );
+    expect(shellSource).toContain('const statePaths: readonly string[] = ["palette.seed"];');
+  });
+
+  test('declares application dependencies in the generated package and its lockfile', async () => {
+    const lockfileSources: string[] = [];
+    const { packageSource } = await materializeAsync({
+      applicationDependencies: { '@ankhorage/color-theory': '^0.1.0' },
+      resolveLockfileAsync: (source) => {
+        lockfileSources.push(source);
+        return Promise.resolve('{}\n');
+      },
+    });
+
+    expect(packageSource).toContain('"@ankhorage/color-theory": "^0.1.0"');
+    expect(lockfileSources).toEqual([packageSource]);
+  });
+
+  test('rejects an application range that conflicts with a generated dependency', async () => {
+    await expect(
+      materializeAsync({ applicationDependencies: { '@ankhorage/expo-runtime': '0.0.1' } }),
+    ).rejects.toThrow("Application dependency '@ankhorage/expo-runtime' range '0.0.1' conflicts");
+  });
+
   test('forwards application components to the generated Runtime component registry', async () => {
     const { registrySource } = await materializeAsync({
       componentRegistryEntries: [
@@ -56,12 +91,13 @@ describe('host extension materialization', () => {
     );
   });
 
-  test('composes neither extension by default', async () => {
+  test('composes no extension by default', async () => {
     const { registrySource, shellSource } = await materializeAsync({});
 
     expect(registrySource).not.toContain('GeneratedApplicationComponent');
     expect(shellSource).not.toContain('generatedApplicationCapabilityExecutor');
     expect(shellSource).not.toContain('routeSameOriginRuntimeOperations');
+    expect(shellSource).not.toContain('generatedApplicationBindingContext');
   });
 
   test('leaves the Runtime-owned validation of extensions in place', async () => {
@@ -101,7 +137,12 @@ function createInternalApiManifest(): AppManifest {
 async function materializeAsync(
   extensions: Pick<
     CreateExpoProjectMaterializerInput,
-    'applicationCapabilityExecutor' | 'componentRegistryEntries' | 'sameOriginInternalApiIds'
+    | 'applicationBindingContext'
+    | 'applicationCapabilityExecutor'
+    | 'applicationDependencies'
+    | 'componentRegistryEntries'
+    | 'resolveLockfileAsync'
+    | 'sameOriginInternalApiIds'
   >,
 ) {
   const root = await mkdtemp(join(tmpdir(), 'projects-host-extensions-'));
@@ -116,6 +157,7 @@ async function materializeAsync(
     updatedAt: timestamp,
   };
   await createExpoProjectMaterializer({
+    resolveLockfileAsync: () => Promise.resolve('{}\n'),
     ...extensions,
     applicationDirectory: root,
     navigator: {
@@ -123,7 +165,6 @@ async function materializeAsync(
       platform: 'web',
       expoRouterVersion: '58.0.35',
     },
-    resolveLockfileAsync: () => Promise.resolve('{}\n'),
     targetDirectory: join(root, 'target'),
   }).materializeAsync({ project, revision });
   return {
