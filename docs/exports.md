@@ -54,7 +54,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:45:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:43:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -64,6 +64,7 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 | --- | --- | --- | --- | --- |
 | applicationCapabilityExecutor | property | `import("@ankhorage/expo-runtime/generated-app").ExpoRuntimeGeneratedAppCapabilityExecutorEntry \| undefined` | no |  |
 | applicationDirectory | property | `string` | no |  |
+| componentRegistryEntries | property | `readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[]` | no |  |
 | navigator | property | `NavigatorMaterializationInput` | yes |  |
 | resolveLockfileAsync | property | `(packageSource: string) => Promise<string>` | no |  |
 | sameOriginInternalApiIds | property | `readonly string[] \| undefined` | no |  |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.21.0
+
+### Minor Changes
+
+- 19fddb1: `createExpoProjectMaterializer` accepts Expo Runtime's optional `componentRegistryEntries` and forwards them to the generated component registry, so an application can render its own components. Requires `@ankhorage/expo-runtime` 11.10.4 or later.
+
 ## 2.20.0
 
 ### Minor Changes
