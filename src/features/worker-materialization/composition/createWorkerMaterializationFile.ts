@@ -1,3 +1,4 @@
+import type { InfraEnvironmentSpec } from '@ankhorage/contracts/infra';
 import { quoteJavaScriptString } from '@ankhorage/utility/string';
 
 import type { WorkerDatabaseApis } from '../../../types/trustedWorkerDatabase.js';
@@ -8,16 +9,8 @@ import {
   WORKER_WEB_DIRECTORY,
 } from '../constants/worker.js';
 
-/** Lifetime requests per budget key admitted by a generated Worker without a configured budget. */
+/** Lifetime requests per budget key admitted when an environment declares no request budget. */
 const WORKER_REQUEST_LIMIT = 10;
-
-/** Acquisition Production admits a paced number of requests per minute for each external API. */
-const ACQUISITION_PRODUCTION_REQUEST_BUDGET = [
-  'limit: 30',
-  'windowMs: 60_000',
-  'minIntervalMs: 2_000',
-  'timeoutMs: 15_000',
-] as const;
 
 interface WorkerMaterializationFile {
   readonly relativePath: string;
@@ -30,6 +23,7 @@ interface WorkerEntryInput {
   readonly operations: Readonly<Record<string, string>>;
   readonly projectId: string;
   readonly database?: WorkerDatabaseApis;
+  readonly requestBudget?: InfraEnvironmentSpec['requestBudget'];
 }
 
 /*** Render the generated Worker entry for either trusted API operations or a static-only application. */
@@ -100,21 +94,23 @@ function renderHostInput(input: WorkerEntryInput): string {
   createRequestBudget: (env) =>
     createNeonPostgresRequestBudget({
       connectionString: env.DATABASE_URL ?? '',
-${renderRequestBudget(input)}
+${renderRequestBudget(input.requestBudget)}
     }),
 }`;
 }
 
 /***
- * Render the external request budget of one application environment. The budget is shared by every
- * allowed caller and kept separately per external API by the budget key.
+ * Render the external request budget that the target environment declares. The budget is shared by
+ * every allowed caller and kept separately per external API by the budget key.
  */
-function renderRequestBudget({ appId, environment }: WorkerEntryInput): string {
-  const settings =
-    appId === 'acquisition' && environment === 'production'
-      ? ACQUISITION_PRODUCTION_REQUEST_BUDGET
-      : [`limit: ${WORKER_REQUEST_LIMIT}`];
-  return settings.map((setting) => `      ${setting},`).join('\n');
+function renderRequestBudget(budget: InfraEnvironmentSpec['requestBudget']): string {
+  const declared: NonNullable<InfraEnvironmentSpec['requestBudget']> = budget ?? {
+    limit: WORKER_REQUEST_LIMIT,
+  };
+  const { limit, windowMs, minIntervalMs, timeoutMs } = declared;
+  return Object.entries({ limit, windowMs, minIntervalMs, timeoutMs })
+    .flatMap(([setting, value]) => (value === undefined ? [] : [`      ${setting}: ${value},`]))
+    .join('\n');
 }
 
 /** Include the Zefix credential binding only when a declared operation can actually use it. */

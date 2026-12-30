@@ -99,6 +99,7 @@ function composeWorkerMaterialization(
         projectId,
         environment: targetEnvironment,
         operations,
+        ...(target.requestBudget === undefined ? {} : { requestBudget: target.requestBudget }),
         ...(database === undefined ? {} : { database }),
       }),
       ...(database === undefined ? [] : [createWorkerDatabaseMaterializationFile(database)]),
@@ -129,6 +130,7 @@ function composeLocalHostMaterialization(
         projectId,
         environment: targetEnvironment,
         operations,
+        ...(target.requestBudget === undefined ? {} : { requestBudget: target.requestBudget }),
         ...(database === undefined ? {} : { database }),
       }),
       ...(database === undefined
