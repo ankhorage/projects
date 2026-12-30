@@ -48,6 +48,10 @@ Runtime's generated-app host extensions. Projects passes them unchanged to the R
 generator, which validates them and composes the generated shell. The executor is imported from its
 `moduleSpecifier`; Projects does not write that module into the target.
 
+The optional `componentRegistryEntries` input lists application-owned components. Projects passes it
+unchanged to the Runtime source generator, which validates the entries and composes the generated
+component registry. The application provides the imported modules, as for the executor.
+
 ## Trusted Worker database routes
 
 The `workers` trusted host serves every declared database operation on its REST route, as the

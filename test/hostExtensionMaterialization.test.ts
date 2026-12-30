@@ -36,9 +36,30 @@ describe('host extension materialization', () => {
     expect(packageSource).toMatch(/"@ankhorage\/expo-runtime": "\^\d+\.\d+\.\d+"/u);
   });
 
-  test('composes neither extension by default', async () => {
-    const { shellSource } = await materializeAsync({});
+  test('forwards application components to the generated Runtime component registry', async () => {
+    const { registrySource } = await materializeAsync({
+      componentRegistryEntries: [
+        {
+          type: 'ContentBoard',
+          exportName: 'ContentBoard',
+          moduleSpecifier: '@/application/components',
+        },
+      ],
+    });
 
+    expect(registrySource).toContain(
+      "import { ContentBoard as GeneratedApplicationComponent0 } from '@/application/components';",
+    );
+    expect(registrySource).toContain("'ContentBoard': GeneratedApplicationComponent0,");
+    expect(registrySource).toMatch(
+      /import \{[^}]*\bScreen\b[^}]*\} from '@ankhorage\/zora\/layout';/u,
+    );
+  });
+
+  test('composes neither extension by default', async () => {
+    const { registrySource, shellSource } = await materializeAsync({});
+
+    expect(registrySource).not.toContain('GeneratedApplicationComponent');
     expect(shellSource).not.toContain('generatedApplicationCapabilityExecutor');
     expect(shellSource).not.toContain('routeSameOriginRuntimeOperations');
   });
@@ -80,7 +101,7 @@ function createInternalApiManifest(): AppManifest {
 async function materializeAsync(
   extensions: Pick<
     CreateExpoProjectMaterializerInput,
-    'applicationCapabilityExecutor' | 'sameOriginInternalApiIds'
+    'applicationCapabilityExecutor' | 'componentRegistryEntries' | 'sameOriginInternalApiIds'
   >,
 ) {
   const root = await mkdtemp(join(tmpdir(), 'projects-host-extensions-'));
@@ -107,6 +128,10 @@ async function materializeAsync(
   }).materializeAsync({ project, revision });
   return {
     packageSource: await readFile(join(root, 'target', 'package.json'), 'utf8'),
+    registrySource: await readFile(
+      join(root, 'target/src/generated/runtimeComponentRegistry.tsx'),
+      'utf8',
+    ),
     shellSource: await readFile(join(root, 'target/src/generated/runtimeShell.tsx'), 'utf8'),
   };
 }

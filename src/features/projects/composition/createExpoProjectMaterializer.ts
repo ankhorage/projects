@@ -1,6 +1,7 @@
 import type { AppManifest } from '@ankhorage/contracts';
 import type { NavigatorGenerationBindings } from '@ankhorage/contracts/navigator';
 import {
+  type ExpoRuntimeGeneratedAppComponentRegistryEntry,
   type ExpoRuntimeGeneratedAppHostExtensions,
   resolveExpoRuntimeGeneratedAppScaffold,
   resolveExpoRuntimeGeneratedAppSources,
@@ -12,7 +13,6 @@ import type {
   ProjectManifestRevision,
   ProjectTemplateSelection,
 } from '../../../types/projects.js';
-import { composeUwmHostApiDefinition } from '../../trusted-uwm-host/domain/composeUwmHostApiDefinition.js';
 import { applyWorkerMaterialization } from '../../worker-materialization/composition/composeWorkerMaterialization.js';
 
 import {
@@ -33,10 +33,8 @@ import {
   createSocialManagerServerFiles,
   type SocialManagerProductionServerMaterialization,
 } from './createSocialManagerServerFiles.js';
-import {
-  createTrustedUwmHostServerFiles,
-  type TrustedUwmHostServerMaterialization,
-} from './createTrustedUwmHostServerFiles.js';
+import type { TrustedUwmHostServerMaterialization } from './createTrustedUwmHostServerFiles.js';
+import { prepareUwmMaterialization } from './prepareUwmMaterialization.js';
 import { readProjectContentFilesAsync } from './readProjectContentFilesAsync.js';
 import { resolveBunLockfileAsync } from './resolveBunLockfileAsync.js';
 import { resolvePackageSource } from './resolvePackageSource.js';
@@ -52,6 +50,8 @@ export interface CreateExpoProjectMaterializerInput {
    * materialization without a catalog Template, so it cannot be combined with template provenance.
    */
   readonly applicationDirectory?: string;
+  /** Expo Runtime registry: static imports of the application-owned components its screens render. */
+  readonly componentRegistryEntries?: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[];
   /** Expo Runtime host extension: declared internal APIs that the page's own origin serves. */
   readonly sameOriginInternalApiIds?: ExpoRuntimeGeneratedAppHostExtensions['sameOriginInternalApiIds'];
   /** Explicit server-only Social Manager production inputs for the selected environment. */
@@ -119,6 +119,7 @@ async function materializeExpoProjectAsync(
         ? {}
         : { sameOriginInternalApiIds: input.sameOriginInternalApiIds }),
     },
+    input.componentRegistryEntries,
   );
   const contentFiles = await readProjectContentFilesAsync({
     applicationDirectory: input.applicationDirectory,
@@ -162,6 +163,7 @@ function createGeneratedFiles(
   targetEnvironment: string | undefined,
   socialManagerProductionServer: CreateExpoProjectMaterializerInput['socialManagerProductionServer'],
   hostExtensions: ExpoRuntimeGeneratedAppHostExtensions,
+  componentRegistryEntries: CreateExpoProjectMaterializerInput['componentRegistryEntries'],
 ): readonly MaterializedFile[] {
   const { generatedManifest, uwm } = preparedUwm;
   const socialManager = createSocialManagerServerFiles(
@@ -169,10 +171,11 @@ function createGeneratedFiles(
     targetEnvironment,
     socialManagerProductionServer,
   );
-  const { runtime, scaffold } = createRuntimeSources(generatedManifest, {
-    ...socialManager.scaffoldOptions,
-    ...hostExtensions,
-  });
+  const { runtime, scaffold } = createRuntimeSources(
+    generatedManifest,
+    { ...socialManager.scaffoldOptions, ...hostExtensions },
+    componentRegistryEntries,
+  );
   const { navigatorBindings, packageSource } = composeGeneratedRuntimeMaterialization({
     callerBindings: navigatorInput.bindings,
     packageSource: resolvePackageSource(scaffold.files),
@@ -204,43 +207,18 @@ function createGeneratedFiles(
   return assertUniqueRelativePaths(files);
 }
 
-/*** Prepare the trusted host files and their matching client-visible declarations. */
-function prepareUwmMaterialization(
-  manifest: AppManifest,
-  targetEnvironment: string | undefined,
-  trustedUwmHost: CreateExpoProjectMaterializerInput['trustedUwmHost'],
-) {
-  const uwm = createTrustedUwmHostServerFiles(manifest, targetEnvironment, trustedUwmHost);
-  const generatedManifest = uwm.length > 0 ? composeUwmMaterializationManifest(manifest) : manifest;
-  return { generatedManifest, uwm };
-}
-
-/*** Compose the trusted UWM declarations into the generated manifest without changing its revision. */
-function composeUwmMaterializationManifest(manifest: AppManifest): AppManifest {
-  const api = manifest.infra.apis?.['urban-water-monitor'];
-  if (api?.origin !== 'internal') {
-    throw new Error('Trusted UWM host requires the internal urban-water-monitor API.');
-  }
-  const definition = composeUwmHostApiDefinition(api);
-  return {
-    ...manifest,
-    infra: {
-      ...manifest.infra,
-      apis: { ...manifest.infra.apis, [definition.id]: definition },
-    },
-  };
-}
-
 /*** Emit and validate the Runtime-owned source plan before it is composed with Navigator or Worker files. */
 function createRuntimeSources(
   manifest: AppManifest,
   scaffoldOptions: Parameters<typeof ownerApis.resolveExpoRuntimeGeneratedAppScaffold>[2],
+  componentRegistryEntries: CreateExpoProjectMaterializerInput['componentRegistryEntries'],
 ) {
   const runtimePlan = ownerApis.resolveExpoRuntimePlan(manifest);
   assertNoErrors(runtimePlan.diagnostics, 'Expo Runtime');
   const runtime = ownerApis.resolveExpoRuntimeGeneratedAppSources(manifest, runtimePlan, {
     manifestModuleSpecifier: '../ankh.manifest',
     screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+    ...(componentRegistryEntries === undefined ? {} : { componentRegistryEntries }),
   });
   assertNoErrors(runtime.diagnostics, 'Expo Runtime');
   const scaffold = ownerApis.resolveExpoRuntimeGeneratedAppScaffold(
@@ -277,7 +255,11 @@ const ownerApis = {
   resolveExpoRuntimeGeneratedAppSources: resolveExpoRuntimeGeneratedAppSources as unknown as (
     manifest: AppManifest,
     plan: RuntimePlan,
-    options: Readonly<{ manifestModuleSpecifier: string; screenModuleSpecifier: string }>,
+    options: Readonly<{
+      manifestModuleSpecifier: string;
+      screenModuleSpecifier: string;
+      componentRegistryEntries?: CreateExpoProjectMaterializerInput['componentRegistryEntries'];
+    }>,
   ) => RuntimeGeneratedSources,
   resolveExpoRuntimeGeneratedAppScaffold: resolveExpoRuntimeGeneratedAppScaffold as unknown as (
     manifest: Pick<AppManifest, 'metadata'>,
