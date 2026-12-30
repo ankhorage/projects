@@ -94,14 +94,9 @@ function composeWorkerMaterialization(
   }
   return {
     files: [
-      createWorkerMaterializationFile({
-        appId: manifest.metadata.slug,
-        projectId,
-        environment: targetEnvironment,
-        operations,
-        ...(target.requestBudget === undefined ? {} : { requestBudget: target.requestBudget }),
-        ...(database === undefined ? {} : { database }),
-      }),
+      createWorkerMaterializationFile(
+        createWorkerEntryInput(manifest, projectId, targetEnvironment, operations, database),
+      ),
       ...(database === undefined ? [] : [createWorkerDatabaseMaterializationFile(database)]),
     ],
     dependencies: WORKER_DEPENDENCIES,
@@ -125,20 +120,34 @@ function composeLocalHostMaterialization(
   if (Object.keys(operations).length === 0 && database === undefined) return undefined;
   return {
     files: [
-      createLocalHostMaterializationFile({
-        appId: manifest.metadata.slug,
-        projectId,
-        environment: targetEnvironment,
-        operations,
-        ...(target.requestBudget === undefined ? {} : { requestBudget: target.requestBudget }),
-        ...(database === undefined ? {} : { database }),
-      }),
+      createLocalHostMaterializationFile(
+        createWorkerEntryInput(manifest, projectId, targetEnvironment, operations, database),
+      ),
       ...(database === undefined
         ? []
         : [createWorkerDatabaseMaterializationFile(database, LOCAL_HOST_DATABASE_SOURCE_PATH)]),
     ],
     dependencies: LOCAL_HOST_DEPENDENCIES,
     scripts: LOCAL_HOST_SCRIPTS,
+  };
+}
+
+/*** Collect the host input of the target environment, including its declared request budget. */
+function createWorkerEntryInput(
+  manifest: AppManifest,
+  projectId: string,
+  targetEnvironment: string,
+  operations: Readonly<Record<string, string>>,
+  database: ReturnType<typeof resolveWorkerDatabaseApis>,
+): Parameters<typeof createLocalHostMaterializationFile>[0] {
+  const { requestBudget } = resolveTargetEnvironment(manifest, targetEnvironment);
+  return {
+    appId: manifest.metadata.slug,
+    projectId,
+    environment: targetEnvironment,
+    operations,
+    ...(requestBudget === undefined ? {} : { requestBudget }),
+    ...(database === undefined ? {} : { database }),
   };
 }
 
