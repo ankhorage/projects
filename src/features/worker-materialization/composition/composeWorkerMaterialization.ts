@@ -44,7 +44,11 @@ const WORKER_SCRIPTS = {
 const ZEFIX_OPERATIONS = ['company.search', 'company.get-by-uid', 'legal-form.list'] as const;
 const LINDAS_ZEFIX_API_ID = 'lindas-zefix';
 const LINDAS_ZEFIX_DISCOVERY_ENDPOINT_ID = 'company-discovery';
-const LINDAS_ZEFIX_DISCOVERY_OPERATION_ID = 'company.discover';
+const LINDAS_ZEFIX_OPERATION_IDS = [
+  'company.discover',
+  'company.search-by-text',
+  'company.search-by-uid',
+] as const;
 
 const LOCAL_HOST_DEPENDENCIES = {
   ...WORKER_DEPENDENCIES,
@@ -278,7 +282,7 @@ function resolveZefixOperations(manifest: AppManifest): readonly string[] {
   return ZEFIX_OPERATIONS.filter((operation) => declared.has(operation));
 }
 
-/** Collect the one declared, public LINDAS discovery operation with its explicit external identity. */
+/** Collect the declared, public LINDAS operations with their explicit external identities. */
 function resolveLindasZefixOperations(manifest: AppManifest): Readonly<Record<string, string>> {
   const api = Object.entries(manifest.infra.apis ?? {}).find(
     ([id]) => id === LINDAS_ZEFIX_API_ID,
@@ -286,17 +290,15 @@ function resolveLindasZefixOperations(manifest: AppManifest): Readonly<Record<st
   const endpoint = Object.entries(api?.endpoints ?? {}).find(
     ([id]) => id === LINDAS_ZEFIX_DISCOVERY_ENDPOINT_ID,
   )?.[1];
-  const operation = Object.entries(endpoint?.operations ?? {}).find(
-    ([id]) => id === LINDAS_ZEFIX_DISCOVERY_OPERATION_ID,
-  )?.[1];
-  return operation?.intent === 'read' && operation.method === 'POST'
-    ? Object.fromEntries([
-        [
-          LINDAS_ZEFIX_DISCOVERY_OPERATION_ID,
-          `${LINDAS_ZEFIX_API_ID}.${LINDAS_ZEFIX_DISCOVERY_OPERATION_ID}`,
-        ],
-      ])
-    : {};
+  const declared = Object.entries(endpoint?.operations ?? {});
+  return Object.fromEntries(
+    LINDAS_ZEFIX_OPERATION_IDS.filter((operationId) =>
+      declared.some(
+        ([id, operation]) =>
+          id === operationId && operation.intent === 'read' && operation.method === 'POST',
+      ),
+    ).map((operationId) => [operationId, `${LINDAS_ZEFIX_API_ID}.${operationId}`]),
+  );
 }
 
 /*** Render the thin Worker module: bindings are resolved server-side by the shared host. */

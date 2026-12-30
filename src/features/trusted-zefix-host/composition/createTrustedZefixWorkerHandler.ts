@@ -6,8 +6,6 @@ import {
   type TrustedExternalApiResolvedOperation,
 } from '@ankhorage/api';
 import {
-  createLindasZefixCompanyDiscoveryRequest,
-  createLindasZefixOpenDataApi,
   createZefixPublicRestApi,
   type EndpointTestFetch,
   type EndpointTestFetchInit,
@@ -17,10 +15,12 @@ import { createRuntimeApiCapabilityExecutor } from '@ankhorage/runtime/api-capab
 import type { TrustedWorkerDatabaseComposition } from '../../../types/trustedWorkerDatabase.js';
 
 import { createDatabaseRequestRateLimit } from './createDatabaseRequestRateLimit.js';
+import { createSingleRequestFetch } from './createSingleRequestFetch.js';
 import {
   createWorkerDatabaseOperations,
   type WorkerDatabaseOperation,
 } from './createWorkerDatabaseOperations.js';
+import { executeLindasZefixOperationAsync } from './executeLindasZefixOperationAsync.js';
 import { executeWorkerDatabaseOperationAsync } from './executeWorkerDatabaseOperationAsync.js';
 import {
   executeZefixOperationAsync,
@@ -70,9 +70,6 @@ type WorkerExecutionContext =
   | Readonly<{ kind: 'database'; operation: WorkerDatabaseOperation }>
   | Readonly<{ kind: 'lindas-zefix'; operation: TrustedLindasZefixOperation }>
   | Readonly<{ kind: 'zefix'; operation: TrustedZefixOperation }>;
-
-/** The largest fixed-shape LINDAS discovery page a caller may request through this Worker. */
-const MAX_LINDAS_DISCOVERY_LIMIT = 100;
 
 /*** Compose the Fetch-standard Zefix Worker handler from injected, provider-neutral host ports. */
 export function createTrustedZefixWorkerHandler(
@@ -201,11 +198,11 @@ function canonicalApiId(operation: TrustedWorkerExternalOperation): string {
   return isLindasZefixOperation(operation) ? 'lindas-zefix' : 'zefix';
 }
 
-/** Identify the credential-free, fixed-shape LINDAS company-discovery operation. */
+/** Identify the credential-free, fixed-shape LINDAS operations. */
 function isLindasZefixOperation(
   operation: TrustedWorkerExternalOperation,
 ): operation is TrustedLindasZefixOperation {
-  return operation === 'lindas-zefix.company.discover';
+  return operation.startsWith('lindas-zefix.');
 }
 
 /*** Execute one admitted operation with abort-aware transport and server-side Basic credentials. */
@@ -224,7 +221,12 @@ async function executeBrokerOperationAsync(
     return executeWorkerDatabaseOperationAsync(executionContext.operation, execution.input);
   }
   if (executionContext.kind === 'lindas-zefix') {
-    return executeLindasZefixOperationAsync(fetchImpl, execution.input, signal);
+    return executeLindasZefixOperationAsync(
+      fetchImpl,
+      executionContext.operation,
+      execution.input,
+      signal,
+    );
   }
   const executor = createRuntimeApiCapabilityExecutor({
     apis: { zefix: createZefixPublicRestApi() },
@@ -247,79 +249,6 @@ async function executeBrokerOperationAsync(
     execution.input,
   );
   return { status: 'status' in result ? result.status : 200, publicBody: result.body };
-}
-
-/** Execute one bounded public LINDAS discovery request without resolving any credential. */
-async function executeLindasZefixOperationAsync(
-  fetchImpl: TrustedZefixWorkerFetch,
-  input: unknown,
-  signal: AbortSignal | undefined,
-): Promise<TrustedExternalApiExecutionResult> {
-  const discovery = readLindasZefixDiscoveryInput(input);
-  if (discovery === undefined) return lindasZefixUnavailableResponse();
-  try {
-    const request = createLindasZefixCompanyDiscoveryRequest(discovery);
-    const executor = createRuntimeApiCapabilityExecutor({
-      apis: { 'lindas-zefix': createLindasZefixOpenDataApi() },
-      fetch: createSingleRequestFetch(fetchImpl, signal),
-    });
-    const result = await executor({
-      capability: 'api.lindas-zefix.company.discover',
-      input: request.values,
-    });
-    return result.ok ? { status: 200, publicBody: result.data } : lindasZefixUnavailableResponse();
-  } catch {
-    return lindasZefixUnavailableResponse();
-  }
-}
-
-/** Accept only the fixed geographic LINDAS discovery input shape before creating its SPARQL query. */
-function readLindasZefixDiscoveryInput(
-  input: unknown,
-):
-  | Readonly<{ cantonId: number; limit: number; municipalityId?: number; offset?: number }>
-  | undefined {
-  if (!isHostBindingRecord(input)) return undefined;
-  const entries = Object.entries(input);
-  const allowed = new Set(['cantonId', 'limit', 'municipalityId', 'offset']);
-  if (!entries.every(([key]) => allowed.has(key))) return undefined;
-  const { cantonId, limit, municipalityId, offset } = input;
-  if (
-    typeof cantonId !== 'number' ||
-    typeof limit !== 'number' ||
-    limit > MAX_LINDAS_DISCOVERY_LIMIT ||
-    (municipalityId !== undefined && typeof municipalityId !== 'number') ||
-    (offset !== undefined && typeof offset !== 'number')
-  )
-    return undefined;
-  return {
-    cantonId,
-    limit,
-    ...(typeof municipalityId === 'number' ? { municipalityId } : {}),
-    ...(typeof offset === 'number' ? { offset } : {}),
-  };
-}
-
-/** Return the one caller-safe failure representation for public LINDAS execution failures. */
-function lindasZefixUnavailableResponse(): TrustedExternalApiExecutionResult {
-  return { status: 502, publicBody: { error: { code: 'lindas_zefix_unavailable' } } };
-}
-
-/*** Allow exactly one upstream request per reservation: no second call, redirect or retry. */
-function createSingleRequestFetch(
-  fetchImpl: TrustedZefixWorkerFetch,
-  signal: AbortSignal | undefined,
-): EndpointTestFetch {
-  const state = { used: false };
-  return (url, init) => {
-    if (state.used) return Promise.reject(new Error('Only one upstream request is permitted.'));
-    state.used = true;
-    return fetchImpl(url, {
-      ...init,
-      redirect: 'error',
-      ...(signal === undefined ? {} : { signal }),
-    });
-  };
 }
 
 /*** Use the platform fetch and expose only the response surface the runtime executor reads. */

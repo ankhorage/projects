@@ -212,6 +212,68 @@ describe('createTrustedZefixWorkerHandler', () => {
     expect(counters).toMatchObject({ fetch: 0, reserve: 2, release: 2 });
   });
 
+  const lindas = (operationId: string, input: unknown) =>
+    new Request(
+      `https://app.example/api/runtime/external/lindas-zefix/company-discovery/${operationId}`,
+      { method: 'POST', body: JSON.stringify({ input }) },
+    );
+  const lindasSearchOperations = {
+    'company.search-by-text': 'lindas-zefix.company.search-by-text',
+    'company.search-by-uid': 'lindas-zefix.company.search-by-uid',
+  } as const;
+  const sparqlBody = JSON.stringify({
+    results: {
+      bindings: [
+        { uid: { value: 'CHE123456789' }, legalName: { value: 'Acme AG' }, other: { value: 'x' } },
+        { legalName: { value: 'No UID' } },
+      ],
+    },
+  });
+
+  test('executes LINDAS text and UID search once and returns only published company facts', async () => {
+    for (const [operationId, input, expected] of [
+      ['company.search-by-text', { text: 'Acme', limit: 10, offset: 20 }, ['Acme', 'OFFSET+20']],
+      ['company.search-by-uid', { uid: 'CHE-123.456.789', limit: 1 }, ['CHE123456789']],
+    ] as const) {
+      const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
+      const handler = createHandler(counters, {
+        operations: lindasSearchOperations,
+        resolveCredentialsAsync: () => Promise.reject(new Error('No credentials for LINDAS.')),
+        fetch: (url, init) => {
+          counters.fetch += 1;
+          expect(url).toBe('https://register.ld.admin.ch/query/');
+          expect(init.headers.authorization).toBeUndefined();
+          for (const fragment of expected) expect(String(init.body)).toContain(fragment);
+          return Promise.resolve({ status: 200, text: () => Promise.resolve(sparqlBody) });
+        },
+      });
+      const response = await handler(lindas(operationId, input));
+
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual([{ uid: 'CHE123456789', legalName: 'Acme AG' }]);
+      expect(counters).toMatchObject({ fetch: 1, reserve: 1, release: 1 });
+    }
+  });
+
+  test('rejects invalid LINDAS search input before transport execution', async () => {
+    const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
+    const handler = createHandler(counters, { operations: lindasSearchOperations });
+    for (const [operationId, input] of [
+      ['company.search-by-text', { limit: 10 }],
+      ['company.search-by-text', { text: 'a', limit: 10 }],
+      ['company.search-by-text', { text: 'Acme', limit: 101 }],
+      ['company.search-by-text', { text: 'Acme', limit: 10, query: 'SELECT *' }],
+      ['company.search-by-text', { text: 'Acme', limit: 10, url: 'https://evil.example' }],
+      ['company.search-by-text', { text: 'Acme', limit: 10, offset: -1 }],
+      ['company.search-by-uid', { uid: '123', limit: 1 }],
+      ['company.search-by-uid', { uid: 'CHE123456789', limit: 1, text: 'Acme' }],
+    ] as const) {
+      expect((await handler(lindas(operationId, input))).status).toBe(502);
+    }
+    expect((await handler(lindas('company.discover', { cantonId: 2, limit: 1 }))).status).toBe(404);
+    expect(counters.fetch).toBe(0);
+  });
+
   test('fails closed with 429 once the durable budget is exhausted', async () => {
     const counters: Counters = { fetch: 0, reserve: 0, release: 0 };
     const response = await createHandler(counters, {}, false)(search());

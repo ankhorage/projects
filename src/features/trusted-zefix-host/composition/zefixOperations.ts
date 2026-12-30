@@ -10,8 +10,11 @@ import { isRecord } from '@ankhorage/utility/object';
 
 export type TrustedZefixOperation = 'company.get-by-uid' | 'company.search' | 'legal-form.list';
 
-/** The one credential-free LINDAS Zefix discovery operation this trusted host can execute. */
-export type TrustedLindasZefixOperation = 'lindas-zefix.company.discover';
+/** The credential-free LINDAS Zefix operations: geographic discovery, text search and UID search. */
+export type TrustedLindasZefixOperation =
+  | 'lindas-zefix.company.discover'
+  | 'lindas-zefix.company.search-by-text'
+  | 'lindas-zefix.company.search-by-uid';
 
 /** An external operation admitted by the trusted Worker composition. */
 export type TrustedWorkerExternalOperation = TrustedLindasZefixOperation | TrustedZefixOperation;
