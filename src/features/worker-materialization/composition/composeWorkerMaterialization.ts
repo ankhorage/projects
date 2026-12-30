@@ -31,7 +31,7 @@ interface WorkerMaterialization {
 const WORKER_DEPENDENCIES = {
   '@ankhorage/auth': '^0.3.0',
   '@ankhorage/auth-neon': '^0.2.0',
-  '@ankhorage/db-postgres': '^0.3.1',
+  '@ankhorage/db-postgres': '^0.4.0',
   '@ankhorage/projects': '^2.19.3',
 } as const;
 
@@ -94,13 +94,9 @@ function composeWorkerMaterialization(
   }
   return {
     files: [
-      createWorkerMaterializationFile({
-        appId: manifest.metadata.slug,
-        projectId,
-        environment: targetEnvironment,
-        operations,
-        ...(database === undefined ? {} : { database }),
-      }),
+      createWorkerMaterializationFile(
+        createWorkerEntryInput(manifest, projectId, targetEnvironment, operations, database),
+      ),
       ...(database === undefined ? [] : [createWorkerDatabaseMaterializationFile(database)]),
     ],
     dependencies: WORKER_DEPENDENCIES,
@@ -124,19 +120,34 @@ function composeLocalHostMaterialization(
   if (Object.keys(operations).length === 0 && database === undefined) return undefined;
   return {
     files: [
-      createLocalHostMaterializationFile({
-        appId: manifest.metadata.slug,
-        projectId,
-        environment: targetEnvironment,
-        operations,
-        ...(database === undefined ? {} : { database }),
-      }),
+      createLocalHostMaterializationFile(
+        createWorkerEntryInput(manifest, projectId, targetEnvironment, operations, database),
+      ),
       ...(database === undefined
         ? []
         : [createWorkerDatabaseMaterializationFile(database, LOCAL_HOST_DATABASE_SOURCE_PATH)]),
     ],
     dependencies: LOCAL_HOST_DEPENDENCIES,
     scripts: LOCAL_HOST_SCRIPTS,
+  };
+}
+
+/*** Collect the host input of the target environment, including its declared request budget. */
+function createWorkerEntryInput(
+  manifest: AppManifest,
+  projectId: string,
+  targetEnvironment: string,
+  operations: Readonly<Record<string, string>>,
+  database: ReturnType<typeof resolveWorkerDatabaseApis>,
+): Parameters<typeof createLocalHostMaterializationFile>[0] {
+  const { requestBudget } = resolveTargetEnvironment(manifest, targetEnvironment);
+  return {
+    appId: manifest.metadata.slug,
+    projectId,
+    environment: targetEnvironment,
+    operations,
+    ...(requestBudget === undefined ? {} : { requestBudget }),
+    ...(database === undefined ? {} : { database }),
   };
 }
 

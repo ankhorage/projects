@@ -1,3 +1,4 @@
+import type { InfraEnvironmentSpec } from '@ankhorage/contracts/infra';
 import { describe, expect, test } from 'bun:test';
 
 import { createLindasZefixOpenDataApi, createZefixPublicRestApi } from '@ankhorage/data-sources';
@@ -111,7 +112,7 @@ describe('applyWorkerMaterialization with declared database operations', () => {
       devDependencies: Record<string, string>;
       scripts: Record<string, string>;
     };
-    expect(packageJson.dependencies['@ankhorage/db-postgres']).toMatch(/^\^0\.3\.\d+$/u);
+    expect(packageJson.dependencies['@ankhorage/db-postgres']).toMatch(/^\^0\.4\.\d+$/u);
     expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^2\.\d+\.\d+$/u);
     expect(Object.keys(packageJson.dependencies)).toEqual(
       [...Object.keys(packageJson.dependencies)].sort((left, right) =>
@@ -232,5 +233,53 @@ describe('applyWorkerMaterialization with declared database operations', () => {
     'company.search': 'company.search',
     'legal-form.list': 'legal-form.list',
   },`);
+  });
+});
+
+describe('applyWorkerMaterialization external request budget', () => {
+  const declared = { limit: 30, windowMs: 60_000, minIntervalMs: 2_000, timeoutMs: 15_000 };
+
+  const render = (requestBudget?: InfraEnvironmentSpec['requestBudget']): string => {
+    const manifest = onWorkers(createDatabaseApiManifest());
+    const production = manifest.infra.environments.production!;
+    const result = applyWorkerMaterialization(
+      {
+        ...manifest,
+        infra: {
+          ...manifest.infra,
+          environments: {
+            ...manifest.infra.environments,
+            production: {
+              ...production,
+              ...(requestBudget === undefined ? {} : { requestBudget }),
+            },
+          },
+        },
+      },
+      manifest.metadata.slug,
+      '{"dependencies":{}}',
+      'production',
+    );
+    return result.files[0]?.source ?? '';
+  };
+
+  test('renders the request budget that the target environment declares', () => {
+    expect(render(declared)).toContain(`      connectionString: env.DATABASE_URL ?? '',
+      limit: 30,
+      windowMs: 60000,
+      minIntervalMs: 2000,
+      timeoutMs: 15000,
+    }),`);
+  });
+
+  test('renders only the declared settings', () => {
+    expect(render({ limit: 5 })).toContain('      limit: 5,\n    }),');
+  });
+
+  test('keeps the lifetime budget when the environment declares none', () => {
+    const source = render();
+
+    expect(source).toContain('      limit: 10,\n    }),');
+    expect(source).not.toContain('windowMs');
   });
 });
