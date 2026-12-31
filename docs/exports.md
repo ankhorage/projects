@@ -459,7 +459,7 @@ Source: `src/types/uwm.ts:243:1`
 | authenticateCallerAsync | property | `(request: ApiRequest) => Promise<undefined \| UwmCaller>` | yes |  |
 | dataSources | property | `Readonly<Record<string, DatabaseDataSourceConfig>>` | yes |  |
 | definition | property | `InternalRestApiDefinition` | yes |  |
-| environmental | property | `Readonly<{ fetch: EndpointTestFetch; bafuLiveMaxAgeMinutes?: number; credentialResolver?: EndpointTestCredentialResolver; }>` | no |  |
+| environmental | property | `Readonly<{ fetch: EndpointTestFetch; bafuLiveMaxAgeMinutes?: number; credentialResolver?: EndpointTestCredentialResolver; uwoResources?: Readonly<Record<string, Readonly<{ databasePath: string; datasetId: string; datasetName: string; attribution?: string; license?: string; url?: string; }>>>; }>` | no |  |
 | eventRules | property | `UwmEventRules` | yes |  |
 | files | property | `UwmFileStorage` | yes |  |
 | isRecordVisibleAsync | property | `UwmRecordVisibilityPolicy` | yes |  |
@@ -1321,7 +1321,7 @@ Source: `src/features/trusted-social-manager-host/composition/createTrustedSocia
 
 Kind: `type`
 Module: `src/types/uwm.ts`
-Source: `src/types/uwm.ts:267:1`
+Source: `src/types/uwm.ts:281:1`
 
 ### Members
 

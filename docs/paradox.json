@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.24.0",
+      "value": "v2.25.0",
       "color": "cb3837"
     },
     {
@@ -1432,6 +1432,18 @@
       ]
     },
     {
+      "path": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "src/types/uwm.ts",
+        "src/types/uwmEnvironmental.ts"
+      ],
+      "exports": [
+        "retrieveUwmUwo"
+      ]
+    },
+    {
       "path": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1497,6 +1509,7 @@
         "src/features/trusted-uwm-host/composition/readUwmBafuRecordRows.ts",
         "src/features/trusted-uwm-host/composition/readUwmDatalakesRecordRows.ts",
         "src/features/trusted-uwm-host/composition/readUwmSmnRecordRows.ts",
+        "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
         "src/features/trusted-uwm-host/constants/uwmOperations.ts",
         "src/features/trusted-uwm-host/utils/uwmResponse.ts",
         "src/types/uwm.ts",
@@ -1514,6 +1527,7 @@
         "src/features/trusted-uwm-host/application/retrieveUwmDatalakesFileAsync.ts",
         "src/features/trusted-uwm-host/application/retrieveUwmDatalakesLatestAsync.ts",
         "src/features/trusted-uwm-host/application/retrieveUwmSmnReadingsAsync.ts",
+        "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
         "src/features/trusted-uwm-host/composition/mapUwmEnvironmentalResult.ts",
         "src/features/trusted-uwm-host/constants/uwmOperations.ts",
         "src/features/trusted-uwm-host/utils/uwmResponse.ts",
@@ -1692,6 +1706,17 @@
       ],
       "exports": [
         "readUwmSmnRecordRows"
+      ]
+    },
+    {
+      "path": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/uwm.ts",
+        "src/types/uwmEnvironmental.ts"
+      ],
+      "exports": [
+        "readUwmUwoRecordRows"
       ]
     },
     {
@@ -4160,7 +4185,7 @@
         {
           "name": "environmental",
           "kind": "property",
-          "type": "Readonly<{ fetch: EndpointTestFetch; bafuLiveMaxAgeMinutes?: number; credentialResolver?: EndpointTestCredentialResolver; }>",
+          "type": "Readonly<{ fetch: EndpointTestFetch; bafuLiveMaxAgeMinutes?: number; credentialResolver?: EndpointTestCredentialResolver; uwoResources?: Readonly<Record<string, Readonly<{ databasePath: string; datasetId: string; datasetName: string; attribution?: string; license?: string; url?: string; }>>>; }>",
           "required": false,
           "description": null
         },
@@ -6880,7 +6905,7 @@
       "modulePath": "src/types/uwm.ts",
       "sourceLocation": {
         "filePath": "src/types/uwm.ts",
-        "line": 267,
+        "line": 281,
         "column": 1
       },
       "exportPaths": [
@@ -13918,6 +13943,39 @@
       }
     },
     {
+      "name": "retrieveUwmUwo",
+      "description": "Read only a host-bound local UWO resource with a bounded site and time selection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUwoValues",
+      "description": "Accept only the documented selection fields and a small positive page size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "validUwoTime",
+      "description": "Require canonical UTC seconds in an ordered selection interval.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
       "name": "createTrustedUwmHost",
       "description": "Compose the Urban Water Monitor database and host operations for one project scope. Every request\nis authenticated, matched against the scope and explicit role grants, restricted to visible\nrecords and executed by the canonical authorized API runtime.",
       "see": [],
@@ -14089,7 +14147,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -14100,7 +14158,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts",
-        "line": 56,
+        "line": 57,
         "column": 1
       }
     },
@@ -14111,7 +14169,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts",
-        "line": 67,
+        "line": 69,
         "column": 1
       }
     },
@@ -14122,7 +14180,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts",
-        "line": 77,
+        "line": 79,
         "column": 1
       }
     },
@@ -14133,7 +14191,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts",
-        "line": 85,
+        "line": 88,
         "column": 1
       }
     },
@@ -14144,7 +14202,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 43,
+        "line": 45,
         "column": 1
       }
     },
@@ -14155,7 +14213,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 53,
+        "line": 55,
         "column": 1
       }
     },
@@ -14166,7 +14224,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 73,
+        "line": 76,
         "column": 1
       }
     },
@@ -14177,7 +14235,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 79,
+        "line": 82,
         "column": 1
       }
     },
@@ -14188,7 +14246,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 122,
+        "line": 125,
         "column": 1
       }
     },
@@ -14199,7 +14257,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 151,
+        "line": 154,
         "column": 1
       }
     },
@@ -14210,7 +14268,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 170,
+        "line": 173,
         "column": 1
       }
     },
@@ -14221,7 +14279,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 192,
+        "line": 195,
         "column": 1
       }
     },
@@ -14232,7 +14290,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 218,
+        "line": 221,
         "column": 1
       }
     },
@@ -14243,7 +14301,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 244,
+        "line": 247,
         "column": 1
       }
     },
@@ -14254,7 +14312,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 270,
+        "line": 273,
         "column": 1
       }
     },
@@ -14265,7 +14323,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
-        "line": 296,
+        "line": 299,
         "column": 1
       }
     },
@@ -15036,6 +15094,39 @@
       "sourceLocation": {
         "filePath": "src/features/trusted-uwm-host/composition/readUwmSmnRecordRows.ts",
         "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUwmUwoRecordRows",
+      "description": "Preserve published UWO row provenance while admitting only measured numeric observations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "isUwoData",
+      "description": "Require resource identity and dataset metadata from the authorized retrieval result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "readObservation",
+      "description": "Require the exact site and interval and retain the owner's dataset quality limitations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
+        "line": 62,
         "column": 1
       }
     },
@@ -19300,6 +19391,21 @@
         "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmSourceForRecordAsync.ts"
       },
       {
+        "fromPath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
+        "toPath": "src/types/uwmEnvironmental.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
+        "toPath": "src/features/trusted-uwm-host/utils/uwmResponse.ts",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts"
+      },
+      {
         "fromPath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts",
         "toPath": "src/types/uwm.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createTrustedUwmHost.ts"
@@ -19500,6 +19606,11 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts"
       },
       {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts",
+        "toPath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts"
+      },
+      {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
         "toPath": "src/types/uwm.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts"
@@ -19527,6 +19638,11 @@
       {
         "fromPath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
         "toPath": "src/features/trusted-uwm-host/application/retrieveUwmSmnReadingsAsync.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts",
+        "toPath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts"
       },
       {
@@ -19848,6 +19964,16 @@
         "fromPath": "src/features/trusted-uwm-host/composition/readUwmSmnRecordRows.ts",
         "toPath": "src/types/uwmEnvironmental.ts",
         "sourcePath": "src/features/trusted-uwm-host/composition/readUwmSmnRecordRows.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
+        "toPath": "src/types/uwm.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
+        "toPath": "src/types/uwmEnvironmental.ts",
+        "sourcePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts"
       },
       {
         "fromPath": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",
@@ -24278,8 +24404,32 @@
       },
       {
         "fromSymbol": "test/uwmEnvironmentalSources.test.ts",
+        "toSymbol": "mkdtempSync",
+        "callExpression": "mkdtempSync",
+        "sourcePath": "test/uwmEnvironmentalSources.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmEnvironmentalSources.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/uwmEnvironmentalSources.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmEnvironmentalSources.test.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/uwmEnvironmentalSources.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmEnvironmentalSources.test.ts",
         "toSymbol": "createUwmEnvironmentalSourceOperations",
         "callExpression": "createUwmEnvironmentalSourceOperations",
+        "sourcePath": "test/uwmEnvironmentalSources.test.ts"
+      },
+      {
+        "fromSymbol": "test/uwmEnvironmentalSources.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
         "sourcePath": "test/uwmEnvironmentalSources.test.ts"
       },
       {
@@ -24290,8 +24440,8 @@
       },
       {
         "fromSymbol": "test/uwmEnvironmentalSources.test.ts",
-        "toSymbol": "expect",
-        "callExpression": "expect",
+        "toSymbol": "rmSync",
+        "callExpression": "rmSync",
         "sourcePath": "test/uwmEnvironmentalSources.test.ts"
       },
       {
@@ -30943,6 +31093,30 @@
         "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmSourceForRecordAsync.ts"
       },
       {
+        "fromSymbol": "retrieveUwmUwo",
+        "toSymbol": "readUwoValues",
+        "callExpression": "readUwoValues",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts"
+      },
+      {
+        "fromSymbol": "retrieveUwmUwo",
+        "toSymbol": "uwmResponse",
+        "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts"
+      },
+      {
+        "fromSymbol": "retrieveUwmUwo",
+        "toSymbol": "readUwoFieldObservations",
+        "callExpression": "readUwoFieldObservations",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts"
+      },
+      {
+        "fromSymbol": "readUwoValues",
+        "toSymbol": "validUwoTime",
+        "callExpression": "validUwoTime",
+        "sourcePath": "src/features/trusted-uwm-host/application/retrieveUwmUwo.ts"
+      },
+      {
         "fromSymbol": "createTrustedUwmHost",
         "toSymbol": "composeUwmHostApiDefinition",
         "callExpression": "composeUwmHostApiDefinition",
@@ -31297,6 +31471,12 @@
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts"
       },
       {
+        "fromSymbol": "readRows",
+        "toSymbol": "readUwmUwoRecordRows",
+        "callExpression": "readUwmUwoRecordRows",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts"
+      },
+      {
         "fromSymbol": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalRecordOperation.ts",
         "toSymbol": "createHash",
         "callExpression": "createHash",
@@ -31330,6 +31510,12 @@
         "fromSymbol": "retrieveSourceAsync",
         "toSymbol": "uwmResponse",
         "callExpression": "uwmResponse",
+        "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts"
+      },
+      {
+        "fromSymbol": "retrieveSourceAsync",
+        "toSymbol": "retrieveUwmUwo",
+        "callExpression": "retrieveUwmUwo",
         "sourcePath": "src/features/trusted-uwm-host/composition/createUwmEnvironmentalSourceOperations.ts"
       },
       {
@@ -32573,6 +32759,36 @@
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/trusted-uwm-host/composition/readUwmSmnRecordRows.ts"
+      },
+      {
+        "fromSymbol": "readUwmUwoRecordRows",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts"
+      },
+      {
+        "fromSymbol": "readUwmUwoRecordRows",
+        "toSymbol": "isUwoData",
+        "callExpression": "isUwoData",
+        "sourcePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts"
+      },
+      {
+        "fromSymbol": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts",
+        "toSymbol": "readObservation",
+        "callExpression": "readObservation",
+        "sourcePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts"
+      },
+      {
+        "fromSymbol": "isUwoData",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts"
+      },
+      {
+        "fromSymbol": "readObservation",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/trusted-uwm-host/composition/readUwmUwoRecordRows.ts"
       },
       {
         "fromSymbol": "src/features/trusted-uwm-host/domain/composeUwmHostApiDefinition.ts",

@@ -1350,7 +1350,7 @@
       {
         "name": "environmental",
         "kind": "property",
-        "type": "Readonly<{ fetch: EndpointTestFetch; bafuLiveMaxAgeMinutes?: number; credentialResolver?: EndpointTestCredentialResolver; }>",
+        "type": "Readonly<{ fetch: EndpointTestFetch; bafuLiveMaxAgeMinutes?: number; credentialResolver?: EndpointTestCredentialResolver; uwoResources?: Readonly<Record<string, Readonly<{ databasePath: string; datasetId: string; datasetName: string; attribution?: string; license?: string; url?: string; }>>>; }>",
         "required": false,
         "description": null
       },
@@ -4070,7 +4070,7 @@
     "modulePath": "src/types/uwm.ts",
     "sourceLocation": {
       "filePath": "src/types/uwm.ts",
-      "line": 267,
+      "line": 281,
       "column": 1
     },
     "exportPaths": [

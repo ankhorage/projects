@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.25.0
+
+### Minor Changes
+
+- b3bb3bb: Read bounded UWO field observations from explicitly configured local SQLite resources and reconcile confirmed numeric rows through the existing authorized scientific metadata operation.
+
 ## 2.24.0
 
 ### Minor Changes
