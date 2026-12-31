@@ -38,12 +38,12 @@ type Connection = NonNullable<CreateTrustedSocialManagerHostInput['connection']>
 export type CreateTrustedSocialManagerProductionHostInput = Readonly<{
   appId: string;
   authorizeCallerAsync: CreateTrustedSocialManagerHostInput['authorizeCallerAsync'];
-  connection: Pick<Connection, 'authorization' | 'healthAsync' | 'now' | 'revocation'>;
   definition: InternalRestApiDefinition;
   persistence: Pick<TrustedSocialManagerFileSystemPersistence, 'connection' | 'drafts' | 'media'>;
   publication: Pick<SocialManagerPublicationDependencies, 'flow'>;
   scope: SocialManagerScope;
   targetDiscovery: ConnectionTargetDiscoveryPort;
+  connection?: Pick<Connection, 'authorization' | 'healthAsync' | 'now' | 'revocation'>;
   authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>;
   /** Resolve only provider-verified account facts and current grants for this exact authorization. */
   resolveProviderAsync: (
@@ -94,19 +94,18 @@ export function createTrustedSocialManagerProductionHost(
     drafts,
     authenticateCallerAsync: input.authenticateCallerAsync,
     authorizeCallerAsync: input.authorizeCallerAsync,
-    connection: {
-      ...input.connection,
-      authorization: supportedAuthorization(input.connection.authorization),
-      store: { ...connection, targetDiscovery: input.targetDiscovery },
-      authorizationProvenance: 'provider',
-    },
+    ...(input.connection === undefined
+      ? {}
+      : {
+          connection: createProductionConnectionDependencies(input, connection),
+        }),
     media: {
       store: media,
       isReferencedAsync: (caller, mediaId) => drafts.isMediaReferencedAsync(caller, mediaId),
     },
     capabilities: {
       drafts,
-      now: input.connection.now,
+      now: input.connection?.now ?? (() => new Date().toISOString()),
       resolveBindingAsync,
       resolveAnalyticsBindingAsync,
       resolveAccountAnalyticsBindingAsync: resolveAnalyticsBindingAsync,
@@ -115,6 +114,20 @@ export function createTrustedSocialManagerProductionHost(
     publication: publicationHostDependencies(runtime, input.decidePublicationAuthorizationAsync),
   });
   return { ...host, startWorkerAsync: () => startFlowWorkerAsync({ runtime: runtime.runtime }) };
+}
+
+/*** Bind only an available delegated authorization adapter to durable Connection state. */
+function createProductionConnectionDependencies(
+  input: CreateTrustedSocialManagerProductionHostInput,
+  store: TrustedSocialManagerFileSystemPersistence['connection'],
+): NonNullable<CreateTrustedSocialManagerHostInput['connection']> {
+  if (!input.connection) throw new Error('Social provider authorization is unavailable.');
+  return {
+    ...input.connection,
+    authorization: supportedAuthorization(input.connection.authorization),
+    store: { ...store, targetDiscovery: input.targetDiscovery },
+    authorizationProvenance: 'provider',
+  };
 }
 
 /*** Supply the optional trusted publication decision without passing an undefined port. */

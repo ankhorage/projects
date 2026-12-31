@@ -12,6 +12,7 @@ const generatedDevelopmentDependencies = {
 const generatedScripts = { 'devtools:sync': 'ankh devtools sync .' } as const;
 const generatedPackageManager = 'bun@1.4.5';
 const generatedProjectsDependency = '^2.0.0';
+const declarativeSocialHostProjectsDependency = '^2.24.0';
 
 /*** Compose generated Runtime dependencies and bindings with caller-owned Navigator extensions. */
 export function composeGeneratedRuntimeMaterialization(
@@ -22,6 +23,7 @@ export function composeGeneratedRuntimeMaterialization(
     readonly runtimeDependencies: Readonly<Record<string, string>>;
     readonly socialManager: boolean;
     readonly trustedUwmHost: boolean;
+    readonly socialManagerDeclarative?: boolean;
     readonly socialManagerProduction?: boolean;
   }>,
 ): Readonly<{ navigatorBindings: NavigatorGenerationBindings; packageSource: string }> {
@@ -68,6 +70,7 @@ function composeDependencies(
     runtimeDependencies: Readonly<Record<string, string>>;
     socialManager: boolean;
     trustedUwmHost: boolean;
+    socialManagerDeclarative?: boolean;
     socialManagerProduction?: boolean;
   }>,
 ): Readonly<Record<string, string>> {
@@ -76,12 +79,16 @@ function composeDependencies(
     ...input.runtimeDependencies,
     ...(input.socialManager || input.trustedUwmHost
       ? {
-          '@ankhorage/projects': input.socialManagerProduction
-            ? '^2.16.0'
-            : generatedProjectsDependency,
+          '@ankhorage/projects': input.socialManagerDeclarative
+            ? declarativeSocialHostProjectsDependency
+            : input.socialManagerProduction
+              ? '^2.16.0'
+              : generatedProjectsDependency,
         }
       : {}),
-    ...(input.socialManagerProduction ? { '@ankhorage/api-fastify': '^0.5.1' } : {}),
+    ...(input.socialManagerProduction && !input.socialManagerDeclarative
+      ? { '@ankhorage/api-fastify': '^0.5.1' }
+      : {}),
   };
 }
 

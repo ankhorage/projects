@@ -1,6 +1,10 @@
 import type { AppManifest } from '@ankhorage/contracts';
 import { quoteJavaScriptString } from '@ankhorage/utility/string';
 
+import type { SocialManagerDeclarativeHostMaterialization } from '../../../types/socialManagerDeclarativeHost.js';
+
+import { resolveSocialManagerDeclarativeHost } from './resolveSocialManagerDeclarativeHost.js';
+
 /*** Server-only production inputs supplied by the deployment owner for one target environment. */
 export interface SocialManagerProductionServerMaterialization {
   readonly environment: string;
@@ -13,6 +17,8 @@ export function createSocialManagerServerFiles(
   manifest: AppManifest,
   environment: string | undefined,
   production: SocialManagerProductionServerMaterialization | undefined,
+  projectId?: string,
+  declarative?: SocialManagerDeclarativeHostMaterialization,
 ): Readonly<{
   apiId: string | undefined;
   files: readonly Readonly<{ relativePath: string; source: string }>[];
@@ -24,15 +30,20 @@ export function createSocialManagerServerFiles(
 }> {
   const apiId = findSocialManagerApiId(manifest);
   const serverFiles = createServerFiles(
+    manifest,
     apiId,
     environment,
     environment === 'local' && manifest.infra.environments.local.auth !== undefined,
     production,
+    projectId,
+    declarative,
   );
   return {
     apiId,
     files: serverFiles,
-    production: apiId !== undefined && (environment !== 'local' || production !== undefined),
+    production:
+      apiId !== undefined &&
+      (environment !== 'local' || production !== undefined || declarative !== undefined),
     scaffoldOptions: {
       ...(environment === undefined ? {} : { environment }),
       ...(apiId === undefined
@@ -49,22 +60,51 @@ export function createSocialManagerServerFiles(
 
 /*** Select the local entry or require an exact environment-bound production source. */
 function createServerFiles(
+  manifest: AppManifest,
   apiId: string | undefined,
   environment: string | undefined,
   authenticated: boolean,
   production: SocialManagerProductionServerMaterialization | undefined,
+  projectId: string | undefined,
+  declarative: SocialManagerDeclarativeHostMaterialization | undefined,
 ): readonly Readonly<{ relativePath: string; source: string }>[] {
+  if (production && declarative)
+    throw new Error('Social Manager host inputs must select one composition.');
   if (apiId === undefined) {
-    if (production)
+    if (production || declarative)
       throw new Error('Social Manager production inputs require a declared Social Manager API.');
     return [];
   }
   if (environment === 'local' && !authenticated) {
-    if (production)
+    if (production || declarative)
       throw new Error('Social Manager production inputs cannot target a local environment.');
     return [{ relativePath: 'src/server/socialManager.ts', source: createLocalServerSource() }];
   }
   if (environment === undefined) throw new Error('Social Manager requires a target environment.');
+  if (declarative) {
+    if (projectId === undefined)
+      throw new Error('Social Manager declarative host requires a project identity.');
+    const outputs = resolveSocialManagerDeclarativeHost(
+      manifest,
+      projectId,
+      environment,
+      declarative,
+    );
+    return [
+      {
+        relativePath: 'src/server/socialManager.ts',
+        source: createDeclarativeServerSource(projectId, environment, declarative.policy, outputs),
+      },
+    ];
+  }
+  return createInjectedProductionFiles(production, environment);
+}
+
+/*** Retain the low-level injected production boundary for custom authorized hosts. */
+function createInjectedProductionFiles(
+  production: SocialManagerProductionServerMaterialization | undefined,
+  environment: string,
+): readonly Readonly<{ relativePath: string; source: string }>[] {
   if (production?.environment !== environment)
     throw new Error(
       `Social Manager production inputs are required for target environment '${environment}'.`,
@@ -82,6 +122,30 @@ function createServerFiles(
       source: createProductionServerSource(production.inputModuleSpecifier, environment),
     },
   ];
+}
+
+/*** Render one server entry that delegates all trusted composition to the Projects owner. */
+function createDeclarativeServerSource(
+  projectId: string,
+  environment: string,
+  policy: SocialManagerDeclarativeHostMaterialization['policy'],
+  outputs: Readonly<{ anonKey: string; url: string }>,
+): string {
+  return `import manifest from '../ankh.manifest';
+import { createTrustedSocialManagerDeclarativeServerAsync } from '@ankhorage/projects';
+
+const server = await createTrustedSocialManagerDeclarativeServerAsync({
+  manifest,
+  projectId: ${quoteJavaScriptString(projectId)},
+  targetEnvironment: ${quoteJavaScriptString(environment)},
+  policy: ${JSON.stringify(policy)},
+  supabase: ${JSON.stringify(outputs)},
+});
+await server.listenAsync();
+const shutdownAsync = async () => { await server.closeAsync(); process.exitCode = 0; };
+process.once('SIGINT', shutdownAsync);
+process.once('SIGTERM', shutdownAsync);
+`;
 }
 
 /*** Render the existing loopback development entrypoint. */

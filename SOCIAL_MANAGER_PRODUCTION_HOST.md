@@ -14,4 +14,40 @@ OAuth application credentials, provider access approvals, provider-host URLs, se
 
 ## Generated server
 
-When materializing a Social Manager API for a non-local `targetEnvironment`, pass `socialManagerProductionServer` to `createExpoProjectMaterializer`. Its `environment` must equal the target, and `inputModuleSource` and `inputModuleSpecifier` must identify a deployment-owned server-only module. That module exports `createSocialManagerProductionServerInput({ manifest, targetEnvironment })` and returns `{ host, hostname, port }`. The `host` value implements `CreateTrustedSocialManagerProductionHostInput`; `hostname` and `port` are required listener configuration. The generated entrypoint checks the app, project, environment, API definition, and listener port before starting the production host and its Flow worker. Production materialization fails without the module. The module must obtain real authorization, persistence, provider, and Flow ports from the deployment environment.
+For the standard authenticated Social Manager, pass `socialManagerDeclarativeHost` to
+`createExpoProjectMaterializer` with a `policy` and the canonical `infraLedger` for the selected
+Project and environment. No application server module is required. The policy is server-only,
+serializable deployment configuration:
+
+- `projectId` equals the persisted Project ID, `environment` equals `targetEnvironment`, and
+  `tenantId` is the exact tenant scope. `grants` list verified Supabase subject IDs with exact
+  manifest-declared Social Manager operation IDs. Omitted subjects and operations are denied.
+- `dataDirectory` identifies the mounted persistent directory owned by one writer. `hostname` and
+  `port` select the listener. `rateLimit.maximum` and `rateLimit.windowMilliseconds` bound each
+  actor and capability's durable publication effect rate.
+- `sqlConnectionReference` is an operator-authorized `InfraSecretReference` for a privileged,
+  server-only SQL URL with access to Supabase Vault. It must have the same Project and environment
+  identity. Infra's published `createEnvironmentInfraSecretPort` resolves it at server startup;
+  the SQL URL never enters generated source or the manifest. Supabase provisioning does not supply
+  this privileged SQL connection automatically.
+
+Projects obtains `url` and `anonKey` only from the scoped, public `supabase` Infra outputs in the
+canonical ledger. The generated server passes those public values and the non-secret policy to
+`createTrustedSocialManagerDeclarativeServerAsync`. That composition verifies bearer credentials
+with the published Supabase Auth server port, binds subject grants, opens the scoped filesystem
+stores and Vault adapter, and shares one durable Flow runtime between HTTP/SSE and the worker.
+OAuth connection handlers are unavailable when no authorized live OAuth adapter is configured;
+the host does not manufacture targets, credentials, or provider success. Publication execution
+still requires the existing exact approval, operation claim, and provider verification boundaries.
+
+The lower-level `socialManagerProductionServer` remains available for deployments that supply
+their own authorized provider ports. Its `environment` must equal the target, and
+`inputModuleSource` and `inputModuleSpecifier` must identify a deployment-owned server-only module.
+
+That module exports `createSocialManagerProductionServerInput({ manifest, targetEnvironment })`
+and returns `{ host, hostname, port }`. The `host` value implements
+`CreateTrustedSocialManagerProductionHostInput`; `hostname` and `port` are required listener
+configuration. The generated entrypoint checks the app, project, environment, API definition,
+and listener port before starting the production host and its Flow worker. A deployment selecting
+this path must obtain real authorization, persistence, provider, and Flow ports from its trusted
+environment.

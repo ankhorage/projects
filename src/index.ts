@@ -57,6 +57,10 @@ export {
   type SocialManagerProviderConfiguration,
 } from './features/trusted-social-manager-host/composition/createSocialManagerProvider.js';
 export {
+  createTrustedSocialManagerDeclarativeServerAsync,
+  type CreateTrustedSocialManagerDeclarativeServerInput,
+} from './features/trusted-social-manager-host/composition/createTrustedSocialManagerDeclarativeServerAsync.js';
+export {
   createTrustedSocialManagerFileSystemPersistenceAsync,
   type TrustedSocialManagerFileSystemPersistence,
 } from './features/trusted-social-manager-host/composition/createTrustedSocialManagerFileSystemPersistenceAsync.js';
@@ -151,6 +155,10 @@ export type {
   SocialManagerAnalyticsSelection,
   SocialManagerPublicationAnalyticsSelection,
 } from './types/socialManagerAnalytics.js';
+export type {
+  SocialManagerDeclarativeHostMaterialization,
+  SocialManagerDeclarativeHostPolicy,
+} from './types/socialManagerDeclarativeHost.js';
 export type {
   SocialManagerLocalSchedule,
   SocialManagerPublicationBinding,
