@@ -54,12 +54,7 @@ function calculateScenario(context: UwmHostContext): UwmHostHandlers[string] {
       operationId: 'model_estimate.create',
       body: createPersistedCandidate(result, new Date().toISOString()),
     });
-    return persisted.status === 201
-      ? { body: { data: { result, persisted: persisted.body } } }
-      : {
-          body: { data: { result, persistence: persistenceFailure(persisted) } },
-          status: persisted.status,
-        };
+    return reportPersistence(result, persisted);
   };
 }
 
@@ -99,12 +94,7 @@ function predictEffect(context: UwmHostContext): UwmHostHandlers[string] {
       operationId: 'model_estimate.create',
       body: createPersistedEffectEstimate(result.estimate, model, new Date().toISOString()),
     });
-    return persisted.status === 201
-      ? { body: { data: { result, persisted: persisted.body } } }
-      : {
-          body: { data: { result, persistence: persistenceFailure(persisted) } },
-          status: persisted.status,
-        };
+    return reportPersistence(result, persisted);
   };
 }
 
@@ -206,6 +196,16 @@ function createPersistedCandidate(
 /*** Return the actual failed write status without representing it as persisted evidence. */
 function persistenceFailure(response: ApiResponse): UwmRecord {
   return { status: 'failed', status_code: response.status, response: response.body };
+}
+
+/*** Report a saved result only when the caller-scoped record write succeeded. */
+function reportPersistence(result: unknown, persisted: ApiResponse) {
+  return persisted.status === 201
+    ? { body: { data: { result, persisted: persisted.body } } }
+    : {
+        body: { data: { result, persistence: persistenceFailure(persisted) } },
+        status: persisted.status,
+      };
 }
 
 /*** Resolve one declared record only through the caller-scoped host operation. */
