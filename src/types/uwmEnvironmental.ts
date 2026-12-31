@@ -31,4 +31,5 @@ export type UwmEnvironmentalRecordRows = Readonly<{
   source: string;
   sourceMetadata: Readonly<Record<string, unknown>>;
   sourceName: string;
+  datasetId?: string;
 }>;
