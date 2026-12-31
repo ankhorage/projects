@@ -11,11 +11,11 @@ import type {
   UwmEffectModelEstimate,
   UwmEffectSample,
 } from '@ankhorage/templates';
-import { isRecord } from '@ankhorage/utility/object';
 
 import type { UwmCaller, UwmRecord } from '../../../types/uwm.js';
 import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
 import { UWM_HOST_OPERATIONS } from '../constants/uwmOperations.js';
+import { readUwmEffectEstimate } from '../domain/readUwmEffectEstimate.js';
 import { readUwmScienceInput } from '../domain/readUwmScienceInput.js';
 import { readUwmRows } from '../utils/readUwmRows.js';
 import { uwmResponse } from '../utils/uwmResponse.js';
@@ -54,12 +54,7 @@ function calculateScenario(context: UwmHostContext): UwmHostHandlers[string] {
       operationId: 'model_estimate.create',
       body: createPersistedCandidate(result, new Date().toISOString()),
     });
-    return persisted.status === 201
-      ? { body: { data: { result, persisted: persisted.body } } }
-      : {
-          body: { data: { result, persistence: persistenceFailure(persisted) } },
-          status: persisted.status,
-        };
+    return reportPersistence(result, persisted);
   };
 }
 
@@ -87,18 +82,19 @@ function predictEffect(context: UwmHostContext): UwmHostHandlers[string] {
       return uwmResponse(400, 'invalid_effect_prediction_request');
     }
     const sample = await readEffectSampleAsync(context, caller, sampleId);
-    return sample.ok
-      ? {
-          body: {
-            data: predictCalibratedEffect({
-              model,
-              sample: sample.data,
-              input_value: inputValue,
-              input_unit: inputUnit,
-            }),
-          },
-        }
-      : uwmResponse(404, 'scientific_record_not_found');
+    if (!sample.ok) return uwmResponse(404, 'scientific_record_not_found');
+    const result = predictCalibratedEffect({
+      model,
+      sample: sample.data,
+      input_value: inputValue,
+      input_unit: inputUnit,
+    });
+    if (body.persist !== true || result.status !== 'evaluable') return { body: { data: result } };
+    const persisted = await context.invokeAsync(caller, {
+      operationId: 'model_estimate.create',
+      body: createPersistedEffectEstimate(result.estimate, model, new Date().toISOString()),
+    });
+    return reportPersistence(result, persisted);
   };
 }
 
@@ -120,11 +116,45 @@ function compareEffects(context: UwmHostContext): UwmHostHandlers[string] {
           body: {
             data: compareBioassayEffectEstimates(
               measurement.data,
-              estimates.map(({ data }) => data),
+              estimates.flatMap(({ data }) => (data === undefined ? [] : [data])),
             ),
           },
         }
       : uwmResponse(404, 'scientific_record_not_found');
+  };
+}
+
+/*** Store a predicted effect in canonical estimate fields with its exact scientific provenance. */
+function createPersistedEffectEstimate(
+  estimate: UwmEffectModelEstimate,
+  model: NonNullable<ReturnType<typeof readUwmScienceInput.calibration>>,
+  computedAt: string,
+): UwmRecord {
+  return {
+    model_name: estimate.model.id,
+    model_version: estimate.model.version,
+    parameter: estimate.model.effect_endpoint,
+    value: estimate.value,
+    unit: estimate.model.output_unit,
+    computed_at: computedAt,
+    interval_start: estimate.sample.interval_start,
+    interval_end: estimate.sample.interval_end,
+    ...(estimate.uncertainty === undefined ? {} : { uncertainty: estimate.uncertainty }),
+    ...(estimate.uncertainty_basis === undefined
+      ? {}
+      : { uncertainty_basis: estimate.uncertainty_basis }),
+    provenance: {
+      kind: 'calibrated_effect_prediction',
+      sample_id: estimate.sample.id,
+      assay_name: estimate.model.assay_name,
+      method: estimate.model.method,
+      calibration_provenance: estimate.model.calibration_provenance,
+      input_name: estimate.input_name,
+      input_value: estimate.input_value,
+      input_unit: estimate.input_unit,
+      input_range: model.input_range,
+      calibration: model.calibration,
+    },
   };
 }
 
@@ -166,6 +196,16 @@ function createPersistedCandidate(
 /*** Return the actual failed write status without representing it as persisted evidence. */
 function persistenceFailure(response: ApiResponse): UwmRecord {
   return { status: 'failed', status_code: response.status, response: response.body };
+}
+
+/*** Report a saved result only when the caller-scoped record write succeeded. */
+function reportPersistence(result: unknown, persisted: ApiResponse) {
+  return persisted.status === 201
+    ? { body: { data: { result, persisted: persisted.body } } }
+    : {
+        body: { data: { result, persistence: persistenceFailure(persisted) } },
+        status: persisted.status,
+      };
 }
 
 /*** Resolve one declared record only through the caller-scoped host operation. */
@@ -213,9 +253,18 @@ async function readMeasurementAsync(
 /*** Decode one visible persisted model estimate into the published comparison shape. */
 async function readEstimateAsync(context: UwmHostContext, caller: UwmCaller, id: string) {
   const result = await readVisibleAsync(context, caller, 'model_estimate', id);
-  return result.ok && isEffectEstimate(result.data)
-    ? { ok: true as const, data: result.data }
-    : { ok: false as const };
+  if (!result.ok) return { ok: false as const };
+  const decoded = readUwmEffectEstimate(result.data);
+  if (!decoded) return { ok: true as const, data: undefined };
+  const sample = await readEffectSampleAsync(context, caller, decoded.sampleId);
+  if (!sample.ok) return { ok: false as const };
+  if (
+    result.data.interval_start !== sample.data.interval_start ||
+    result.data.interval_end !== sample.data.interval_end
+  ) {
+    return { ok: true as const, data: undefined };
+  }
+  return { ok: true as const, data: { ...decoded.estimate, sample: sample.data } };
 }
 
 /*** Join stored evidence to the caller-declared non-evidence BGI pairing basis. */
@@ -256,25 +305,5 @@ function isBioassay(value: UwmRecord): value is UwmRecord & UwmBioassayMeasureme
     ) &&
     (resultValue === undefined || typeof resultValue === 'number') &&
     (unit === undefined || readUwmScienceInput.text(unit) !== undefined)
-  );
-}
-function isEffectEstimate(value: UwmRecord): value is UwmRecord & UwmEffectModelEstimate {
-  const { model } = value;
-  const { assay_name, calibration_provenance, effect_endpoint, id, method, output_unit, version } =
-    isRecord(model) ? model : {};
-  return (
-    isRecord(value.sample) &&
-    isEffectSample(value.sample) &&
-    isRecord(model) &&
-    [id, version, assay_name, effect_endpoint, method, output_unit, calibration_provenance].every(
-      (item) => readUwmScienceInput.text(item) !== undefined,
-    ) &&
-    readUwmScienceInput.text(value.input_name) !== undefined &&
-    typeof value.input_value === 'number' &&
-    readUwmScienceInput.text(value.input_unit) !== undefined &&
-    typeof value.value === 'number' &&
-    (value.uncertainty === undefined || typeof value.uncertainty === 'number') &&
-    (value.uncertainty_basis === undefined ||
-      readUwmScienceInput.text(value.uncertainty_basis) !== undefined)
   );
 }
