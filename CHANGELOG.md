@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.23.1
+
+### Patch Changes
+
+- 68dc68f: Persist calibrated UWM effect predictions in canonical model estimate fields and reconstruct comparable estimates from authorized sample and provenance reads.
+
 ## 2.23.0
 
 ### Minor Changes
