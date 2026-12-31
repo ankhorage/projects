@@ -1,5 +1,5 @@
 ---
-'@ankhorage/projects': patch
+'@ankhorage/projects': minor
 ---
 
-Prepare current published Ankhorage owner dependencies for the declarative Social Manager host composition.
+Compose authenticated Social Manager hosts from scoped deployment policy, canonical Infra outputs, and privileged secret references without caller-authored server source.

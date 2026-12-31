@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'bun:test';
 import type { AppManifest } from '@ankhorage/contracts';
+import type { InfraLedger } from '@ankhorage/contracts/infra';
 import { createZefixPublicRestApi } from '@ankhorage/data-sources';
 import {
   resolveExpoRuntimeGeneratedAppScaffold,
@@ -16,6 +17,7 @@ import {
   UWM_HOST_OPERATIONS,
 } from '../src/index.js';
 import type { Project, ProjectManifestRevision, ProjectTemplateSelection } from '../src/index.js';
+import type { SocialManagerDeclarativeHostMaterialization } from '../src/index.js';
 
 const directories: string[] = [];
 const stubLockfileAsync = () => Promise.resolve('{}\n');
@@ -730,6 +732,106 @@ describe('createExpoProjectMaterializer', () => {
     expect(packageJson.dependencies['@ankhorage/projects']).toBe('^2.16.0');
   });
 
+  test('materializes an authenticated Social Manager host from scoped policy and Infra outputs', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const manifest = createAuthenticatedSocialManagerManifest();
+    const input = createDeclarativeHostInput();
+    const materializer = createExpoProjectMaterializer({
+      resolveLockfileAsync: stubLockfileAsync,
+      targetDirectory,
+      targetEnvironment: 'local',
+      socialManagerDeclarativeHost: input,
+      navigator: {
+        bindings: { screens: {}, guards: {} },
+        platform: 'web',
+        expoRouterVersion: '58.0.35',
+      },
+    });
+    const result = await materializer.materializeAsync({
+      project: createProject(),
+      revision: { ...createRevision(), manifest },
+    });
+    expect(result.files).toContain('src/server/socialManager.ts');
+    expect(result.files).not.toContain('src/server/socialManagerProductionInput.ts');
+    const source = await readFile(join(targetDirectory, 'src/server/socialManager.ts'), 'utf8');
+    expect(source).toContain('createTrustedSocialManagerDeclarativeServerAsync');
+    expect(source).toContain('await server.listenAsync()');
+    expect(source).toContain('await server.closeAsync()');
+    expect(source).toContain('https://supabase.example.test');
+    expect(source).toContain('sqlConnectionReference');
+    expect(source).not.toContain('SOCIAL_MANAGER_DEVELOPMENT_TOKEN');
+    const packageJson = JSON.parse(
+      await readFile(join(targetDirectory, 'package.json'), 'utf8'),
+    ) as {
+      dependencies: Record<string, string>;
+    };
+    expect(packageJson.dependencies['@ankhorage/projects']).toMatch(/^\^2\.\d+\.\d+$/u);
+  });
+
+  test('rejects mismatched declarative scope and missing canonical auth outputs before writing', async () => {
+    const parentDirectory = await createDirectoryAsync();
+    const targetDirectory = join(parentDirectory, 'generated');
+    await mkdir(targetDirectory);
+    const manifest = createAuthenticatedSocialManagerManifest();
+    const input = createDeclarativeHostInput();
+    const materializeAsync = (
+      configured: SocialManagerDeclarativeHostMaterialization,
+      targetManifest = manifest,
+    ) =>
+      createExpoProjectMaterializer({
+        resolveLockfileAsync: stubLockfileAsync,
+        targetDirectory,
+        targetEnvironment: 'local',
+        socialManagerDeclarativeHost: configured,
+        navigator: {
+          bindings: { screens: {}, guards: {} },
+          platform: 'web',
+          expoRouterVersion: '58.0.35',
+        },
+      }).materializeAsync({
+        project: createProject(),
+        revision: { ...createRevision(), manifest: targetManifest },
+      });
+    await expect(materializeAsync(input, createSocialManagerManifest())).rejects.toThrow(
+      'local environment',
+    );
+    await expect(
+      materializeAsync({ ...input, policy: { ...input.policy, projectId: 'other' } }),
+    ).rejects.toThrow('scope');
+    await expect(
+      materializeAsync({ ...input, infraLedger: { ...input.infraLedger, outputs: [] } }),
+    ).rejects.toThrow('Supabase url output');
+    await expect(
+      materializeAsync({ ...input, policy: { ...input.policy, dataDirectory: './local-only' } }),
+    ).rejects.toThrow('scope');
+    await expect(
+      materializeAsync({
+        ...input,
+        policy: {
+          ...input.policy,
+          sqlConnectionReference: {
+            ...input.policy.sqlConnectionReference,
+            environment: 'production',
+          },
+        },
+      }),
+    ).rejects.toThrow('scope');
+    await expect(
+      materializeAsync({
+        ...input,
+        policy: {
+          ...input.policy,
+          grants: [
+            { subject: 'verified-subject', operations: ['projects.social.connections.start'] },
+          ],
+        },
+      }),
+    ).rejects.toThrow('scope');
+    expect(await readdir(targetDirectory)).toEqual([]);
+  });
+
   test('uses the trusted host for a local Social Manager target with Auth', async () => {
     const parentDirectory = await createDirectoryAsync();
     const targetDirectory = join(parentDirectory, 'generated');
@@ -1202,6 +1304,66 @@ function createSocialManagerManifest(apiId = 'social-manager'): AppManifest {
             },
           },
         },
+      },
+    },
+  };
+}
+
+/*** Bind the declared Social Manager API to the Supabase authenticated local environment. */
+function createAuthenticatedSocialManagerManifest(): AppManifest {
+  const manifest = createSocialManagerManifest();
+  return {
+    ...manifest,
+    infra: {
+      ...manifest.infra,
+      environments: {
+        ...manifest.infra.environments,
+        local: {
+          ...manifest.infra.environments.local,
+          auth: { provider: 'supabase', scope: 'global' },
+        },
+      },
+    },
+  };
+}
+
+/*** Supply canonical public service outputs and an unresolved privileged SQL reference. */
+function createDeclarativeHostInput(): SocialManagerDeclarativeHostMaterialization {
+  const owner = {
+    adapter: 'supabase',
+    environment: 'local',
+    projectId: 'reader-project',
+    resourceId: 'runtime',
+  } as const;
+  const infraLedger = {
+    schemaVersion: 1,
+    projectId: 'reader-project',
+    environment: 'local',
+    targets: [],
+    resources: [],
+    artifacts: [],
+    outputs: [
+      { owner, name: 'url', visibility: 'public', value: 'https://supabase.example.test' },
+      { owner, name: 'anonKey', visibility: 'public', value: 'public-anon-key' },
+    ],
+  } as const satisfies InfraLedger;
+  return {
+    infraLedger,
+    policy: {
+      environment: 'local',
+      projectId: 'reader-project',
+      tenantId: 'tenant-1',
+      grants: [{ subject: 'verified-subject', operations: ['projects.social.drafts.list'] }],
+      dataDirectory: '/mounted/social-manager',
+      hostname: '127.0.0.1',
+      port: 4310,
+      rateLimit: { maximum: 10, windowMilliseconds: 60_000 },
+      sqlConnectionReference: {
+        source: 'secret-store',
+        projectId: 'reader-project',
+        environment: 'local',
+        ref: 'operator-supplied-sql',
+        key: 'url',
       },
     },
   };
