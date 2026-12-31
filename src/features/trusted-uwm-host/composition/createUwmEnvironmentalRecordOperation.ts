@@ -16,6 +16,7 @@ import { uwmResponse } from '../utils/uwmResponse.js';
 import { readUwmBafuRecordRows } from './readUwmBafuRecordRows.js';
 import { readUwmDatalakesRecordRows } from './readUwmDatalakesRecordRows.js';
 import { readUwmSmnRecordRows } from './readUwmSmnRecordRows.js';
+import { readUwmUwoRecordRows } from './readUwmUwoRecordRows.js';
 
 const MAXIMUM_OBSERVATIONS = 198;
 
@@ -59,7 +60,8 @@ function supportedSelection(body: UwmRecord) {
     ((body.source === 'bafu-hydrology' &&
       ['data_10min_mean', 'live'].includes(String(body.operation))) ||
       (body.source === 'meteoswiss-stac' && body.operation === 'smn-readings') ||
-      (body.source === 'datalakes' && body.operation === 'file.get-recent-json'))
+      (body.source === 'datalakes' && body.operation === 'file.get-recent-json') ||
+      (body.source === 'eawag-uwo' && body.operation === 'field-observations'))
   );
 }
 
@@ -78,20 +80,22 @@ function readRows(selection: UwmRecord, result: UwmRecord) {
   if (selection.source === 'bafu-hydrology') return readUwmBafuRecordRows(selection, result);
   if (selection.source === 'meteoswiss-stac') return readUwmSmnRecordRows(selection, result);
   if (selection.source === 'datalakes') return readUwmDatalakesRecordRows(selection, result);
+  if (selection.source === 'eawag-uwo') return readUwmUwoRecordRows(selection, result);
   return undefined;
 }
 
 /*** Resolve stable local keys from source coordinates without claiming provider record IDs. */
 function createEntries(rows: UwmEnvironmentalRecordRows): readonly UwmSourceRecordEntry[] {
   const { source, site } = rows;
-  const siteId = `${source}:${site}`;
+  const datasetId = rows.datasetId ?? source;
+  const siteId = rows.datasetId ? `${source}:${datasetId}:${site}` : `${source}:${site}`;
   return [
     {
       resource: 'source_dataset',
-      identity: { fields: { provider: source, source_id: source } },
+      identity: { fields: { provider: source, source_id: datasetId } },
       record: {
         provider: source,
-        source_id: source,
+        source_id: datasetId,
         name: rows.sourceName,
         ...rows.sourceMetadata,
       },
@@ -110,7 +114,7 @@ function createEntries(rows: UwmEnvironmentalRecordRows): readonly UwmSourceReco
         relationships: {
           source_dataset_id: {
             resource: 'source_dataset',
-            identity: { fields: { provider: source, source_id: source } },
+            identity: { fields: { provider: source, source_id: datasetId } },
           },
           location_id: { resource: 'location', identity: { fields: { source_id: siteId } } },
         },

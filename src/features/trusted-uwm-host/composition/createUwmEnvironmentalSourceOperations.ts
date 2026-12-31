@@ -17,6 +17,7 @@ import type { UwmHostHandlers } from '../../../types/uwmHost.js';
 import { retrieveUwmDatalakesFileAsync } from '../application/retrieveUwmDatalakesFileAsync.js';
 import { retrieveUwmDatalakesLatestAsync } from '../application/retrieveUwmDatalakesLatestAsync.js';
 import { retrieveUwmSmnReadingsAsync } from '../application/retrieveUwmSmnReadingsAsync.js';
+import { retrieveUwmUwo } from '../application/retrieveUwmUwo.js';
 import { UWM_HOST_OPERATIONS } from '../constants/uwmOperations.js';
 import { uwmResponse } from '../utils/uwmResponse.js';
 
@@ -37,6 +38,7 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   'opendata-swiss': ['package.search', 'package.show'],
   datalakes: ['dataset.get', 'value.get-latest', 'file.get-recent-json'],
   'eawag-eric': ['package.search', 'package.show'],
+  'eawag-uwo': ['field-observations'],
 };
 
 /*** Retrieve only allowlisted, bounded published provider operations through the owner executor. */
@@ -54,6 +56,7 @@ async function retrieveSourceAsync(provider: Provider | undefined, body: unknown
   const selection = readSelection(body);
   if (!selection) return uwmResponse(400, 'invalid_source_selection');
   if (!provider) return uwmResponse(503, 'source_provider_unavailable');
+  if (selection.source === 'eawag-uwo') return retrieveUwmUwo(provider, selection);
   if (
     selection.source === 'bafu-hydrology' &&
     selection.operation === 'live' &&

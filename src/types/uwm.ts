@@ -258,6 +258,20 @@ export interface CreateTrustedUwmHostInput {
     /** Explicit BAFU live-data staleness threshold, in minutes. */
     bafuLiveMaxAgeMinutes?: number;
     credentialResolver?: EndpointTestCredentialResolver;
+    /** Host-authorized local UWO slices; keys are stable resource identities, never client paths. */
+    uwoResources?: Readonly<
+      Record<
+        string,
+        Readonly<{
+          databasePath: string;
+          datasetId: string;
+          datasetName: string;
+          attribution?: string;
+          license?: string;
+          url?: string;
+        }>
+      >
+    >;
   }>;
   readonly radar?: UwmRadarProvider;
   readonly authenticateCallerAsync: (request: ApiRequest) => Promise<undefined | UwmCaller>;

@@ -1,4 +1,8 @@
 import type { ApiRequest } from '@ankhorage/api';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { mapBafuNawaTrendMeasurement } from '@ankhorage/data-sources';
 import { describe, expect, test } from 'bun:test';
 
@@ -17,6 +21,69 @@ const caller: UwmCaller = {
 };
 
 describe('trusted UWM environmental source retrieval', () => {
+  test('reads only a configured local UWO slice and never fetches a resource URL', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'uwm-uwo-'));
+    try {
+      const databasePath = join(directory, 'slice.sqlite');
+      const db = new DatabaseSync(databasePath);
+      db.exec(
+        'CREATE TABLE site (site_id INTEGER, name TEXT); CREATE TABLE variable (variable_id INTEGER, name TEXT); CREATE TABLE source_type (source_type_id INTEGER, name TEXT); CREATE TABLE source (source_id INTEGER, source_type_id INTEGER, name TEXT); CREATE TABLE signal (site_id INTEGER, variable_id INTEGER, source_id INTEGER, timestamp TEXT, value REAL, unit TEXT)',
+      );
+      db.exec(
+        "INSERT INTO site VALUES (1, 'River A'), (2, 'River B'); INSERT INTO variable VALUES (1, 'temperature'); INSERT INTO source_type VALUES (1, 'sensor'); INSERT INTO source VALUES (1, 1, 'probe'); INSERT INTO signal VALUES (1, 1, 1, '2020-01-01T12:00:00Z', 4.5, 'C'), (2, 1, 1, '2020-01-01T12:00:00Z', 9, 'C')",
+      );
+      db.close();
+      const handlers = createUwmEnvironmentalSourceOperations({
+        fetch: () => {
+          throw new Error('unexpected network call');
+        },
+        uwoResources: {
+          slice: { databasePath, datasetId: 'uwo-2020', datasetName: 'UWO 2020', license: 'CC BY' },
+        },
+      });
+      const selection = {
+        source: 'eawag-uwo',
+        operation: 'field-observations',
+        values: {
+          resourceId: 'slice',
+          site: 'River A',
+          start: '2020-01-01T00:00:00Z',
+          end: '2020-01-02T00:00:00Z',
+          limit: 10,
+        },
+      };
+      expect((await send(handlers, selection)).body).toMatchObject({
+        data: {
+          results: [
+            {
+              data: {
+                datasetId: 'uwo-2020',
+                observations: [
+                  {
+                    site: 'River A',
+                    value: 4.5,
+                    quality: {
+                      observationFlag: { availability: 'not-exposed-by-published-sqlite-access' },
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      });
+      expect(
+        (
+          await send(handlers, {
+            ...selection,
+            values: { ...selection.values, resourceId: 'other' },
+          })
+        ).status,
+      ).toBe(404);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
   test('maps a BAFU historical zero with its provider time and validation state', async () => {
     const handlers = createUwmEnvironmentalSourceOperations({
       fetch: async () => ({
@@ -415,6 +482,68 @@ describe('trusted UWM environmental source retrieval', () => {
 });
 
 describe('trusted UWM environmental recording', () => {
+  test('reconciles UWO provenance only after explicit recording', async () => {
+    const { context, calls } = recordContext({
+      kind: 'measurement-results',
+      data: {
+        resourceId: 'slice',
+        datasetId: 'uwo-2020',
+        datasetName: 'UWO 2020',
+        license: 'CC BY',
+        observations: [
+          {
+            site: 'River A',
+            source: { id: 'probe', sensorType: 'sensor' },
+            variable: 'temperature',
+            timestamp: '2020-01-01T12:00:00Z',
+            value: 4.5,
+            unit: 'C',
+            quality: {
+              observationFlag: { availability: 'not-exposed-by-published-sqlite-access' },
+            },
+          },
+        ],
+      },
+    });
+    const result = await send(
+      createUwmEnvironmentalRecordOperation(context),
+      {
+        source: 'eawag-uwo',
+        operation: 'field-observations',
+        values: {
+          resourceId: 'slice',
+          site: 'River A',
+          start: '2020-01-01T00:00:00Z',
+          end: '2020-01-02T00:00:00Z',
+          limit: 10,
+        },
+      },
+      'projects.uwm.sources.record',
+    );
+    expect(result.status).toBe(201);
+    expect(calls.map(({ operationId }) => operationId)).toEqual([
+      'projects.uwm.sources.retrieve',
+      'projects.uwm.scientific-metadata.import',
+    ]);
+    expect(calls[1]?.body).toMatchObject({
+      records: [
+        { resource: 'source_dataset', record: { source_id: 'uwo-2020', license: 'CC BY' } },
+        { resource: 'location', record: { source_id: 'eawag-uwo:uwo-2020:River A' } },
+        {
+          resource: 'environmental_observation',
+          record: {
+            value: 4.5,
+            unit: 'C',
+            provenance: {
+              quality: {
+                observationFlag: { availability: 'not-exposed-by-published-sqlite-access' },
+              },
+            },
+          },
+        },
+      ],
+    });
+  });
   test('records BAFU parsed JSON values with source coordinates', async () => {
     const { context, calls } = recordContext({
       kind: 'measurement-results',

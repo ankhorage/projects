@@ -38,6 +38,20 @@ Clients bind the operations declared by `composeUwmHostApiDefinition(definition)
 
 ## Operations
 
+The optional `environmental.uwoResources` map binds a server-owned resource ID to an already
+authorized local UWO SQLite file. Each entry supplies `databasePath`, `datasetId`, `datasetName`,
+and, when known, `license`, `attribution`, and `url`. The caller supplies only the resource ID,
+site, UTC `start`/`end`, and a limit of 1–198 to `projects.uwm.sources.retrieve` with source
+`eawag-uwo` and operation `field-observations`. The host uses the published read-only
+`readUwoFieldObservations` reader; it never downloads a resource. An unconfigured resource returns
+404; an unreadable or invalid local file returns 503. Recording requires a separate grant for
+`projects.uwm.sources.record` and the existing scientific metadata reconciliation operations.
+Only finite numeric UWO rows are recorded. The published SQLite projection has no observation
+quality flag or censor semantics; the owner's dataset quality context stays in provenance and no
+per-observation flag is inferred. The string `raw_value` reflects the SQLite numeric projection,
+not original wire spelling. Missing local resources and access rights must be supplied by the
+composing host; the ERIC catalogue response alone does not authorize a file.
+
 All routes are below `<basePath>/host`. Successful JSON responses carry `data`.
 
 | Operation id                                | Route                           | Input                                  |
