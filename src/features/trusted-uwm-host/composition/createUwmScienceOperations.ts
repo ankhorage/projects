@@ -11,11 +11,11 @@ import type {
   UwmEffectModelEstimate,
   UwmEffectSample,
 } from '@ankhorage/templates';
-import { isRecord } from '@ankhorage/utility/object';
 
 import type { UwmCaller, UwmRecord } from '../../../types/uwm.js';
 import type { UwmHostContext, UwmHostHandlers } from '../../../types/uwmHost.js';
 import { UWM_HOST_OPERATIONS } from '../constants/uwmOperations.js';
+import { readUwmEffectEstimate } from '../domain/readUwmEffectEstimate.js';
 import { readUwmScienceInput } from '../domain/readUwmScienceInput.js';
 import { readUwmRows } from '../utils/readUwmRows.js';
 import { uwmResponse } from '../utils/uwmResponse.js';
@@ -254,25 +254,17 @@ async function readMeasurementAsync(
 async function readEstimateAsync(context: UwmHostContext, caller: UwmCaller, id: string) {
   const result = await readVisibleAsync(context, caller, 'model_estimate', id);
   if (!result.ok) return { ok: false as const };
-  const record = result.data;
-  const provenance = isRecord(record.provenance) ? record.provenance : undefined;
-  const sampleId = readUwmScienceInput.text(provenance?.sample_id);
-  const estimate = readEffectEstimate(record);
-  if (provenance?.kind !== 'calibrated_effect_prediction' || !sampleId || !estimate) {
-    return { ok: true as const, data: undefined };
-  }
-  const sample = await readEffectSampleAsync(context, caller, sampleId);
+  const decoded = readUwmEffectEstimate(result.data);
+  if (!decoded) return { ok: true as const, data: undefined };
+  const sample = await readEffectSampleAsync(context, caller, decoded.sampleId);
   if (!sample.ok) return { ok: false as const };
   if (
-    record.interval_start !== sample.data.interval_start ||
-    record.interval_end !== sample.data.interval_end
+    result.data.interval_start !== sample.data.interval_start ||
+    result.data.interval_end !== sample.data.interval_end
   ) {
     return { ok: true as const, data: undefined };
   }
-  return {
-    ok: true as const,
-    data: { ...estimate, sample: sample.data },
-  };
+  return { ok: true as const, data: { ...decoded.estimate, sample: sample.data } };
 }
 
 /*** Join stored evidence to the caller-declared non-evidence BGI pairing basis. */
@@ -314,59 +306,4 @@ function isBioassay(value: UwmRecord): value is UwmRecord & UwmBioassayMeasureme
     (resultValue === undefined || typeof resultValue === 'number') &&
     (unit === undefined || readUwmScienceInput.text(unit) !== undefined)
   );
-}
-/*** Decode only the scientific fields actually preserved by a canonical estimate row. */
-function readEffectEstimate(value: UwmRecord): Omit<UwmEffectModelEstimate, 'sample'> | undefined {
-  const provenance = isRecord(value.provenance) ? value.provenance : {};
-  const id = readUwmScienceInput.text(value.model_name);
-  const version = readUwmScienceInput.text(value.model_version);
-  const effectEndpoint = readUwmScienceInput.text(value.parameter);
-  const outputUnit = readUwmScienceInput.text(value.unit);
-  const assayName = readUwmScienceInput.text(provenance.assay_name);
-  const method = readUwmScienceInput.text(provenance.method);
-  const calibrationProvenance = readUwmScienceInput.text(provenance.calibration_provenance);
-  const inputName = readUwmScienceInput.text(provenance.input_name);
-  const inputUnit = readUwmScienceInput.text(provenance.input_unit);
-  const inputValue = provenance.input_value;
-  const resultValue = value.value;
-  const uncertainty = value.uncertainty;
-  const uncertaintyBasis = value.uncertainty_basis;
-  const parsedUncertaintyBasis = readUwmScienceInput.text(uncertaintyBasis);
-  if (
-    !id ||
-    !version ||
-    !effectEndpoint ||
-    !outputUnit ||
-    !assayName ||
-    !method ||
-    !calibrationProvenance ||
-    !inputName ||
-    !inputUnit ||
-    typeof inputValue !== 'number' ||
-    !Number.isFinite(inputValue) ||
-    typeof resultValue !== 'number' ||
-    !Number.isFinite(resultValue) ||
-    (uncertainty !== undefined &&
-      (typeof uncertainty !== 'number' || !Number.isFinite(uncertainty))) ||
-    (uncertaintyBasis !== undefined && parsedUncertaintyBasis === undefined)
-  ) {
-    return undefined;
-  }
-  return {
-    model: {
-      id,
-      version,
-      assay_name: assayName,
-      effect_endpoint: effectEndpoint,
-      method,
-      output_unit: outputUnit,
-      calibration_provenance: calibrationProvenance,
-    },
-    input_name: inputName,
-    input_value: inputValue,
-    input_unit: inputUnit,
-    value: resultValue,
-    ...(uncertainty === undefined ? {} : { uncertainty }),
-    ...(parsedUncertaintyBasis === undefined ? {} : { uncertainty_basis: parsedUncertaintyBasis }),
-  };
 }
