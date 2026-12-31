@@ -619,6 +619,86 @@ describe('trusted Urban Water Monitor event operations', () => {
     });
   });
 
+  test('persists a calibrated effect in canonical fields and compares only visible compatible evidence', async () => {
+    const fixture = createFixture({});
+    const sample = fixture.tables.samples?.[0];
+    if (!sample) throw new Error('Missing sample fixture');
+    sample.interval_start = '2026-01-01T00:00:00.000Z';
+    sample.interval_end = '2026-01-02T00:00:00.000Z';
+    fixture.tables.bioassay_results = [
+      {
+        id: '33333333-3333-4333-8333-333333333333',
+        sample_id: sampleId,
+        assay_name: 'assay',
+        effect_endpoint: 'endpoint',
+        method: 'method',
+        value_state: 'quantified',
+        quality_status: 'accepted',
+        value: 7,
+        unit: 'effect-unit',
+      },
+    ];
+    const prediction = await fixture.send('projects.uwm.effects.predict', {
+      body: {
+        sampleId,
+        inputValue: 2,
+        inputUnit: 'input-unit',
+        persist: true,
+        assumptions: {
+          id: 'model-1',
+          version: 'v1',
+          assay_name: 'assay',
+          effect_endpoint: 'endpoint',
+          method: 'method',
+          input_name: 'input',
+          input_unit: 'input-unit',
+          output_unit: 'effect-unit',
+          input_range: { minimum: 0, maximum: 10 },
+          calibration: {
+            provenance: 'study-1',
+            relation: { kind: 'linear', intercept: 1, slope: 2 },
+            reported_uncertainty: 0.5,
+            uncertainty_basis: 'study interval',
+          },
+        },
+      },
+    });
+    expect(prediction).toMatchObject({ status: 200 });
+    expect(fixture.tables.model_estimates).toHaveLength(1);
+    const estimate = fixture.tables.model_estimates?.[0];
+    expect(estimate).toMatchObject({
+      model_name: 'model-1',
+      model_version: 'v1',
+      parameter: 'endpoint',
+      value: 5,
+      unit: 'effect-unit',
+      provenance: {
+        kind: 'calibrated_effect_prediction',
+        sample_id: sampleId,
+        calibration_provenance: 'study-1',
+      },
+    });
+    const comparison = await fixture.send('projects.uwm.effects.compare', {
+      body: {
+        bioassayId: '33333333-3333-4333-8333-333333333333',
+        sampleId,
+        estimateIds: [estimate?.id],
+      },
+    });
+    expect(comparison.body).toMatchObject({ data: [{ difference: 2 }] });
+    const bioassay = fixture.tables.bioassay_results?.[0];
+    if (!bioassay) throw new Error('Missing bioassay fixture');
+    bioassay.method = 'different method';
+    const incompatible = await fixture.send('projects.uwm.effects.compare', {
+      body: {
+        bioassayId: '33333333-3333-4333-8333-333333333333',
+        sampleId,
+        estimateIds: [estimate?.id],
+      },
+    });
+    expect(incompatible.body).toEqual({ data: [] });
+  });
+
   test('executes the published pollutant-load rule without manufacturing a measurement', async () => {
     const fixture = createFixture({});
     const response = await fixture.send('projects.uwm.scenarios.calculate', {
@@ -854,7 +934,29 @@ function createDeclaration() {
   });
   const base = [field('id', 'uuid')];
   const entities: Record<string, { table: string; fields: DbFieldDefinition[] }> = {
-    sample: { table: 'samples', fields: [...base, field('qr_code')] },
+    sample: {
+      table: 'samples',
+      fields: [
+        ...base,
+        field('qr_code'),
+        field('interval_start', 'datetime'),
+        field('interval_end', 'datetime'),
+      ],
+    },
+    bioassay_result: {
+      table: 'bioassay_results',
+      fields: [
+        ...base,
+        field('sample_id', 'uuid'),
+        field('assay_name'),
+        field('effect_endpoint'),
+        field('method'),
+        field('value_state'),
+        field('quality_status'),
+        field('value', 'number'),
+        field('unit'),
+      ],
+    },
     lab_result: {
       table: 'lab_results',
       fields: [
@@ -905,6 +1007,7 @@ function createDeclaration() {
         field('interval_end', 'datetime'),
         field('computed_at', 'datetime'),
         field('uncertainty', 'number'),
+        field('uncertainty_basis'),
         field('provenance', 'json'),
       ],
     },
