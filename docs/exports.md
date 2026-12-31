@@ -40,7 +40,7 @@ deliberately unsupported and require a database adapter with external coordinati
 
 Kind: `function`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:97:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:83:1`
 
 Create the public, caller-targeted Expo materializer for stored immutable project revisions.
 
@@ -54,7 +54,7 @@ Create the public, caller-targeted Expo materializer for stored immutable projec
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:44:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:28:1`
 
 Inputs fixed by the host before materializing one immutable Projects revision.
 
@@ -70,6 +70,7 @@ Inputs fixed by the host before materializing one immutable Projects revision.
 | navigator | property | `NavigatorMaterializationInput` | yes |  |
 | resolveLockfileAsync | property | `(packageSource: string) => Promise<string>` | no |  |
 | sameOriginInternalApiIds | property | `readonly string[] \| undefined` | no |  |
+| socialManagerDeclarativeHost | property | `SocialManagerDeclarativeHostMaterialization` | no |  |
 | socialManagerProductionServer | property | `SocialManagerProductionServerMaterialization` | no |  |
 | targetDirectory | property | `string` | yes |  |
 | targetEnvironment | property | `string` | no |  |
@@ -307,6 +308,26 @@ adapter instance, while multiple processes require an external lock.
   - directory: `string`
   - returns: `Promise<Readonly<{ facebookPages: FacebookPagesOperationStore; instagramProfessional: InstagramProfessionalOperationStore; linkedin: LinkedinOperationStore; pinterest: PinterestOperationStore; }>>`
 
+## createTrustedSocialManagerDeclarativeServerAsync
+
+Kind: `function`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerDeclarativeServerAsync.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerDeclarativeServerAsync.ts:19:1`
+
+Run one authenticated HTTP and worker lifecycle from the package-owned composition.
+
+### Signatures
+
+- `(input: Readonly<{ manifest: AppManifest; policy: SocialManagerDeclarativeHostPolicy; projectId: string; supabase: Readonly<{ anonKey: string; url: string; }>; targetEnvironment: string; }>) => Promise<Readonly<{ closeAsync: () => Promise<void>; listenAsync: () => Promise<void>; }>>`
+  - input: `Readonly<{ manifest: AppManifest; policy: SocialManagerDeclarativeHostPolicy; projectId: string; supabase: Readonly<{ anonKey: string; url: string; }>; targetEnvironment: string; }>`
+  - returns: `Promise<Readonly<{ closeAsync: () => Promise<void>; listenAsync: () => Promise<void>; }>>`
+
+## CreateTrustedSocialManagerDeclarativeServerInput
+
+Kind: `unknown`
+Module: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerDeclarativeServerAsync.ts`
+Source: `src/features/trusted-social-manager-host/composition/createTrustedSocialManagerDeclarativeServerAsync.ts:10:1`
+
 ## createTrustedSocialManagerFileSystemPersistenceAsync
 
 Kind: `function`
@@ -397,8 +418,8 @@ The embedding server owns OAuth protocol verification, credentials, grants, and 
 
 ### Signatures
 
-- `(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; connection: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; decidePublicationAuthorizationAsync?: (request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>; }>) => Readonly<{ composition: import("@ankhorage/api").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import("fastify").FastifyInstance, options?: import("@ankhorage/api-fastify").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import("../../../types/socialManagerPublication.js").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
-  - input: `Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; connection: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; decidePublicationAuthorizationAsync?: (request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>; }>`
+- `(input: Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; connection?: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; decidePublicationAuthorizationAsync?: (request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>; }>) => Readonly<{ composition: import("@ankhorage/api").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import("fastify").FastifyInstance, options?: import("@ankhorage/api-fastify").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import("../../../types/socialManagerPublication.js").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
+  - input: `Readonly<{ appId: string; authorizeCallerAsync: CreateTrustedSocialManagerHostInput["authorizeCallerAsync"]; definition: InternalRestApiDefinition; persistence: Pick<TrustedSocialManagerFileSystemPersistence, "connection" | "drafts" | "media">; publication: Pick<SocialManagerPublicationDependencies, "flow">; scope: SocialManagerScope; targetDiscovery: ConnectionTargetDiscoveryPort; connection?: Pick<Connection, "authorization" | "healthAsync" | "now" | "revocation">; authenticateCallerAsync: (request: ApiRequest) => Promise<SocialManagerCaller | undefined>; resolveProviderAsync: (connection: ManagedConnection, destination: AuthorizedTargetDescriptor) => Promise<Readonly<{ analytics: SocialAnalyticsAdapter; provider: SocialProviderPort; target: SocialTargetRef; }> | undefined>; decidePublicationAuthorizationAsync?: (request: AuthorizationDecisionRequest) => Promise<AuthorizationDecision>; }>`
   - returns: `Readonly<{ composition: import("@ankhorage/api").ComposeAuthorizedApiRuntimeOptions; registerFastifyAsync: (server: import("fastify").FastifyInstance, options?: import("@ankhorage/api-fastify").RegisterFastifyApiOptions) => Promise<unknown>; createPublicationInvalidationSourceAsync?: (request: ApiRequest) => Promise<import("../../../types/socialManagerPublication.js").SocialManagerPublicationInvalidationSource | undefined>; startWorkerAsync?: () => Readonly<{ stop: () => Promise<void>; }>; }>`
 
 ## CreateTrustedSocialManagerProductionHostInput
@@ -526,7 +547,7 @@ Derive the canonical path-safe project identity from a project name.
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:80:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:66:1`
 
 ### Members
 
@@ -541,7 +562,7 @@ Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:80:1
 
 Kind: `type`
 Module: `src/features/projects/composition/createExpoProjectMaterializer.ts`
-Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:87:1`
+Source: `src/features/projects/composition/createExpoProjectMaterializer.ts:73:1`
 
 ### Members
 
@@ -933,6 +954,43 @@ Module: `src/types/socialManager.ts`
 Source: `src/types/socialManager.ts:72:1`
 
 A Content Hub row retaining the exact identity and available authority of its source record.
+
+## SocialManagerDeclarativeHostMaterialization
+
+Kind: `type`
+Module: `src/types/socialManagerDeclarativeHost.ts`
+Source: `src/types/socialManagerDeclarativeHost.ts:18:1`
+
+Canonical provisioned outputs and non-secret policy supplied by the deployment owner.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| infraLedger | property | `InfraLedger` | yes |  |
+| policy | property | `SocialManagerDeclarativeHostPolicy` | yes |  |
+
+## SocialManagerDeclarativeHostPolicy
+
+Kind: `type`
+Module: `src/types/socialManagerDeclarativeHost.ts`
+Source: `src/types/socialManagerDeclarativeHost.ts:5:1`
+
+Server-only deployment policy for one authenticated Social Manager project environment.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataDirectory | property | `string` | yes |  |
+| environment | property | `string` | yes |  |
+| grants | property | `readonly Readonly<{ operations: readonly string[]; subject: string; }>[]` | yes |  |
+| hostname | property | `string` | yes |  |
+| port | property | `number` | yes |  |
+| projectId | property | `string` | yes |  |
+| rateLimit | property | `Readonly<{ maximum: number; windowMilliseconds: number; }>` | yes |  |
+| sqlConnectionReference | property | `InfraSecretReference` | yes |  |
+| tenantId | property | `string` | yes |  |
 
 ## SocialManagerDestination
 

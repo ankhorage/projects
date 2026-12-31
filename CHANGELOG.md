@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.24.0
+
+### Minor Changes
+
+- 3765634: Compose authenticated Social Manager hosts from scoped deployment policy, canonical Infra outputs, and privileged secret references without caller-authored server source.
+
 ## 2.23.1
 
 ### Patch Changes
