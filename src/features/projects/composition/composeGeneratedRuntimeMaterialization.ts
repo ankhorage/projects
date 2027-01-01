@@ -4,8 +4,8 @@ import type {
 } from '@ankhorage/contracts/navigator';
 
 const generatedDevelopmentDependencies = {
-  '@ankhorage/ankh': '^0.13.7',
-  '@ankhorage/devtools': '^3.4.46',
+  '@ankhorage/ankh': '^0.13.70',
+  '@ankhorage/devtools': '^4.0.92',
   typescript: '~6.0.3',
 } as const;
 

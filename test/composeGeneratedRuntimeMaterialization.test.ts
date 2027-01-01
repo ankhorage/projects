@@ -42,6 +42,34 @@ describe('composeGeneratedRuntimeMaterialization', () => {
     });
   });
 
+  test('emits current development tooling and preserves declared manifest options', () => {
+    const result = composeGeneratedRuntimeMaterialization({
+      callerBindings: { guards: {}, screens: {} },
+      packageSource: JSON.stringify({
+        main: 'expo-router/entry',
+        dependencies: { expo: '~58.0.0' },
+        devDependencies: { '@ankhorage/devtools': '^3.0.0', vitest: '^4.0.0' },
+        scripts: { start: 'expo start' },
+      }),
+      runtimeBindings: { guards: {}, screens: {} },
+      runtimeDependencies: {},
+      socialManager: false,
+      trustedUwmHost: false,
+    });
+
+    expect(JSON.parse(result.packageSource)).toMatchObject({
+      main: 'expo-router/entry',
+      dependencies: { expo: '~58.0.0' },
+      devDependencies: {
+        '@ankhorage/ankh': expect.stringMatching(/^\^0\.\d+\.\d+$/u),
+        '@ankhorage/devtools': expect.stringMatching(/^\^4\.\d+\.\d+$/u),
+        typescript: expect.stringMatching(/^~6\.\d+\.\d+$/u),
+        vitest: '^4.0.0',
+      },
+      scripts: { start: 'expo start', 'devtools:sync': 'ankh devtools sync .' },
+    });
+  });
+
   test('pins Social Manager materializations to the release that owns their calendar projection', () => {
     const result = composeGeneratedRuntimeMaterialization({
       callerBindings: { guards: {}, screens: {} },
