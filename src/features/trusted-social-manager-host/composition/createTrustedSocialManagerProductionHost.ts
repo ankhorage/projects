@@ -94,11 +94,7 @@ export function createTrustedSocialManagerProductionHost(
     drafts,
     authenticateCallerAsync: input.authenticateCallerAsync,
     authorizeCallerAsync: input.authorizeCallerAsync,
-    ...(input.connection === undefined
-      ? {}
-      : {
-          connection: createProductionConnectionDependencies(input, connection),
-        }),
+    connection: createProductionConnectionDependencies(input, connection),
     media: {
       store: media,
       isReferencedAsync: (caller, mediaId) => drafts.isMediaReferencedAsync(caller, mediaId),
@@ -116,15 +112,30 @@ export function createTrustedSocialManagerProductionHost(
   return { ...host, startWorkerAsync: () => startFlowWorkerAsync({ runtime: runtime.runtime }) };
 }
 
-/*** Bind only an available delegated authorization adapter to durable Connection state. */
+/*** Bind durable Connection state even when provider authorization is unavailable. */
 function createProductionConnectionDependencies(
   input: CreateTrustedSocialManagerProductionHostInput,
   store: TrustedSocialManagerFileSystemPersistence['connection'],
 ): NonNullable<CreateTrustedSocialManagerHostInput['connection']> {
-  if (!input.connection) throw new Error('Social provider authorization is unavailable.');
+  const unavailableAsync = (): Promise<never> =>
+    Promise.reject(new Error('Social provider authorization is unavailable.'));
+  const provider = input.connection;
   return {
-    ...input.connection,
-    authorization: supportedAuthorization(input.connection.authorization),
+    providerAvailable: provider !== undefined,
+    authorization: provider
+      ? supportedAuthorization(provider.authorization)
+      : {
+          startAsync: unavailableAsync,
+          completeAsync: unavailableAsync,
+          cancelAsync: unavailableAsync,
+          refreshAsync: unavailableAsync,
+        },
+    now: provider?.now ?? (() => new Date().toISOString()),
+    healthAsync: provider?.healthAsync ?? unavailableAsync,
+    revocation: provider?.revocation ?? {
+      provider: { findVerifiedEvidenceAsync: unavailableAsync, revokeAsync: unavailableAsync },
+      credentials: { removeExactCredentialAsync: unavailableAsync },
+    },
     store: { ...store, targetDiscovery: input.targetDiscovery },
     authorizationProvenance: 'provider',
   };
