@@ -21,6 +21,7 @@ import type {
   SocialManagerAuthorizationProvenance,
   SocialManagerCaller,
 } from '../../../types/socialManager.js';
+import type { SocialManagerConnectionOperations } from '../../../types/socialManagerConnection.js';
 import type { ConnectionFileSystemStore } from '../adapters/createConnectionFileSystemStoreAsync.js';
 import { loadCallerConnectionAsync } from '../adapters/loadCallerConnectionAsync.js';
 import {
@@ -47,23 +48,17 @@ import {
   socialManagerRevocationOperation,
 } from '../domain/socialManagerConnectionIdentity.js';
 
+import { unavailableSocialManagerConnectionOperations } from './unavailableSocialManagerConnectionOperations.js';
+
 export type SocialManagerConnectionHostDependencies = Readonly<{
   authorization: DelegatedAuthorizationDependencies['adapter'];
-  /** Must describe the injected `authorization` adapter; it is recorded with each completion. */
   authorizationProvenance: SocialManagerAuthorizationProvenance;
   now: DelegatedAuthorizationDependencies['now'];
   revocation: Omit<RevocationDependencies, 'repository'>;
   store: ConnectionFileSystemStore;
+  providerAvailable?: boolean;
   healthAsync: (connection: ManagedConnection) => Promise<AuthorizationHealthSnapshot>;
 }>;
-
-type ConnectionOperation = Readonly<{
-  handler: ApiHandler;
-  intent: 'action' | 'create' | 'delete' | 'read' | 'update';
-  method: 'DELETE' | 'GET' | 'POST';
-}>;
-
-export type SocialManagerConnectionOperations = Readonly<Record<string, ConnectionOperation>>;
 
 /*** Bind released Connection use cases to verified caller identity and redacted HTTP projections. */
 export function createSocialManagerConnectionOperations(
@@ -79,14 +74,16 @@ export function createSocialManagerConnectionOperations(
     ...input.revocation,
     repository: input.store.revocationRepository,
   } satisfies RevocationDependencies;
-  return {
+  const operations = {
     ...createConnectionStartOperations(input, authorization, callerOf),
     ...createConnectionLifecycleOperations(input, authorization, callerOf),
     ...createConnectionReadOperations(input, callerOf),
     ...createConnectionRevocationOperations(input.store, revocation, callerOf),
   };
+  return input.providerAvailable === false
+    ? unavailableSocialManagerConnectionOperations(operations)
+    : operations;
 }
-
 function createConnectionStartOperations(
   input: SocialManagerConnectionHostDependencies,
   authorization: DelegatedAuthorizationDependencies,
@@ -304,17 +301,17 @@ async function revokeConnectionAsync(
 }
 
 /*** Wrap a read operation so invalid provider state remains a stable redacted service failure. */
-function readOperation(handler: ApiHandler): ConnectionOperation {
+function readOperation(handler: ApiHandler): SocialManagerConnectionOperations[string] {
   return { intent: 'read', method: 'GET', handler: safeHandler(handler) };
 }
 
 /*** Wrap a create operation so Connection lifecycle effects retain their declared HTTP method. */
-function createOperation(handler: ApiHandler): ConnectionOperation {
+function createOperation(handler: ApiHandler): SocialManagerConnectionOperations[string] {
   return { intent: 'create', method: 'POST', handler: safeHandler(handler) };
 }
 
 /*** Wrap a delete operation so revocation effects retain their declared HTTP method. */
-function deleteOperation(handler: ApiHandler): ConnectionOperation {
+function deleteOperation(handler: ApiHandler): SocialManagerConnectionOperations[string] {
   return { intent: 'delete', method: 'DELETE', handler: safeHandler(handler) };
 }
 
