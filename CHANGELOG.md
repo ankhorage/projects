@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.25.1
+
+### Patch Changes
+
+- 0c1055f: Register the authenticated Social Manager connection operations with durable caller-scoped storage when provider OAuth is unavailable, and return typed unavailable responses for provider actions.
+
 ## 2.25.0
 
 ### Minor Changes

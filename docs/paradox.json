@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.25.0",
+      "value": "v2.25.1",
       "color": "cb3837"
     },
     {
@@ -891,14 +891,15 @@
         "src/features/trusted-social-manager-host/adapters/loadCallerConnectionAsync.ts",
         "src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts",
         "src/features/trusted-social-manager-host/adapters/recordSocialManagerConnectionProvenance.ts",
+        "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts",
         "src/features/trusted-social-manager-host/domain/readSocialManagerConnectionRequest.ts",
         "src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts",
-        "src/types/socialManager.ts"
+        "src/types/socialManager.ts",
+        "src/types/socialManagerConnection.ts"
       ],
       "exports": [
         "createSocialManagerConnectionOperations",
-        "SocialManagerConnectionHostDependencies",
-        "SocialManagerConnectionOperations"
+        "SocialManagerConnectionHostDependencies"
       ]
     },
     {
@@ -1199,6 +1200,17 @@
       "dependencies": [],
       "exports": [
         "targetForConnection"
+      ]
+    },
+    {
+      "path": "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts",
+        "src/types/socialManagerConnection.ts"
+      ],
+      "exports": [
+        "unavailableSocialManagerConnectionOperations"
       ]
     },
     {
@@ -2311,6 +2323,14 @@
       ]
     },
     {
+      "path": "src/types/socialManagerConnection.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SocialManagerConnectionOperations"
+      ]
+    },
+    {
       "path": "src/types/socialManagerDeclarativeHost.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -2737,6 +2757,14 @@
     },
     {
       "path": "test/trustedSocialManagerProductionHost.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "test/trustedSocialManagerUnavailableConnections.test.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/index.ts"
@@ -11683,7 +11711,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 69,
+        "line": 64,
         "column": 1
       }
     },
@@ -11694,7 +11722,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 90,
+        "line": 87,
         "column": 1
       }
     },
@@ -11705,7 +11733,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 112,
+        "line": 109,
         "column": 1
       }
     },
@@ -11716,7 +11744,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 144,
+        "line": 141,
         "column": 1
       }
     },
@@ -11727,7 +11755,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 163,
+        "line": 160,
         "column": 1
       }
     },
@@ -11738,7 +11766,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 193,
+        "line": 190,
         "column": 1
       }
     },
@@ -11749,7 +11777,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 209,
+        "line": 206,
         "column": 1
       }
     },
@@ -11760,7 +11788,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 223,
+        "line": 220,
         "column": 1
       }
     },
@@ -11771,7 +11799,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 239,
+        "line": 236,
         "column": 1
       }
     },
@@ -11782,7 +11810,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 252,
+        "line": 249,
         "column": 1
       }
     },
@@ -11793,7 +11821,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 268,
+        "line": 265,
         "column": 1
       }
     },
@@ -11804,7 +11832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 284,
+        "line": 281,
         "column": 1
       }
     },
@@ -11815,7 +11843,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 307,
+        "line": 304,
         "column": 1
       }
     },
@@ -11826,7 +11854,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 312,
+        "line": 309,
         "column": 1
       }
     },
@@ -11837,7 +11865,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 317,
+        "line": 314,
         "column": 1
       }
     },
@@ -11848,7 +11876,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
-        "line": 322,
+        "line": 319,
         "column": 1
       }
     },
@@ -12943,13 +12971,24 @@
     },
     {
       "name": "createProductionConnectionDependencies",
-      "description": "Bind only an available delegated authorization adapter to durable Connection state.",
+      "description": "Bind durable Connection state even when provider authorization is unavailable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "unavailableAsync",
+      "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
         "line": 120,
-        "column": 1
+        "column": 9
       }
     },
     {
@@ -12959,7 +12998,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 134,
+        "line": 145,
         "column": 1
       }
     },
@@ -12970,7 +13009,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 145,
+        "line": 156,
         "column": 1
       }
     },
@@ -12981,7 +13020,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 160,
+        "line": 171,
         "column": 1
       }
     },
@@ -12992,7 +13031,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 177,
+        "line": 188,
         "column": 1
       }
     },
@@ -13003,7 +13042,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 190,
+        "line": 201,
         "column": 1
       }
     },
@@ -13014,7 +13053,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 217,
+        "line": 228,
         "column": 1
       }
     },
@@ -13025,7 +13064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 250,
+        "line": 261,
         "column": 1
       }
     },
@@ -13036,7 +13075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 261,
+        "line": 272,
         "column": 1
       }
     },
@@ -13047,7 +13086,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 266,
+        "line": 277,
         "column": 1
       }
     },
@@ -13058,7 +13097,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/createTrustedSocialManagerProductionHost.ts",
-        "line": 273,
+        "line": 284,
         "column": 1
       }
     },
@@ -13157,6 +13196,17 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/trusted-social-manager-host/composition/targetForConnection.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "unavailableSocialManagerConnectionOperations",
+      "description": "Keep scoped listing while provider actions fail before any OAuth or revocation effect.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts",
         "line": 5,
         "column": 1
       }
@@ -17716,6 +17766,11 @@
         "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
       },
       {
+        "fromPath": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
         "fromPath": "test/trustedUwmHost.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/trustedUwmHost.test.ts"
@@ -18687,6 +18742,11 @@
       },
       {
         "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
+        "toPath": "src/types/socialManagerConnection.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
         "toPath": "src/features/trusted-social-manager-host/adapters/createConnectionFileSystemStoreAsync.ts",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts"
       },
@@ -18713,6 +18773,11 @@
       {
         "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
         "toPath": "src/features/trusted-social-manager-host/domain/socialManagerConnectionIdentity.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts",
+        "toPath": "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts",
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts"
       },
       {
@@ -19214,6 +19279,16 @@
         "fromPath": "src/features/trusted-social-manager-host/composition/resolveSocialManagerDraftDestinationAsync.ts",
         "toPath": "src/types/socialManager.ts",
         "sourcePath": "src/features/trusted-social-manager-host/composition/resolveSocialManagerDraftDestinationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts",
+        "toPath": "src/types/socialManagerConnection.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts"
+      },
+      {
+        "fromPath": "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts",
+        "toPath": "src/features/trusted-social-manager-host/adapters/projectSocialManagerConnection.ts",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts"
       },
       {
         "fromPath": "src/features/trusted-social-manager-host/domain/createAnalyticsQuery.ts",
@@ -23681,6 +23756,84 @@
         "toSymbol": "rm",
         "callExpression": "rm",
         "sourcePath": "test/trustedSocialManagerProductionHost.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "createTrustedSocialManagerFileSystemPersistenceAsync",
+        "callExpression": "createTrustedSocialManagerFileSystemPersistenceAsync",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "createTrustedSocialManagerProductionHost",
+        "callExpression": "createTrustedSocialManagerProductionHost",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "FileFlowRuntimeStore",
+        "callExpression": "FileFlowRuntimeStore",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "FileFlowPersistenceAdapter",
+        "callExpression": "FileFlowPersistenceAdapter",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "composeAuthorizedApiRuntime",
+        "callExpression": "composeAuthorizedApiRuntime",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "dispatch",
+        "callExpression": "dispatch",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "listConnectionsAsync",
+        "callExpression": "persistence.connection.listConnectionsAsync",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
+      },
+      {
+        "fromSymbol": "test/trustedSocialManagerUnavailableConnections.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "test/trustedSocialManagerUnavailableConnections.test.ts"
       },
       {
         "fromSymbol": "test/trustedUwmHost.test.ts",
@@ -28465,6 +28618,12 @@
         "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts"
       },
       {
+        "fromSymbol": "createSocialManagerConnectionOperations",
+        "toSymbol": "unavailableSocialManagerConnectionOperations",
+        "callExpression": "unavailableSocialManagerConnectionOperations",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/createSocialManagerConnectionOperations.ts"
+      },
+      {
         "fromSymbol": "createConnectionStartOperations",
         "toSymbol": "readOperation",
         "callExpression": "readOperation",
@@ -30335,6 +30494,12 @@
         "toSymbol": "readLocalFixtureInsights",
         "callExpression": "readLocalFixtureInsights",
         "sourcePath": "src/features/trusted-social-manager-host/composition/respondToLocalInstagramRequestAsync.ts"
+      },
+      {
+        "fromSymbol": "handler",
+        "toSymbol": "socialManagerConnectionUnavailable",
+        "callExpression": "socialManagerConnectionUnavailable",
+        "sourcePath": "src/features/trusted-social-manager-host/composition/unavailableSocialManagerConnectionOperations.ts"
       },
       {
         "fromSymbol": "normalizeScheduleBody",
