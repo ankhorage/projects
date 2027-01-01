@@ -132,7 +132,7 @@ describe('createExpoProjectMaterializer', () => {
       main: 'expo-router/entry',
       devDependencies: {
         '@ankhorage/ankh': expect.stringMatching(/^\^0\./),
-        '@ankhorage/devtools': expect.stringMatching(/^\^3\./),
+        '@ankhorage/devtools': expect.stringMatching(/^\^4\./),
         typescript: '~6.0.3',
       },
       scripts: {

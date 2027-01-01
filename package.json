@@ -1118,7 +1118,7 @@
     "@ankhorage/api-fastify": "^0.5.1",
     "@ankhorage/auth-supabase": "^2.3.19",
     "@ankhorage/connection": "^0.3.0",
-    "@ankhorage/contracts": "^31.17.1",
+    "@ankhorage/contracts": "^31.18.0",
     "@ankhorage/data-sources": "^2.19.0",
     "@ankhorage/db-fs": "^0.2.1",
     "@ankhorage/expo-runtime": "^11.13.4",
@@ -1126,11 +1126,11 @@
     "@ankhorage/infra": "^7.11.4",
     "@ankhorage/navigator": "^3.20.3",
     "@ankhorage/permissions": "^0.4.41",
-    "@ankhorage/runtime": "^6.15.9",
+    "@ankhorage/runtime": "^6.15.10",
     "@ankhorage/secrets": "^0.3.2",
     "@ankhorage/secrets-supabase-vault": "^2.0.0",
     "@ankhorage/social": "^0.8.0",
-    "@ankhorage/templates": "^13.64.8",
+    "@ankhorage/templates": "^13.64.9",
     "@ankhorage/utility": "^1.15.3"
   },
   "devDependencies": {
